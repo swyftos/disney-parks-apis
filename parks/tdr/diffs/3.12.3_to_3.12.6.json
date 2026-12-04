@@ -1,0 +1,196 @@
+{
+  "park": "tdr",
+  "from": "3.12.3",
+  "to": "3.12.6",
+  "generated": "2026-12-04",
+  "report": "parks/tdr/diffs/3.12.3_to_3.12.6.md",
+  "note": "3.12.6 décompilée depuis l'APK installé via Play Store (variante x86_64). Ressources non comparées (splits différents) ; Java nommé, routes et hôtes fiables.",
+  "java": {
+    "added": 5258,
+    "removed": 5237,
+    "modified": 6268,
+    "unchanged": 2386,
+    "oldTotal": 13891,
+    "newTotal": 13912,
+    "obfuscated": {
+      "added": 4452,
+      "removed": 4392,
+      "modified": 3164
+    }
+  },
+  "packages": [
+    {
+      "pkg": "com/google/android",
+      "added": 595,
+      "removed": 595,
+      "modified": 800
+    },
+    {
+      "pkg": "kotlin/reflect",
+      "added": 0,
+      "removed": 0,
+      "modified": 548
+    },
+    {
+      "pkg": "com/disney/id",
+      "added": 25,
+      "removed": 25,
+      "modified": 121
+    },
+    {
+      "pkg": "com/google/firebase",
+      "added": 9,
+      "removed": 49,
+      "modified": 72
+    },
+    {
+      "pkg": "com/braze/storage",
+      "added": 0,
+      "removed": 0,
+      "modified": 130
+    },
+    {
+      "pkg": "androidx/media3/exoplayer",
+      "added": 13,
+      "removed": 13,
+      "modified": 101
+    },
+    {
+      "pkg": "com/bumptech/glide",
+      "added": 3,
+      "removed": 3,
+      "modified": 86
+    },
+    {
+      "pkg": "androidx/appcompat/widget",
+      "added": 25,
+      "removed": 25,
+      "modified": 40
+    },
+    {
+      "pkg": "androidx/datastore/preferences",
+      "added": 25,
+      "removed": 25,
+      "modified": 37
+    },
+    {
+      "pkg": "androidx/lifecycle",
+      "added": 15,
+      "removed": 15,
+      "modified": 38
+    },
+    {
+      "pkg": "com/android/billingclient",
+      "added": 19,
+      "removed": 19,
+      "modified": 30
+    },
+    {
+      "pkg": "com/braze/models",
+      "added": 0,
+      "removed": 0,
+      "modified": 68
+    },
+    {
+      "pkg": "kotlin/collections",
+      "added": 21,
+      "removed": 21,
+      "modified": 19
+    },
+    {
+      "pkg": "kotlin/jvm",
+      "added": 24,
+      "removed": 24,
+      "modified": 12
+    },
+    {
+      "pkg": "androidx/camera/core",
+      "added": 5,
+      "removed": 5,
+      "modified": 48
+    },
+    {
+      "pkg": "com/braze/ui",
+      "added": 0,
+      "removed": 0,
+      "modified": 54
+    },
+    {
+      "pkg": "androidx/fragment/app",
+      "added": 11,
+      "removed": 11,
+      "modified": 30
+    },
+    {
+      "pkg": "com/braze/managers",
+      "added": 0,
+      "removed": 0,
+      "modified": 50
+    },
+    {
+      "pkg": "com/braze/requests",
+      "added": 0,
+      "removed": 0,
+      "modified": 41
+    },
+    {
+      "pkg": "com/braze/triggers",
+      "added": 0,
+      "removed": 0,
+      "modified": 39
+    },
+    {
+      "pkg": "com/braze/events",
+      "added": 0,
+      "removed": 0,
+      "modified": 37
+    },
+    {
+      "pkg": "com/braze/support",
+      "added": 0,
+      "removed": 0,
+      "modified": 30
+    },
+    {
+      "pkg": "androidx/recyclerview/widget",
+      "added": 1,
+      "removed": 1,
+      "modified": 27
+    },
+    {
+      "pkg": "kotlin",
+      "added": 7,
+      "removed": 6,
+      "modified": 16
+    },
+    {
+      "pkg": "com/braze",
+      "added": 0,
+      "removed": 0,
+      "modified": 28
+    }
+  ],
+  "routes": {
+    "added": [
+      {
+        "method": "GET",
+        "path": "rest/v9/applications/master"
+      }
+    ],
+    "removed": [
+      {
+        "method": "GET",
+        "path": "rest/v8/applications/master"
+      }
+    ],
+    "oldTotal": 167,
+    "newTotal": 167
+  },
+  "hosts": {
+    "added": [],
+    "removed": [
+      "firebaseremoteconfig.googleapis.com"
+    ]
+  },
+  "resources": null
+}
