@@ -4,7 +4,7 @@
   "to": "3.12.6",
   "generated": "2026-12-04",
   "report": "parks/tdr/diffs/3.12.3_to_3.12.6.md",
-  "note": "3.12.6 décompilée depuis l'APK installé via Play Store (variante x86_64). Ressources non comparées (splits différents) ; Java nommé, routes et hôtes fiables.",
+  "note": "Ressources non comparées (variantes différentes) ; les routes, les hôtes et les classes nommées sont le signal fiable.",
   "java": {
     "added": 5258,
     "removed": 5237,

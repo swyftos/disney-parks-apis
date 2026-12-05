@@ -743,7 +743,7 @@ export const parksEn: Park[] = [
         highlights: [
         "No annotated route added or removed",
         "Same internal WDPR rework as WDW",
-        "Some “modified” files may come from decompiler noise",
+        "The total of “modified” files is not a reliable signal",
         ],
       },
     ],

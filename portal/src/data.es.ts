@@ -743,7 +743,7 @@ export const parksEs: Park[] = [
         highlights: [
         "Ninguna ruta anotada añadida o eliminada",
         "Misma reorganización interna WDPR que WDW",
-        "Parte de los «modificados» puede venir del ruido de descompilación",
+        "El total de archivos «modificados» no es una señal fiable",
         ],
       },
     ],

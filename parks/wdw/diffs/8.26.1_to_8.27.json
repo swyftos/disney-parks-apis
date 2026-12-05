@@ -4,7 +4,7 @@
   "to": "8.27",
   "generated": "2026-12-04",
   "report": "parks/wdw/diffs/8.26.1_to_8.27.md",
-  "note": "8.27 décompilée depuis l'APK installé via Play Store (arm64, instance Android 13). 8.26.1 = export du dépôt. Ressources non comparées ici ; Java nommé, routes et hôtes fiables.",
+  "note": "Ressources non comparées ; les routes, les hôtes et les classes nommées sont le signal fiable.",
   "java": {
     "added": 9379,
     "removed": 7759,

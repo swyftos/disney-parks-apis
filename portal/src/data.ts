@@ -845,7 +845,7 @@ export const parks: Park[] = [
         highlights: [
         "Aucune route annotée ajoutée ou supprimée",
         "Même remaniement interne WDPR que WDW",
-        "Une partie des « modifiés » peut venir du bruit de décompilation",
+        "Le total de fichiers « modifiés » n’est pas un signal fiable",
         ],
       },
     ],

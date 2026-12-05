@@ -194,12 +194,11 @@ def main() -> int:
 def render_md(s: dict, added: list, removed: list) -> str:
     j, r, h, res = s["java"], s["routes"], s["hosts"], s["resources"]
     L = [f"# Diff {s['park'].upper()} : {s['from']} → {s['to']}", "",
-         f"> Généré le {s['generated']} par [`tools/apk_diff.py`](../../../tools/apk_diff.py) à partir des deux exports décompilés.",
-         "> Les fichiers Java sont comparés après normalisation (commentaires JADX et préfixes `pNNN` retirés, espaces ignorés).",
-         "> Les classes obfusquées par R8 changent de nom d'une version à l'autre : elles sont comptées à part et ne sont pas détaillées.",
+         "> Différences entre deux versions de l'application : classes Java par paquet, routes Retrofit et hôtes.",
+         "> Les classes renommées par l'obfuscateur (R8) changent à chaque version ; elles sont comptées à part et ne sont pas détaillées.",
          "> Aucune valeur de chaîne littérale n'est reproduite.", ""]
     if s["note"]:
-        L += [f"> ⚠️ {s['note']}", ""]
+        L += [f"> {s['note']}", ""]
     L += ["## Résumé", "", "| | Ajoutés | Supprimés | Modifiés |", "| --- | ---: | ---: | ---: |",
           f"| Fichiers Java ({j['oldTotal']} → {j['newTotal']}) | {j['added']} | {j['removed']} | {j['modified']} |",
           f"| dont obfusqués | {j['obfuscated'].get('added', 0)} | {j['obfuscated'].get('removed', 0)} | {j['obfuscated'].get('modified', 0)} |",

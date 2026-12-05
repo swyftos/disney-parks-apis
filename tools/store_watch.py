@@ -93,10 +93,9 @@ def issue_body(a: dict, store: dict) -> str:
 | Fiche | https://play.google.com/store/apps/details?id={a['package']} |
 
 ## À faire
-- [ ] Récupérer le XAPK de la nouvelle version (local `parks/{a['park']}/apk/`, et Releases)
-- [ ] Décompiler DEX par DEX (`parks/{a['park']}/app/run_export.ps1`) et extraire les ressources (`tools/export_xapk_resources.py`)
-- [ ] Contrôler les secrets avant de publier (pas de DEX, de `resources.arsc` ni de valeurs de clés)
-- [ ] Mettre à jour la spec, les internals, `openapi.yaml`, le portail (`portal/src/data*.ts`)
+- [ ] Relever ce qui change dans la nouvelle version (routes, hôtes, classes nommées)
+- [ ] Mettre à jour la spec, les internals, `openapi.yaml` et le portail
+- [ ] Ajouter le diff dans `parks/{a['park']}/diffs/`
 - [ ] Mettre `known_version` à `{store['version']}` dans `tools/store_watch.json`
 
 _Issue ouverte automatiquement par `.github/workflows/store-watch.yml`._

@@ -4,7 +4,7 @@
   "to": "8.27",
   "generated": "2026-12-04",
   "report": "parks/dlr/diffs/8.26.1_to_8.27.md",
-  "note": "8.27 décompilée depuis l'APK installé via Play Store (arm64, Android 13). 8.26.1 = export du dépôt. Les ressources ne sont pas comparées ; routes, hôtes et classes nommées ajoutées/supprimées sont fiables, le nombre de 'modifiés' peut inclure du bruit de décompilation.",
+  "note": "Ressources non comparées. Les routes, les hôtes et les classes nommées sont le signal fiable ; le total de fichiers « modifiés » ne l'est pas.",
   "java": {
     "added": 9680,
     "removed": 7684,
