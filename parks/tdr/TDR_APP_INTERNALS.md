@@ -6,14 +6,14 @@
 > authentification, en-têtes et intercepteurs, erreurs, schémas DTO des API protégées, règles métier et
 > inventaire complet des routes.
 >
-> **Source :** export décompilé de [`app/`](./app/) (13 910 fichiers Java, JADX 1.5.6) et ressources de
+> **Source :** export décompilé de [`app/`](./app/) (13 910 fichiers Java) et ressources de
 > `app/src/main/resources/raw_apk/`. Les chemins de classes sont relatifs à `app/src/main/java/`.
 > **Provenance :** 🧵 code décompilé · 📦 config · 🧾 ressources/manifeste · 🔍 inféré.
 > ⚠️ **Statique** : aucun endpoint n'a été appelé pour ce document. Aucune clé, aucun jeton ni secret n'est reproduit (seuls les noms sont cités).
 
-> ⚠️ **Avertissement d'obfuscation (valable pour tout le document).** L'APK est minifié par R8 : les noms de classes de l'application sont en grande partie remplacés par des lettres (`di/modules/C1677e0`, `x8.e`, `E7.j`…). Les **vrais noms** sont récupérables grâce aux commentaires JADX `compiled from: <Fichier>.kt` et aux littéraux de chaînes ; ce document donne donc **le chemin réel du fichier décompilé** suivi, entre parenthèses, du nom Kotlin d'origine quand il est connu. Les packages R8 renommés (`p066w8`, `p070x8`, `p065v7`, `p077y7`…) sont des **collisions de casse** (`w8`/`W8`, `x8`/`X8`, `v7`/`V7`, `y7`/`Y7`) résolues par JADX : le préfixe `pNNN` est un artefact de décompilation, pas un vrai package. 🔍
+> ⚠️ **Avertissement d'obfuscation (valable pour tout le document).** L'APK est minifié par R8 : les noms de classes de l'application sont en grande partie remplacés par des lettres (`di/modules/C1677e0`, `x8.e`, `E7.j`…). Les **vrais noms** sont récupérables grâce aux commentaires `compiled from: <Fichier>.kt` et aux littéraux de chaînes ; ce document donne donc **le chemin réel du fichier décompilé** suivi, entre parenthèses, du nom Kotlin d'origine quand il est connu. Les packages R8 renommés (`p066w8`, `p070x8`, `p065v7`, `p077y7`…) sont des **collisions de casse** (`w8`/`W8`, `x8`/`X8`, `v7`/`V7`, `y7`/`Y7`) résolues à la décompilation : le préfixe `pNNN` est un artefact de décompilation, pas un vrai package. 🔍
 
-> ⚠️ **Limites de lecture.** (1) R8 a renommé la plupart des classes ; les noms Kotlin entre parenthèses viennent des en-têtes JADX. (2) Le décompilé souffre de **collisions de casse** (Windows) : `c8/e.java` contient `FastPassDetailScreenReducer`, alors que `p070x8/*` importe `c8.e` comme **`myPlanLogic`** : **la classe `MyPlanLogic` (détection de conflit) est absente de l'export**, de même `O7/l`, `D7/f`, `D7/g`… sont partiellement écrasées. Les règles de conflit sont donc décrites par leurs appelants. (3) Les libellés utilisateur (`R.string.*`) ne sont pas résolus ici ; les valeurs d'enum viennent du code.
+> ⚠️ **Limites de lecture.** (1) R8 a renommé la plupart des classes ; les noms Kotlin entre parenthèses viennent des en-têtes `compiled from:`. (2) Le décompilé souffre de **collisions de casse** (Windows) : `c8/e.java` contient `FastPassDetailScreenReducer`, alors que `p070x8/*` importe `c8.e` comme **`myPlanLogic`** : **la classe `MyPlanLogic` (détection de conflit) est absente de l'export**, de même `O7/l`, `D7/f`, `D7/g`… sont partiellement écrasées. Les règles de conflit sont donc décrites par leurs appelants. (3) Les libellés utilisateur (`R.string.*`) ne sont pas résolus ici ; les valeurs d'enum viennent du code.
 
 ## Table des matières
 
@@ -161,7 +161,7 @@ Les couches inférieures sont injectées par constructeur (`@Inject public c(Rad
 | `https://contents-portal.tokyodisneyresort.jp/` | 2 | contenus publics (images de carte `MapImageService`, `VideoDownloadService`, CSS du lightbox OneID `/public/disney-account/css/tdr.css`) |
 | `https://api3.veritrans.co.jp/` | 1 | `VeriTransService` : tokenisation de carte bancaire (`I7/CardTokenForm`), intercepteur d'erreur dédié `VeriTransApiErrorInterceptor` |
 
-**Intercepteurs** (`E7/*`, noms réels d'après les en-têtes JADX) 🧵. Détail des en-têtes/auth : voir l'autre section du document ; ici l'architecture seulement.
+**Intercepteurs** (`E7/*`, noms réels d'après les en-têtes `compiled from:`) 🧵. Détail des en-têtes/auth : voir l'autre section du document ; ici l'architecture seulement.
 
 | Classe (nom Kotlin) | Fichier | Rôle |
 | :--- | :--- | :--- |
@@ -172,7 +172,7 @@ Les couches inférieures sont injectées par constructeur (`@Inject public c(Rad
 | `AuthorizationBearerInterceptor` | `E7/g.java` | pose `Authorization` |
 | `ETagInterceptor` / `LastModifiedInterceptor` | `E7/j,l` | cache conditionnel adossé à Realm (§4.3) |
 | `ApiErrorInterceptor` | `E7/d.java` | 2xx/304 : passe ; sinon parse `G7/APIErrorResponse` → `ApiException`, 502/503/504 → `UnavailableException`, autre → `ServerErrorException` |
-| `Za.a(loginLogic)` | enregistré via `OkHttpClient.Builder.b(...)` | intercepteur réseau reçu avec `LoginLogic` — ⚠️ **la classe est mal résolue par JADX** (le package `Za` est occupé par un enum kotlinx) ; rôle supposé : rafraîchissement/renouvellement de session 🔍 |
+| `Za.a(loginLogic)` | enregistré via `OkHttpClient.Builder.b(...)` | intercepteur réseau reçu avec `LoginLogic` — ⚠️ **la classe est mal résolue à la décompilation** (le package `Za` est occupé par un enum kotlinx) ; rôle supposé : rafraîchissement/renouvellement de session 🔍 |
 
 Les appels sont majoritairement **synchrones** : `service.xxx().execute().body()` dans les `*Logic` (ex. `j8/c.java` : `radioNodeService.requestBleIdList().execute().body()`), exécutés hors thread principal par les action creators (54 interfaces avec `retrofit2.Call<T>`, 0 `suspend` dans `domain/apis`). 🧵
 
@@ -978,7 +978,7 @@ Les codes `error.*` ci-dessus sont ceux compilés dans le décompilé (lister l'
 
 ### 6.5 Limites de cette analyse
 - `Za.a` (`TokenRefreshAuthenticator`) : source introuvable (collision avec `kotlinx.coroutines.BufferOverflow` dans l'export) ; condition de déclenchement et gestion d'échec du refresh sont inférées.
-- Valeurs de ressources (`x_portal_language_code`, `disney_one_id_client_id`, libellés `label_*`) : non décodées (`resources.arsc`), 🧾 à confirmer par décodage apktool.
+- Valeurs de ressources (`x_portal_language_code`, `disney_one_id_client_id`, libellés `label_*`) : non décodées (`resources.arsc`), 🧾 à confirmer par décodage des ressources.
 - Affectation service → client Retrofit : vérifiée pour une partie, déduite par nom pour le reste (composant Dagger `p077y7/c.java` ≈ 6 000 lignes, obfusqué).
 - Le seuil de version live (≥ 3.12.6) vient du spec existant, pas du code.
 - Analyse statique uniquement : aucun appel réseau effectué.

@@ -49,6 +49,8 @@ export type Dict = {
   dropNext: string;
   loadDiff: string;
   compareNote: string;
+  versionChanges: string;
+  diffReport: string;
   ariaHome: string;
   ariaVersions: string;
   ariaViews: string;
@@ -59,7 +61,7 @@ export type Dict = {
 
 export const UI: Record<Lang, Dict> = {
   fr: {
-    tagline: "Disney Parks · reverse engineering 3D",
+    tagline: "Disney Parks · APIs & internals en 3D",
     destinations: "destinations",
     classesWord: "classes",
     apkHistory: "Historique APK",
@@ -102,6 +104,8 @@ export const UI: Record<Lang, Dict> = {
     dropNext: "Déposez la prochaine version",
     loadDiff: "Charger le diff (classes · routes · contrats)",
     compareNote: "Une seule version est indexée pour l'instant. Dès qu'une nouvelle sera ajoutée, ce panneau affichera les différences de classes, d'endpoints et d'assets entre les deux APK.",
+    versionChanges: "Changements entre versions",
+    diffReport: "Voir le rapport de diff",
     ariaHome: "Revenir au globe",
     ariaVersions: "Historique et comparaison des versions",
     ariaViews: "Vues du parc",
@@ -110,12 +114,12 @@ export const UI: Record<Lang, Dict> = {
     views: [
       { id: "architecture", label: "Fonctionnement", eyebrow: "01", blurb: "La carte vivante de l'app : chaque service relié aux autres." },
       { id: "apis", label: "API internes", eyebrow: "02", blurb: "Comment les endpoints communiquent et ce qu'ils répondent." },
-      { id: "source", label: "Code source", eyebrow: "03", blurb: "Le code décompilé exploré par packages, à l'échelle réelle." },
+      { id: "source", label: "Code source", eyebrow: "03", blurb: "Le code source exploré par packages, à l'échelle réelle." },
       { id: "implementation", label: "Implémentation", eyebrow: "04", blurb: "Rejouer les preuves chez soi : scripts et clients." },
     ],
   },
   en: {
-    tagline: "Disney Parks · 3D reverse engineering",
+    tagline: "Disney Parks · APIs & internals in 3D",
     destinations: "destinations",
     classesWord: "classes",
     apkHistory: "APK history",
@@ -158,6 +162,8 @@ export const UI: Record<Lang, Dict> = {
     dropNext: "Drop the next version",
     loadDiff: "Load the diff (classes · routes · contracts)",
     compareNote: "Only one version is indexed for now. As soon as a new one is added, this panel will show the differences in classes, endpoints and assets between the two APKs.",
+    versionChanges: "Changes between versions",
+    diffReport: "View the diff report",
     ariaHome: "Back to the globe",
     ariaVersions: "Version history and comparison",
     ariaViews: "Park views",
@@ -166,12 +172,12 @@ export const UI: Record<Lang, Dict> = {
     views: [
       { id: "architecture", label: "How it works", eyebrow: "01", blurb: "The app's living map: every service wired to the others." },
       { id: "apis", label: "Internal APIs", eyebrow: "02", blurb: "How the endpoints talk and what they respond." },
-      { id: "source", label: "Source code", eyebrow: "03", blurb: "The decompiled code explored by package, at real scale." },
+      { id: "source", label: "Source code", eyebrow: "03", blurb: "The source code explored by package, at real scale." },
       { id: "implementation", label: "Implementation", eyebrow: "04", blurb: "Replay the evidence at home: scripts and clients." },
     ],
   },
   es: {
-    tagline: "Disney Parks · ingeniería inversa 3D",
+    tagline: "Disney Parks · APIs e internals en 3D",
     destinations: "destinos",
     classesWord: "clases",
     apkHistory: "Historial APK",
@@ -214,6 +220,8 @@ export const UI: Record<Lang, Dict> = {
     dropNext: "Suelta la próxima versión",
     loadDiff: "Cargar el diff (clases · rutas · contratos)",
     compareNote: "Por ahora solo hay una versión indexada. En cuanto se añada una nueva, este panel mostrará las diferencias de clases, endpoints y assets entre los dos APK.",
+    versionChanges: "Cambios entre versiones",
+    diffReport: "Ver el informe de diff",
     ariaHome: "Volver al globo",
     ariaVersions: "Historial y comparación de versiones",
     ariaViews: "Vistas del parque",
@@ -222,7 +230,7 @@ export const UI: Record<Lang, Dict> = {
     views: [
       { id: "architecture", label: "Funcionamiento", eyebrow: "01", blurb: "El mapa vivo de la app: cada servicio conectado a los demás." },
       { id: "apis", label: "API internas", eyebrow: "02", blurb: "Cómo se comunican los endpoints y qué responden." },
-      { id: "source", label: "Código fuente", eyebrow: "03", blurb: "El código decompilado explorado por paquetes, a escala real." },
+      { id: "source", label: "Código fuente", eyebrow: "03", blurb: "El código fuente explorado por paquetes, a escala real." },
       { id: "implementation", label: "Implementación", eyebrow: "04", blurb: "Reproduce las pruebas en casa: scripts y clientes." },
     ],
   },

@@ -4,7 +4,7 @@
 > **App Version Analyzed:** `3.12.3` (`versionCode: 184`, `minSdk: 30`, `targetSdk: 36`)  
 > **Live API Minimum Accepted Version:** `3.12.6` (verified `2026-11-27`)  
 > **Signing Certificate:** `APK Sig Block 42` — `CN=..., O=Oriental Land, L=Chiba, C=JP`  
-> **Architecture:** Native Android (Kotlin/Java, 3 DEX files, 9,100 decompiled classes via `jadx 1.4.7`)  
+> **Architecture:** Native Android (Kotlin/Java, 3 DEX files, 9,100 decompiled classes)  
 > **Backend Stack:** Independent Oriental Land / AWS API Gateway + CloudFront stack (does **not** use WDPRO / OneID JGC)
 
 ---

@@ -9,7 +9,7 @@
 > réponses négatives `401/403/429/503`, et client de référence.
 >
 > **Source :** code **réellement décompilé** intégré dans `app/src/main/java/com/disney/**`
-> (**27 490 classes `com.disney.*`**, JADX 1.5.6 — cf. `decompiled/README.md`), ressources de
+> (**27 490 classes `com.disney.*`** — cf. `decompiled/README.md`), ressources de
 > `app/src/main/resources/raw_apk/` 🧾 et `assets/environments.bin` déchiffré 📦 (cf. spec §« Config »).
 > **Provenance :** 🧵 code décompilé · 📦 config/environnements · 🧾 ressources/manifeste · 🔍 inféré.
 > ⚠️ **Statique** : aucun endpoint appelé en live ici ; les schémas viennent des **classes modèles réelles**.
@@ -680,7 +680,7 @@ Un client de référence WDW **n'utilise aucune signature `SHDR_*`**. Le protoco
 
 ---
 
-> 📎 **Provenance** : code décompilé `com.disney.*` (JADX 1.5.6, `decompiled/README.md`), ressources
+> 📎 **Provenance** : code décompilé `com.disney.*` (`decompiled/README.md`), ressources
 > `app/src/main/resources/raw_apk/` 🧾, et `environments.bin` déchiffré 📦 (spec). **Statique** —
 > aucun appel réseau émis d'ici. Les corps JSON non typés (certains flux Mobile Order, DAS, hybrides
 > H5, et le noyau **Flutter/DPEP** non décompilable en Java) restent à compléter par **capture

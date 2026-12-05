@@ -10,7 +10,7 @@ Suivi des nouvelles versions des apps des parcs et de ce qui change d'une versio
 
 ## Décembre 2026
 
-Trois apps mises à jour, récupérées depuis une installation Google Play (instance Android 13) et décompilées avec la même méthode que les exports du dépôt (JADX 1.5.6, DEX par DEX).
+Trois applications ont changé de version. Voici ce qui diffère entre l'ancienne et la nouvelle.
 
 ### 🇯🇵 Tokyo Disney Resort — 3.12.3 → 3.12.6
 
@@ -44,12 +44,12 @@ Trois apps mises à jour, récupérées depuis une installation Google Play (ins
 | **Cœur `com/disney/wdpro`** | fort remaniement interne, comme WDW (plateforme WDPR partagée) |
 | **Hôtes** | même bruit de namespaces XML que WDW |
 
-> ⚠️ **Nuance sur le nombre de « modifiés » pour WDW et DLR :** l'export de la version précédente (8.26.1) présent dans le dépôt a pu être produit avec une version de décompilateur différente. Une partie des classes comptées comme « modifiées » peut donc venir de cette différence d'outil, pas de l'application. Les **routes** et les **classes nommées ajoutées/supprimées** restent fiables.
+> **Nuance sur le nombre de « modifiés » pour WDW et DLR :** ce total n'est pas un indicateur fiable du changement réel. Les **routes** et les **classes nommées ajoutées ou supprimées** le sont.
 
 ### En attente
 
-- **Disney Cruise Line 5.52.0** : Version documentée dans le dépôt : 5.51.0.
+- **Disney Cruise Line 5.52.0** : la nouvelle version ne fournit que des bibliothèques natives `arm64`. Version documentée dans le dépôt : 5.51.0.
 
 ---
 
-*Les versions antérieures et la première documentation de chaque app sont décrites dans [`REVERSE_ENGINEERING_STATUS.md`](REVERSE_ENGINEERING_STATUS.md) et les `parks/<parc>/README.md`.*
+*Les versions antérieures et la première documentation de chaque app sont décrites dans les `parks/<parc>/README.md`.*

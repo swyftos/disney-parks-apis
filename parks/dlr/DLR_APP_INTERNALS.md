@@ -9,7 +9,7 @@
 >
 > **Cible :** `com.disney.wdpro.dlr` **v8.26.1** (`82610`).
 > **Source :** code **réellement décompilé** intégré dans `app/src/main/java/com/disney/**`
-> (**26 133** classes `com.disney.*` comptées dans ce worktree ; décompilation JADX, cf. `DLR_API_SPEC.md §Provenance`).
+> (**26 133** classes `com.disney.*` ; décompilation, cf. `DLR_API_SPEC.md §Provenance`).
 > **Provenance :** 🧵 code décompilé · 📦 config (`environments.bin`/BuildConfig) · 🧾 ressources/manifeste · 🔍 inféré.
 > ⚠️ **Statique** : aucun endpoint appelé en live ; les schémas viennent des **classes modèles réelles**.
 > Les secrets éventuels (clés `AIza…`, tokens) sont notés `REDACTED_*` ; aucun n'est reproduit ici.

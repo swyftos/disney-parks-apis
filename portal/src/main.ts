@@ -754,7 +754,23 @@ function openCompare() {
   if (!currentPark) return;
   const p = currentPark;
   (document.querySelector("#compare-title") as HTMLElement).textContent = p.name;
-  (document.querySelector("#compare-body") as HTMLElement).innerHTML = `
+  const diffs = p.diffs ?? [];
+  const diffHtml = diffs
+    .map(
+      (d) => `
+    <div class="ver-track">
+      <div class="ver indexed" style="--accent:${p.accent}"><span>${T.apk1}</span><strong>v${esc(d.from)}</strong></div>
+      <span class="ver-arrow">→</span>
+      <div class="ver indexed" style="--accent:${p.accent}"><span>${T.apk2}</span><strong>v${esc(d.to)}</strong></div>
+    </div>
+    <p class="compare-summary">${esc(d.summary)}</p>
+    <ul class="diff-highlights">${d.highlights.map((h) => `<li>${esc(h)}</li>`).join("")}</ul>
+    <a class="diff-btn" href="${REPO}/blob/main/${d.report}" target="_blank" rel="noopener">${T.diffReport}</a>`,
+    )
+    .join("");
+  (document.querySelector("#compare-body") as HTMLElement).innerHTML = diffs.length
+    ? `<p class="compare-eyebrow">${T.versionChanges}</p>${diffHtml}`
+    : `
     <div class="ver-track">
       <div class="ver indexed" style="--accent:${p.accent}">
         <span>${T.apk1}</span><strong>v${p.version}</strong><small>${p.apks[0]?.note ?? ""}</small>

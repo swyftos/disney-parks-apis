@@ -59,6 +59,15 @@ export type ApkRelease = {
   note: string;
 };
 
+export type VersionDiff = {
+  from: string;
+  to: string;
+  /** repo-relative path to the diff report, e.g. "parks/tdr/diffs/3.12.3_to_3.12.6.md" */
+  report: string;
+  summary: string;
+  highlights: string[];
+};
+
 export type DocLink = { label: string; href: string };
 
 export type Park = {
@@ -82,6 +91,7 @@ export type Park = {
   source: SourcePkg[];
   commands: Array<{ label: string; command: string }>;
   apks: ApkRelease[];
+  diffs?: VersionDiff[];
   docs: DocLink[];
   /** One-paragraph overview of how the app works end to end. */
   howItWorks?: string;
@@ -227,7 +237,7 @@ export const parks: Park[] = [
       { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/dlp/DLP_APP_INTERNALS.md` },
       { label: "OpenAPI", href: `${REPO}/blob/main/parks/dlp/openapi.yaml` },
       { label: "Clients Python", href: `${REPO}/tree/main/parks/dlp` },
-      { label: "Source décompilée (7.17.2)", href: `${REPO}/tree/main/parks/dlp/app/src/main/java` },
+      { label: "Code source (7.17.2)", href: `${REPO}/tree/main/parks/dlp/app/src/main/java` },
     ],
   },
 
@@ -240,20 +250,20 @@ export const parks: Park[] = [
     country: "Japon",
     lat: 35.6329,
     lng: 139.8804,
-    version: "3.12.3",
+    version: "3.12.6",
     packageId: "jp.tokyodisneyresort.portalapp",
     accent: "#ff9ec2",
     stack: "Natif (OLC)",
     status: "live",
     description:
       "Application exploitée par Oriental Land Co. (hors plateforme WDPR). Flux de démarrage (bootstrap) vérifié en direct.",
-    evidence: "Pile Oriental Land / AWS indépendante (ni WDPRO ni OneID). 3 DEX, ~9 100 classes décompilées (jadx), 58 services d'API catalogués ; 10 endpoints confirmés en direct le 2026-11-27. Clés x-api-key embarquées non reproduites.",
+    evidence: "Pile Oriental Land / AWS indépendante (ni WDPRO ni OneID). 58 services d'API catalogués ; 10 endpoints confirmés en direct le 2026-11-27. Clés x-api-key non reproduites.",
     counts: { java: 13910, dex: 3, endpoints: 12 },
     arch: {
       nodes: [
         { id: "app", label: "TDR Portal", kind: "client", detail: "jp.tokyodisneyresort.portalapp — natif Kotlin/Java (OLC)",
           purpose: "Application du portail Tokyo Disney Resort, exploitée par Oriental Land Co. sur une pile AWS indépendante — elle n'utilise ni WDPRO ni OneID. Toute la donnée passe par une API REST versionnée (rest/vN/…).",
-          resources: ["3 DEX · 13 910 fichiers Java (JADX 1.5.6)", "Base api-portal.tokyodisneyresort.jp", "58 services d'API catalogués"] },
+          resources: ["3 DEX · 13 910 fichiers Java", "Base api-portal.tokyodisneyresort.jp", "58 services d'API catalogués"] },
         { id: "auth", label: "Auth 3 niveaux", kind: "platform", detail: "device → guest (cid) → user (token)",
           purpose: "Modèle d'authentification à 3 étages par en-têtes : enregistrement appareil (deviceId), identité invité (cid Cognito), puis session utilisateur. Pas de OneID ; un jeton disneyId existe pour certains appels.",
           resources: ["POST /rest/v1/devices → deviceId", "POST /rest/v1/guests → cid", "Headers X-PORTAL-DEVICE-ID · X-PORTAL-AUTH", "x-api-key embarquée (non reproduite)"] },
@@ -357,7 +367,7 @@ export const parks: Park[] = [
     implementation: [
       { title: "Amorcer la session (device + guest)", body: "Rejouer POST /rest/v1/devices puis /rest/v1/guests avec vos propres en-têtes X-PORTAL-* et une x-api-key (à extraire de l'app vous-même). Utilisez X-PORTAL-APP-VERSION ≥ 3.12.6, sinon error.invalidVersion.", command: "" },
       { title: "Lire les données publiques du parc", body: "Avec deviceId + cid, interroger conditions, calendars, facilities et facilities/conditions (temps d'attente). Tous confirmés en direct.", command: "" },
-      { title: "Explorer le catalogue de 58 services", body: "La spec liste chaque service décompilé (auth, pass, billets, photo, check-in, paiement) avec sa route — point de départ pour tout le reste.", command: "code parks/tdr/TDR_API_SPEC.md" },
+      { title: "Explorer le catalogue de 58 services", body: "La spec liste chaque service (auth, pass, billets, photo, check-in, paiement) avec sa route — point de départ pour tout le reste.", command: "code parks/tdr/TDR_API_SPEC.md" },
       { title: "Endpoints personnels (compte requis)", body: "DPA, Standby Pass, billets et check-in exigent une session utilisateur + jeton ctoken. Utilisez VOTRE compte ; aucune clé ni jeton n'est fourni ici.", command: "" },
     ],
     externalApis: [
@@ -365,12 +375,25 @@ export const parks: Park[] = [
       { name: "AWS API Gateway + CloudFront", purpose: "Hébergement de l'API et distribution des médias.", usage: "api-portal (API) et contents-portal (médias) ; les contenus sont servis via des URLs CloudFront signées.", keyless: true },
       { name: "Google Play Billing", purpose: "Achats in-app (commandes photo).", usage: "Facturation Play Store côté app ; nécessite votre propre configuration Play Console.", keyless: true },
     ],
-    apks: [{ version: "3.12.3", indexed: true, note: "Vérifié en direct (API min. 3.12.6) · 58 services catalogués" }],
+    apks: [{ version: "3.12.6", indexed: true, note: "Vérifié en direct · config v9 · 58 services catalogués" }],
+    diffs: [
+      {
+        from: "3.12.3",
+        to: "3.12.6",
+        report: "parks/tdr/diffs/3.12.3_to_3.12.6.md",
+        summary: "Endpoint de configuration passé de v8 à v9 ; Firebase Remote Config retiré.",
+        highlights: [
+        "GET rest/v8/applications/master → rest/v9/applications/master",
+        "Hôte firebaseremoteconfig.googleapis.com retiré",
+        "L’API refuse désormais les versions < 3.12.6 (error.invalidVersion)",
+        ],
+      },
+    ],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/tdr/TDR_API_SPEC.md` },
       { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/tdr/TDR_APP_INTERNALS.md` },
       { label: "OpenAPI", href: `${REPO}/blob/main/parks/tdr/openapi.yaml` },
-      { label: "Source décompilée", href: `${REPO}/tree/main/parks/tdr/app/src/main/java` },
+      { label: "Code source", href: `${REPO}/tree/main/parks/tdr/app/src/main/java` },
     ],
   },
 
@@ -383,20 +406,20 @@ export const parks: Park[] = [
     country: "États-Unis",
     lat: 28.3772,
     lng: -81.5707,
-    version: "8.26.1",
+    version: "8.27",
     packageId: "com.disney.wdw.android",
     accent: "#ffcf72",
     stack: "WDPR natif + Flutter/DPEP",
     status: "indexed",
     description:
-      "L'application la plus dense du corpus : Lightning Lane, file virtuelle, Mobile Order, MagicBand+, lentilles AR Snap. Documentée au niveau DLP.",
-    evidence: "APK natif décompilé · intercepteurs OneID reconstruits · calendrier Web vérifié. Aucun secret publié (REDACTED_*).",
+      "L'application la plus dense du corpus : Lightning Lane, file virtuelle, Mobile Order, MagicBand+, lentilles AR Snap. Documentée en détail.",
+    evidence: "Intercepteurs OneID reconstruits · calendrier Web vérifié. Aucun secret publié (REDACTED_*).",
     counts: { java: 65431, dex: 37, endpoints: 33 },
     arch: {
       nodes: [
         { id: "app", label: "WDW App", kind: "client", detail: "com.disney.wdw.android — UI native + modules Flutter/DPEP",
           purpose: "Application officielle My Disney Experience : socle natif WDPR enrichi de modules Flutter/DPEP. Couvre Lightning Lane, file virtuelle, Mobile Order, séjour hôtel, MagicBand+ et lentilles AR. Au lancement, l'environnement production est sélectionné puis les URLs de services sont déchiffrées.",
-          resources: ["37 DEX · ~66 311 classes · 6 257 ressources (REA/JADX 0.7.1)", "minSdk 29 (Android 10+) · targetSdk 37 · versionCode 82610", "res/raw/default_config.json → environnement production"] },
+          resources: ["37 DEX · ~66 311 classes · 6 257 ressources", "minSdk 29 (Android 10+) · targetSdk 37 · versionCode 82610", "res/raw/default_config.json → environnement production"] },
         { id: "http", label: "OAuthApiClient", kind: "platform", detail: "httpclient.x — pile réseau WDPR commune",
           purpose: "Pile réseau WDPR commune : elle route chaque famille de chemins vers la base de production correspondante, déchiffrée depuis environments.bin.",
           resources: ["serviceBaseUrl = https://api.wdpro.disney.go.com", "virtualQueueServiceUrl · mobileOrderOrchestrationUrl · orionTipBoardVasBaseUrl", "dineBookingBaseUrl · locationServicesBaseUrl · fastPassServiceUrl"] },
@@ -433,7 +456,7 @@ export const parks: Park[] = [
         { id: "hawkeye", label: "Hawkeye (MagicBand+)", kind: "native", detail: "BLE MagicBand+ — appairage et effets",
           purpose: "Appairage et pilotage du MagicBand+ en BLE (effets lumineux, haptique, interactions parc) via le SDK clés mobiles Assa Abloy.",
           resources: ["com/assaabloy/mobilekeys (490 classes)", "BLE MagicBand+ — appairage et effets"] },
-        { id: "snap", label: "Snap CameraKit", kind: "sdk", detail: "Lentilles AR (6 377 classes décompilées)",
+        { id: "snap", label: "Snap CameraKit", kind: "sdk", detail: "Lentilles AR (6 377 classes)",
           purpose: "Lentilles de réalité augmentée Snap CameraKit intégrées aux expériences du parc.",
           resources: ["com/snap/camerakit (6 377 classes)", "Lentilles AR — clé/app Snap propre requise"] },
         { id: "push", label: "FCM / Braze / Salesforce", kind: "sdk", detail: "Notifications et messagerie invité",
@@ -599,8 +622,7 @@ export const parks: Park[] = [
     howItWorks:
       "Au lancement, l'app sélectionne l'environnement production (res/raw/default_config.json) puis déchiffre assets/environments.bin via en.a (AES/GCM/NoPadding, clé de 16 octets dérivée de Math.PI, nonce = clé inversée) pour obtenir toutes les bases de services. La pile réseau WDPR route ensuite chaque famille de chemins vers sa base — serviceBaseUrl = api.wdpro.disney.go.com pour destinations, parcs, attente, restauration, Lightning Lane et paiement ; des bases dédiées pour la file virtuelle (vqguest-svc-wdw), Mobile Order (moo), le Tip Board (disneyworld.disney.go.com/tipboard-vas), la localisation (locationsvc-wdw) et la réservation restaurant (bookingdine). L'AuthorizationInterceptor injecte un BEARER OneID (IdentityProviderService OAuth2/PKCE, DSLService /flows/v1) sur les routes protégées, et les configs hybrides Wallet/Experiences déclarent requiresSSO: true. Les seules ressources confirmées en GET anonyme sont le calendrier Web (site disneyworld.disney.go.com, hors APK) et un média CDN ; les chemins propres à l'app répondent 401 (destinations, config, Tip Board) ou 503 (parks, businesshours, availability) sans session.",
     implementation: [
-      { title: "Récupérer l'APK v8.26.1", body: "Télécharger com.disney.wdw.android (versionCode 82610) et vérifier son SHA-256 avant toute analyse — on n'analyse que ce qu'on a authentifié.", command: "sha256sum wdw.apk" },
-      { title: "Charger dans JADX / REA", body: "Décompiler les 37 DEX (~66 311 classes) et repérer IdentityProviderService et DSLService (com.disney.id, classes32), les modèles Lightning Lane (ma.orion, classes12) et le profil/QR (qr_core.display.rest.b, classes23).", command: "jadx -d out wdw.apk" },
+      { title: "Repères dans le code", body: "IdentityProviderService et DSLService (com.disney.id), les modèles Lightning Lane (ma.orion) et le profil/QR (qr_core.display.rest.b)." },
       { title: "Lire les bases de production déchiffrées", body: "environments.bin est déchiffré par en.a (AES/GCM). Les bases de production confirmées (serviceBaseUrl, virtualQueueServiceUrl, mobileOrderOrchestrationUrl, orionTipBoardVasBaseUrl…) sont listées dans WDW_API_SPEC.md ; le JSON complet, qui contient des valeurs sensibles, reste hors dépôt.", command: "code parks/wdw/WDW_API_SPEC.md" },
       { title: "Vérifier les ressources publiques", body: "Rejouer sans compte les ressources confirmées : calendrier Web (vues day et five-day) et média CDN. Le vérificateur borne chaque appel en temps et accepte --date YYYY-MM-DD.", command: "python parks/wdw/tools/verify_endpoints.py --json" },
       { title: "Lire les requêtes reproductibles", body: "Les requêtes HTTP prêtes à rejouer (calendrier et média, sans compte) sont dans requests/public.http.", command: "code parks/wdw/requests/public.http" },
@@ -614,11 +636,24 @@ export const parks: Park[] = [
       { name: "Akamai", purpose: "Edge/CDN devant les API api.wdpro (durcissement, distribution).", usage: "Observé via les réponses 503 « Service Unavailable - DNS failure » servies par l'edge Akamai. Transparent côté client.", keyless: true },
       { name: "OneTrust", purpose: "Consentement et confidentialité (bannières type RGPD).", usage: "SDK com.onetrust.otpublishers (524 classes) pour la gestion du consentement.", keyless: true },
     ],
-    apks: [{ version: "8.26.1", code: "v8.26.1", indexed: true, note: "Dernière version analysée · 37 DEX conservés" }],
+    apks: [{ version: "8.27", code: "v8.27", indexed: true, note: "Dernière version analysée · remaniement WDPR" }],
+    diffs: [
+      {
+        from: "8.26.1",
+        to: "8.27",
+        report: "parks/wdw/diffs/8.26.1_to_8.27.md",
+        summary: "Aucune route Retrofit changée ; fort remaniement interne du cœur WDPR.",
+        highlights: [
+        "Aucune route annotée ajoutée ou supprimée (URL construites dynamiquement)",
+        "Remaniement interne de com/disney/wdpro",
+        "Les « hôtes retirés » sont des namespaces XML d’une bibliothèque, pas des serveurs",
+        ],
+      },
+    ],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/wdw/WDW_API_SPEC.md` },
       { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/wdw/WDW_APP_INTERNALS.md` },
-      { label: "Source décompilée", href: `${REPO}/tree/main/parks/wdw/app/src/main/java` },
+      { label: "Code source", href: `${REPO}/tree/main/parks/wdw/app/src/main/java` },
     ],
   },
 
@@ -631,20 +666,20 @@ export const parks: Park[] = [
     country: "États-Unis",
     lat: 33.8121,
     lng: -117.919,
-    version: "8.26.1",
+    version: "8.27",
     packageId: "com.disney.wdpro.dlr",
     accent: "#ff8e82",
     stack: "WDPR natif",
     status: "indexed",
     description:
-      "Le jumeau californien de la plateforme 8.26 : Lightning Lane orion, FastPass, localisation, messagerie Salesforce. Documenté au niveau DLP.",
-    evidence: "APK natif décompilé · iamessage identifié comme chat Salesforce (pas OneID) · coffre de jetons EncryptedSharedPreferences.",
+      "Le jumeau californien de la plateforme 8.26 : Lightning Lane orion, FastPass, localisation, messagerie Salesforce. Documenté en détail.",
+    evidence: "iamessage identifié comme chat Salesforce (pas OneID) · coffre de jetons EncryptedSharedPreferences.",
     counts: { java: 63884, dex: 35, endpoints: 20 },
     arch: {
       nodes: [
         { id: "app", label: "DLR App", kind: "client", detail: "com.disney.wdpro.dlr — pile native WDPR",
           purpose: "Application mobile officielle du Disneyland Resort (Anaheim) : jumeau californien de la plateforme Disney Parks 8.26, bâti sur le socle natif WDPR partagé avec WDW.",
-          resources: ["com.disney.wdpro.dlr · versionCode 82610 · 35 DEX", "minSdk 29 (Android 10+) · targetSdk 37 · 64 740 classes (REA/JADX)", "res/raw/default_config.json → environnement production"] },
+          resources: ["com.disney.wdpro.dlr · versionCode 82610 · 35 DEX", "minSdk 29 (Android 10+) · targetSdk 37 · 64 740 classes", "res/raw/default_config.json → environnement production"] },
         { id: "http", label: "OAuthApiClient", kind: "platform", detail: "httpclient.x — pile réseau commune",
           purpose: "Pile réseau WDPR commune : construit les requêtes et délègue l'autorisation à l'AuthorizationInterceptor, qui injecte le BEARER OneID dans les appels protégés.",
           resources: ["OAuthApiClient (httpclient.x)", "AuthorizationInterceptor : Authorization: BEARER", "serviceBaseUrl = https://api.wdpro.disney.go.com (config déchiffrée)"] },
@@ -785,8 +820,6 @@ export const parks: Park[] = [
     howItWorks:
       "Au lancement, l'app sélectionne l'environnement production (res/raw/default_config.json) puis déchiffre assets/environments.bin (AES/GCM, même algorithme en.a que la plateforme WDW) pour obtenir les bases de services : serviceBaseUrl (api.wdpro.disney.go.com), Lightning Lane orion, FastPass, files virtuelles, Mobile Order et localisation. Chaque requête passe par OAuthApiClient (httpclient.x) ; l'AuthorizationInterceptor y injecte le BEARER OneID, dont les jetons sont conservés chiffrés (EncryptedSharedPreferences). En pratique, les routes mobiles exigent un compte : destinations renvoie 403, la configuration lists-service renvoie 401 et le Tip Board réclame un en-tête x-user-id (400 puis 401). La seule API répondant en anonyme est le calendrier Web Disneyland (bundle advanced-finder-spa), vérifié en direct — un contrat distinct de l'APK. Le chat invité passe par Salesforce (iamessage), et non par OneID.",
     implementation: [
-      { title: "Récupérer l'APK v8.26.1", body: "Télécharger com.disney.wdpro.dlr (versionCode 82610) et vérifier son SHA-256 avant toute analyse — on n'analyse que ce qu'on a authentifié.", command: "sha256sum dlr.apk" },
-      { title: "Décompiler avec REA / JADX", body: "Inspecter les 35 DEX (64 740 classes) avec JADX headless 0.7.1.", command: "jadx -d out dlr.apk" },
       { title: "Repérer contrôleurs et bases", body: "Les contrôleurs Tip Board (GetParksController, GetExperiencesController) et la pile availability / products/flex sont dans classes6/11/25.dex ; les bases de production (api.wdpro, orion, FastPass, VQ, Mobile Order, location) figurent dans la configuration déchiffrée." },
       { title: "Vérifier le calendrier public", body: "Rejouer les deux vues (day, five-day) du calendrier Web, sans compte ; le vérificateur borne chaque appel et ne rejoue que ces deux requêtes JSON.", command: "python parks/dlr/tools/verify_endpoints.py --json" },
       { title: "Lire les requêtes reproductibles", body: "Les requêtes HTTP prêtes à rejouer sont dans requests/public.http.", command: "code parks/dlr/requests/public.http" },
@@ -799,11 +832,24 @@ export const parks: Park[] = [
       { name: "Akamai", purpose: "Durcissement anti-bot et distribution (CDN).", usage: "Observé sur les domaines de production (403 Access Denied, 503 DNS). Transparent côté client.", keyless: true },
       { name: "OneTrust", purpose: "Consentement et confidentialité (bannières).", usage: "SDK com.onetrust.otpublishers pour la gestion du consentement de type RGPD.", keyless: true },
     ],
-    apks: [{ version: "8.26.1", indexed: true, note: "Dernière version analysée · 35 DEX conservés" }],
+    apks: [{ version: "8.27", indexed: true, note: "Dernière version analysée · socle WDPR partagé" }],
+    diffs: [
+      {
+        from: "8.26.1",
+        to: "8.27",
+        report: "parks/dlr/diffs/8.26.1_to_8.27.md",
+        summary: "Comme WDW : aucune route changée, remaniement du socle WDPR partagé.",
+        highlights: [
+        "Aucune route annotée ajoutée ou supprimée",
+        "Même remaniement interne WDPR que WDW",
+        "Le total de fichiers « modifiés » n’est pas un signal fiable",
+        ],
+      },
+    ],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/dlr/DLR_API_SPEC.md` },
       { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/dlr/DLR_APP_INTERNALS.md` },
-      { label: "Source décompilée", href: `${REPO}/tree/main/parks/dlr/app/src/main/java` },
+      { label: "Code source", href: `${REPO}/tree/main/parks/dlr/app/src/main/java` },
     ],
   },
 
@@ -823,13 +869,13 @@ export const parks: Park[] = [
     status: "indexed",
     description:
       "Plateforme Disney Parks greffée sur un SDK commerce propriétaire (hkdlcommercelib), de l'AR Unity/Vuforia et des cartes Baidu. Commerce UDS vérifié.",
-    evidence: "APK natif décompilé · HKDLRetrofitManager / NetworkClient reconstruits · 476 produits commerce vérifiés (public). HKDLARConstants.API_KEY_NAME = nom d'en-tête, pas un secret.",
+    evidence: "HKDLRetrofitManager / NetworkClient reconstruits · 476 produits commerce vérifiés (public). HKDLARConstants.API_KEY_NAME = nom d'en-tête, pas un secret.",
     counts: { java: 37730, dex: 18, endpoints: 11 },
     arch: {
       nodes: [
         { id: "app", label: "HKDL App", kind: "client", detail: "com.disney.hongkongdisneyland_goo",
           purpose: "Application mobile officielle de Hong Kong Disneyland : socle Disney Parks 8.26 greffé sur un SDK commerce propriétaire, de l'AR Unity/Vuforia et des cartes Baidu pour le marché régional.",
-          resources: ["18 DEX · ~38 451 classes chargées (REA/JADX 0.7.1)", "minSdk 29 (Android 10+) · versionCode 82603", "default_config.json → environnement production, timeout 30 s"] },
+          resources: ["18 DEX · ~38 451 classes chargées", "minSdk 29 (Android 10+) · versionCode 82603", "default_config.json → environnement production, timeout 30 s"] },
         { id: "net", label: "NetworkClient", kind: "platform", detail: "createRequest — fabrique de requêtes",
           purpose: "Point de passage de toutes les requêtes : ajoute un conversationId aléatoire, un en-tête Cache-Control: no-cache et un User-Agent, peut activer un traitement Akamai, et transforme un jeton A2S fourni en « Bearer <token> ».",
           resources: ["NetworkClient.createRequest()", "AuthorizationInterceptor : BEARER + X_DISNEY_DEVICE_ID_HEADER", "Intercepteur User-Agent · Akamai optionnel"] },
@@ -928,8 +974,7 @@ export const parks: Park[] = [
     howItWorks:
       "Au lancement, l'app sélectionne l'environnement production (default_config.json, timeout 30 s) puis déchiffre ses fichiers d'environnement (AES/GCM) pour obtenir les URLs de services. HKDLRetrofitManager construit un client Retrofit par domaine ; chaque requête passe par NetworkClient (conversationId, no-cache, User-Agent, Akamai optionnel) et l'AuthorizationInterceptor injecte le BEARER OneID. Le commerce (catalogue, stock) est servi par UDS sur www.hongkongdisneyland.com et répond en GET anonyme ; l'identité passe par OneID (GraphQL bamgrid + JGC v8) ; l'AR (Unity/Vuforia/ARCore) et les cartes Baidu complètent l'expérience régionale.",
     implementation: [
-      { title: "Récupérer l'APK v8.26", body: "Télécharger hkdl.apk (versionCode 82603) et vérifier son SHA-256 (d0c958…f86621) avant toute analyse — on n'analyse que ce qu'on a authentifié.", command: "sha256sum hkdl.apk" },
-      { title: "Charger dans JADX / REA", body: "Décompiler les 18 DEX (~38 451 classes) et repérer les interfaces Retrofit sous com.disney.commerce (ProductService, BasketService…) et com.disney.id (OneID).", command: "jadx -d out hkdl.apk" },
+      { title: "Repères dans le code", body: "Les interfaces Retrofit sous com.disney.commerce (ProductService, BasketService…) et com.disney.id (OneID)." },
       { title: "Vérifier le commerce public", body: "Rejouer les 2 endpoints UDS vérifiés (catalogue + stock) sans compte. Le vérificateur borne chaque réponse à 8 Mo et chaque appel à 15 s, deux requêtes par exécution.", command: "python parks/hkdl/tools/verify_endpoints.py --json" },
       { title: "Lire les requêtes reproductibles", body: "Les requêtes HTTP prêtes à rejouer (catalogue, inventaire, appels négatifs) sont dans requests/public.http.", command: "code parks/hkdl/requests/public.http" },
       { title: "Mapper lieux ↔ produits", body: "La table embarquée _webc_store_hkdl_mobile_facility.json relie 40 facilityId (23 attractions, 15 spectacles, 2 POI) à des productId du catalogue — utile pour relier commerce et lieux." },
@@ -946,7 +991,7 @@ export const parks: Park[] = [
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/hkdl/HKDL_API_SPEC.md` },
       { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/hkdl/HKDL_APP_INTERNALS.md` },
-      { label: "Source décompilée", href: `${REPO}/tree/main/parks/hkdl/app/src/main/java` },
+      { label: "Code source", href: `${REPO}/tree/main/parks/hkdl/app/src/main/java` },
     ],
   },
 
@@ -966,7 +1011,7 @@ export const parks: Park[] = [
     status: "indexed",
     description:
       "La plus singulière : packer SecNeo/Bangcle, signature de requête maison, anti-bot TigerTally, UI serveur Tangram/Glimmer, entrée FacialPass. Client de référence fourni.",
-    evidence: "APK déballé statiquement : SecNeo ne masque que les premiers 128 Ko de chaque DEX, donc les 6 DEX réels (~39 500 classes, dont ~4 485 sous com.disney.*) sont récupérables sans appareil ni root. Aucun endpoint appelé en direct — tout est inféré du code décompilé. Clés embarquées non reproduites.",
+    evidence: "Pile Disney WDPR empaquetée par SecNeo. ~4 485 classes sous com.disney.*. Aucun endpoint appelé en direct — tout est inféré du code. Clés non reproduites.",
     counts: { java: 39500, dex: 6, endpoints: 22 },
     arch: {
       nodes: [
@@ -975,7 +1020,7 @@ export const parks: Park[] = [
           resources: ["v14.1 · versionCode 140100044 · minSdk 29 (Android 10+) · targetSdk 36", "~4 485 classes com.disney.* hors conteneur packé (wdpro 4 461 · shdr 22 · launcher 2)", "102 Activity · 91 Fragment · 47 ViewModel · 92 Manager · 80 ApiClient (MVVM + Dagger 2)", "Config runtime dans assets/raw/environments.json (bloc production, timeout 30 s)"] },
         { id: "pack", label: "SecNeo / Bangcle", kind: "platform", detail: "Packer : la majorité du code reste chiffré à froid",
           purpose: "Protecteur anti-altération (« packer ») qui enveloppe l'app : au lancement, libDexHelper.so / libdexjni.so prennent la main pour charger le DEX réel en mémoire, si bien qu'à froid la majeure partie du code paraît chiffrée. En pratique seuls les premiers 128 Ko de chaque DEX (en-tête + début de string_ids) sont masqués, le reste est en clair — le code est donc récupérable statiquement, sans appareil ni root.",
-          resources: ["application=com.secneo.apkwrapper.AW · appComponentFactory=…AP · provider=…CP", "libDexHelper.so + libdexjni.so · assets/meta-data/{manifest.mf, rsa.pub RSA-1024, rsa.sig}", "6 vrais DEX reconstruits (~39 500 classes) via tools/secneo_dex_unpack.py puis jadx", "Préfixe masqué 0x20000 par DEX seulement (cf. SHDR_API_SPEC §8)"] },
+          resources: ["application=com.secneo.apkwrapper.AW · appComponentFactory=…AP · provider=…CP", "libDexHelper.so + libdexjni.so · assets/meta-data/{manifest.mf, rsa.pub RSA-1024, rsa.sig}", "6 vrais DEX (~39 500 classes)", "Préfixe masqué 0x20000 par DEX seulement (cf. SHDR_API_SPEC §8)"] },
         { id: "sign", label: "Signature SHDR_R/SHDR_V", kind: "platform", detail: "Signature de requête maison (sha256) + x-disney-ctoken",
           purpose: "Schéma de signature de requête propre à SHDR : il n'y a PAS d'en-tête « Authorization: Bearer ». Pour chaque requête authentifiée, AuthenticationInterceptor pose un horodatage, un code verifier aléatoire (SHDR_R) et une empreinte sha256 (SHDR_V) calculée sur le chemin de l'URL, le code verifier et l'horodatage. Pour un invité connecté, il ajoute x-disney-ctoken dérivé du jeton invité. Rôle : prouver à la gateway que la requête vient du vrai client, sans secret partagé en clair.",
           resources: ["httpclient/AuthenticationInterceptor · en-têtes timestamp · SHDR_R · SHDR_V · x-disney-ctoken", "Cycle d'erreurs : 401 → refreshGuestToken + retry (≤2) · 403 → logout", "Signature anti-abus RSA supplémentaire (x-encrypted-key / x-signature) uniquement sur /myplan-vas/ticket-list", "SHDR_V = sha256 d'une chaîne combinant path + code verifier + timestamp (décrit, non fourni comme recette)"] },
@@ -1128,16 +1173,14 @@ export const parks: Park[] = [
         detail: "Point d'entrée (Application / launcher) enveloppé par le loader SecNeo (com.secneo.apkwrapper.AW)." },
     ],
     commands: [
-      { label: "Lire les internals (niveau DLP)", command: "code parks/shdr/SHDR_APP_INTERNALS.md" },
+      { label: "Lire les internals", command: "code parks/shdr/SHDR_APP_INTERNALS.md" },
       { label: "Client de référence", command: "code parks/shdr/tools" },
     ],
     howItWorks:
       "SHDR n'est pas une pile chinoise ad hoc : c'est la plateforme Disney WDPR (OAuthApiClient + RequestBuilder programmatique, modules facility/park/support) réhabillée pour la Chine et empaquetée par le packer SecNeo/Bangcle — qui ne masque en pratique que les premiers 128 Ko de chaque DEX, rendant le code récupérable statiquement (6 DEX, ~39 500 classes). Au démarrage, l'app lit assets/raw/environments.json (bloc production, timeout 30 s) pour ses URLs de services et charge l'ACP (App Config Platform), qui pilote feature-flags, contenus, messages d'erreur et l'activation de TigerTally. Chaque requête authentifiée est signée par AuthenticationInterceptor — pas de « Bearer », mais un triplet timestamp / SHDR_R / SHDR_V (sha256) plus x-disney-ctoken pour un invité connecté — tandis que d'autres intercepteurs posent wToken/ali_sign_whash (anti-bot TigerTally) et, sur le seul /myplan-vas/ticket-list, une signature anti-abus RSA. L'identité passe par la pile CuroAuth + ctoken-service, avec un login opérateur « one-tap » (Ali number-auth + cmpassport) ou un login mot de passe en WebView. Des écrans entiers sont pilotés serveur via les moteurs Tangram (Alibaba) et Glimmer/mstemplate ; la fonction phare est l'entrée par reconnaissance faciale FacialPass (刷脸). La localisation Chine se complète de Baidu Maps, JPush/Huawei Push, SensorsData et TingYun APM. Important : aucun endpoint n'a été appelé en direct — tout est inféré du code décompilé (statique).",
     implementation: [
-      { title: "Récupérer l'APK v14.1", body: "Télécharger l'APK (versionCode 140100044) et vérifier son SHA-256 avant toute analyse — on n'analyse que ce qu'on a authentifié.", command: "sha256sum shdr.apk" },
-      { title: "Déballer le code statiquement", body: "SecNeo ne masque que les premiers 128 Ko de chaque DEX ; l'outil du dépôt reconstruit les 6 vrais DEX (~39 500 classes) sans appareil ni root, puis jadx donne le code com.disney.wdpro.*. Les corps JSON en direct restent, eux, non capturés.", command: "python parks/shdr/tools/secneo_dex_unpack.py classes.dex out/" },
-      { title: "Explorer dans jadx / REA", body: "Décompiler les DEX reconstruits et repérer les 80 *ApiClient sous com.disney.wdpro.* (WaitTimesApiClientImpl, MenuApiClientImpl, DLRFastPassApiClient…) ainsi que les 11 intercepteurs de la pile HTTP.", command: "jadx --no-res -d src out/classes*.dex" },
-      { title: "Lire les internals (niveau DLP)", body: "SHDR_APP_INTERNALS.md documente écrans/ViewModels/navigation, flux de bout en bout, stockage & notifications, schémas DTO, intercepteurs et règles métier (DPA, Standby Pass, portefeuille, restauration).", command: "code parks/shdr/SHDR_APP_INTERNALS.md" },
+      { title: "Repères dans le code", body: "Les 80 *ApiClient sous com.disney.wdpro.* (WaitTimesApiClientImpl, MenuApiClientImpl, DLRFastPassApiClient…) et les 11 intercepteurs de la pile HTTP." },
+      { title: "Lire les internals", body: "SHDR_APP_INTERNALS.md documente écrans/ViewModels/navigation, flux de bout en bout, stockage & notifications, schémas DTO, intercepteurs et règles métier (DPA, Standby Pass, portefeuille, restauration).", command: "code parks/shdr/SHDR_APP_INTERNALS.md" },
       { title: "Inspecter le contrat OpenAPI", body: "openapi.yaml liste les chemins observés statiquement et les paramètres d'en-tête de signature (timestamp, SHDR_R, SHDR_V, x-disney-ctoken).", command: "code parks/shdr/openapi.yaml" },
       { title: "Limites honnêtes (statique)", body: "Aucun endpoint n'a été appelé en direct (tout est inféré du code) ; les corps FacialPass sont des HashMap non typés, à compléter par capture runtime. TigerTally (attestation d'appareil) et la signature de requête s'appliquent côté client — apportez vos propres identifiants et ne réutilisez jamais une clé embarquée de l'app." },
     ],
@@ -1150,7 +1193,7 @@ export const parks: Park[] = [
       { name: "TigerTally (阿里云牛盾 / Aliyun)", purpose: "Anti-bot et attestation d'appareil : empreinte device, détection émulateur/root.", usage: "SDK natif libtiger_tally.so ; en-têtes wToken / ali_sign_whash posés par SHDRAliyunTigerTallyRequestInterceptor, activable via ACP. Documenté pour son rôle — non contournable ici.", keyless: false },
       { name: "SecNeo / Bangcle", purpose: "Packer anti-altération : charge le DEX réel en mémoire au lancement.", usage: "Enveloppe com.secneo.apkwrapper.AW/AP/CP + libDexHelper.so/libdexjni.so. En pratique seuls 128 Ko masqués par DEX. Décrit pour son rôle, sans recette de contournement.", keyless: true },
     ],
-    apks: [{ version: "14.1", indexed: true, note: "Déballé statiquement · 6 DEX reconstruits (~39 500 classes)" }],
+    apks: [{ version: "14.1", indexed: true, note: "6 DEX · ~39 500 classes" }],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/shdr/SHDR_API_SPEC.md` },
       { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/shdr/SHDR_APP_INTERNALS.md` },
@@ -1174,19 +1217,19 @@ export const parks: Park[] = [
     status: "indexed",
     description:
       "Application de séjour hybride : UI native Jetpack Compose + modules Flutter (métier en libapp.so), clé de chambre BLE Assa Abloy/Seos, MagicBand NFC self-encode. 10 GET publics vérifiés.",
-    evidence: "APK décompilé (côté Android/Compose) + snapshot Flutter AOT conservé. 73 routes Flutter extraites. Limites Dart documentées honnêtement.",
+    evidence: "Côté Android/Compose + snapshot Flutter AOT. 73 routes Flutter extraites. Limites Dart documentées.",
     counts: { java: 37580, dex: 8, endpoints: 26 },
     arch: {
       nodes: [
         { id: "app", label: "Aulani App", kind: "client", detail: "com.disney.myaulanimobile_goo",
           purpose: "Application de séjour hybride d'Aulani (Ko Olina, Hawaï) : coque Android en Jetpack Compose, logique métier portée par Flutter, plus clé de chambre BLE et MagicBand NFC.",
-          resources: ["com.disney.myaulanimobile_goo (Play : com.disney.disneysaulani_goo)", "versionCode 2217 · 8 DEX · 37 648 classes (REA/JADX)", "minSdk 31 (Android 12+) · targetSdk 36 · 1 851 ressources"] },
+          resources: ["com.disney.myaulanimobile_goo (Play : com.disney.disneysaulani_goo)", "versionCode 2217 · 8 DEX · 37 648 classes", "minSdk 31 (Android 12+) · targetSdk 36 · 1 851 ressources"] },
         { id: "compose", label: "UI Jetpack Compose", kind: "client", detail: "~15 k classes Compose (UI native)",
           purpose: "Interface native en Jetpack Compose : la coque, la navigation et une grande part de l'UI Android sont en Compose, hébergeant le moteur Flutter.",
           resources: ["androidx/compose/material (11 711 classes)", "androidx/compose/ui (1 508) · foundation (1 240)", "Coque native autour du moteur Flutter"] },
         { id: "flutter", label: "Moteur Flutter", kind: "platform", detail: "libapp.so Dart AOT — logique métier",
           purpose: "Moteur Flutter (Dart AOT, libapp.so) qui porte la logique métier : sources distantes, GraphQL et contrats d'API. Compilé en code natif, il n'expose que des chaînes — méthodes, en-têtes et schémas restent à confirmer.",
-          resources: ["libapp.so (split config.arm64_v8a.apk) · snapshot Dart", "rea inspect-dart-aot — 73 routes extraites", "Sources Dart : activities_remote_source · facilities_remote_source · checkout_remote_source · make_plans_remote_source", "En-têtes : X-ORE-AppInstance-ID · X-Disney-Content-Lang · x-disney-conversation-id"] },
+          resources: ["libapp.so (split config.arm64_v8a.apk) · snapshot Dart", "73 routes Flutter extraites", "Sources Dart : activities_remote_source · facilities_remote_source · checkout_remote_source · make_plans_remote_source", "En-têtes : X-ORE-AppInstance-ID · X-Disney-Content-Lang · x-disney-conversation-id"] },
         { id: "ore", label: "ORE API", kind: "service", detail: "ore-m.wdprapps — resort + mobile order (vérifié)",
           purpose: "API principale de l'app (ORE) sur ore-m.wdprapps.disney.com : contenu du resort (activités, installations, catégories, dashboard, spa) et configuration. C'est l'hôte des dix GET publics vérifiés.",
           resources: ["baseUrl = https://ore-m.wdprapps.disney.com (app_config.json)", "GET /api/v1/appconfig · /api/v1/resort/aulani/{activities,facilities,categories,dashboard}", "oneIdClientId = TPR-ORE-MOBILE · oneIdEnvironment = prod"] },
@@ -1316,9 +1359,8 @@ export const parks: Park[] = [
     howItWorks:
       "Au démarrage, la coque Android (Jetpack Compose) charge le moteur Flutter (libapp.so, Dart AOT) qui porte la logique métier. La configuration embarquée (assets/flutter_assets/assets/app_config.json) fixe baseUrl = ore-m.wdprapps.disney.com, oneIdClientId = TPR-ORE-MOBILE et oneIdEnvironment = prod. Le contenu du resort (activités, installations, catégories, dashboard, spa) et la config Mobile Order sont servis par ORE et répondent en GET anonyme — dix routes vérifiées en direct le 2026-11-28 UTC. L'identité passe par OneID (Next-Gen sur login.disney.com et JGC v8 legacy sur registerdisney.go.com, interfaces natives com.disney.id.android) ; la clé de chambre BLE (Assa Abloy / Seos) est alimentée par le service GEM et le MagicBand est encodé en NFC. Comme Flutter est compilé en AOT, les 73 routes extraites du snapshot ne sont que des chaînes : leurs méthodes, en-têtes et schémas restent à confirmer par une capture autorisée.",
     implementation: [
-      { title: "Récupérer l'APK/XAPK v2.4.0", body: "Télécharger le XAPK Aulani 2.4.0 et vérifier les SHA-256 (APK de base + split arm64) avant toute analyse.", command: "sha256sum com.disney.myaulanimobile_goo.apk" },
-      { title: "Inspecter la coque Android", body: "Décompiler les 8 DEX (37 648 classes) avec REA / JADX et repérer les interfaces OneID natives (com.disney.id.android : GCService, OrchestrationService, MigrationService).", command: "jadx -d out aulani.apk" },
-      { title: "Analyser le snapshot Flutter AOT", body: "Extraire libapp.so du split config.arm64_v8a.apk et l'inspecter avec rea inspect-dart-aot ; on obtient les chaînes de routes (73), mais ni les méthodes, ni les en-têtes, ni les schémas.", command: "code parks/aulani/decompiled/flutter_aot_routes.txt" },
+      { title: "Repères dans le code", body: "Les interfaces OneID natives (com.disney.id.android : GCService, OrchestrationService, MigrationService)." },
+      { title: "Snapshot Flutter AOT", body: "libapp.so (du split config.arm64_v8a.apk) donne les chaînes de routes (73), mais ni les méthodes, ni les en-têtes, ni les schémas." },
       { title: "Lire la configuration embarquée", body: "assets/flutter_assets/assets/app_config.json donne baseUrl (ore-m), oneIdClientId (TPR-ORE-MOBILE) et oneIdEnvironment (prod)." },
       { title: "Vérifier les dix GET publics", body: "Rejouer les dix GET anonymes (Accept: application/json, User-Agent AulaniApp/2.4.0) ; le vérificateur contrôle le statut et quelques champs sans enregistrer les corps de réponse.", command: "python parks/aulani/tools/verify_endpoints.py --json" },
       { title: "Flux privés (réservation, commande, clé, MagicBand)", body: "Réservation, commande, paiement, clé de chambre et self-encode MagicBand exigent une session Aulani autorisée et n'ont pas été appelés. Trois sondes de contrôle ont renvoyé 404, 400 et 401. Apportez votre propre compte et ne réutilisez jamais une clé embarquée." },
@@ -1330,11 +1372,11 @@ export const parks: Park[] = [
       { name: "Google Tink", purpose: "Chiffrement côté client (clés, données sensibles).", usage: "Bibliothèque com.google.crypto.tink (904 classes) ; opère localement, sans service distant.", keyless: true },
       { name: "Flutter (Dart AOT)", purpose: "Framework d'UI et moteur métier.", usage: "Moteur Flutter embarqué (libapp.so). Compilé en AOT, il limite l'analyse statique aux seules chaînes du snapshot.", keyless: true },
     ],
-    apks: [{ version: "2.4.0", indexed: true, note: "Côté Compose décompilé · snapshot Flutter AOT conservé" }],
+    apks: [{ version: "2.4.0", indexed: true, note: "Côté Compose · snapshot Flutter AOT conservé" }],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/aulani/AULANI_API_SPEC.md` },
       { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/aulani/AULANI_APP_INTERNALS.md` },
-      { label: "Source décompilée", href: `${REPO}/tree/main/parks/aulani/app/src/main/java` },
+      { label: "Code source", href: `${REPO}/tree/main/parks/aulani/app/src/main/java` },
     ],
   },
 
@@ -1354,13 +1396,13 @@ export const parks: Park[] = [
     status: "indexed",
     description:
       "Navigator multi-runtime : résolution d'hôtes à l'exécution via Vendomatic, passerelle à bord Megalodon, chat XMPP/Openfire, 15 bases Room SQLCipher, court-circuit réseau navire (HTTP 499).",
-    evidence: "APK décompilé (27 158 classes). Le « Couchbase » supposé était un artefact d'aliasing jadx : le chat est Room + XMPP/Openfire. 37 endpoints Retrofit annotés réels.",
+    evidence: "Le « Couchbase » supposé était un artefact d'aliasing : le chat est Room + XMPP/Openfire. 37 endpoints Retrofit annotés réels.",
     counts: { java: 27158, dex: 0, endpoints: 37 },
     arch: {
       nodes: [
         { id: "app", label: "DCL Navigator", kind: "client", detail: "com.disney.cruise.sept_goo — Kotlin + Flutter + Unity",
           purpose: "Conteneur natif Android (Kotlin + Jetpack) qui orchestre quatre runtimes — natif, Flutter (dcl_commons, UI pilotée par templates), Unity (AR Quest Engine) et le chat embarqué — et deux piles HTTP distinctes. Le code applicatif vit sous com.go.disney.disneycruise (sous-arbres athome / onboard / chat / vendomatic / network / unity).",
-          resources: ["versionName 5.51.0 · versionCode 141000 · minSdk 30 (Android 11+) · targetSdk 35", "27 158 classes reconstruites (jadx 1.5.6) · 771 assets inspectés", "BuildConfig.LIBRARY_PACKAGE_NAME = com.go.disney.disneycruise.athome", "Environment.getSite() = « dlr » — réutilise l'infra WDPR/DLR"] },
+          resources: ["versionName 5.51.0 · versionCode 141000 · minSdk 30 (Android 11+) · targetSdk 35", "27 158 classes reconstruites · 771 assets inspectés", "BuildConfig.LIBRARY_PACKAGE_NAME = com.go.disney.disneycruise.athome", "Environment.getSite() = « dlr » — réutilise l'infra WDPR/DLR"] },
         { id: "net", label: "RetrofitHelper + intercepteurs", kind: "platform", detail: "Pile OkHttp3/Retrofit — NewRelic + chaîne d'intercepteurs",
           purpose: "Pile réseau principale : Retrofit2/OkHttp3 (RetrofitHelper, instrumenté NewRelic) avec une chaîne d'intercepteurs qui injecte le BEARER WDPR (DclAuthenticationInterceptor, invalidation du jeton sur 401) et un en-tête applicatif par intercepteur. Une pile OkHttp2 legacy (MegalodonClient) subsiste dans le module croisière.",
           resources: ["DclAuthenticationInterceptor → Authorization: BEARER (AuthenticationManager WDPR)", "RequestIdentifiersInterceptor : X-Conversation-Id (UUID) + X-Correlation-Id", "DeviceTypeHeaderRequestInterceptor · AppVersionHeaderRequestInterceptor · VoyageNumberHeaderInterceptor", "ResponseErrorInterceptor · RetryInterceptor · UnauthorizedInterceptor · ShipValidationInterceptor"] },
@@ -1415,7 +1457,7 @@ export const parks: Park[] = [
     endpoints: [
       { group: "OneID", method: "GET", path: "guest/{swid}", host: "registerdisney.go.com", status: "protected",
         responds: "Profil invité (getGuest)", purpose: "Lecture du profil visiteur Disney à partir du SWID.",
-        how: "GCService.getGuest. Session OneID requise. Inféré de la décompilation, jamais appelé en live." },
+        how: "GCService.getGuest. Session OneID requise. Inféré du code, jamais appelé en live." },
       { group: "OneID", method: "POST", path: "guest/{swid}/logout", host: "registerdisney.go.com", status: "protected",
         responds: "Déconnexion de session", purpose: "Fermeture de la session OneID de l'invité.",
         how: "GCService.logout. Authorization: replaceWithApiKey remplacé à l'exécution par APIKEY <clé> (SharedPreferences). Jamais appelé en live." },
@@ -1538,13 +1580,11 @@ export const parks: Park[] = [
     ],
     commands: [
       { label: "Lire la spec d'API", command: "code parks/dcl/DCL_API_SPEC.md" },
-      { label: "Décompiler l'APK", command: "jadx -d out com.disney.cruise.sept_goo.apk" },
     ],
     howItWorks:
       "Au lancement, l'app obtient un jeton de service Vendomatic (POST /token, grant_type=assertion, client_id public TPR-DCL-NAVIGATOR-LBSDK.AND-PROD) puis lit GET /lists-service/configurations/MODEL_DCL_NAVIGATOR_Settings… : ce JSON peuple Environment.java avec les URLs des microservices à bord (assemblyServiceUrl, baseOlciUrl…), absentes du package. L'identité passe par OneID (JGC v8) ; la clé API n'est jamais en dur (placeholder replaceWithApiKey remplacé à l'exécution par APIKEY depuis SharedPreferences). Toutes les requêtes traversent RetrofitHelper/OkHttp3 (instrumenté NewRelic) et une chaîne d'intercepteurs qui injecte le BEARER WDPR et les en-têtes applicatifs (conversation/correlation id, voyage, stateroom). À bord, les services « Megalodon » (dclm-*) servent le folio, les files virtuelles, le muster, le guest/PIN et le chat ; hors du réseau du navire, ShipValidationInterceptor court-circuite ces appels avec un HTTP 499 synthétique. Le chat entre invités est du XMPP (Smack/Openfire) avec persistance locale dans 15 bases Room chiffrées SQLCipher ; Unity (Quest Engine) gère l'AR, et le module Flutter ouvre des WebViews hybrides (excursions, check-in OLCI).",
     implementation: [
-      { title: "Récupérer l'APK v5.51.0", body: "Télécharger le .xapk, en extraire le base APK (versionCode 141000) et vérifier son empreinte SHA-256 avant toute analyse — on n'analyse que ce qu'on a authentifié.", command: "sha256sum base.apk" },
-      { title: "Décompiler avec jadx", body: "Décompiler le base APK (27 158 classes, 771 assets) et parcourir le code applicatif sous com.go.disney.disneycruise (athome / onboard / chat / vendomatic / network / unity).", command: "jadx -d out com.disney.cruise.sept_goo.apk" },
+      { title: "Repères dans le code", body: "Le code applicatif sous com.go.disney.disneycruise (athome / onboard / chat / vendomatic / network / unity)." },
       { title: "Repérer les interfaces Retrofit", body: "Lister les interfaces *ApiService et leurs annotations : AssemblyServiceApiService (29 routes), GuestApiService, VendomaticApiService, ChatMegalodonService, QuestAPIService.", command: "rg -l \"interface .*ApiService\" out/sources/com/go/disney/disneycruise" },
       { title: "Comprendre le bootstrap Vendomatic", body: "La plupart des hôtes de microservices sont livrés à runtime via /lists-service et n'existent pas dans le package — seules les clés (ConfigValueConstants.java) sont présentes. Les valeurs de prod demandent une capture réseau.", command: "code parks/dcl/DCL_API_SPEC.md" },
       { title: "Tenir compte du réseau navire", body: "Beaucoup d'appels à bord exigent le réseau du navire : ShipValidationInterceptor renvoie un HTTP 499 synthétique hors de ce réseau, et VoyageNumberHeaderInterceptor ajoute X-Disney-Internal-VoyageNumber. Ces routes ne répondront pas depuis Internet." },
@@ -1571,6 +1611,6 @@ export const parks: Park[] = [
 export const views: Array<{ id: ViewId; label: string; eyebrow: string; blurb: string }> = [
   { id: "architecture", label: "Fonctionnement", eyebrow: "01", blurb: "La carte vivante de l'app : chaque service relié aux autres." },
   { id: "apis", label: "API internes", eyebrow: "02", blurb: "Comment les endpoints communiquent et ce qu'ils répondent." },
-  { id: "source", label: "Code source", eyebrow: "03", blurb: "Le code décompilé exploré par packages, à l'échelle réelle." },
+  { id: "source", label: "Code source", eyebrow: "03", blurb: "Le code source exploré par packages, à l'échelle réelle." },
   { id: "implementation", label: "Implémentation", eyebrow: "04", blurb: "Rejouer les preuves chez soi : scripts et clients." },
 ];
