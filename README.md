@@ -2,8 +2,6 @@
 
 # 🏰 Disney Parks APIs — Reverse Engineering multi-parcs
 
-> **Ingénierie inversée, décompilation complète et documentation « niveau DLP » des applications mobiles officielles des parcs Disney mondiaux — sans passerelle, sans scraper tiers, sans secret publié.**
-
 [![Parcs](https://img.shields.io/badge/destinations-8-blue.svg)](#-état-du-projet)
 [![Auth](https://img.shields.io/badge/auth-Disney_OneID_JGC_v8-red.svg)](https://registerdisney.go.com)
 [![Decompiled](https://img.shields.io/badge/fichiers_Java_décompilés-280k-purple.svg)](./REVERSE_ENGINEERING_STATUS.md)
