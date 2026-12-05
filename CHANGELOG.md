@@ -52,4 +52,4 @@ Trois applications ont changé de version. Voici ce qui diffère entre l'ancienn
 
 ---
 
-*Les versions antérieures et la première documentation de chaque app sont décrites dans [`REVERSE_ENGINEERING_STATUS.md`](REVERSE_ENGINEERING_STATUS.md) et les `parks/<parc>/README.md`.*
+*Les versions antérieures et la première documentation de chaque app sont décrites dans les `parks/<parc>/README.md`.*

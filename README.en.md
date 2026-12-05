@@ -26,7 +26,6 @@ Unofficial project, for educational and interoperability purposes.
 | 🌺 **Aulani Resort** | `com.disney.myaulanimobile_goo` · 2.4.0 | Flutter (Dart AOT) + native | Spec · internals · OpenAPI · source |
 | 🚢 **Disney Cruise Line** | `com.disney.cruise.sept_goo` · 5.51.0 | Kotlin + Flutter + Unity | Spec · internals · OpenAPI · source |
 
-- Figures, limits and status of each write-up: [`REVERSE_ENGINEERING_STATUS.md`](./REVERSE_ENGINEERING_STATUS.md)
 - Version history and differences: [`CHANGELOG.md`](./CHANGELOG.md)
 - Analyzed APKs, in [**Releases**](../../releases), tag `<park>-v<version>`
 
