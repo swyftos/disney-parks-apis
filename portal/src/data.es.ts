@@ -148,7 +148,7 @@ export const parksEs: Park[] = [
     country: "Japón",
     lat: 35.6329,
     lng: 139.8804,
-    version: "3.12.3",
+    version: "3.12.6",
     packageId: "jp.tokyodisneyresort.portalapp",
     accent: "#ff9ec2",
     stack: "Nativo (OLC)",
@@ -273,7 +273,20 @@ export const parksEs: Park[] = [
       { name: "AWS API Gateway + CloudFront", purpose: "Alojamiento de la API y distribución de medios.", usage: "api-portal (API) y contents-portal (medios); los contenidos se sirven mediante URLs de CloudFront firmadas.", keyless: true },
       { name: "Google Play Billing", purpose: "Compras in-app (pedidos de fotos).", usage: "Facturación de Play Store en la app; requiere tu propia configuración de Play Console.", keyless: true },
     ],
-    apks: [{ version: "3.12.3", indexed: true, note: "Verificado en directo (API mín. 3.12.6) · 58 servicios catalogados" }],
+    apks: [{ version: "3.12.6", indexed: true, note: "Verificado en directo · config v9 · 58 servicios catalogados" }],
+    diffs: [
+      {
+        from: "3.12.3",
+        to: "3.12.6",
+        report: "parks/tdr/diffs/3.12.3_to_3.12.6.md",
+        summary: "El endpoint de configuración pasó de v8 a v9; se eliminó Firebase Remote Config.",
+        highlights: [
+        "GET rest/v8/applications/master → rest/v9/applications/master",
+        "Host firebaseremoteconfig.googleapis.com eliminado",
+        "La API ahora rechaza versiones < 3.12.6 (error.invalidVersion)",
+        ],
+      },
+    ],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/tdr/TDR_API_SPEC.md` },
       { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/tdr/TDR_APP_INTERNALS.md` },
@@ -291,7 +304,7 @@ export const parksEs: Park[] = [
     country: "Estados Unidos",
     lat: 28.3772,
     lng: -81.5707,
-    version: "8.26.1",
+    version: "8.27",
     packageId: "com.disney.wdw.android",
     accent: "#ffcf72",
     stack: "WDPR nativo + Flutter/DPEP",
@@ -522,7 +535,20 @@ export const parksEs: Park[] = [
       { name: "Akamai", purpose: "Edge/CDN delante de las API api.wdpro (refuerzo, distribución).", usage: "Observado a través de las respuestas 503 «Service Unavailable - DNS failure» servidas por el edge de Akamai. Transparente para el cliente.", keyless: true },
       { name: "OneTrust", purpose: "Consentimiento y privacidad (banners tipo RGPD).", usage: "SDK com.onetrust.otpublishers (524 clases) para la gestión del consentimiento.", keyless: true },
     ],
-    apks: [{ version: "8.26.1", code: "v8.26.1", indexed: true, note: "Última versión analizada · 37 DEX conservados" }],
+    apks: [{ version: "8.27", code: "v8.27", indexed: true, note: "Última versión analizada · reorganización WDPR" }],
+    diffs: [
+      {
+        from: "8.26.1",
+        to: "8.27",
+        report: "parks/wdw/diffs/8.26.1_to_8.27.md",
+        summary: "Ninguna ruta Retrofit cambió; fuerte reorganización interna del núcleo WDPR.",
+        highlights: [
+        "Ninguna ruta anotada añadida o eliminada (URLs construidas dinámicamente)",
+        "Reorganización interna de com/disney/wdpro",
+        "Los «hosts eliminados» son namespaces XML de una biblioteca, no servidores",
+        ],
+      },
+    ],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/wdw/WDW_API_SPEC.md` },
       { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/wdw/WDW_APP_INTERNALS.md` },
@@ -539,7 +565,7 @@ export const parksEs: Park[] = [
     country: "Estados Unidos",
     lat: 33.8121,
     lng: -117.919,
-    version: "8.26.1",
+    version: "8.27",
     packageId: "com.disney.wdpro.dlr",
     accent: "#ff8e82",
     stack: "WDPR nativo",
@@ -707,7 +733,20 @@ export const parksEs: Park[] = [
       { name: "Akamai", purpose: "Refuerzo anti-bot y distribución (CDN).", usage: "Observado en los dominios de producción (403 Access Denied, 503 DNS). Transparente para el cliente.", keyless: true },
       { name: "OneTrust", purpose: "Consentimiento y privacidad (banners).", usage: "SDK com.onetrust.otpublishers para la gestión del consentimiento tipo RGPD.", keyless: true },
     ],
-    apks: [{ version: "8.26.1", indexed: true, note: "Última versión analizada · 35 DEX conservados" }],
+    apks: [{ version: "8.27", indexed: true, note: "Última versión analizada · núcleo WDPR compartido" }],
+    diffs: [
+      {
+        from: "8.26.1",
+        to: "8.27",
+        report: "parks/dlr/diffs/8.26.1_to_8.27.md",
+        summary: "Como WDW: ninguna ruta cambió, se reorganizó el núcleo WDPR compartido.",
+        highlights: [
+        "Ninguna ruta anotada añadida o eliminada",
+        "Misma reorganización interna WDPR que WDW",
+        "Parte de los «modificados» puede venir del ruido de descompilación",
+        ],
+      },
+    ],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/dlr/DLR_API_SPEC.md` },
       { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/dlr/DLR_APP_INTERNALS.md` },

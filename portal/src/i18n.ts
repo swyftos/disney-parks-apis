@@ -49,6 +49,8 @@ export type Dict = {
   dropNext: string;
   loadDiff: string;
   compareNote: string;
+  versionChanges: string;
+  diffReport: string;
   ariaHome: string;
   ariaVersions: string;
   ariaViews: string;
@@ -102,6 +104,8 @@ export const UI: Record<Lang, Dict> = {
     dropNext: "Déposez la prochaine version",
     loadDiff: "Charger le diff (classes · routes · contrats)",
     compareNote: "Une seule version est indexée pour l'instant. Dès qu'une nouvelle sera ajoutée, ce panneau affichera les différences de classes, d'endpoints et d'assets entre les deux APK.",
+    versionChanges: "Changements entre versions",
+    diffReport: "Voir le rapport de diff",
     ariaHome: "Revenir au globe",
     ariaVersions: "Historique et comparaison des versions",
     ariaViews: "Vues du parc",
@@ -158,6 +162,8 @@ export const UI: Record<Lang, Dict> = {
     dropNext: "Drop the next version",
     loadDiff: "Load the diff (classes · routes · contracts)",
     compareNote: "Only one version is indexed for now. As soon as a new one is added, this panel will show the differences in classes, endpoints and assets between the two APKs.",
+    versionChanges: "Changes between versions",
+    diffReport: "View the diff report",
     ariaHome: "Back to the globe",
     ariaVersions: "Version history and comparison",
     ariaViews: "Park views",
@@ -214,6 +220,8 @@ export const UI: Record<Lang, Dict> = {
     dropNext: "Suelta la próxima versión",
     loadDiff: "Cargar el diff (clases · rutas · contratos)",
     compareNote: "Por ahora solo hay una versión indexada. En cuanto se añada una nueva, este panel mostrará las diferencias de clases, endpoints y assets entre los dos APK.",
+    versionChanges: "Cambios entre versiones",
+    diffReport: "Ver el informe de diff",
     ariaHome: "Volver al globo",
     ariaVersions: "Historial y comparación de versiones",
     ariaViews: "Vistas del parque",

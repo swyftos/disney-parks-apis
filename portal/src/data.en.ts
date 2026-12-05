@@ -148,7 +148,7 @@ export const parksEn: Park[] = [
     country: "Japan",
     lat: 35.6329,
     lng: 139.8804,
-    version: "3.12.3",
+    version: "3.12.6",
     packageId: "jp.tokyodisneyresort.portalapp",
     accent: "#ff9ec2",
     stack: "Native (OLC)",
@@ -273,7 +273,20 @@ export const parksEn: Park[] = [
       { name: "AWS API Gateway + CloudFront", purpose: "API hosting and media distribution.", usage: "api-portal (API) and contents-portal (media); content is served via signed CloudFront URLs.", keyless: true },
       { name: "Google Play Billing", purpose: "In-app purchases (photo orders).", usage: "Play Store billing on the app side; requires your own Play Console setup.", keyless: true },
     ],
-    apks: [{ version: "3.12.3", indexed: true, note: "Verified live (API min. 3.12.6) · 58 services cataloged" }],
+    apks: [{ version: "3.12.6", indexed: true, note: "Verified live · config v9 · 58 services cataloged" }],
+    diffs: [
+      {
+        from: "3.12.3",
+        to: "3.12.6",
+        report: "parks/tdr/diffs/3.12.3_to_3.12.6.md",
+        summary: "Configuration endpoint moved from v8 to v9; Firebase Remote Config dropped.",
+        highlights: [
+        "GET rest/v8/applications/master → rest/v9/applications/master",
+        "Host firebaseremoteconfig.googleapis.com removed",
+        "The API now rejects versions < 3.12.6 (error.invalidVersion)",
+        ],
+      },
+    ],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/tdr/TDR_API_SPEC.md` },
       { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/tdr/TDR_APP_INTERNALS.md` },
@@ -291,7 +304,7 @@ export const parksEn: Park[] = [
     country: "United States",
     lat: 28.3772,
     lng: -81.5707,
-    version: "8.26.1",
+    version: "8.27",
     packageId: "com.disney.wdw.android",
     accent: "#ffcf72",
     stack: "Native WDPR + Flutter/DPEP",
@@ -522,7 +535,20 @@ export const parksEn: Park[] = [
       { name: "Akamai", purpose: "Edge/CDN in front of the api.wdpro APIs (hardening, distribution).", usage: "Observed through the 503 \"Service Unavailable - DNS failure\" responses served by the Akamai edge. Transparent on the client side.", keyless: true },
       { name: "OneTrust", purpose: "Consent and privacy (GDPR-style banners).", usage: "com.onetrust.otpublishers SDK (524 classes) for consent management.", keyless: true },
     ],
-    apks: [{ version: "8.26.1", code: "v8.26.1", indexed: true, note: "Latest version analyzed · 37 DEX kept" }],
+    apks: [{ version: "8.27", code: "v8.27", indexed: true, note: "Latest version analyzed · WDPR rework" }],
+    diffs: [
+      {
+        from: "8.26.1",
+        to: "8.27",
+        report: "parks/wdw/diffs/8.26.1_to_8.27.md",
+        summary: "No Retrofit route changed; heavy internal rework of the WDPR core.",
+        highlights: [
+        "No annotated route added or removed (URLs built dynamically)",
+        "Internal rework of com/disney/wdpro",
+        "The “removed hosts” are a library’s XML namespaces, not servers",
+        ],
+      },
+    ],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/wdw/WDW_API_SPEC.md` },
       { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/wdw/WDW_APP_INTERNALS.md` },
@@ -539,7 +565,7 @@ export const parksEn: Park[] = [
     country: "United States",
     lat: 33.8121,
     lng: -117.919,
-    version: "8.26.1",
+    version: "8.27",
     packageId: "com.disney.wdpro.dlr",
     accent: "#ff8e82",
     stack: "Native WDPR",
@@ -707,7 +733,20 @@ export const parksEn: Park[] = [
       { name: "Akamai", purpose: "Anti-bot hardening and distribution (CDN).", usage: "Observed on the production domains (403 Access Denied, 503 DNS). Transparent on the client side.", keyless: true },
       { name: "OneTrust", purpose: "Consent and privacy (banners).", usage: "com.onetrust.otpublishers SDK for GDPR-style consent management.", keyless: true },
     ],
-    apks: [{ version: "8.26.1", indexed: true, note: "Latest version analyzed · 35 DEX kept" }],
+    apks: [{ version: "8.27", indexed: true, note: "Latest version analyzed · shared WDPR core" }],
+    diffs: [
+      {
+        from: "8.26.1",
+        to: "8.27",
+        report: "parks/dlr/diffs/8.26.1_to_8.27.md",
+        summary: "Like WDW: no route changed, shared WDPR core reworked.",
+        highlights: [
+        "No annotated route added or removed",
+        "Same internal WDPR rework as WDW",
+        "Some “modified” files may come from decompiler noise",
+        ],
+      },
+    ],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/dlr/DLR_API_SPEC.md` },
       { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/dlr/DLR_APP_INTERNALS.md` },
