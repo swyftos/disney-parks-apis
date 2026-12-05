@@ -29,7 +29,7 @@
    - [2.4 Services Billetterie, MagicMobile & Premier Access](#24-services-billetterie-magicmobile--premier-access)
    - [2.5 Services Hôteliers & Clé de Chambre Bluetooth (Allegion BLE)](#25-services-hôteliers--clé-de-chambre-bluetooth-allegion-ble)
 3. [Analyse de Sécurité : Passerelle AWS, Akamai & Diagnostic du 403](#3-analyse-de-sécurité--passerelle-aws-akamai--diagnostic-du-403)
-4. [Méthodologie d'Accès Direct Officiel (Interception & Rejeu)](#4-méthodologie-daccès-direct-officiel-interception--rejeu)
+4. [Accès direct](#4-accès-direct)
 5. [Contrats de Données & Modèles de Types (TypeScript & Pydantic)](#5-contrats-de-données--modèles-de-types-typescript--pydantic)
 6. [Règles d'Ingénierie pour Agents Autonomes ("Ne Rien Casser")](#6-règles-dingénierie-pour-agents-autonomes-ne-rien-casser)
 7. [Client de Référence Python Asynchrone](#7-client-de-référence-python-asynchrone)
@@ -667,34 +667,9 @@ x-amz-apigw-id: Dq-OGF2CDoEEaTg=
 
 ---
 
-## 4. Méthodologie d'Accès Direct Officiel (Interception & Rejeu)
+## 4. Accès direct
 
-Pour interroger directement les serveurs officiels sans risquer de blocage :
-
-### Procédure avec Émulateur (BlueStacks + mitmproxy / HTTP Toolkit)
-
-```
-[BlueStacks : App Disneyland Paris v7.16]
-                  │
-                  ▼ (Trafic HTTPS routé sur port 8080)
-[mitmweb : Interface http://127.0.0.1:8081]
-                  │
-                  ├── 1. Capture la requête POST /guest-flow (OneID)
-                  ├── 2. Extrait le token JWT : Authorization: BEARER eyJ...
-                  ├── 3. Extrait le X-Correlation-Id et le client_id
-                  │
-                  ▼
-[Script Python / Agent IA] ──(Rejeu direct)──> https://dlp-wt.wdprapps.disney.com
-```
-
-1. **Lancement du proxy** : `mitmweb` sur le PC (port `8080`).
-2. **Configuration BlueStacks** : Modifier le proxy Wi-Fi Android vers l'IP locale du PC port `8080`.
-3. **Installation du certificat HTTPS** :
-   - Soit via [HTTP Toolkit](https://httptoolkit.com/) qui injecte automatiquement le certificat dans la partition système Android via ADB.
-   - Soit en patchant l'APK avec `npx apk-mitm Disneyland.apk`.
-4. **Capture du Jeton** :
-   - Au lancement de l'app, copier le header `Authorization: BEARER <token>` généré par le Guest Controller.
-   - Ce jeton officiel permet d'interroger directement `dlp-wt.wdprapps.disney.com` en Python avec une réponse `200 OK`.
+L'accès direct aux serveurs de production passe par un jeton **OneID** valide (`Authorization: BEARER <jwt>`) obtenu avec un compte propre. Le client de référence [`auth_manager.py`](./auth_manager.py) gère la connexion et le rafraîchissement du jeton ; ce jeton permet ensuite d'interroger `dlp-wt.wdprapps.disney.com` et l'API DRS décrites ci-dessus.
 
 ---
 

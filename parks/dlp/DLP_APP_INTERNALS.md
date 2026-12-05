@@ -711,7 +711,7 @@ Comparaison des exports Java (`parks/dlp/app/src/main/java` = 7.16, 28 232 fichi
 
 * **Hermes non décompilé** : routes exactes (chemins de `react-navigation`), arbre d'appels, valeurs d'en-têtes, clés d'AsyncStorage
   réellement utilisées (hors préfixe `@`), valeurs des constantes de config (`API_*`, `URL_*`) ne sont **pas** lisibles statiquement.
-  Pour les obtenir : capture réseau (spec §4, mitmproxy/HTTP Toolkit) ou désassemblage Hermes (`hbc-disassembler`).
+  Ces éléments ne sont pas couverts par l'analyse statique du code.
 * **Parcours web** : le contenu et les règles des pages `_MobileApp/*`, `ars-guest-calendar`, `register.*` ne sont pas dans l'APK.
 * **Allegion** : les identifiants (clé d'abonnement, intégration, jetons éphémères) sont fournis par le backend Disney à l'exécution ;
   la séquence de §3.6 est reconstruite à partir de `RNCisaModule`, des noms d'événements du JS et du comportement standard du SDK.
