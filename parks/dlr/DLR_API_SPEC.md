@@ -6,9 +6,9 @@ Documentation non officielle. Une chaîne dans l'APK prouve qu'un chemin est emb
 
 | Source | Constat |
 | --- | --- |
-| APK de base | `com.disney.wdpro.dlr`, version `8.26.1` (`82610`), `minSdk 29`, `targetSdk 37`, 35 DEX ; SHA-256 `43c54dfec506a9c3be564a67524df431709f50b70bb249e4223eb20f223a6a2b`. |
-| REA/JADX | `rea inspect-android-package`, JADX headless `0.7.1`, Java 21, tas 4096 MiB : 64 740 classes, 5 935 ressources. Evidence `ev_80d66e4e06ca97958b61f61de3e8a21358610bc9ed29c84ecbff0d7ee8c0c5ae`. |
-| Méthode | `AvailabilityResourceImpl.getExperienceAvailability(GetExperienceAvailabilityPayload)` délègue à `GetExperienceAvailabilityController.execute(request)` ; cette seule méthode ne révèle pas le contrat réseau. Evidence `ev_7f4d300f4e96af16f5d65c7ac020167ef802b549943b7694131811cbeabc912f`. |
+| APK de base | `com.disney.wdpro.dlr`, version `8.26.1` (`82610`), `minSdk 29`, `targetSdk 37`, 35 DEX. |
+| Décompilation | 64 740 classes, 5 935 ressources. |
+| Méthode | `AvailabilityResourceImpl.getExperienceAvailability(GetExperienceAvailabilityPayload)` délègue à `GetExperienceAvailabilityController.execute(request)` ; cette seule méthode ne révèle pas le contrat réseau. |
 | Inventaire | Chaînes décodées depuis les tables `string_ids` des 35 DEX du même APK ; leur présence ne prouve pas qu'un flux soit encore actif. |
 | Configuration | `res/raw/default_config.json` sélectionne `production` ; `assets/environments.bin` a été déchiffré avec l'algorithme de `en.a` isolé dans le DEX WDW de la même plateforme. La branche `production` DLR fournit les bases ci-dessous. Le JSON intégral contient aussi des valeurs sensibles et reste hors dépôt. |
 | Calendrier Web | La réponse HTML de `https://disneyland.disney.go.com/calendars/day/` expose `webApiUrl: /finder/api`, `webApiDefaultVersion: v1`, `siteId: dlr` et le bundle `advanced-finder-spa/v8.10.0-5076`. Le bundle construit `explorer-service/calendar/{siteId}/{destinationId}/{date}/{viewType}/` ; sa constante DLR vaut `80008297;entityType=destination`. Ce contrat est celui du Web, sans preuve d'utilisation par l'APK. |

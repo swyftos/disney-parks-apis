@@ -30,12 +30,12 @@ Règles communes :
 - **Pas de DEX dans git.** Les DEX restent dans les exports locaux et se régénèrent depuis les XAPK, qui sont dans les Releases. `run_export.ps1` (DLR, TDR…) rejoue la décompilation DEX par DEX.
 - **Pas de `resources.arsc` ni de `strings.xml`** : ils contiennent des clés tierces. Pour DLP, le bundle Hermes `index.android.bundle` n'est pas publié non plus, car il contient les clés d'API. `META-INF/com/android/build/gradle/app-metadata.properties` est exclu par la règle `build/` du `.gitignore`.
 - **Clés masquées dans le Java et dans les docs** (`REDACTED_*`), par exemple NewRelic, Baidu, les JWT Allegion de DLP, et les `x-api-key` de TDR et de DLP. Les scripts DLP lisent leur clé depuis `.env`.
-- Chaque `app/README.md` donne la provenance (SHA-256 de l'APK de base, version de JADX) et les limites.
+- Chaque `app/README.md` donne la provenance et les limites.
 
 ### Limites de la mise « en clair »
 
 - Les noms obfusqués restent obfusqués, faute de table de correspondance dans les APK.
-- JADX échoue sur certaines méthodes (code de sortie 3). Le code partiel est conservé avec `--show-bad-code`, et les journaux par DEX sont dans `app/jadx-logs/` quand ils existent.
+- Certaines méthodes ne se reconstruisent pas entièrement ; le code partiel est conservé.
 - Aulani (Flutter) et DLP (React Native/Hermes) gardent leur logique métier hors du Java : dans `libapp.so` (Dart AOT) pour Aulani, dans le bundle Hermes pour DLP.
 - SHDR : seules les classes `com.disney.*` sont versionnées ; le reste des ~39 500 classes déballées reste local.
 

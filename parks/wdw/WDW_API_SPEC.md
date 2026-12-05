@@ -7,8 +7,7 @@ Spécification **non officielle** de l'APK `com.disney.wdw.android`. Une chaîne
 | Élément | Constat |
 | --- | --- |
 | APK | `com.disney.wdw.android`, version `8.26.1` (`82610`), `minSdk 29`, `targetSdk 37` |
-| SHA-256 | `cefdc75dbdd5c1dd4efa27de1b905af510af61f6371dee2bc757e4de848c928b` |
-| REA | `rea inspect-android-package`, JADX headless `0.7.1`, Java 21, tas 4096 MiB ; **66 311 classes** et **6 257 ressources**. Evidence ID : `ev_66085623b0b2812fe4ae9a0c5c195ac225ee0cce43d6e2cfa5413ef6e6dccbf6`. |
+| Décompilation | **66 311 classes** et **6 257 ressources**. |
 | Chemins | Extraction des chaînes ASCII de `classes*.dex` du même APK. Les noms ressemblant à des chemins de classes ont été écartés. |
 | Configuration | `res/raw/default_config.json` sélectionne `production`. `assets/environments.bin` a été déchiffré avec l'implémentation `en.a` de `classes35.dex` ; les URL de production sont indiquées plus bas. Le JSON intégral, qui contient aussi des valeurs sensibles, n'est pas publié. |
 | Appels en direct | Sondes initiales `2026-11-28 04:16–04:19 UTC`, calendrier à 04:29 UTC, nouveaux essais Tip Board vers 05:15 UTC, vérificateur public réussi à 05:16 UTC ; `curl`/`urllib`, délai maximal 10–12 s par requête, sans identifiants. |
@@ -80,7 +79,7 @@ Source : `com.disney.wdpro.ma.orion.services.ea.models` (`classes12.dex`). Les c
 
 ### Chargement de la configuration chiffrée
 
-Les méthodes `com.disney.wdpro.android.mdx.application.di.cc.k` et `...di.f5.r` (`classes32.dex`) passent `environments.bin` à `en.f.decryptAssetFile`. REA confirme que l'implémentation `en.a` (`classes35.dex`) possède `decryptAssetFile`, `decryptFile` et les méthodes internes `b`, `e`, `f` (inventaire `ev_e7977926a94b45afe27e27baf284ed5ef5da848efe02ec9be7d9c75acbb28867`). La tentative de décompilation REA sur l'APK entier a expiré après 300 s ; l'extraction du seul `classes35.dex`, puis sa décompilation ciblée avec JADX 1.5.6, a permis de lire le code.
+Les méthodes `com.disney.wdpro.android.mdx.application.di.cc.k` et `...di.f5.r` (`classes32.dex`) passent `environments.bin` à `en.f.decryptAssetFile`. L'implémentation `en.a` (`classes35.dex`) possède `decryptAssetFile`, `decryptFile` et les méthodes internes `b`, `e`, `f`.
 
 `en.a` utilise `AES/GCM/NoPadding`, un tag de 128 bits, une clé de 16 octets construite à partir de caractères de `Math.PI` et de lettres dans `e()`, et un nonce égal à cette clé inversée dans `b()`. Le déchiffrement authentifié de `assets/environments.bin` fournit un JSON dont la branche `production` contient notamment :
 

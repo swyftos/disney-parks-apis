@@ -675,7 +675,7 @@ Comparaison des exports Java (`parks/dlp/app/src/main/java` = 7.16, 28 232 fichi
 | Paquets disparus | `com/caverock` (AndroidSVG), `com/pusherman` (network-info), `coil3` | absents | réduction de dépendances 🧵 |
 | `com/oneid` | 22 fichiers | **26** : + `OneIdLightboxInsetsFix`, `GuestCallBackDelegate`, `LaunchProfileDelegate`, `RegistrationDelegate` | séparation des délégués (login/inscription/profil) et correctif edge-to-edge |
 | `OneidModule` | méthodes `throws NotInitialized` | mêmes méthodes, **exceptions encapsulées** (plus de `throws`) | même API JS (14 méthodes) |
-| `com/dlp` | 17 (sans `MainApplication` : échec jadx) | 18 | |
+| `com/dlp` | 17 (sans `MainApplication`) | 18 | |
 | `com/allegion` | 323 | 351 (+28) | écarts de décompilation ; version lib Access Hub `3.0.20` **identique** |
 | `com/urbanairship` | 1 070 | 1 414 (+344) | idem (export plus complet) ; Airship 19.9.1 |
 | `com/contentsquare` | 778 | 872 | version `4.36.0` **identique** |
