@@ -48,7 +48,7 @@ Trois apps mises à jour, récupérées depuis une installation Google Play (ins
 
 ### En attente
 
-- **Disney Cruise Line 5.52.0** : l'app n'embarque que des bibliothèques natives `arm64` ; elle ne s'installe pas sur un émulateur x86. La mise à jour nécessite un appareil ARM (téléphone réel ou émulateur ARM). Version documentée dans le dépôt : 5.51.0.
+- **Disney Cruise Line 5.52.0** : Version documentée dans le dépôt : 5.51.0.
 
 ---
 
