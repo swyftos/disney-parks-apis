@@ -1,0 +1,195 @@
+{
+  "park": "dlr",
+  "from": "8.26.1",
+  "to": "8.27",
+  "generated": "2026-12-04",
+  "report": "parks/dlr/diffs/8.26.1_to_8.27.md",
+  "note": "8.27 décompilée depuis l'APK installé via Play Store (arm64, Android 13). 8.26.1 = export du dépôt. Les ressources ne sont pas comparées ; routes, hôtes et classes nommées ajoutées/supprimées sont fiables, le nombre de 'modifiés' peut inclure du bruit de décompilation.",
+  "java": {
+    "added": 9680,
+    "removed": 7684,
+    "modified": 27681,
+    "unchanged": 28500,
+    "oldTotal": 63865,
+    "newTotal": 65861,
+    "obfuscated": {
+      "added": 4651,
+      "removed": 3332,
+      "modified": 3026
+    }
+  },
+  "packages": [
+    {
+      "pkg": "com/disney/wdpro",
+      "added": 237,
+      "removed": 232,
+      "modified": 15645
+    },
+    {
+      "pkg": "com/google/android",
+      "added": 249,
+      "removed": 7,
+      "modified": 1564
+    },
+    {
+      "pkg": "androidx/camera/camera2",
+      "added": 837,
+      "removed": 191,
+      "modified": 9
+    },
+    {
+      "pkg": "hk0",
+      "added": 1,
+      "removed": 609,
+      "modified": 2
+    },
+    {
+      "pkg": "nl0",
+      "added": 606,
+      "removed": 1,
+      "modified": 5
+    },
+    {
+      "pkg": "kotlinx/serialization",
+      "added": 195,
+      "removed": 291,
+      "modified": 3
+    },
+    {
+      "pkg": "kotlin/reflect",
+      "added": 0,
+      "removed": 0,
+      "modified": 452
+    },
+    {
+      "pkg": "com/snap/camerakit",
+      "added": 0,
+      "removed": 0,
+      "modified": 432
+    },
+    {
+      "pkg": "org/apache/tika",
+      "added": 0,
+      "removed": 364,
+      "modified": 0
+    },
+    {
+      "pkg": "androidx/camera/core",
+      "added": 63,
+      "removed": 13,
+      "modified": 250
+    },
+    {
+      "pkg": "androidx/compose/ui",
+      "added": 4,
+      "removed": 24,
+      "modified": 271
+    },
+    {
+      "pkg": "org/bouncycastle/crypto",
+      "added": 0,
+      "removed": 0,
+      "modified": 285
+    },
+    {
+      "pkg": "com/onetrust/otpublishers",
+      "added": 0,
+      "removed": 0,
+      "modified": 272
+    },
+    {
+      "pkg": "com/assaabloy/mobilekeys",
+      "added": 0,
+      "removed": 0,
+      "modified": 251
+    },
+    {
+      "pkg": "com/disney/id",
+      "added": 0,
+      "removed": 0,
+      "modified": 235
+    },
+    {
+      "pkg": "androidx/compose/foundation",
+      "added": 0,
+      "removed": 0,
+      "modified": 219
+    },
+    {
+      "pkg": "apptentive/com",
+      "added": 0,
+      "removed": 0,
+      "modified": 209
+    },
+    {
+      "pkg": "com/salesforce/android",
+      "added": 0,
+      "removed": 0,
+      "modified": 208
+    },
+    {
+      "pkg": "org/bouncycastle/asn1",
+      "added": 0,
+      "removed": 0,
+      "modified": 197
+    },
+    {
+      "pkg": "com/adobe/marketing",
+      "added": 0,
+      "removed": 0,
+      "modified": 186
+    },
+    {
+      "pkg": "androidx/camera/video",
+      "added": 178,
+      "removed": 0,
+      "modified": 0
+    },
+    {
+      "pkg": "kotlin",
+      "added": 16,
+      "removed": 29,
+      "modified": 132
+    },
+    {
+      "pkg": "org/bouncycastle/pqc",
+      "added": 0,
+      "removed": 0,
+      "modified": 175
+    },
+    {
+      "pkg": "com/assaabloy/seos",
+      "added": 0,
+      "removed": 0,
+      "modified": 164
+    },
+    {
+      "pkg": "ng0",
+      "added": 155,
+      "removed": 0,
+      "modified": 1
+    }
+  ],
+  "routes": {
+    "added": [],
+    "removed": [],
+    "oldTotal": 39,
+    "newTotal": 39
+  },
+  "hosts": {
+    "added": [
+      "issuetracker.google.com"
+    ],
+    "removed": [
+      "apache.org",
+      "iptc.org",
+      "javax.xml.xmlconstants",
+      "ns.useplus.org",
+      "purl.org",
+      "schemas.openxmlformats.org",
+      "www.oracle.com",
+      "xml.org"
+    ]
+  },
+  "resources": null
+}
