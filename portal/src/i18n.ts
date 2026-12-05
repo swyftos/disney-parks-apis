@@ -61,7 +61,7 @@ export type Dict = {
 
 export const UI: Record<Lang, Dict> = {
   fr: {
-    tagline: "Disney Parks · reverse engineering 3D",
+    tagline: "Disney Parks · APIs & internals en 3D",
     destinations: "destinations",
     classesWord: "classes",
     apkHistory: "Historique APK",
@@ -114,12 +114,12 @@ export const UI: Record<Lang, Dict> = {
     views: [
       { id: "architecture", label: "Fonctionnement", eyebrow: "01", blurb: "La carte vivante de l'app : chaque service relié aux autres." },
       { id: "apis", label: "API internes", eyebrow: "02", blurb: "Comment les endpoints communiquent et ce qu'ils répondent." },
-      { id: "source", label: "Code source", eyebrow: "03", blurb: "Le code décompilé exploré par packages, à l'échelle réelle." },
+      { id: "source", label: "Code source", eyebrow: "03", blurb: "Le code source exploré par packages, à l'échelle réelle." },
       { id: "implementation", label: "Implémentation", eyebrow: "04", blurb: "Rejouer les preuves chez soi : scripts et clients." },
     ],
   },
   en: {
-    tagline: "Disney Parks · 3D reverse engineering",
+    tagline: "Disney Parks · APIs & internals in 3D",
     destinations: "destinations",
     classesWord: "classes",
     apkHistory: "APK history",
@@ -172,12 +172,12 @@ export const UI: Record<Lang, Dict> = {
     views: [
       { id: "architecture", label: "How it works", eyebrow: "01", blurb: "The app's living map: every service wired to the others." },
       { id: "apis", label: "Internal APIs", eyebrow: "02", blurb: "How the endpoints talk and what they respond." },
-      { id: "source", label: "Source code", eyebrow: "03", blurb: "The decompiled code explored by package, at real scale." },
+      { id: "source", label: "Source code", eyebrow: "03", blurb: "The source code explored by package, at real scale." },
       { id: "implementation", label: "Implementation", eyebrow: "04", blurb: "Replay the evidence at home: scripts and clients." },
     ],
   },
   es: {
-    tagline: "Disney Parks · ingeniería inversa 3D",
+    tagline: "Disney Parks · APIs e internals en 3D",
     destinations: "destinos",
     classesWord: "clases",
     apkHistory: "Historial APK",
@@ -230,7 +230,7 @@ export const UI: Record<Lang, Dict> = {
     views: [
       { id: "architecture", label: "Funcionamiento", eyebrow: "01", blurb: "El mapa vivo de la app: cada servicio conectado a los demás." },
       { id: "apis", label: "API internas", eyebrow: "02", blurb: "Cómo se comunican los endpoints y qué responden." },
-      { id: "source", label: "Código fuente", eyebrow: "03", blurb: "El código decompilado explorado por paquetes, a escala real." },
+      { id: "source", label: "Código fuente", eyebrow: "03", blurb: "El código fuente explorado por paquetes, a escala real." },
       { id: "implementation", label: "Implementación", eyebrow: "04", blurb: "Reproduce las pruebas en casa: scripts y clientes." },
     ],
   },
