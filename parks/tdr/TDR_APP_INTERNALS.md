@@ -6,7 +6,7 @@
 > authentification, en-têtes et intercepteurs, erreurs, schémas DTO des API protégées, règles métier et
 > inventaire complet des routes.
 >
-> **Source :** export décompilé de [`app/`](./app/) (13 910 fichiers Java) et ressources de
+> **Source :** export décompilé de [`app/`](./app/) (13 910 fichiers `.java`) et ressources de
 > `app/src/main/resources/raw_apk/`. Les chemins de classes sont relatifs à `app/src/main/java/`.
 > **Provenance :** 🧵 code décompilé · 📦 config · 🧾 ressources/manifeste · 🔍 inféré.
 > ⚠️ **Statique** : aucun endpoint n'a été appelé pour ce document. Aucune clé, aucun jeton ni secret n'est reproduit (seuls les noms sont cités).
@@ -35,7 +35,7 @@
 
 ### 1.1 Volumétrie et carte des packages 🧵
 
-L'application est un **client Kotlin MVVM/Flux** écrit pour un seul parc (Tokyo Disneyland / DisneySea), **sans** socle WDPR : pas de `com.disney.wdpro.*`. Le code métier tient dans `jp/tokyodisneyresort/portalapp` (**1 313 fichiers** `.java`), le reste de l'arbre (13 910 fichiers) étant des bibliothèques tierces.
+L'application est un **client Kotlin MVVM/Flux** écrit pour un seul parc (Tokyo Disneyland / DisneySea), **sans** socle WDPR : pas de `com.disney.wdpro.*`. Le code métier tient dans `jp/tokyodisneyresort/portalapp` (**1 313 fichiers** `.java`) ; sur les **13 910 fichiers `.java`** de l'export complet, le reste est constitué de bibliothèques tierces.
 
 | Package (relatif à la racine Java) | Fichiers | Contenu | Prov. |
 | :--- | :---: | :--- | :---: |

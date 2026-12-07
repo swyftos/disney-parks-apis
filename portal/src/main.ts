@@ -6,8 +6,8 @@ import { parks as parksFr, REPO, type Park, type ViewId, type GraphNode, type No
 import { parksEn } from "./data.en";
 import { parksEs } from "./data.es";
 import { UI, getLang, LANGS, type Lang } from "./i18n";
-import earthNight from "./assets/earth-night.jpg";
-import earthDay from "./assets/earth-day.jpg";
+import earthNight from "./assets/earth-night.webp";
+import earthDay from "./assets/earth-day.webp";
 import "./styles.css";
 
 /* ───────────────────────── language ───────────────────────── */
