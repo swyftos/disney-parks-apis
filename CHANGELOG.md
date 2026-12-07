@@ -10,7 +10,7 @@ Suivi des nouvelles versions des apps des parcs et de ce qui change d'une versio
 
 ## Décembre 2026
 
-Trois applications ont changé de version. Voici ce qui diffère entre l'ancienne et la nouvelle.
+Quatre applications ont changé de version. Voici ce qui diffère entre l'ancienne et la nouvelle.
 
 ### 🇯🇵 Tokyo Disney Resort — 3.12.3 → 3.12.6
 
@@ -46,9 +46,18 @@ Trois applications ont changé de version. Voici ce qui diffère entre l'ancienn
 
 > **Nuance sur le nombre de « modifiés » pour WDW et DLR :** ce total n'est pas un indicateur fiable du changement réel. Les **routes** et les **classes nommées ajoutées ou supprimées** le sont.
 
-### En attente
+### 🚢 Disney Cruise Line — 5.51.0 → 5.52.0
 
-- **Disney Cruise Line 5.52.0** : la nouvelle version ne fournit que des bibliothèques natives `arm64`. Version documentée dans le dépôt : 5.51.0.
+[Diff complet](parks/dcl/diffs/5.51.0_to_5.52.0.md) · 28 662 → 28 388 fichiers Java.
+
+| | |
+| --- | --- |
+| **Plateforme** | `minSdk` 30 → **34 (Android 14 requis)**, `targetSdk` 35 → 36, `versionCode` 141000 → 142000 |
+| **Routes Retrofit** | aucune changée (25 → 25) ; aucun hôte modifié |
+| **Gros du changement** | adaptation à Android 14 : classes de compatibilité d'API (shims `Api34`/`$$ExternalSyntheticApiModelOutline`) et relocalisation AndroidX `activity` → `view` ; mises à jour de bibliothèques (Compose, media3, Unity) |
+| **Code métier** | `com/go/disney` et `com/disney/cruise` : évolutions modestes, aucun nouvel endpoint |
+
+> La 5.52.0 relève le minimum à **Android 14** (`minSdk 34`). C'est aussi pourquoi elle est signalée « incompatible » sur un appareil ou un émulateur en Android 13 ou plus ancien.
 
 ---
 

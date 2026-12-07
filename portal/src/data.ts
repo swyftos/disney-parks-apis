@@ -1389,7 +1389,20 @@ export const parks: Park[] = [
     country: "En mer",
     lat: 28.4058,
     lng: -80.6111,
-    version: "5.51.0",
+    version: "5.52.0",
+    diffs: [
+      {
+        from: "5.51.0",
+        to: "5.52.0",
+        report: "parks/dcl/diffs/5.51.0_to_5.52.0.md",
+        summary: "Montée vers Android 14 (minSdk 34) : surtout des classes de compatibilité d'API ; aucune route ni hôte modifié.",
+        highlights: [
+          "minSdk 30 → 34 (Android 14 requis), targetSdk 35 → 36",
+          "Aucune route Retrofit (25 → 25) ni hôte modifié",
+          "Compatibilité API 34 + relocalisation AndroidX activity → view ; bumps Compose, media3, Unity",
+        ],
+      },
+    ],
     packageId: "com.disney.cruise.sept_goo",
     accent: "#4fb0e0",
     stack: "Multi-runtime : Kotlin + Flutter + Unity",

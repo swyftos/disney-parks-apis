@@ -1,0 +1,183 @@
+{
+  "park": "dcl",
+  "from": "5.51.0",
+  "to": "5.52.0",
+  "generated": "2026-12-07",
+  "report": "parks/dcl/diffs/5.51.0_to_5.52.0.md",
+  "note": "minSdk 30 -> 34 (Android 14 requis), targetSdk 35 -> 36 ; versionCode 141000 -> 142000.",
+  "java": {
+    "added": 101,
+    "removed": 375,
+    "modified": 3013,
+    "unchanged": 25274,
+    "oldTotal": 28662,
+    "newTotal": 28388,
+    "obfuscated": {
+      "removed": 28,
+      "modified": 122
+    }
+  },
+  "packages": [
+    {
+      "pkg": "androidx/compose/ui",
+      "added": 0,
+      "removed": 46,
+      "modified": 476
+    },
+    {
+      "pkg": "com/disney/wdpro",
+      "added": 0,
+      "removed": 0,
+      "modified": 358
+    },
+    {
+      "pkg": "androidx/compose/foundation",
+      "added": 0,
+      "removed": 48,
+      "modified": 277
+    },
+    {
+      "pkg": "com/go/disney",
+      "added": 6,
+      "removed": 9,
+      "modified": 200
+    },
+    {
+      "pkg": "rrdmyaixwdidvtq",
+      "added": 0,
+      "removed": 2,
+      "modified": 130
+    },
+    {
+      "pkg": "kotlin/reflect",
+      "added": 0,
+      "removed": 2,
+      "modified": 129
+    },
+    {
+      "pkg": "com/unity3d/player",
+      "added": 52,
+      "removed": 53,
+      "modified": 22
+    },
+    {
+      "pkg": "com/threatmetrix/TrustDefender",
+      "added": 0,
+      "removed": 0,
+      "modified": 93
+    },
+    {
+      "pkg": "androidx/media3/exoplayer",
+      "added": 0,
+      "removed": 75,
+      "modified": 15
+    },
+    {
+      "pkg": "com/disney/cruise",
+      "added": 4,
+      "removed": 1,
+      "modified": 74
+    },
+    {
+      "pkg": "com/adobe/marketing",
+      "added": 0,
+      "removed": 1,
+      "modified": 73
+    },
+    {
+      "pkg": "androidx/compose/material",
+      "added": 0,
+      "removed": 0,
+      "modified": 69
+    },
+    {
+      "pkg": "kotlinx/coroutines",
+      "added": 0,
+      "removed": 0,
+      "modified": 65
+    },
+    {
+      "pkg": "com/inmobile/auth",
+      "added": 0,
+      "removed": 0,
+      "modified": 57
+    },
+    {
+      "pkg": "com/inmobile/sse",
+      "added": 0,
+      "removed": 0,
+      "modified": 53
+    },
+    {
+      "pkg": "androidx/compose/runtime",
+      "added": 0,
+      "removed": 0,
+      "modified": 47
+    },
+    {
+      "pkg": "androidx/compose/material3",
+      "added": 0,
+      "removed": 0,
+      "modified": 45
+    },
+    {
+      "pkg": "androidx/core/view",
+      "added": 0,
+      "removed": 19,
+      "modified": 22
+    },
+    {
+      "pkg": "com/google/android",
+      "added": 0,
+      "removed": 4,
+      "modified": 27
+    },
+    {
+      "pkg": "androidx/compose/animation",
+      "added": 0,
+      "removed": 1,
+      "modified": 29
+    },
+    {
+      "pkg": "com/couchbase/lite",
+      "added": 0,
+      "removed": 0,
+      "modified": 29
+    },
+    {
+      "pkg": "kotlinx/serialization",
+      "added": 0,
+      "removed": 1,
+      "modified": 27
+    },
+    {
+      "pkg": "apptentive/com",
+      "added": 0,
+      "removed": 0,
+      "modified": 28
+    },
+    {
+      "pkg": "kotlin",
+      "added": 0,
+      "removed": 0,
+      "modified": 26
+    },
+    {
+      "pkg": "com/twilio/twilsock",
+      "added": 0,
+      "removed": 0,
+      "modified": 23
+    }
+  ],
+  "routes": {
+    "added": [],
+    "removed": [],
+    "oldTotal": 25,
+    "newTotal": 25
+  },
+  "hosts": {
+    "added": [],
+    "removed": []
+  },
+  "resources": null
+}
