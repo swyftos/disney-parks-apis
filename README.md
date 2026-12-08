@@ -24,8 +24,9 @@ Projet non officiel, à but éducatif et d'interopérabilité.
 | 🇭🇰 **Hong Kong Disneyland** | `com.disney.hongkongdisneyland_goo` · 8.26 | WDPR + SDK Commerce + Unity AR | Spec · internals · OpenAPI · source |
 | 🇨🇳 **Shanghai Disney Resort** | `com.disney.shanghaidisneyland_goo` · 14.1 | Natif WDPR (packer SecNeo) | Spec · internals · OpenAPI · source |
 | 🌺 **Aulani Resort** | `com.disney.myaulanimobile_goo` · 2.4.0 | Flutter (Dart AOT) + natif | Spec · internals · OpenAPI · source |
-| 🚢 **Disney Cruise Line** | `com.disney.cruise.sept_goo` · 5.51.0 | Kotlin + Flutter + Unity | Spec · internals · OpenAPI · source |
+| 🚢 **Disney Cruise Line** | `com.disney.cruise.sept_goo` · **5.52.0** | Kotlin + Flutter + Unity | Spec · internals · OpenAPI · source |
 
+- **Vue d'ensemble chiffrée** (versions, volumes de code, niveau de vérification) : [`INDEX.md`](./INDEX.md)
 - Historique des versions et différences : [`CHANGELOG.md`](./CHANGELOG.md)
 - APK analysés, dans [**Releases**](../../releases), tag `<parc>-v<version>`
 
@@ -41,7 +42,7 @@ Les applications évoluent ; le dépôt le suit.
 - **Diff entre versions** — [`tools/apk_diff.py`](tools/apk_diff.py) compare deux versions et produit un rapport dans `parks/<parc>/diffs/` : classes Java par paquet, routes Retrofit, hôtes. Les classes renommées par l'obfuscateur (R8) sont comptées à part, pour qu'un gros total de fichiers ne soit pas pris pour un gros changement.
 - **Journal** — [`CHANGELOG.md`](./CHANGELOG.md) résume chaque mise à jour en clair.
 
-Dernières mises à jour : TDR `3.12.3 → 3.12.6` (endpoint de configuration v8 → v9), WDW et DLR `8.26.1 → 8.27`. Détails dans le [CHANGELOG](./CHANGELOG.md).
+Dernières mises à jour : TDR `3.12.3 → 3.12.6` (endpoint de configuration v8 → v9), WDW et DLR `8.26.1 → 8.27`, DCL `5.51.0 → 5.52.0` (montée à Android 14, aucune route ni hôte modifié). Détails dans le [CHANGELOG](./CHANGELOG.md).
 
 ---
 
@@ -114,3 +115,5 @@ Détails : [`parks/dlp/DISNEYLAND_PARIS_API_SPEC.md`](./parks/dlp/DISNEYLAND_PAR
 ## Clause de non-responsabilité
 
 Projet technique **à but éducatif et d'interopérabilité**, non officiel et **sans affiliation** avec Disney. Toutes les marques appartiennent à **The Walt Disney Company**, **Euro Disney Associés S.C.A.** et **Oriental Land Co., Ltd.** Aucun identifiant, secret ni donnée personnelle n'est distribué. Pour un retrait : ouvrir une *issue*.
+
+Cadre complet, marques, licence et limites : [`NOTICE.md`](./NOTICE.md).

@@ -24,8 +24,9 @@ Proyecto no oficial, con fines educativos y de interoperabilidad.
 | 🇭🇰 **Hong Kong Disneyland** | `com.disney.hongkongdisneyland_goo` · 8.26 | WDPR + SDK Commerce + Unity AR | Spec · internals · OpenAPI · código |
 | 🇨🇳 **Shanghai Disney Resort** | `com.disney.shanghaidisneyland_goo` · 14.1 | Nativo WDPR (packer SecNeo) | Spec · internals · OpenAPI · código |
 | 🌺 **Aulani Resort** | `com.disney.myaulanimobile_goo` · 2.4.0 | Flutter (Dart AOT) + nativo | Spec · internals · OpenAPI · código |
-| 🚢 **Disney Cruise Line** | `com.disney.cruise.sept_goo` · 5.51.0 | Kotlin + Flutter + Unity | Spec · internals · OpenAPI · código |
+| 🚢 **Disney Cruise Line** | `com.disney.cruise.sept_goo` · **5.52.0** | Kotlin + Flutter + Unity | Spec · internals · OpenAPI · código |
 
+- **Resumen cuantitativo** (versiones, volúmenes de código, nivel de verificación): [`INDEX.md`](./INDEX.md)
 - Historial de versiones y diferencias: [`CHANGELOG.md`](./CHANGELOG.md)
 - APK analizados, en [**Releases**](../../releases), etiqueta `<parque>-v<versión>`
 
@@ -41,7 +42,7 @@ Las aplicaciones cambian; el repositorio lo sigue.
 - **Diff entre versiones** — [`tools/apk_diff.py`](tools/apk_diff.py) compara dos versiones y genera un informe en `parks/<parque>/diffs/`: clases Java por paquete, rutas Retrofit, hosts. Las clases renombradas por el ofuscador (R8) se cuentan aparte, para que un total elevado de archivos no se confunda con un gran cambio.
 - **Registro** — [`CHANGELOG.md`](./CHANGELOG.md) resume cada actualización en lenguaje claro.
 
-Últimas actualizaciones: TDR `3.12.3 → 3.12.6` (endpoint de configuración v8 → v9), WDW y DLR `8.26.1 → 8.27`. Detalles en el [CHANGELOG](./CHANGELOG.md).
+Últimas actualizaciones: TDR `3.12.3 → 3.12.6` (endpoint de configuración v8 → v9), WDW y DLR `8.26.1 → 8.27`, DCL `5.51.0 → 5.52.0` (salto a Android 14, sin cambios de ruta ni de host). Detalles en el [CHANGELOG](./CHANGELOG.md).
 
 ---
 
@@ -114,3 +115,5 @@ Detalles: [`parks/dlp/DISNEYLAND_PARIS_API_SPEC.md`](./parks/dlp/DISNEYLAND_PARI
 ## Aviso legal
 
 Proyecto técnico **con fines educativos y de interoperabilidad**, no oficial y **sin afiliación** con Disney. Todas las marcas pertenecen a **The Walt Disney Company**, **Euro Disney Associés S.C.A.** y **Oriental Land Co., Ltd.** No se distribuye ningún identificador, secreto ni dato personal. Para una retirada: abrir una *incidencia*.
+
+Marco completo, marcas, licencia y límites: [`NOTICE.md`](./NOTICE.md).
