@@ -4,6 +4,7 @@ Analyse non officielle de l'application Android **DCL Navigator**.
 
 - **Package ID** : `com.disney.cruise.sept_goo`
 - **Version analysée** : `5.51.0` (`versionCode 141000`, `minSdkVersion 30`, `targetSdkVersion 35`)
+- **Dernière version suivie** : `5.52.0` (`versionCode 142000`) — montée à **Android 14** (`minSdk 34`, `targetSdk 36`) ; aucune route ni hôte modifié. Voir le [diff 5.51.0 → 5.52.0](diffs/5.51.0_to_5.52.0.md).
 - **Architecture** : multi-runtime — natif Kotlin (Retrofit2/OkHttp3) + Flutter (`dcl_commons`) + Unity AR (« Quest Engine ») ; chat Room + XMPP/Openfire (la lib Couchbase Lite est embarquée mais inerte, cf. [`DCL_APP_INTERNALS.md`](./DCL_APP_INTERNALS.md) §1.4).
 - **Google Play** : https://play.google.com/store/search?q=Disney%20Cruise%20Line%20Navigator&c=apps
 - **APKPure** : https://apkpure.com/search?q=Disney+Cruise+Line+Navigator
