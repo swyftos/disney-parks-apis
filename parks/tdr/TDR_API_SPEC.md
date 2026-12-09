@@ -26,7 +26,7 @@ Unlike Western Disney Parks (WDW/DLR/DLP/HKDL) which use OneID (`registerdisney.
 ### Step 1 — Device Registration (`POST /rest/v1/devices`)
 Uses `DeviceRegisterApiHeaderInterceptor` (`E7/h.java`):
 - `Accept: application/json`
-- `x-api-key`: une des 3 clés d'API embarquées dans l'app (`B7/a.java#b()`). Valeurs non reproduites ici : les extraire soi-même de l'APK si besoin, ne pas les publier.
+- `x-api-key`: one of the 3 API keys embedded in the app (`B7/a.java#b()`). Values not reproduced here: extract them yourself from the APK if needed, do not publish them.
 - `X-PORTAL-LANGUAGE`: `en` or `ja`
 - `X-PORTAL-OS-VERSION`: `Android 14` (`"Android " + Build.VERSION.RELEASE`)
 - `X-PORTAL-APP-VERSION`: `3.12.6` *(Note: `3.12.3`–`3.12.5` return `HTTP 400 {"errors":[{"code":"error.invalidVersion"}]}`)*
