@@ -24,8 +24,9 @@ Unofficial project, for educational and interoperability purposes.
 | 🇭🇰 **Hong Kong Disneyland** | `com.disney.hongkongdisneyland_goo` · 8.26 | WDPR + Commerce SDK + Unity AR | Spec · internals · OpenAPI · source |
 | 🇨🇳 **Shanghai Disney Resort** | `com.disney.shanghaidisneyland_goo` · 14.1 | Native WDPR (SecNeo packer) | Spec · internals · OpenAPI · source |
 | 🌺 **Aulani Resort** | `com.disney.myaulanimobile_goo` · 2.4.0 | Flutter (Dart AOT) + native | Spec · internals · OpenAPI · source |
-| 🚢 **Disney Cruise Line** | `com.disney.cruise.sept_goo` · 5.51.0 | Kotlin + Flutter + Unity | Spec · internals · OpenAPI · source |
+| 🚢 **Disney Cruise Line** | `com.disney.cruise.sept_goo` · **5.52.0** | Kotlin + Flutter + Unity | Spec · internals · OpenAPI · source |
 
+- **Quantitative overview** (versions, code volumes, verification level): [`INDEX.md`](./INDEX.md)
 - Version history and differences: [`CHANGELOG.md`](./CHANGELOG.md)
 - Analyzed APKs, in [**Releases**](../../releases), tag `<park>-v<version>`
 
@@ -41,7 +42,7 @@ The apps change; the repository keeps up.
 - **Version diff** — [`tools/apk_diff.py`](tools/apk_diff.py) compares two versions and writes a report in `parks/<park>/diffs/`: Java classes per package, Retrofit routes, hosts. Classes renamed by the obfuscator (R8) are counted separately, so a large file total isn't mistaken for a large change.
 - **Changelog** — [`CHANGELOG.md`](./CHANGELOG.md) summarizes each update in plain language.
 
-Latest updates: TDR `3.12.3 → 3.12.6` (configuration endpoint v8 → v9), WDW and DLR `8.26.1 → 8.27`. Details in the [CHANGELOG](./CHANGELOG.md).
+Latest updates: TDR `3.12.3 → 3.12.6` (configuration endpoint v8 → v9), WDW and DLR `8.26.1 → 8.27`, DCL `5.51.0 → 5.52.0` (bump to Android 14, no route or host changed). Details in the [CHANGELOG](./CHANGELOG.md).
 
 ---
 
@@ -114,3 +115,5 @@ Details: [`parks/dlp/DISNEYLAND_PARIS_API_SPEC.md`](./parks/dlp/DISNEYLAND_PARIS
 ## Disclaimer
 
 A technical project **for educational and interoperability purposes**, unofficial and **not affiliated** with Disney. All trademarks belong to **The Walt Disney Company**, **Euro Disney Associés S.C.A.** and **Oriental Land Co., Ltd.** No credentials, secrets or personal data are distributed. For takedown: open an *issue*.
+
+Full scope, trademarks, licensing and limits: [`NOTICE.md`](./NOTICE.md).
