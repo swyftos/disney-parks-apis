@@ -1,12 +1,12 @@
-# Sources décompilées WDW
+# WDW decompiled sources
 
-Extraits Java de l'APK de base `com.disney.wdw.android` 8.26.1, SHA-256 `cefdc75dbdd5c1dd4efa27de1b905af510af61f6371dee2bc757e4de848c928b`. Ils ont été produits avec JADX 1.5.6 à partir des DEX de l'APK. Les noms de classes obfusqués et les métadonnées Kotlin sont conservés. Ces fichiers ne sont pas le code source original et ne forment pas un projet Android compilable.
+Java excerpts from the `com.disney.wdw.android` 8.26.1 base APK, SHA-256 `cefdc75dbdd5c1dd4efa27de1b905af510af61f6371dee2bc757e4de848c928b`. They were produced with JADX 1.5.6 from the APK's DEX files. Obfuscated class names and Kotlin metadata are kept. These files are not the original source code and do not form a compilable Android project.
 
-| Fichier | DEX | Usage dans la spécification |
+| File | DEX | Use in the spec |
 | --- | --- | --- |
-| [`en/a.java`](en/a.java) | `classes35.dex` | `decryptAssetFile`, AES/GCM, dérivation de la clé et du nonce. |
-| [`com/disney/wdpro/android/mdx/application/settings/e.java`](com/disney/wdpro/android/mdx/application/settings/e.java) | `classes32.dex` | Modèle d'environnement, dont `orionTipBoardVasBaseUrl`. |
-| [`com/disney/wdpro/ma/orion/services/tipboard/environment/OrionTipBoardEnvironmentKt.java`](com/disney/wdpro/ma/orion/services/tipboard/environment/OrionTipBoardEnvironmentKt.java) | `classes12.dex` | Transmission de la base Tip Board au client. |
-| [`com/disney/wdpro/ma/orion/services/tipboard/client/availability/`](com/disney/wdpro/ma/orion/services/tipboard/client/availability/) | `classes12.dex` | Contrôleurs GET pour parcs, expériences et restauration. |
+| [`en/a.java`](en/a.java) | `classes35.dex` | `decryptAssetFile`, AES/GCM, key and nonce derivation. |
+| [`com/disney/wdpro/android/mdx/application/settings/e.java`](com/disney/wdpro/android/mdx/application/settings/e.java) | `classes32.dex` | Environment model, including `orionTipBoardVasBaseUrl`. |
+| [`com/disney/wdpro/ma/orion/services/tipboard/environment/OrionTipBoardEnvironmentKt.java`](com/disney/wdpro/ma/orion/services/tipboard/environment/OrionTipBoardEnvironmentKt.java) | `classes12.dex` | Passes the Tip Board base URL to the client. |
+| [`com/disney/wdpro/ma/orion/services/tipboard/client/availability/`](com/disney/wdpro/ma/orion/services/tipboard/client/availability/) | `classes12.dex` | GET controllers for parks, experiences and dining. |
 
-Sélection centrée sur les preuves de [WDW_API_SPEC.md](../WDW_API_SPEC.md). L'APK complet est beaucoup plus volumineux et comprend des bibliothèques tierces ; cette sélection n'affirme pas couvrir toutes ses classes. Aucun JSON d'environnement déchiffré ni valeur de secret n'est inclus.
+Selection focused on the evidence in [WDW_API_SPEC.md](../WDW_API_SPEC.md). The full APK is much larger and includes third-party libraries; this selection does not claim to cover all of its classes. No decrypted environment JSON or secret value is included.

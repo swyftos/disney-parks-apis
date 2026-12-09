@@ -1,15 +1,15 @@
-# Sources décompilées HKDL
+# HKDL decompiled sources
 
-Extraction ciblée des classes qui étayent [HKDL_API_SPEC.md](../HKDL_API_SPEC.md). Les fichiers Java sont la sortie brute de JADX 1.5.6, sans réécriture manuelle. Ils servent à auditer les routes et le choix de la base URL ; ils ne constituent pas un projet Android compilable.
+Targeted extraction of the classes that back [HKDL_API_SPEC.md](../HKDL_API_SPEC.md). The Java files are the raw output of JADX 1.5.6, without manual rewriting. They serve to audit the routes and the base-URL choice; they do not form a compilable Android project.
 
-| Source | Rôle |
+| Source | Role |
 | --- | --- |
-| [ProductService.java](com/disney/commerce/hkdlcommercelib/repos/services/ProductService.java) | Annotations Retrofit du catalogue mobile et du stock. |
-| [BasketService.java](com/disney/commerce/hkdlcommercelib/repos/services/BasketService.java) | Route de panier, non appelée. |
-| [MyPurchaseService.java](com/disney/commerce/hkdlcommercelib/repos/services/MyPurchaseService.java) | Route d'achats, non appelée. |
-| [HKDLRetrofitManager.java](com/disney/hkdlcore/di/managers/HKDLRetrofitManager.java) | Construit le client `uds()` depuis `getHKDLBaseUrl()`. |
-| [HKDLCoreEnvironmentModel.java](com/disney/hkdlcore/di/HKDLCoreEnvironmentModel.java) | Déclare les propriétés d'environnement, dont `hkdlBaseUrl`. |
+| [ProductService.java](com/disney/commerce/hkdlcommercelib/repos/services/ProductService.java) | Retrofit annotations for the mobile catalog and inventory. |
+| [BasketService.java](com/disney/commerce/hkdlcommercelib/repos/services/BasketService.java) | Basket route, not called. |
+| [MyPurchaseService.java](com/disney/commerce/hkdlcommercelib/repos/services/MyPurchaseService.java) | Purchases route, not called. |
+| [HKDLRetrofitManager.java](com/disney/hkdlcore/di/managers/HKDLRetrofitManager.java) | Builds the `uds()` client from `getHKDLBaseUrl()`. |
+| [HKDLCoreEnvironmentModel.java](com/disney/hkdlcore/di/HKDLCoreEnvironmentModel.java) | Declares the environment properties, including `hkdlBaseUrl`. |
 
-Provenance : APK de base `com.disney.hongkongdisneyland_goo` version `8.26` (`82603`), SHA-256 `d0c958f8f45bc13c3d5999aad49dfe1adff489739bdc1634648ca3d186f86621`, extrait du XAPK local. Les cinq classes proviennent de `classes13.dex`. Décompilation avec JADX CLI 1.5.6 (`--no-res --single-class`). Le JSON d'environnement déchiffré et les données sensibles qu'il peut contenir ne sont pas inclus.
+Provenance: base APK `com.disney.hongkongdisneyland_goo` version `8.26` (`82603`), SHA-256 `d0c958f8f45bc13c3d5999aad49dfe1adff489739bdc1634648ca3d186f86621`, extracted from the local XAPK. The five classes come from `classes13.dex`. Decompilation with JADX CLI 1.5.6 (`--no-res --single-class`). The decrypted environment JSON and any sensitive data it may contain are not included.
 
-Cette sélection rassemble les classes directement utiles aux API documentées. Elle n'est pas une exportation exhaustive des 18 DEX de l'APK.
+This selection gathers the classes directly useful to the documented APIs. It is not an exhaustive export of the APK's 18 DEX files.

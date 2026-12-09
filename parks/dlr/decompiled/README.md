@@ -1,10 +1,10 @@
-# Sources décompilées DLR
+# DLR decompiled sources
 
-Extraits Java de l'APK de base `com.disney.wdpro.dlr` 8.26.1, SHA-256 `43c54dfec506a9c3be564a67524df431709f50b70bb249e4223eb20f223a6a2b`. JADX 1.5.6 a décompilé les classes ciblées de `classes11.dex`. Les noms obfusqués et métadonnées Kotlin sont conservés ; ce n'est pas le code source original ni un projet Android compilable.
+Java excerpts from the `com.disney.wdpro.dlr` 8.26.1 base APK, SHA-256 `43c54dfec506a9c3be564a67524df431709f50b70bb249e4223eb20f223a6a2b`. JADX 1.5.6 decompiled the targeted classes of `classes11.dex`. Obfuscated names and Kotlin metadata are kept; this is not the original source code nor a compilable Android project.
 
-| Fichier | Usage dans la spécification |
+| File | Use in the spec |
 | --- | --- |
-| [`com/disney/wdpro/ma/orion/services/tipboard/environment/OrionTipBoardEnvironmentKt.java`](com/disney/wdpro/ma/orion/services/tipboard/environment/OrionTipBoardEnvironmentKt.java) | Base URL du client Tip Board. |
-| [`com/disney/wdpro/ma/orion/services/tipboard/client/availability/`](com/disney/wdpro/ma/orion/services/tipboard/client/availability/) | Contrôleurs GET pour parcs, expériences et restauration. |
+| [`com/disney/wdpro/ma/orion/services/tipboard/environment/OrionTipBoardEnvironmentKt.java`](com/disney/wdpro/ma/orion/services/tipboard/environment/OrionTipBoardEnvironmentKt.java) | Tip Board client base URL. |
+| [`com/disney/wdpro/ma/orion/services/tipboard/client/availability/`](com/disney/wdpro/ma/orion/services/tipboard/client/availability/) | GET controllers for parks, experiences and dining. |
 
-Sélection liée à [DLR_API_SPEC.md](../DLR_API_SPEC.md), sans bibliothèques tierces ni JSON d'environnement déchiffré. Elle ne couvre pas toutes les classes de l'APK. La logique de déchiffrement commune est consultable dans [WDW `en/a.java`](../../wdw/decompiled/en/a.java).
+Selection tied to [DLR_API_SPEC.md](../DLR_API_SPEC.md), without third-party libraries or decrypted environment JSON. It does not cover all of the APK's classes. The common decryption logic can be reviewed in [WDW `en/a.java`](../../wdw/decompiled/en/a.java).
