@@ -1,154 +1,154 @@
-# 🇺🇸 DLR — Internals de l'Application (Architecture, UI, Flux, Stockage, Contrats)
+# 🇺🇸 DLR — App Internals (Architecture, UI, Flows, Storage, Contracts)
 
-> **Compagnon de [`DLR_API_SPEC.md`](./DLR_API_SPEC.md)** — porte la doc Disneyland Resort California
-> au **niveau DLP** (architecture interne) sur les dimensions que le spec API ne couvrait pas :
-> architecture interne complète, écrans/ViewModels/navigation, flux de bout en bout, stockage local /
-> tâches de fond / notifications, schémas DTO des API protégées, headers dynamiques & intercepteurs,
-> règles métier (Lightning Lane, Virtual Queue, Mobile Order, restauration, portefeuille/MagicBand,
-> billetterie), réponses négatives `401/403/429/503`, et protocole d'auth de référence.
+> **Companion to [`DLR_API_SPEC.md`](./DLR_API_SPEC.md)** — brings the Disneyland Resort California
+> docs to **DLP level** (internal architecture) on the dimensions the API spec did not cover:
+> complete internal architecture, screens/ViewModels/navigation, end-to-end flows, local storage /
+> background tasks / notifications, DTO schemas of the protected APIs, dynamic headers & interceptors,
+> business rules (Lightning Lane, Virtual Queue, Mobile Order, dining, wallet/MagicBand,
+> ticketing), negative responses `401/403/429/503`, and a reference auth protocol.
 >
-> **Cible :** `com.disney.wdpro.dlr` **v8.26.1** (`82610`).
-> **Source :** code **réellement décompilé** intégré dans `app/src/main/java/com/disney/**`
-> (**26 133** classes `com.disney.*` ; décompilation, cf. `DLR_API_SPEC.md §Provenance`).
-> **Provenance :** 🧵 code décompilé · 📦 config (`environments.bin`/BuildConfig) · 🧾 ressources/manifeste · 🔍 inféré.
-> ⚠️ **Statique** : aucun endpoint appelé en live ; les schémas viennent des **classes modèles réelles**.
-> Les secrets éventuels (clés `AIza…`, tokens) sont notés `REDACTED_*` ; aucun n'est reproduit ici.
+> **Target:** `com.disney.wdpro.dlr` **v8.26.1** (`82610`).
+> **Source:** code **actually decompiled** and integrated into `app/src/main/java/com/disney/**`
+> (**26,133** `com.disney.*` classes; decompilation, see `DLR_API_SPEC.md §Provenance`).
+> **Provenance:** 🧵 decompiled code · 📦 config (`environments.bin`/BuildConfig) · 🧾 resources/manifest · 🔍 inferred.
+> ⚠️ **Static**: no endpoint called live; the schemas come from the **real model classes**.
+> Any secrets (`AIza…` keys, tokens) are noted `REDACTED_*`; none is reproduced here.
 >
-> **Différence structurante vs SHDR** : DLR n'utilise **PAS** la signature `SHDR_R`/`SHDR_V`/`x-disney-ctoken`,
-> ni l'AccountManager Android comme coffre de jetons, ni la pile China (JPush, TigerTally, Baidu, Tangram).
-> DLR = **Disney OneID (Bearer OAuth2/OIDC)** + pile **MA (« Magic Access »)** + **Firebase/FCM** + Google Wallet.
+> **Structural difference vs SHDR**: DLR does **NOT** use the `SHDR_R`/`SHDR_V`/`x-disney-ctoken` signature,
+> nor the Android AccountManager as a token vault, nor the China stack (JPush, TigerTally, Baidu, Tangram).
+> DLR = **Disney OneID (Bearer OAuth2/OIDC)** + the **MA ("Magic Access")** stack + **Firebase/FCM** + Google Wallet.
 
 ---
 
-## Table des matières
-1. [Architecture interne complète](#1-architecture-interne-complète)
-2. [Écrans, ViewModels & navigation](#2-écrans-viewmodels--navigation)
-3. [Flux fonctionnels de bout en bout](#3-flux-fonctionnels-de-bout-en-bout)
-4. [Stockage local, tâches de fond & notifications](#4-stockage-local-tâches-de-fond--notifications)
-5. [Headers dynamiques & pile d'intercepteurs](#5-headers-dynamiques--pile-dintercepteurs)
-6. [Réponses négatives & codes d'erreur](#6-réponses-négatives--codes-derreur)
-7. [Schémas DTO des API protégées](#7-schémas-dto-des-api-protégées)
-8. [Règles métier](#8-règles-métier)
-9. [Protocole d'auth & requêtes authentifiées (référence)](#9-protocole-dauth--requêtes-authentifiées-référence)
-10. [Correspondance concepts génériques Disney ↔ DLR](#10-correspondance-concepts-génériques-disney--dlr)
+## Table of contents
+1. [Complete internal architecture](#1-complete-internal-architecture)
+2. [Screens, ViewModels & navigation](#2-screens-viewmodels--navigation)
+3. [End-to-end functional flows](#3-end-to-end-functional-flows)
+4. [Local storage, background tasks & notifications](#4-local-storage-background-tasks--notifications)
+5. [Dynamic headers & interceptor stack](#5-dynamic-headers--interceptor-stack)
+6. [Negative responses & error codes](#6-negative-responses--error-codes)
+7. [DTO schemas of the protected APIs](#7-dto-schemas-of-the-protected-apis)
+8. [Business rules](#8-business-rules)
+9. [Auth protocol & authenticated requests (reference)](#9-auth-protocol--authenticated-requests-reference)
+10. [Generic Disney concepts ↔ DLR mapping](#10-generic-disney-concepts--dlr-mapping)
 
 ---
 
-## 1. Architecture interne complète
+## 1. Complete internal architecture
 
-DLR est une instance de la **plateforme Disney WDPR** (`com.disney.wdpro.*`, partagée avec WDW/HKDL/DCL/Aulani),
-greffée sur le SDK d'identité **OneID** (`com.disney.id.android`) et sur une nouvelle couche socle **DPEP**
-(`com.disney.dpep_*` / `com.disney.chassis_*`). Contrairement à SHDR (plateforme WDPR ré-habillée pour la
-Chine), DLR embarque **toute** la pile US : Lightning Lane, Virtual Queue, Mobile Order, DRS, DAS, MagicBand+.
+DLR is an instance of the **Disney WDPR platform** (`com.disney.wdpro.*`, shared with WDW/HKDL/DCL/Aulani),
+grafted onto the **OneID** identity SDK (`com.disney.id.android`) and a new **DPEP** foundation layer
+(`com.disney.dpep_*` / `com.disney.chassis_*`). Unlike SHDR (WDPR platform re-dressed for
+China), DLR bundles **the whole** US stack: Lightning Lane, Virtual Queue, Mobile Order, DRS, DAS, MagicBand+.
 
-### 1.1 Volumétrie réelle du code Disney décompilé 🧵
+### 1.1 Actual volume of the decompiled Disney code 🧵
 
-| Catégorie | Nombre | Note |
+| Category | Count | Note |
 | :--- | :---: | :--- |
-| Classes `com.disney.*` | **26 133** | `wdpro` 25 237 · `id` (OneID) 773 · `dpep_*`/`chassis_*` ≈ 118 · `native_wallet` 7 · `media` 7 |
-| `Activity` (`*Activity.java`) | **358** | écrans natifs 🧵 |
+| `com.disney.*` classes | **26,133** | `wdpro` 25,237 · `id` (OneID) 773 · `dpep_*`/`chassis_*` ≈ 118 · `native_wallet` 7 · `media` 7 |
+| `Activity` (`*Activity.java`) | **358** | native screens 🧵 |
 | `Fragment` (`*Fragment.java`) | **713** | 🧵 |
-| `ViewModel` (`*ViewModel.java`) | **223** | pattern MVVM (AndroidX `ViewModel` + Compose) 🧵 |
-| `*Manager` | **244** | couche métier/orchestration 🧵 |
-| `*ApiClient*` | **267** | couche réseau (§5, §7) 🧵 |
-| `*Repository*` | **789** | dépôts domaine (data layer moderne) 🧵 |
-| `*Controller` | **106** | contrôleurs REST du framework MA (§3) 🧵 |
-| `*Dao`/`*DAO` | **104** | persistance (dont 29 `*Dao_Impl` Room générés + 23 DAO Couchbase) 🧵 |
-| `*Database` (classes) | **21** | mélange **Room** + **Couchbase Lite** (§4) 🧵 |
-| `*Interceptor*` | **28** | pile HTTP OneID + WDPR (§5) 🧵 |
-| `*Worker` | **14** | **WorkManager présent** (≠ SHDR = 0) 🧵 |
-| `*IntentService*` | **4** | tâches legacy 🧵 |
+| `ViewModel` (`*ViewModel.java`) | **223** | MVVM pattern (AndroidX `ViewModel` + Compose) 🧵 |
+| `*Manager` | **244** | business/orchestration layer 🧵 |
+| `*ApiClient*` | **267** | network layer (§5, §7) 🧵 |
+| `*Repository*` | **789** | domain repositories (modern data layer) 🧵 |
+| `*Controller` | **106** | REST controllers of the MA framework (§3) 🧵 |
+| `*Dao`/`*DAO` | **104** | persistence (incl. 29 generated `*Dao_Impl` Room + 23 Couchbase DAOs) 🧵 |
+| `*Database` (classes) | **21** | mix of **Room** + **Couchbase Lite** (§4) 🧵 |
+| `*Interceptor*` | **28** | OneID + WDPR HTTP stack (§5) 🧵 |
+| `*Worker` | **14** | **WorkManager present** (≠ SHDR = 0) 🧵 |
+| `*IntentService*` | **4** | legacy tasks 🧵 |
 
-### 1.2 Modules WDPR majeurs (par volume de classes) 🧵
+### 1.2 Major WDPR modules (by class volume) 🧵
 
-| Module `wdpro/<module>` | Classes | Rôle |
+| Module `wdpro/<module>` | Classes | Role |
 | :--- | :---: | :--- |
-| `ma` | **6 427** | **« Magic Access »** : Lightning Lane (`orion`), DAS (`das`), détail d'expérience (`detail`), framework de services (`services`), crypto, Compose UI |
-| `opp` | **2 213** | **Mobile Order** (OPP = *Order Platform Product* / `opp.dine`) |
-| `recommender` | **1 501** | moteur de recommandations / Genie « My Day » |
-| `dine` | **1 189** | **restauration / DRS** (réservation de table) |
-| `eservices_ui` | **1 105** | e-services (billets, résa, compte) |
-| `hawkeye` | **988** | **MagicBand+** (wearable BLE, firmware/AGT) |
+| `ma` | **6,427** | **"Magic Access"**: Lightning Lane (`orion`), DAS (`das`), experience detail (`detail`), service framework (`services`), crypto, Compose UI |
+| `opp` | **2,213** | **Mobile Order** (OPP = *Order Platform Product* / `opp.dine`) |
+| `recommender` | **1,501** | recommendation engine / Genie "My Day" |
+| `dine` | **1,189** | **dining / DRS** (table reservation) |
+| `eservices_ui` | **1,105** | e-services (tickets, reservations, account) |
+| `hawkeye` | **988** | **MagicBand+** (BLE wearable, firmware/AGT) |
 | `photopasslib` | **763** | PhotoPass / Memory Maker |
-| `mmdp` | **674** | « My Disney … » plateforme (Couchbase) |
-| `sag` | **669** | Scan & Go (achat en magasin) |
-| `park` | **657** | shell applicatif, dashboard, FCM |
-| `dinecheckin` | **640** | check-in restauration (walk-up / mobile) |
-| `facilityui` | **610** | Finder / carte / fiches POI |
-| `support` | **527** | composants UI « Hyperion », dashboard, badging |
-| `ticketsandpasses` | **516** | billets & pass annuels (portefeuille) |
-| `locationservices` | **463** | géofencing, régions, crypto |
+| `mmdp` | **674** | "My Disney …" platform (Couchbase) |
+| `sag` | **669** | Scan & Go (in-store purchase) |
+| `park` | **657** | application shell, dashboard, FCM |
+| `dinecheckin` | **640** | dining check-in (walk-up / mobile) |
+| `facilityui` | **610** | Finder / map / POI cards |
+| `support` | **527** | "Hyperion" UI components, dashboard, badging |
+| `ticketsandpasses` | **516** | tickets & annual passes (wallet) |
+| `locationservices` | **463** | geofencing, regions, crypto |
 | `virtualqueue` | **457** | **Virtual Queue / boarding groups** |
-| `commercecheckout` | **443** | checkout commerce |
-| `family_and_friends_ui` | **376** | gestion du groupe/amis |
-| `dlr` | **342** | **spécifique DLR** : beacons, dashboard, settings, orion-config, location |
+| `commercecheckout` | **443** | commerce checkout |
+| `family_and_friends_ui` | **376** | group/friends management |
+| `dlr` | **342** | **DLR-specific**: beacons, dashboard, settings, orion-config, location |
 
-> ⚠️ **Important** : à la différence de SHDR, le module `wdpro/dlr` **ne contient PAS** de `fastpass_lib`.
-> Il se limite au branding/config DLR (`dlr/orion`, `dlr/dashboard`, `dlr/settings`, `dlr/beacon`,
-> `dlr/location`). Lightning Lane est entièrement porté par `wdpro/ma/orion` (§3.2). 🧵
+> ⚠️ **Important**: unlike SHDR, the `wdpro/dlr` module **does NOT contain** a `fastpass_lib`.
+> It is limited to DLR branding/config (`dlr/orion`, `dlr/dashboard`, `dlr/settings`, `dlr/beacon`,
+> `dlr/location`). Lightning Lane is entirely carried by `wdpro/ma/orion` (§3.2). 🧵
 
-### 1.3 Couche réseau 🧵
+### 1.3 Network layer 🧵
 
-Deux piles HTTP coexistent, toutes deux sur **OkHttp** :
+Two HTTP stacks coexist, both on **OkHttp**:
 
-- **OneID SDK** (`com.disney.id.android.network`) : client OkHttp *annoté/instrumenté* avec sa propre
-  chaîne d'intercepteurs (§5). Gère l'identité, les jetons OAuth2/OIDC et la messagerie GraphQL.
-- **WDPR `httpclient`** (`com.disney.wdpro.httpclient`) : client **programmatique** maison (type
-  `OAuthApiClient`), obfusqué en classes à lettre unique. Correspondances décodées depuis les signatures :
+- **OneID SDK** (`com.disney.id.android.network`): *annotated/instrumented* OkHttp client with its own
+  interceptor chain (§5). Handles identity, OAuth2/OIDC tokens and GraphQL messaging.
+- **WDPR `httpclient`** (`com.disney.wdpro.httpclient`): in-house **programmatic** client (type
+  `OAuthApiClient`), obfuscated into single-letter classes. Correspondences decoded from the signatures:
 
-  | Symbole obfusqué | Rôle réel (d'après usages) |
+  | Obfuscated symbol | Real role (from usage) |
   | :--- | :--- |
-  | `httpclient.y` | **`OAuthApiClient`** (injecté sous le nom `oAuthApiClient`) 🧵 |
-  | `httpclient.l` | `HttpApiClient` (base) ; `l.d` = **RequestBuilder** |
-  | `httpclient.d0` | `Request` (programmatique) ; `.k(name,value)` = `putHeader` |
+  | `httpclient.y` | **`OAuthApiClient`** (injected under the name `oAuthApiClient`) 🧵 |
+  | `httpclient.l` | `HttpApiClient` (base); `l.d` = **RequestBuilder** |
+  | `httpclient.d0` | `Request` (programmatic); `.k(name,value)` = `putHeader` |
   | `httpclient.f0` | `Response<T>` |
   | `httpclient.w` / `e0` | **RequestInterceptor** (interface) |
-  | `httpclient.g0` | base d'intercepteur (`interceptResponse(int)`, `shouldRetryRequest()`) |
-  | `httpclient.v` | exception d'auth (`throw new v("No Token provided.")`) |
+  | `httpclient.g0` | interceptor base (`interceptResponse(int)`, `shouldRetryRequest()`) |
+  | `httpclient.v` | auth exception (`throw new v("No Token provided.")`) |
   | `httpclient.authentication.f` | **`AuthenticationManager`** |
 
-  Le builder suit le style SHDR (`.get/post/put/delete(baseUrl, Type).appendEncodedPath(path)
-  .asJson().withResponseDecoder(...).setInterceptor(...).execute()`), mais **sans** signature SHDR.
-  Modèles d'auth WDPR : `authentication/model/DisneyToken {ttl, type, value}`, `DisneyUser`. 🧵
+  The builder follows the SHDR style (`.get/post/put/delete(baseUrl, Type).appendEncodedPath(path)
+  .asJson().withResponseDecoder(...).setInterceptor(...).execute()`), but **without** the SHDR signature.
+  WDPR auth models: `authentication/model/DisneyToken {ttl, type, value}`, `DisneyUser`. 🧵
 
-- **Retrofit** : **non** utilisé pour les API métier Disney. Présent uniquement pour le SDK tiers
-  **Salesforce In-App Messaging** (chat support, `@POST iamessage/v1/…`, cf. §3.9 et correction §5)
-  et quelques appels de télémétrie OneID — ~6 à 20 fichiers seulement. 🧵
+- **Retrofit**: **not** used for the Disney business APIs. Present only for the third-party SDK
+  **Salesforce In-App Messaging** (support chat, `@POST iamessage/v1/…`, see §3.9 and correction §5)
+  and a few OneID telemetry calls — only ~6 to 20 files. 🧵
 
-### 1.4 Injection de dépendances 🧵
+### 1.4 Dependency injection 🧵
 
-**Dagger 2** omniprésent (`*_Factory`, `*_MembersInjector`, `*Module`, `*Component`). Exemples réels :
+**Dagger 2** everywhere (`*_Factory`, `*_MembersInjector`, `*Module`, `*Component`). Real examples:
 `id/android/dagger/DaggerOneIDComponent`, `id/android/dependencyinjection/DaggerDIComponent`,
 `wdpro/ma/services/di/AuthInterceptorProvider`, `wdpro/ma/orion/ui/di/OrionVASHeaderProviderModule`,
 `wdpro/dine/di/DineBookingModule_ProvideDiningApiClientFactory`,
 `wdpro/virtualqueue/core/di/VQCommonModules_ProvideVirtualQueueApi$virtual_queue_lib_releaseFactory`.
-Le SDK OneID a son **propre** composant Dagger (`DIDagger.INSTANCE.getComponent$IdentitySDK_release().inject(this)`). 🧵
+The OneID SDK has its **own** Dagger component (`DIDagger.INSTANCE.getComponent$IdentitySDK_release().inject(this)`). 🧵
 
-### 1.5 Diagramme de couches
+### 1.5 Layer diagram
 
 ```mermaid
 graph TD
-    subgraph UI [Couche UI]
+    subgraph UI [UI layer]
         ACT[358 Activity / 713 Fragment]
         VM[223 ViewModel + Jetpack Compose]
         NAV[aligator · Navigator / NavigationEntry]
     end
-    subgraph BIZ [Couche métier / domaine]
+    subgraph BIZ [Business / domain layer]
         MGR[244 Manager · 789 Repository]
         CTRL[106 Controller · ma BaseController]
     end
-    subgraph NET [Couche réseau]
+    subgraph NET [Network layer]
         ONEID[OneID OkHttp<br/>AuthorizationInterceptor BEARER]
-        OAC[WDPR httpclient.y OAuthApiClient<br/>RequestBuilder programmatique]
+        OAC[WDPR httpclient.y OAuthApiClient<br/>programmatic RequestBuilder]
         INT[28 Interceptors §5]
         AUTH[AuthenticationManager · DisneyMagicAccessAuthProvider]
     end
-    subgraph DATA [Persistance]
+    subgraph DATA [Persistence]
         ROOM[Room: Itinerary · MobileOrder · Hawkeye · mblecore Token …]
         CB[Couchbase Lite: MagicAccess · Mmdp · VirtualQueue · MyPlans]
-        PREF[SharedPreferences · EncryptedSharedPreferences OneID]
+        PREF[SharedPreferences · OneID EncryptedSharedPreferences]
     end
-    subgraph BG [Fond]
+    subgraph BG [Background]
         WM[WorkManager · 14 Worker]
         FCM[FirebaseMessagingService]
     end
@@ -163,272 +163,272 @@ graph TD
     FCM --> MGR
 ```
 
-### 1.6 Socle DPEP / chassis 🧵
+### 1.6 DPEP / chassis foundation 🧵
 
-Couche socle récente (hors `wdpro`), transverse : `dpep_core`, `dpep_networking`, `dpep_navigation`,
+Recent foundation layer (outside `wdpro`), cross-cutting: `dpep_core`, `dpep_networking`, `dpep_navigation`,
 `dpep_database`, `dpep_profile`, `dpep_analytics`, `dpep_badge_counter`, `dpep_ui`, `dpep_plans`,
-`chassis_camera`, `chassis_device_info`. Volumes faibles (≈118 classes) : amorçage, abstractions
-device/réseau/DB réutilisées par les modules métier. 🔍 (rôle d'infra déduit des noms + petit volume).
+`chassis_camera`, `chassis_device_info`. Small volumes (≈118 classes): bootstrap, device/network/DB
+abstractions reused by the business modules. 🔍 (infra role inferred from names + small volume).
 
 ---
 
-## 2. Écrans, ViewModels & navigation
+## 2. Screens, ViewModels & navigation
 
-### 2.1 Framework de navigation — `com.disney.wdpro.aligator` 🧵
+### 2.1 Navigation framework — `com.disney.wdpro.aligator` 🧵
 
-Navigation maison WDPR (identique en structure à SHDR, pas Jetpack Navigation) :
+WDPR in-house navigation (identical in structure to SHDR, not Jetpack Navigation):
 
-| Classe (`wdpro/aligator`) | Rôle |
+| Class (`wdpro/aligator`) | Role |
 | :--- | :--- |
-| `NavigationEntry` | cible abstraite |
-| `FragmentNavigationEntry` | pousse un `Fragment` (anim, back-stack) |
-| `IntentNavigationEntry` | lance une `Activity` via `Intent` |
-| `DialogFragmentNavigationEntry` | ouvre un `DialogFragment` |
-| `DeepLinkNavigationEntry` | résout un deep-link → écran |
+| `NavigationEntry` | abstract target |
+| `FragmentNavigationEntry` | pushes a `Fragment` (anim, back-stack) |
+| `IntentNavigationEntry` | launches an `Activity` via `Intent` |
+| `DialogFragmentNavigationEntry` | opens a `DialogFragment` |
+| `DeepLinkNavigationEntry` | resolves a deep-link → screen |
 
-(Le `Navigator` et les classes utilitaires sont obfusqués en `a.java`…`d.java` dans ce paquet.) 🧵
+(The `Navigator` and utility classes are obfuscated as `a.java`…`d.java` in this package.) 🧵
 
-### 2.2 Deep-links / App-Links réels 🧵🧾
+### 2.2 Real deep-links / App-Links 🧵🧾
 
-Schemes embarqués dans le bytecode (`grep` sur chaînes littérales) :
+Schemes embedded in the bytecode (`grep` on string literals):
 
-- **`dlr://`** (DLR natif) — ex. `dlr://web_link?url=…park-reservations.html`, `dlr://hybridpage?…`.
-- **`mdx://`** (scheme historique MyDisneyExperience, **réutilisé** par DLR) — routes observées :
+- **`dlr://`** (native DLR) — e.g. `dlr://web_link?url=…park-reservations.html`, `dlr://hybridpage?…`.
+- **`mdx://`** (historical MyDisneyExperience scheme, **reused** by DLR) — observed routes:
   `mdx://magicaccess/mygenieday?tab=tip` (**Tip Board**), `mdx://magicaccess/trips`,
   `mdx://magicaccess/cancel`, `mdx://magicaccess/fds` (**DAS**), `mdx://merlin/onboarding?version=2`
   (**Genie My Day**), `mdx://virtualqueue/redeem?positionIdHash=[hash]` (**VQ**),
   `mdx://photopass/ezprints/`, `mdx://memorymaker`, `mdx://enchanting-extras/list`.
-- **`wdw://`** — quelques liens hérités (`wdw://parkhours`, `wdw://photopass`).
+- **`wdw://`** — a few legacy links (`wdw://parkhours`, `wdw://photopass`).
 
-> Le préfixe fonctionnel **`magicaccess`** désigne la famille **MA** (Lightning Lane + DAS + My Genie Day) ;
-> **`merlin`** = l'onboarding/planification Genie. 🧵
+> The functional prefix **`magicaccess`** designates the **MA** family (Lightning Lane + DAS + My Genie Day);
+> **`merlin`** = the Genie onboarding/planning. 🧵
 
-### 2.3 Écrans clés par domaine 🧵
+### 2.3 Key screens by domain 🧵
 
-| Domaine | Écrans/paquets (extraits réels) | ViewModel / état |
+| Domain | Screens/packages (real excerpts) | ViewModel / state |
 | :--- | :--- | :--- |
-| **Shell / Accueil** | `park/*` (dashboard, splash, settings) · `dlr/dashboard/*` | multiples |
-| **Finder / Carte** | `facilityui/*` (610) — liste, carte, fiche POI | multiples |
+| **Shell / Home** | `park/*` (dashboard, splash, settings) · `dlr/dashboard/*` | multiple |
+| **Finder / Map** | `facilityui/*` (610) — list, map, POI card | multiple |
 | **Lightning Lane** | `ma/orion/ui/*` (review-and-confirm, choose-party, time-select) | `ma/orion/ui/**ViewModel` + Compose |
 | **DAS** | `ma/das/*` (dynamic data CMS, booking) | `ma/das/**ViewModel` |
 | **Virtual Queue** | `virtualqueue/ui/{create_party,my_queues,select_queue,leave_queue,redeem,conflict}` | `virtualqueue/core/viewmodels/*` |
 | **Mobile Order** | `opp/dine/{menu_list,cart_loader,order,review,restaurant,atw}` | `opp/dine/mvvm/*` |
-| **Restauration (DRS)** | `dine/*` (1189) · `dinecheckin/*` (640) | multiples |
-| **Billets & Pass** | `ticketsandpasses/*` (516) · `eservices_ui/*` · `commercecheckout/*` | multiples |
-| **PhotoPass** | `photopasslib/*` · `photopass/*` · `media/ar/plus/*` (AR) | multiples |
+| **Dining (DRS)** | `dine/*` (1189) · `dinecheckin/*` (640) | multiple |
+| **Tickets & Passes** | `ticketsandpasses/*` (516) · `eservices_ui/*` · `commercecheckout/*` | multiple |
+| **PhotoPass** | `photopasslib/*` · `photopass/*` · `media/ar/plus/*` (AR) | multiple |
 | **MagicBand+** | `hawkeye/*` (988) | `hawkeye/**ViewModel` |
-| **Portefeuille natif** | `native_wallet/*` (`AddToWalletButton`, `NativeWalletPlugin`) | — |
+| **Native wallet** | `native_wallet/*` (`AddToWalletButton`, `NativeWalletPlugin`) | — |
 
-- **Pattern** : MVVM AndroidX **+ Jetpack Compose** (`wdpro/ma/compose/*`, `ma/jetpack`), logique
-  déléguée aux `Manager`/`Repository`, appels réseau via les `Controller` (framework MA) ou les
-  `*ApiClientImpl`. Coroutines Kotlin généralisées. 🧵
+- **Pattern**: AndroidX MVVM **+ Jetpack Compose** (`wdpro/ma/compose/*`, `ma/jetpack`), logic
+  delegated to the `Manager`/`Repository`, network calls via the `Controller`s (MA framework) or the
+  `*ApiClientImpl`. Kotlin coroutines used throughout. 🧵
 
 ---
 
-## 3. Flux fonctionnels de bout en bout
+## 3. End-to-end functional flows
 
-> Chaque flux : **écran → Manager/Controller/ApiClient → endpoint (spec §APK) → modèle**. Tous 🔍 (inféré
-> du code décompilé, jamais appelé live). Les bases de production proviennent de `environments.bin` 📦
-> (cf. `DLR_API_SPEC.md`).
+> Each flow: **screen → Manager/Controller/ApiClient → endpoint (spec §APK) → model**. All 🔍 (inferred
+> from the decompiled code, never called live). The production bases come from `environments.bin` 📦
+> (see `DLR_API_SPEC.md`).
 
-### 3.1 Login OneID (Bearer OAuth2 / OIDC) 🧵
-`com.disney.id.android` (SDK **OneID / MyDisney**, 773 classes). Hôtes **JGC v8** :
+### 3.1 OneID login (Bearer OAuth2 / OIDC) 🧵
+`com.disney.id.android` (**OneID / MyDisney** SDK, 773 classes). **JGC v8** hosts:
 `https://registerdisney.go.com/jgc/v8/client/` (+ `qa.`/`stg.`/`val.`), `https://login.disney.com`,
-`https://cdn.registerdisney.go.com`. Le SDK combine **REST** (endpoints `/token`, `/device`,
-`/finish-authorize`) et **GraphQL** (mutations/queries en dur : `getUserBySwid`, `updateUserBySwid`,
-`exchangeLegacyToken`, `createOneTrustToken`). À l'issue du login, un `Token {access_token, refresh_token,
-id_token, expires_in, token_type, scope, profile{sub,aud,iss,exp,iat,sid}}` est stocké (§4). Toute requête
-authentifiée porte ensuite `Authorization: BEARER <access_token>` (§5.1). 🧵
+`https://cdn.registerdisney.go.com`. The SDK combines **REST** (endpoints `/token`, `/device`,
+`/finish-authorize`) and **GraphQL** (hard-coded mutations/queries: `getUserBySwid`, `updateUserBySwid`,
+`exchangeLegacyToken`, `createOneTrustToken`). At the end of login, a `Token {access_token, refresh_token,
+id_token, expires_in, token_type, scope, profile{sub,aud,iss,exp,iat,sid}}` is stored (§4). Every
+authenticated request then carries `Authorization: BEARER <access_token>` (§5.1). 🧵
 
-### 3.2 Lightning Lane — `wdpro/ma/orion/services/ea` (codename « orion », EA = *Experience Access*) 🧵
-Base : `fastPassServiceUrl = https://selection-svcs.fastpass.disneyland.disney.go.com/gxp-services/services` 📦.
-Deux produits : **flex** (Genie+ multi-attractions) et **individuals** (Individual Lightning Lane payant).
-Contrôleurs réels (`BaseController`, §3.10) et endpoints extraits :
+### 3.2 Lightning Lane — `wdpro/ma/orion/services/ea` (codename "orion", EA = *Experience Access*) 🧵
+Base: `fastPassServiceUrl = https://selection-svcs.fastpass.disneyland.disney.go.com/gxp-services/services` 📦.
+Two products: **flex** (Genie+ multi-attraction) and **individuals** (paid Individual Lightning Lane).
+Real controllers (`BaseController`, §3.10) and extracted endpoints:
 
-| Contrôleur | Méthode / endpoint |
+| Controller | Method / endpoint |
 | :--- | :--- |
-| `general/GetUserEligibilityController` | GET `api/v1/eligibility` (éligibilité du groupe) |
-| `general/GetGuestsController` · `genie/GenieGetGuestsController` | guests éligibles |
-| `genie/GetProductsEligibleDatesController` | dates éligibles |
+| `general/GetUserEligibilityController` | GET `api/v1/eligibility` (party eligibility) |
+| `general/GetGuestsController` · `genie/GenieGetGuestsController` | eligible guests |
+| `genie/GetProductsEligibleDatesController` | eligible dates |
 | `genie/GetProductsAvailabilityController` | GET `api/v1/products/genie-plus/availability` |
 | `flexv2/CreateFlexOfferV2Controller` | POST `api/v2/products/flex/offers` |
 | `flexv2/CreateFlexBookingV2Controller` | POST `api/v2/products/flex/bookings` |
 | `individualsv2/CreateIndividualOfferController` | POST `api/v2/products/individuals/offers` |
 | `individuals/CreateIndividualBookingController` | POST `api/v1/products/individuals/bookings` |
-| `individuals/GetIndividualAvailableTimesController` | créneaux ILL |
-| `geniev2/CreateGeniePlusBookingController` · `genie/CreateGeniePlusOrderController` | achat/booking Genie+ |
+| `individuals/GetIndividualAvailableTimesController` | ILL time slots |
+| `geniev2/CreateGeniePlusBookingController` · `genie/CreateGeniePlusOrderController` | Genie+ purchase/booking |
 | `flex/CreateModificationFlexOfferController` · `individuals/CreateModification…` | **modifications** (`api/v1/products/modifications/flex|individuals/*`) |
-| `general/DeleteEntitlementsController` | DELETE `api/v1/entitlements/` (annulation) |
-| `ordersv2/CreateCheckoutController` · `planningpurchase*/…` | checkout / **achat anticipé** de Genie+ |
+| `general/DeleteEntitlementsController` | DELETE `api/v1/entitlements/` (cancellation) |
+| `ordersv2/CreateCheckoutController` · `planningpurchase*/…` | checkout / **advance purchase** of Genie+ |
 
-Cycle : **éligibilité → offre (offer) → réservation (booking) → entitlement**, avec gestion des
-conflits et modification/annulation (§8.1). 🧵
+Cycle: **eligibility → offer → booking → entitlement**, with conflict handling and
+modification/cancellation (§8.1). 🧵
 
 ### 3.3 Virtual Queue — `wdpro/virtualqueue` 🧵
-Base : `virtualQueueServiceUrl = https://vqguest-svc.wdprapps.disney.com/application/v1/` 📦.
-`VirtualQueueServiceApiImpl` (injecte `oAuthApiClient` = `httpclient.y` + `authentication.f`). Endpoints
-(`VirtualQueueConstants.Path`) — tous POST/GET via RequestBuilder :
+Base: `virtualQueueServiceUrl = https://vqguest-svc.wdprapps.disney.com/application/v1/` 📦.
+`VirtualQueueServiceApiImpl` (injects `oAuthApiClient` = `httpclient.y` + `authentication.f`). Endpoints
+(`VirtualQueueConstants.Path`) — all POST/GET via RequestBuilder:
 
-| Opération | Path |
+| Operation | Path |
 | :--- | :--- |
-| Liste des files | `guest/getQueues` |
-| Positions de l'invité | `guest/getPositions` |
-| Invités liés | `guest/getLinkedGuests` |
-| Rejoindre une file | `guest/joinQueue` (party nominative `guestIds` **ou** anonyme `anonymousPartySize`) |
-| Quitter | `guest/leaveQueue` |
-| MAJ taille party anonyme | `guest/updateAnonymousPartySize` |
+| List of queues | `guest/getQueues` |
+| Guest positions | `guest/getPositions` |
+| Linked guests | `guest/getLinkedGuests` |
+| Join a queue | `guest/joinQueue` (named party `guestIds` **or** anonymous `anonymousPartySize`) |
+| Leave | `guest/leaveQueue` |
+| Update anonymous party size | `guest/updateAnonymousPartySize` |
 | My Day | `merlin/getMyDay` |
 
-Cache désactivé (`Cache-Control: no-cache, max-age=0`). Headers spécifiques VQ (§5.3). Stockage local
-**Couchbase** (`virtualqueue/couchbase/{dao,dto}`). UI : création de party, mes files, sélection, départ,
-**redeem** (boarding group appelé), résolution de conflits. 🧵
+Cache disabled (`Cache-Control: no-cache, max-age=0`). VQ-specific headers (§5.3). Local **Couchbase**
+storage (`virtualqueue/couchbase/{dao,dto}`). UI: party creation, my queues, selection, leave,
+**redeem** (boarding group called), conflict resolution. 🧵
 
 ### 3.4 Mobile Order — `wdpro/opp/dine` (MOO) 🧵
-Base : `mobileOrderOrchestrationUrl = https://moo-dlr.wdprapps.disney.com/mobile-ordering-orchestration-service/api/` 📦.
-Parcours : `menu_list` → `cart_loader` → `order` → `review` → paiement → `atw` (arrival window / « I'm here »).
-Intercepteurs dédiés `OppMooRequestInterceptor` (+ `OppDineRequestIDInterceptor`, §5.4). DB locale **Room**
-`MobileOrderDatabase` + fichier `opp_order_data.dat`. Champs de corps (`ServicesConstants`) : `storeVNId`,
+Base: `mobileOrderOrchestrationUrl = https://moo-dlr.wdprapps.disney.com/mobile-ordering-orchestration-service/api/` 📦.
+Flow: `menu_list` → `cart_loader` → `order` → `review` → payment → `atw` (arrival window / "I'm here").
+Dedicated interceptors `OppMooRequestInterceptor` (+ `OppDineRequestIDInterceptor`, §5.4). Local **Room** DB
+`MobileOrderDatabase` + file `opp_order_data.dat`. Body fields (`ServicesConstants`): `storeVNId`,
 `orderVNId`, `itemVNId`, `arrivalStartTime`, `mealPeriodType`, `diningPlans`, `paymentTypes`,
-`fraudDescriptor`/`fraudParameters`, `promotions`, `couponCode`, `entitlementCount`. Action d'annulation :
+`fraudDescriptor`/`fraudParameters`, `promotions`, `couponCode`, `entitlementCount`. Cancel action:
 `reject-order`. 🧵
 
 ### 3.5 Tip Board / My Genie Day — `wdpro/ma/orion/services/tipboard` 🧵
-Base : `orionTipBoardVasBaseUrl = https://disneyland.disney.go.com/tipboard-vas` 📦. Contrôleurs :
+Base: `orionTipBoardVasBaseUrl = https://disneyland.disney.go.com/tipboard-vas` 📦. Controllers:
 `GetParksController` (GET `api/v1/parks`, params `userId`, `lastSelectedParkId`,
 `lastSelectedParkDateTime`, `date`), `GetExperiencesController` (GET
 `api/v1/parks/{parkId}/experiences`, params `userId`, `guestIds`, `eligibilityGuestIds`, `includeAssets`,
-`date`), `GetDiningController`, `GetFlexModificationExperiencesController`, plus `availabilityv2/*` et
-`planningavailability/*`. En-tête requis à l'exécution : `x-user-id` (cf. `DLR_API_SPEC.md`, GET anonyme ⇒ 400/401). 🧵
+`date`), `GetDiningController`, `GetFlexModificationExperiencesController`, plus `availabilityv2/*` and
+`planningavailability/*`. Header required at runtime: `x-user-id` (see `DLR_API_SPEC.md`, anonymous GET ⇒ 400/401). 🧵
 
 ### 3.6 DAS (Disability Access Service) — `wdpro/ma/das` 🧵
-Service `ma/das/services` ; endpoints : `api/v{1,2,3}/availability/experiences`, `api/v{1,2}/availability/parks/`,
+Service `ma/das/services`; endpoints: `api/v{1,2,3}/availability/experiences`, `api/v{1,2}/availability/parks/`,
 `api/v1/booking/`, `api/v{1,2}/bookings`, `api/v1/eligibility`, `api/v1/entitlements`, `api/v1/users/`.
-Données dynamiques en **Couchbase** (`ma/das/cms/dynamicdata/di/DasDatabase`). Deep-link `mdx://magicaccess/fds`. 🧵
+Dynamic data in **Couchbase** (`ma/das/cms/dynamicdata/di/DasDatabase`). Deep-link `mdx://magicaccess/fds`. 🧵
 
-### 3.7 Restauration / DRS — `wdpro/dine` + `wdpro/dinecheckin` 🧵
-Contrairement à SHDR (pas de résa de table), DLR **a** la réservation de restaurant (**DRS**) :
+### 3.7 Dining / DRS — `wdpro/dine` + `wdpro/dinecheckin` 🧵
+Unlike SHDR (no table reservation), DLR **has** restaurant reservation (**DRS**):
 `dineBookingBaseUrl = https://bookingdine.wdprapps.disney.com` 📦. Clients `DineCMSApiClient(Impl)` /
-`DiningApiClient` (fournis par `DineBookingModule`). Flux UI (navigation) : `tools/dining/makeareservation`,
+`DiningApiClient` (provided by `DineBookingModule`). UI flow (navigation): `tools/dining/makeareservation`,
 `tools/dining/makeareservation/packages/list`, `dining/reservation`, `tools/dining/confirmation`,
-`modification/dining/*` (modif/annulation), gestion de **conflits** (`tools/dining/conflict`). Check-in via
-`dinecheckin` (self check-in, en-tête `x-disney-internal-time-machine` sur les chemins `svc/`, §5.5). 🧵
+`modification/dining/*` (modify/cancel), **conflict** handling (`tools/dining/conflict`). Check-in via
+`dinecheckin` (self check-in, header `x-disney-internal-time-machine` on the `svc/` paths, §5.5). 🧵
 
-### 3.8 Portefeuille, billets & MagicBand 🧵
-- **Billets/Pass** : `ticketsandpasses` + `eservices_ui` + `commercecheckout` ; calendrier de dispo
-  `avail-calendar-dlr.wdprapps.disney.com` (🧾, 403 anonyme) ; intercepteurs ticket-sales (§5.6).
-- **MagicBand+** (`hawkeye`, 988) : jetons BLE gérés via directives proto (`GetBLETokens`/`SetBLETokens`),
+### 3.8 Wallet, tickets & MagicBand 🧵
+- **Tickets/Passes**: `ticketsandpasses` + `eservices_ui` + `commercecheckout`; availability calendar
+  `avail-calendar-dlr.wdprapps.disney.com` (🧾, 403 anonymous); ticket-sales interceptors (§5.6).
+- **MagicBand+** (`hawkeye`, 988): BLE tokens managed via proto directives (`GetBLETokens`/`SetBLETokens`),
   Room `HawkeyeTokensDatabase` (`HawkeyeMagicBandPlusTokens`), `HawkeyeDeviceStatesDatabase`.
-- **MagicBand / MagicMobile** (`mblecore` 67 + `magicble` 73) : service **VMTM**
-  `GET vmtm/api/v0/ble-ids/by-guest/type/swid/value/{swid}` → `VmmsTokenListResponse` ; auth BEARER
-  (`MbleAuthInterceptor`, §5.2) ; Room `TokenDatabase` + `MbleTokenEntity` + `TokenDao`.
-- **Wallet natif** (`native_wallet`) : `AddToWalletButton` / `NativeWalletPlugin` / `NfcStatusResolver`
-  ⇒ intégration **Google Wallet** (NFC). 🧵
+- **MagicBand / MagicMobile** (`mblecore` 67 + `magicble` 73): **VMTM** service
+  `GET vmtm/api/v0/ble-ids/by-guest/type/swid/value/{swid}` → `VmmsTokenListResponse`; BEARER auth
+  (`MbleAuthInterceptor`, §5.2); Room `TokenDatabase` + `MbleTokenEntity` + `TokenDao`.
+- **Native wallet** (`native_wallet`): `AddToWalletButton` / `NativeWalletPlugin` / `NfcStatusResolver`
+  ⇒ **Google Wallet** integration (NFC). 🧵
 
-### 3.9 Messagerie / support (Salesforce In-App Messaging) 🧵
-Le chat support utilise le SDK **Salesforce Messaging for In-App** (`com.salesforce.android.smi`,
-`APP = "iamessage"`). Endpoints **Retrofit** : `POST iamessage/v1/authorization/authenticated/accessToken`,
-`…/renewToken`, `…/unauthenticated/persistedToken`, `…/revokeToken` ;
-conversation : `iamessage/v1/conversation/{conversationId}/{entry,message}`,
+### 3.9 Messaging / support (Salesforce In-App Messaging) 🧵
+The support chat uses the **Salesforce Messaging for In-App** SDK (`com.salesforce.android.smi`,
+`APP = "iamessage"`). **Retrofit** endpoints: `POST iamessage/v1/authorization/authenticated/accessToken`,
+`…/renewToken`, `…/unauthenticated/persistedToken`, `…/revokeToken`;
+conversation: `iamessage/v1/conversation/{conversationId}/{entry,message}`,
 `iamessage/v1/queries/conversation/{id}/entries`, `iamessage/v1/device/registerDeviceCapabilities`.
-> ⚠️ **Correction de la spec** : `iamessage/v1/authorization/*` est l'**autorisation du chat Salesforce**,
-> **pas** le login OneID. Les jetons `accessToken`/`renewToken` concernés sont ceux du SDK de messagerie,
-> distincts du Bearer OneID. 🧵
+> ⚠️ **Spec correction**: `iamessage/v1/authorization/*` is the **Salesforce chat authorization**,
+> **not** the OneID login. The `accessToken`/`renewToken` tokens involved are those of the messaging SDK,
+> distinct from the OneID Bearer. 🧵
 
-### 3.10 Framework de service MA (`wdpro/ma/services/controllers`) 🧵
-Tous les appels `ma` passent par `BaseController<P,R>` (abstrait) :
+### 3.10 MA service framework (`wdpro/ma/services/controllers`) 🧵
+All `ma` calls go through `BaseController<P,R>` (abstract):
 ```java
-// execute(parameters) :
+// execute(parameters):
 //  requestBuilder = apiClient.get/post/put/delete(environment.getMAServicesBaseUrl(), R.class)
 //                   .setInterceptor(config.interceptorProvider.getInterceptor())  // → auth BEARER
 //                   .appendEncodedPath(endpoint(parameters))
 //                   .asJson().withResponseDecoder(config.decoder)
 //  appendMAHeaders(..)         // MAHeaderProvider.getMAHeaderMap()  (§5.3)
-//  appendAkamaiHeaders(..)     // si config.addAkamaiHeader  → builder.o()
+//  appendAkamaiHeaders(..)     // if config.addAkamaiHeader  → builder.o()
 //  appendHeaderParamsIfPresent / appendQueryParamsIfPresent / appendRequestBodyIfPresent
 //  .execute()  → f0<R>         ( .async() → Future<f0<R>> )
 ```
-Chaque sous-service (`orion-ea`, `orion-tipboard`, `das`) fournit son `MAHeaderProvider`, son
-`AuthInterceptorProvider` (→ `DisneyMagicAccessAuthInterceptor`) et son `environment` (base URL). 🧵
+Each sub-service (`orion-ea`, `orion-tipboard`, `das`) provides its `MAHeaderProvider`, its
+`AuthInterceptorProvider` (→ `DisneyMagicAccessAuthInterceptor`) and its `environment` (base URL). 🧵
 
 ---
 
-## 4. Stockage local, tâches de fond & notifications
+## 4. Local storage, background tasks & notifications
 
-### 4.1 Bases de données 🧵
+### 4.1 Databases 🧵
 
-DLR combine **Room** (SQLite typé, 29 `*Dao_Impl` générés) **et** **Couchbase Lite** (104 fichiers,
-23 DAO) — distinction nette d'avec SHDR (Room + SQLite préembarquée seulement).
+DLR combines **Room** (typed SQLite, 29 generated `*Dao_Impl`) **and** **Couchbase Lite** (104 files,
+23 DAOs) — a clear distinction from SHDR (Room + pre-shipped SQLite only).
 
-| Moteur | Base (classe) | DAO / contenu |
+| Engine | Database (class) | DAO / content |
 | :--- | :--- | :--- |
-| **Room** | `itinerary_cache/.../ItineraryDatabase` | `ItineraryResponseDao`, `DiningItemDao`, `DlrResortItemDao`, `FastPassItemDao` (plans/itinéraire) |
-| Room | `opp/dine/data/db/MobileOrderDatabase` | commandes mobile order |
-| Room | `hawkeye/.../HawkeyeTokensDatabase` · `HawkeyeDeviceStatesDatabase` | jetons/états MagicBand+ |
-| Room | `mblecore/data/storage/TokenDatabase` | `TokenDao`, `MbleTokenEntity` (jetons BLE) |
-| Room | `eservices_ui/commons/config/ResortDatabase` | config resort |
-| Room | `lambdareportinglib/.../AnalyticsDatabase` | file d'événements analytics |
-| Room | `locationservices/.../DisneyGeofenceDatabase` · `LocationRegionsDatabase` | géofences / régions |
+| **Room** | `itinerary_cache/.../ItineraryDatabase` | `ItineraryResponseDao`, `DiningItemDao`, `DlrResortItemDao`, `FastPassItemDao` (plans/itinerary) |
+| Room | `opp/dine/data/db/MobileOrderDatabase` | mobile order orders |
+| Room | `hawkeye/.../HawkeyeTokensDatabase` · `HawkeyeDeviceStatesDatabase` | MagicBand+ tokens/states |
+| Room | `mblecore/data/storage/TokenDatabase` | `TokenDao`, `MbleTokenEntity` (BLE tokens) |
+| Room | `eservices_ui/commons/config/ResortDatabase` | resort config |
+| Room | `lambdareportinglib/.../AnalyticsDatabase` | analytics event queue |
+| Room | `locationservices/.../DisneyGeofenceDatabase` · `LocationRegionsDatabase` | geofences / regions |
 | Room | `sag/.../ScanAndGoDatabase` | Scan & Go |
-| Room | `support/badging/BadgeCounterDatabase` | compteurs de badges |
-| Room | `id/android/telemetry/persistence/TelemetryDatabase` | télémétrie OneID |
-| **Couchbase** | `ma/support/couchbase/MagicAccessCouchbaseDatabase` · `MagicAccessDocumentDatabase` | données dynamiques MA (orion/das CMS) |
-| Couchbase | `ma/orion/cms/dynamicdata/di/OrionDatabase` · `ma/das/.../DasDatabase` · `ma/detail/.../MADetailCMSDatabase` | contenu dynamique piloté serveur |
-| Couchbase | `mmdp/.../MmdpCouchbaseDatabase` · `MmdpDocumentDatabase` | plateforme « My Disney » |
-| Couchbase | `virtualqueue/couchbase/*` | files / positions VQ |
-| Couchbase | `itinerary_cache/couchbase/CBMyPlansDAO` · `CBMyPlansDashboardDAO` | « My Plans » |
+| Room | `support/badging/BadgeCounterDatabase` | badge counters |
+| Room | `id/android/telemetry/persistence/TelemetryDatabase` | OneID telemetry |
+| **Couchbase** | `ma/support/couchbase/MagicAccessCouchbaseDatabase` · `MagicAccessDocumentDatabase` | MA dynamic data (orion/das CMS) |
+| Couchbase | `ma/orion/cms/dynamicdata/di/OrionDatabase` · `ma/das/.../DasDatabase` · `ma/detail/.../MADetailCMSDatabase` | server-driven dynamic content |
+| Couchbase | `mmdp/.../MmdpCouchbaseDatabase` · `MmdpDocumentDatabase` | "My Disney" platform |
+| Couchbase | `virtualqueue/couchbase/*` | VQ queues / positions |
+| Couchbase | `itinerary_cache/couchbase/CBMyPlansDAO` · `CBMyPlansDashboardDAO` | "My Plans" |
 
-### 4.2 Préférences & stockage sécurisé 🧵
-- **SharedPreferences** : très répandu (config, flags, états VQ, secrets de debug `vq_debug_key`).
-- **EncryptedSharedPreferences** (AndroidX security-crypto) : coffre de jetons **OneID**
-  (`id/android/localdata/EncryptedSharedPreferences`, `OneIDLocalStorage`) + migration de l'ancien
-  stockage (`LegacyEncryptedSharedPreferences`, `IdentityMigrationHandler`). Clé SWID : `com.oneid.swid`.
-- **AccountManager Android** : **quasi absent** (1 seule référence dans `wdpro`) ⇒ **n'est pas** le coffre
-  de jetons principal. ➜ **Différence majeure vs SHDR** (qui stockait les jetons dans l'AccountManager
+### 4.2 Preferences & secure storage 🧵
+- **SharedPreferences**: very widespread (config, flags, VQ states, debug secrets `vq_debug_key`).
+- **EncryptedSharedPreferences** (AndroidX security-crypto): **OneID** token vault
+  (`id/android/localdata/EncryptedSharedPreferences`, `OneIDLocalStorage`) + migration of the old
+  storage (`LegacyEncryptedSharedPreferences`, `IdentityMigrationHandler`). SWID key: `com.oneid.swid`.
+- **Android AccountManager**: **nearly absent** (a single reference in `wdpro`) ⇒ **is not** the main
+  token vault. ➜ **Major difference vs SHDR** (which stored tokens in the AccountManager
   `com.disney.wdpro.android.mdx.guest`). 🧵
 
-### 4.3 Tâches de fond — **WorkManager** (14 `Worker`) 🧵
+### 4.3 Background tasks — **WorkManager** (14 `Worker`) 🧵
 
-| Worker | Module | Rôle |
+| Worker | Module | Role |
 | :--- | :--- | :--- |
-| `PeriodicSCALPBundlerWorker` | OneID | regroupement périodique SCALP (config/telemetry identité) |
-| `AnalyticEnqueueWorker` · `AnalyticsUploadWorker` | lambdareporting | file & envoi d'analytics |
-| `AESCryptoWorker` · `RSACryptoWorker` · `CryptoWorker` | locationservices | (dé)chiffrement régions/géofences |
-| `MACryptoWorker` · `MAAESCryptoWorker` · `MARSACryptoWorker` | ma/crypto | crypto Magic Access |
-| `BeaconGeofenceTransitionWorker` | beaconservices | transitions géofence/beacons |
-| `LocationUpdateWorker` · `DownLoadFileWorker` | park | localisation / téléchargements |
-| `DownloadMediaWorker` · `MediaWorker` | photopasslib | téléchargement médias PhotoPass |
+| `PeriodicSCALPBundlerWorker` | OneID | periodic SCALP bundling (identity config/telemetry) |
+| `AnalyticEnqueueWorker` · `AnalyticsUploadWorker` | lambdareporting | analytics queue & upload |
+| `AESCryptoWorker` · `RSACryptoWorker` · `CryptoWorker` | locationservices | region/geofence (de)cryption |
+| `MACryptoWorker` · `MAAESCryptoWorker` · `MARSACryptoWorker` | ma/crypto | Magic Access crypto |
+| `BeaconGeofenceTransitionWorker` | beaconservices | geofence/beacon transitions |
+| `LocationUpdateWorker` · `DownLoadFileWorker` | park | location / downloads |
+| `DownloadMediaWorker` · `MediaWorker` | photopasslib | PhotoPass media download |
 
-Également 4 `IntentService` (legacy). ➜ **Différence vs SHDR** (0 Worker, tout en `IntentService`/coroutines). 🧵
+Also 4 `IntentService`s (legacy). ➜ **Difference vs SHDR** (0 Worker, everything in `IntentService`/coroutines). 🧵
 
-### 4.4 Notifications push — **Firebase Cloud Messaging** 🧵
-`wdpro/park/monitor/ParkLibMessagingService extends FirebaseMessagingService` = point d'entrée FCM
-(réception des messages, routage deep-link). ➜ **Différence vs SHDR** (JPush + Huawei Push). Les
-notifications locales / géolocalisées s'appuient sur `locationservices`/`beaconservices` + WorkManager. 🧵
+### 4.4 Push notifications — **Firebase Cloud Messaging** 🧵
+`wdpro/park/monitor/ParkLibMessagingService extends FirebaseMessagingService` = the FCM entry point
+(message reception, deep-link routing). ➜ **Difference vs SHDR** (JPush + Huawei Push). Local /
+geo-located notifications rely on `locationservices`/`beaconservices` + WorkManager. 🧵
 
 ---
 
-## 5. Headers dynamiques & pile d'intercepteurs
+## 5. Dynamic headers & interceptor stack
 
-**28 fichiers `*Interceptor`** au total. Deux familles : OneID (OkHttp `okhttp3.Interceptor`) et WDPR
-(`httpclient.w`/`e0`). Aucune signature `SHDR_R`/`SHDR_V` : l'auth DLR est un **Bearer OneID** + headers device.
+**28 `*Interceptor` files** in total. Two families: OneID (OkHttp `okhttp3.Interceptor`) and WDPR
+(`httpclient.w`/`e0`). No `SHDR_R`/`SHDR_V` signature: DLR auth is a **OneID Bearer** + device headers.
 
-### 5.1 OneID — chaîne OkHttp (`com.disney.id.android`) 🧵
+### 5.1 OneID — OkHttp chain (`com.disney.id.android`) 🧵
 
-| Intercepteur | Header(s) / logique | Portée |
+| Interceptor | Header(s) / logic | Scope |
 | :--- | :--- | :--- |
-| `network/interceptors/AuthorizationInterceptor` | `Authorization: BEARER <access_token>` ; **refresh proactif** si `token.needsRefresh(serverTime)` → `Session.refreshTokenInStorage(source(interceptor_idp))` ; headers device `Device-ID`, `X-Disney-Identity-Device-Token` (= `grant.assertion`), `x-disney-identity-device-id` (**sautés** sur `/finish-authorize` et `/token`) ; en-têtes additionnels du `SessionProvider` | requêtes identité |
-| `network/interceptors/GraphAuthorizationInterceptor` | auth des appels **GraphQL** OneID | GraphQL |
-| `network/interceptors/OrchestrationInterceptor` | orchestration multi-appels | identité |
-| `network/interceptors/HttpStatusTelemetryInterceptor` | remonte les codes HTTP en télémétrie | global OneID |
-| `network/interceptors/IdentityConfigHeaderOverrideInterceptor` | override de headers par config SCALP | global OneID |
+| `network/interceptors/AuthorizationInterceptor` | `Authorization: BEARER <access_token>`; **proactive refresh** if `token.needsRefresh(serverTime)` → `Session.refreshTokenInStorage(source(interceptor_idp))`; device headers `Device-ID`, `X-Disney-Identity-Device-Token` (= `grant.assertion`), `x-disney-identity-device-id` (**skipped** on `/finish-authorize` and `/token`); additional headers from `SessionProvider` | identity requests |
+| `network/interceptors/GraphAuthorizationInterceptor` | auth of OneID **GraphQL** calls | GraphQL |
+| `network/interceptors/OrchestrationInterceptor` | multi-call orchestration | identity |
+| `network/interceptors/HttpStatusTelemetryInterceptor` | reports HTTP codes to telemetry | OneID global |
+| `network/interceptors/IdentityConfigHeaderOverrideInterceptor` | header override via SCALP config | OneID global |
 | `network/interceptors/SessionProviderHeaderOverrideInterceptor` | override via `SessionProvider` | OneID |
-| `network/interceptors/NetworkLoggingInterceptor` | journalisation (`Stumper`) | debug |
-| `network/interceptors/UserAgentInterceptor` · `services/UserAgentInterceptor` | `User-Agent` OneID | global OneID |
-| `services/AuthorizationInterceptor` | variante « services » du Bearer | services OneID |
-| `services/GuestControllerResponseInterceptor` | post-traitement des réponses guest (erreurs OneID) | réponses OneID |
-| `services/ReportingInterceptor` | reporting | global OneID |
+| `network/interceptors/NetworkLoggingInterceptor` | logging (`Stumper`) | debug |
+| `network/interceptors/UserAgentInterceptor` · `services/UserAgentInterceptor` | OneID `User-Agent` | OneID global |
+| `services/AuthorizationInterceptor` | "services" variant of the Bearer | OneID services |
+| `services/GuestControllerResponseInterceptor` | post-processing of guest responses (OneID errors) | OneID responses |
+| `services/ReportingInterceptor` | reporting | OneID global |
 
-Extrait réel (cœur d'auth, `addAuthorizationHeader`) :
+Real excerpt (auth core, `addAuthorizationHeader`):
 ```java
 Guest guest = sessionProvider.get().guest();
 Token token = guest != null ? guest.getToken() : null;
@@ -442,96 +442,96 @@ if (token != null) {
 builder = request.newBuilder();
 if (str != null) { builder.removeHeader("Authorization"); builder.header("Authorization", str); }
 ```
-Détection de la requête de refresh : URL finissant par `/token` **et** corps contenant `refresh_token`
+Refresh-request detection: URL ending with `/token` **and** body containing `refresh_token`
 (`isRefreshTokenRequest`). 🧵
 
-### 5.2 WDPR — intercepteurs Bearer métier 🧵
+### 5.2 WDPR — business Bearer interceptors 🧵
 
-| Intercepteur | Header posé | Réponse |
+| Interceptor | Header set | Response |
 | :--- | :--- | :--- |
-| `ma_auth_http_client/DisneyMagicAccessAuthInterceptor` (`w`) | `Authorization: BEARER <accessToken>` via `DisneyMagicAccessAuthProvider.getAccessToken()` ; sinon `throw v("No Token provided.")` | `interceptResponse ∈ {401,403}` ; `shouldRetryRequest=false` |
-| `mblecore/common/MbleAuthInterceptor` (`w`, abstrait) | `Authorization: BEARER <getToken()>` (jeton BLE) | idem `{401,403}` |
+| `ma_auth_http_client/DisneyMagicAccessAuthInterceptor` (`w`) | `Authorization: BEARER <accessToken>` via `DisneyMagicAccessAuthProvider.getAccessToken()`; else `throw v("No Token provided.")` | `interceptResponse ∈ {401,403}`; `shouldRetryRequest=false` |
+| `mblecore/common/MbleAuthInterceptor` (`w`, abstract) | `Authorization: BEARER <getToken()>` (BLE token) | same `{401,403}` |
 
-Le pont OneID → métier : `ma_auth/DisneyMagicAccessAuth implements DisneyMagicAccessAuthProvider`
-expose `getAccessToken()` (Bearer OneID) et `getGuestSwid()` → `SwidSanitizer.getSwidWithCurlyBraces(swid)`
-(le SWID est encadré d'accolades `{…}`). 🧵
+The OneID → business bridge: `ma_auth/DisneyMagicAccessAuth implements DisneyMagicAccessAuthProvider`
+exposes `getAccessToken()` (OneID Bearer) and `getGuestSwid()` → `SwidSanitizer.getSwidWithCurlyBraces(swid)`
+(the SWID is wrapped in curly braces `{…}`). 🧵
 
-### 5.3 En-têtes MA (Lightning Lane / Tip Board / DAS) — `MAVASSimpleHeaderProvider` 🧵
+### 5.3 MA headers (Lightning Lane / Tip Board / DAS) — `MAVASSimpleHeaderProvider` 🧵
 
-`BaseController.appendMAHeaders()` applique le `MAHeaderProvider` :
+`BaseController.appendMAHeaders()` applies the `MAHeaderProvider`:
 
-| Header | Valeur |
+| Header | Value |
 | :--- | :--- |
-| `x-user-id` | SWID de l'invité (`guestSwidProvider`) |
-| `x-client-id` | identifiant client |
-| `x-client-version` | version client |
-| `x-conversation-id` | `UUID` **par instance** de provider |
-| `x-correlation-id` | `UUID` **régénéré à chaque requête** |
+| `x-user-id` | guest SWID (`guestSwidProvider`) |
+| `x-client-id` | client identifier |
+| `x-client-version` | client version |
+| `x-conversation-id` | `UUID` **per provider instance** |
+| `x-correlation-id` | `UUID` **regenerated on every request** |
 
-`appendAkamaiHeaders()` (si `config.addAkamaiHeader`) ajoute les en-têtes anti-bot **Akamai**
+`appendAkamaiHeaders()` (if `config.addAkamaiHeader`) adds the **Akamai** anti-bot headers
 (`builder.o()`). 🧵
 
-### 5.4 En-têtes Virtual Queue — `VirtualQueueConstants.Header` 🧵
+### 5.4 Virtual Queue headers — `VirtualQueueConstants.Header` 🧵
 
-| Header | Valeur |
+| Header | Value |
 | :--- | :--- |
 | `x-user-id` | SWID (`VQ_SWID_KEY`) |
-| `X-VQ-Geolocation-Current-Regions` | régions courantes jointes par `,` (`vqRegions`) |
-| `X-VQ-Guest-App-Version` | version app (`parkAppConfiguration`) |
-| `X-VQ-Guest-Active-Network` | type de réseau actif |
-| `X-VQ-Test-Visibility-Secret` | secret de visibilité des files de test (debug) |
+| `X-VQ-Geolocation-Current-Regions` | current regions joined by `,` (`vqRegions`) |
+| `X-VQ-Guest-App-Version` | app version (`parkAppConfiguration`) |
+| `X-VQ-Guest-Active-Network` | active network type |
+| `X-VQ-Test-Visibility-Secret` | test-queue visibility secret (debug) |
 | `Cache-Control` | `no-cache, max-age=0` |
 
-### 5.5 Autres intercepteurs métier 🧵
+### 5.5 Other business interceptors 🧵
 
-| Intercepteur | Header / logique |
+| Interceptor | Header / logic |
 | :--- | :--- |
-| `dinecheckin/interceptor/DineCheckInInterceptor` (`w`) | `x-disney-internal-time-machine: <date ISO>` **uniquement** sur chemins commençant par `svc/` et si la valeur matche `^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$` (simulation de date) |
-| `opp/dine/.../OppMooRequestInterceptor` (étend `OppDineRequestIDInterceptor`) | `X-Disney-Internal-MobileOrder-App-Version: <appVersion>` |
-| `opp/dine/.../OppDineRequestIDInterceptor` | identifiant de requête (traçabilité) |
+| `dinecheckin/interceptor/DineCheckInInterceptor` (`w`) | `x-disney-internal-time-machine: <ISO date>` **only** on paths starting with `svc/` and if the value matches `^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2})?$` (date simulation) |
+| `opp/dine/.../OppMooRequestInterceptor` (extends `OppDineRequestIDInterceptor`) | `X-Disney-Internal-MobileOrder-App-Version: <appVersion>` |
+| `opp/dine/.../OppDineRequestIDInterceptor` | request identifier (traceability) |
 | `ticket_sales_base_lib/.../ConversationIdInterceptor` (`e0`) | `X-Conversation-Id: <conversationId>` |
-| `ticket_sales_base_lib/.../AppIdentifierInterceptor` (`e0`) | `appVersion: WDW-MDX-ANDROID-<version>` (si `WebStoreId.WDW_MOBILE`) |
+| `ticket_sales_base_lib/.../AppIdentifierInterceptor` (`e0`) | `appVersion: WDW-MDX-ANDROID-<version>` (if `WebStoreId.WDW_MOBILE`) |
 
-### 5.6 Synthèse de l'auth DLR (≠ SHDR)
-- **Jamais** de `timestamp`/`SHDR_R`/`SHDR_V`/`x-disney-ctoken` (ceux-ci sont propres à SHDR).
-- Partout : **`Authorization: BEARER <access_token OneID>`** (± SWID `x-user-id`, headers device, Akamai).
-- Les sous-systèmes (MA, BLE) revalident la session sur `{401,403}` mais **ne rejouent pas** la requête
-  automatiquement (`shouldRetryRequest=false`) — c'est la couche OneID qui gère le refresh (§6).
+### 5.6 DLR auth summary (≠ SHDR)
+- **Never** a `timestamp`/`SHDR_R`/`SHDR_V`/`x-disney-ctoken` (those are SHDR-specific).
+- Everywhere: **`Authorization: BEARER <OneID access_token>`** (± SWID `x-user-id`, device headers, Akamai).
+- Subsystems (MA, BLE) re-validate the session on `{401,403}` but **do not replay** the request
+  automatically (`shouldRetryRequest=false`) — the OneID layer handles the refresh (§6).
 
 ---
 
-## 6. Réponses négatives & codes d'erreur
+## 6. Negative responses & error codes
 
-Gestion réelle (code décompilé). Mécanisme centré sur le pattern `httpclient.g0.interceptResponse(int)` /
-`shouldRetryRequest()` + le cycle de refresh OneID.
+Real handling (decompiled code). Mechanism centered on the `httpclient.g0.interceptResponse(int)` /
+`shouldRetryRequest()` pattern + the OneID refresh cycle.
 
-| Code | Traitement réel 🧵 |
+| Code | Real handling 🧵 |
 | :---: | :--- |
-| **401** Unauthorized | **OneID** : `AuthorizationInterceptor` fait le refresh **proactif** (`token.needsRefresh` → `refreshTokenInStorage`) et **réactif** sur `/token`+`refresh_token`. Côté métier : `DisneyMagicAccessAuthInterceptor` / `MbleAuthInterceptor` déclarent `interceptResponse ∈ {401,403}` (→ la réponse est interceptée) ; la session est reconstruite via le provider OneID à l'appel suivant. |
-| **403** Forbidden | même détection `{401,403}` ; pas de rejeu auto (`shouldRetryRequest=false`) ; propagation à la couche domaine. `GuestControllerResponseInterceptor` (OneID) traduit les erreurs guest (`GUEST_BLOCKED`, `GUEST_MISSING`, `TOKEN_MISSING`, `CONSENT_TOKEN_MISSING`). |
-| **429 / 503** | **Pas** de bannière pilotée ACP à la SHDR. Les codes sont remontés par l'erreur HTTP standard du `httpclient` et tracés par `HttpStatusTelemetryInterceptor` (OneID). Le comportement exact (backoff/`Retry-After`) n'est pas isolable statiquement de façon fiable → **capture runtime requise**. (`DLR_API_SPEC.md` observe `api.wdpro.disney.go.com/...experiences` → 503 Akamai, `destinations` → 403.) |
-| **2xx** | décodage via `withResponseDecoder(...)` propre à chaque `ApiClient`/`Controller` ; VQ ajoute un décodeur d'erreur typé `.r(JoinQueueErrorResponse.class)`. |
+| **401** Unauthorized | **OneID**: `AuthorizationInterceptor` does the **proactive** refresh (`token.needsRefresh` → `refreshTokenInStorage`) and the **reactive** one on `/token`+`refresh_token`. On the business side: `DisneyMagicAccessAuthInterceptor` / `MbleAuthInterceptor` declare `interceptResponse ∈ {401,403}` (→ the response is intercepted); the session is rebuilt via the OneID provider on the next call. |
+| **403** Forbidden | same `{401,403}` detection; no auto-replay (`shouldRetryRequest=false`); propagated to the domain layer. `GuestControllerResponseInterceptor` (OneID) translates guest errors (`GUEST_BLOCKED`, `GUEST_MISSING`, `TOKEN_MISSING`, `CONSENT_TOKEN_MISSING`). |
+| **429 / 503** | **No** ACP-driven banner à la SHDR. The codes are surfaced by the standard `httpclient` HTTP error and traced by `HttpStatusTelemetryInterceptor` (OneID). The exact behavior (backoff/`Retry-After`) is not reliably isolable statically → **runtime capture required**. (`DLR_API_SPEC.md` observes `api.wdpro.disney.go.com/...experiences` → 503 Akamai, `destinations` → 403.) |
+| **2xx** | decoding via each `ApiClient`/`Controller`'s own `withResponseDecoder(...)`; VQ adds a typed error decoder `.r(JoinQueueErrorResponse.class)`. |
 
-> ➜ **Différence vs SHDR** : SHDR affichait des messages pilotés par `ACPUtils`/`Http429ErrorCodeInterceptor`
-> (bannière MulanBanner). DLR s'appuie plutôt sur le cycle Bearer/refresh OneID + décodeurs d'erreur par service. 🧵
+> ➜ **Difference vs SHDR**: SHDR displayed messages driven by `ACPUtils`/`Http429ErrorCodeInterceptor`
+> (MulanBanner banner). DLR instead relies on the OneID Bearer/refresh cycle + per-service error decoders. 🧵
 
 ---
 
-## 7. Schémas DTO des API protégées
+## 7. DTO schemas of the protected APIs
 
-> Extraits des **classes modèles réelles**. Notation TypeScript compacte (types Java → TS).
+> Excerpts from the **real model classes**. Compact TypeScript notation (Java types → TS).
 
 ### 7.1 Lightning Lane — `wdpro/ma/orion/services/ea/models` 🧵
 ```ts
-// Offre (flex V2 & individuals V2) — IndividualOfferResponseV2
+// Offer (flex V2 & individuals V2) — IndividualOfferResponseV2
 interface IndividualOfferResponseV2 {
   eligibleGuests: Guest[];
   ineligibleGuests: Guest[];
-  offer: Offer;                 // fenêtre, expérience, prix (individuals)
+  offer: Offer;                 // window, experience, price (individuals)
   oneClickToggle: FeatureToggle;
 }
 
-// Réservation — Booking / BookingResponse
+// Booking — Booking / BookingResponse
 interface Booking {
   id: string;
   startDateTime: LocalDateTime;
@@ -543,7 +543,7 @@ interface Booking {
 }
 interface BookingResponse { booking: Booking; paymentUsed?: PaymentResponse; }
 
-// Voisins réels : EligibleDate / EligibleDatesResponse, AvailableTimesResponse,
+// Real neighbors: EligibleDate / EligibleDatesResponse, AvailableTimesResponse,
 //   Basket / BasketResponse, Experience / ExperienceFlexProduct / BundleExperienceProduct,
 //   CreateFlexOfferRequestBodyV2, CreateIndividualBookingRequestBody,
 //   CreateGeniePlusBookingRequestBody, CreatePlanningEntitlementsRequest, Errors, …
@@ -568,7 +568,7 @@ interface Queue {
   howToEnterMessage: string; legalDisclaimer: QueueLegalDisclaimer;
   requiredCurrentGeoRegionId: string;
 }
-interface Position {                               // = boarding group de l'invité
+interface Position {                               // = guest's boarding group
   queueId: string; boardingGroup: number; boardingGroupDisplayName: string;
   boardingGroupType: BoardingGroupType;
   guestIds: string[]; positionIdHash: string; displayIdentifier: string;
@@ -577,8 +577,8 @@ interface Position {                               // = boarding group de l'invi
   anonymousPartySize: number;
   isSummoned: boolean; isExpired: boolean; isReleased: boolean; isImpactedByPno: boolean;
 }
-// Erreurs : JoinQueueErrorResponse { responseStatus: JoinQueueErrorResponseStatus }
-// Party liée : LinkedGuest, LinkedGuestList, TripGuest, TripGuestIneligibleReason, …
+// Errors: JoinQueueErrorResponse { responseStatus: JoinQueueErrorResponseStatus }
+// Linked party: LinkedGuest, LinkedGuestList, TripGuest, TripGuestIneligibleReason, …
 ```
 
 ### 7.3 OneID — `com.disney.id.android` 🧵
@@ -589,20 +589,20 @@ interface Token {                                   // OAuth2 / OIDC
   token_type: string; issued_token_type: string; scope: string;
   profile: { sub; aud; iss; exp; iat; sid };
 }
-// Guest/profile (GraphQL getUserBySwid) : swid, username, firstName, lastName, email,
+// Guest/profile (GraphQL getUserBySwid): swid, username, firstName, lastName, email,
 //   dateOfBirth, ageBand, addresses[], phones[], entitlements[], linkedAccounts[], displayName, …
-// Jetons dérivés : sso_token, streaming_token, consent (OneTrust via createOneTrustToken)
-// WDPR wrapper : DisneyToken { ttl: string; type: string; value: string }  ·  DisneyUser
+// Derived tokens: sso_token, streaming_token, consent (OneTrust via createOneTrustToken)
+// WDPR wrapper: DisneyToken { ttl: string; type: string; value: string }  ·  DisneyUser
 ```
 
-### 7.4 Mobile Order — `wdpro/opp/dine/.../ServicesConstants` (clés de corps) 🧵
+### 7.4 Mobile Order — `wdpro/opp/dine/.../ServicesConstants` (body keys) 🧵
 ```ts
 // POST moo-dlr .../mobile-ordering-orchestration-service/api/...
 interface MooOrderBody {
   storeVNId: string;           // facility (venue)
   items: { itemVNId; itemSku; productType; quantity;
            modifiers?; addOns?; parentItemSku? }[];
-  arrivalStartTime: string;    // fenêtre d'arrivée
+  arrivalStartTime: string;    // arrival window
   mealPeriodType: string;
   diningPlans?: { year; couponCode; entitlementCount }[];
   paymentTypes: string[]; paymentMethodsCoverFullBalance: boolean;
@@ -614,137 +614,137 @@ interface MooOrderBody {
 ### 7.5 MagicBand BLE — `wdpro/mblecore/api` 🧵
 ```ts
 // GET vmtm/api/v0/ble-ids/by-guest/type/swid/value/{swid}
-interface VmmsTokenListResponse { /* liste de jetons BLE par invité */ }
-// Entité Room : MbleTokenEntity  ·  Hawkeye : HawkeyeMagicBandPlusTokens (Room)
+interface VmmsTokenListResponse { /* list of BLE tokens per guest */ }
+// Room entity: MbleTokenEntity  ·  Hawkeye: HawkeyeMagicBandPlusTokens (Room)
 ```
 
 ---
 
-## 8. Règles métier
+## 8. Business rules
 
 ### 8.1 Lightning Lane (`ma/orion`) 🧵
-- **Deux produits** : *flex* (Genie+, multi-attractions, créneaux proposés) et *individuals* (ILL, payant,
-  sélection de créneau). Chacun décliné **V1/V2** + flux **modification** (`modifications/flex|individuals`)
-  et **achat anticipé** (`planningpurchase*`, `planningpurchaseultimateorder`).
-- **Cycle** : `GetUserEligibilityController` (éligibilité) → `GetProductsEligibleDates` / `GetProductsAvailability`
-  → `CreateFlexOffer`/`CreateIndividualOffer` (offre, avec `eligibleGuests`/`ineligibleGuests`) →
-  `CreateFlexBooking`/`CreateIndividualBooking` (réservation → `Booking` + `entitlements`) →
-  annulation `DeleteEntitlementsController`.
-- **Party & conflits** : offres portant les invités éligibles/inéligibles ; `AssignmentDetails`,
-  `Single/MultiExperienceDetails` décrivent l'affectation ; `oneClickToggle` active la réservation « 1 clic ».
-- **Achat Genie+** : `CreateGeniePlusOrderController`/`geniev2` + checkout (`ordersv2`, `planningpurchase*`).
-- ➜ Remplace la lib `fastpass_lib` de SHDR : même idée (offres → booking → entitlement) mais code,
-  endpoints (`selection-svcs.fastpass…/gxp-services`) et DTO **différents**. 🧵
+- **Two products**: *flex* (Genie+, multi-attraction, proposed slots) and *individuals* (ILL, paid,
+  slot selection). Each in **V1/V2** + **modification** flows (`modifications/flex|individuals`)
+  and **advance purchase** (`planningpurchase*`, `planningpurchaseultimateorder`).
+- **Cycle**: `GetUserEligibilityController` (eligibility) → `GetProductsEligibleDates` / `GetProductsAvailability`
+  → `CreateFlexOffer`/`CreateIndividualOffer` (offer, with `eligibleGuests`/`ineligibleGuests`) →
+  `CreateFlexBooking`/`CreateIndividualBooking` (booking → `Booking` + `entitlements`) →
+  cancellation `DeleteEntitlementsController`.
+- **Party & conflicts**: offers carrying the eligible/ineligible guests; `AssignmentDetails`,
+  `Single/MultiExperienceDetails` describe the assignment; `oneClickToggle` enables the "1-click" booking.
+- **Genie+ purchase**: `CreateGeniePlusOrderController`/`geniev2` + checkout (`ordersv2`, `planningpurchase*`).
+- ➜ Replaces SHDR's `fastpass_lib`: same idea (offers → booking → entitlement) but **different** code,
+  endpoints (`selection-svcs.fastpass…/gxp-services`) and DTOs. 🧵
 
 ### 8.2 Virtual Queue (`virtualqueue`) 🧵
-- Modèle **boarding group** : `Queue.currentArrivingGroupStart/End` (groupe appelé), `Position.boardingGroup`
-  (groupe de l'invité), `isSummoned`/`isExpired`/`isReleased`, `expiresAt`, `postedSummonReturnWindowMinutes`.
-- **Rejoindre** : party nominative (`guestIds`) **ou** anonyme (`anonymousPartySize`), limité par
-  `maxPartySize` ; contrainte géographique `requiredCurrentGeoRegionId` + header géolocation.
-- **Redeem** : deep-link `mdx://virtualqueue/redeem?positionIdHash=[hash]`.
-- ➜ C'est la vraie « Virtual Queue » US (≠ Standby Pass SHDR). 🧵
+- **Boarding group** model: `Queue.currentArrivingGroupStart/End` (called group), `Position.boardingGroup`
+  (guest's group), `isSummoned`/`isExpired`/`isReleased`, `expiresAt`, `postedSummonReturnWindowMinutes`.
+- **Join**: named party (`guestIds`) **or** anonymous (`anonymousPartySize`), limited by
+  `maxPartySize`; geographic constraint `requiredCurrentGeoRegionId` + geolocation header.
+- **Redeem**: deep-link `mdx://virtualqueue/redeem?positionIdHash=[hash]`.
+- ➜ This is the real US "Virtual Queue" (≠ SHDR Standby Pass). 🧵
 
 ### 8.3 Mobile Order (`opp.dine`) 🧵
-- Commande multi-items (`items[].itemVNId`) rattachée à un établissement (`storeVNId`), **fenêtre d'arrivée**
-  (`arrivalStartTime`, UI `atw`), période de repas (`mealPeriodType`), **dining plans** et coupons,
-  contrôle anti-fraude (`fraudDescriptor`/`fraudParameters`). Annulation `reject-order`.
+- Multi-item order (`items[].itemVNId`) attached to a venue (`storeVNId`), **arrival window**
+  (`arrivalStartTime`, UI `atw`), meal period (`mealPeriodType`), **dining plans** and coupons,
+  anti-fraud control (`fraudDescriptor`/`fraudParameters`). Cancellation `reject-order`.
 
-### 8.4 Restauration / DRS (`dine` + `dinecheckin`) 🧵
-- Réservation de table (`tools/dining/makeareservation`, `dining/reservation`), **packages**,
-  **modification/annulation** (`modification/dining/*`), gestion de conflits, changement d'invité
-  (`tools/dining/changeguest`). Check-in self-service (`dinecheckin`, header *time machine* pour tests).
-- ➜ Présent sur DLR, **absent** sur SHDR (qui n'a que menus + mobile order).
+### 8.4 Dining / DRS (`dine` + `dinecheckin`) 🧵
+- Table reservation (`tools/dining/makeareservation`, `dining/reservation`), **packages**,
+  **modification/cancellation** (`modification/dining/*`), conflict handling, guest change
+  (`tools/dining/changeguest`). Self-service check-in (`dinecheckin`, *time machine* header for tests).
+- ➜ Present on DLR, **absent** on SHDR (which has only menus + mobile order).
 
 ### 8.5 DAS (`ma/das`) 🧵
-- Service d'accès pour invités en situation de handicap : `eligibility`, `availability/experiences`,
-  `bookings`, `entitlements`, `users` ; contenu dynamique Couchbase ; deep-link `mdx://magicaccess/fds`.
+- Access service for guests with disabilities: `eligibility`, `availability/experiences`,
+  `bookings`, `entitlements`, `users`; dynamic Couchbase content; deep-link `mdx://magicaccess/fds`.
 
-### 8.6 Portefeuille / MagicBand / Wallet 🧵
-- **Billets & pass** : `ticketsandpasses` + `eservices_ui` + checkout commerce (achat/upgrade/renew),
-  calendrier de disponibilité `avail-calendar-dlr`.
-- **MagicBand+** (`hawkeye`) : appairage BLE, jetons/états en Room, directives proto firmware.
-- **MagicBand / MagicMobile** (`mblecore`/`magicble`) : jetons d'accès BLE (`vmtm/api/v0/ble-ids/...`),
-  Room `TokenDatabase`, auth BEARER.
-- **Google Wallet** (`native_wallet`) : ajout au portefeuille NFC.
+### 8.6 Wallet / MagicBand / Wallet 🧵
+- **Tickets & passes**: `ticketsandpasses` + `eservices_ui` + commerce checkout (purchase/upgrade/renew),
+  availability calendar `avail-calendar-dlr`.
+- **MagicBand+** (`hawkeye`): BLE pairing, tokens/states in Room, firmware proto directives.
+- **MagicBand / MagicMobile** (`mblecore`/`magicble`): BLE access tokens (`vmtm/api/v0/ble-ids/...`),
+  Room `TokenDatabase`, BEARER auth.
+- **Google Wallet** (`native_wallet`): add to the NFC wallet.
 
 ### 8.7 Tip Board / My Genie Day (`ma/orion/tipboard`) 🧵
-- Agrège parcs/expériences/restauration avec temps d'attente et éligibilité LL par invité
-  (`GetParks`/`GetExperiences`/`GetDining`), requiert `x-user-id`. Entrée `mdx://magicaccess/mygenieday?tab=tip`.
+- Aggregates parks/experiences/dining with wait times and per-guest LL eligibility
+  (`GetParks`/`GetExperiences`/`GetDining`), requires `x-user-id`. Entry `mdx://magicaccess/mygenieday?tab=tip`.
 
 ---
 
-## 9. Protocole d'auth & requêtes authentifiées (référence)
+## 9. Auth protocol & authenticated requests (reference)
 
-> **Aucun script fourni, aucun secret.** Description statique du protocole observé, pour comprendre
-> comment une requête authentifiée DLR est formée. Toute reproduction doit respecter les règles du
-> service (asset en scope, identification, hors maintenance) ; **jamais** de scan/automatisation.
+> **No script provided, no secret.** Static description of the observed protocol, to understand
+> how an authenticated DLR request is formed. Any reproduction must respect the service's rules
+> (asset in scope, identification, outside maintenance); **never** scanning/automation.
 
-1. **Obtention du jeton** : login via le SDK OneID (`registerdisney.go.com/jgc/v8/client/`,
-   `login.disney.com`) → `Token {access_token, refresh_token, id_token, …}` chiffré dans
-   `EncryptedSharedPreferences`. Le SWID (`com.oneid.swid`) identifie l'invité.
-2. **Requête métier** (WDPR `OAuthApiClient` / `BaseController`) :
-   - `Authorization: BEARER <access_token>` (posé par `DisneyMagicAccessAuthInterceptor` / `MbleAuthInterceptor`
-     ou la couche OneID selon le service) ;
-   - en-têtes MA : `x-user-id` = `{SWID}`, `x-client-id`, `x-client-version`, `x-conversation-id`,
-     `x-correlation-id` ; en-têtes **Akamai** anti-bot si activés ;
-   - en-têtes spécifiques service (VQ : `X-VQ-*` ; Mobile Order : `X-Disney-Internal-MobileOrder-App-Version` ;
-     ticket sales : `X-Conversation-Id`, `appVersion`) ;
-   - base URL par service (depuis `environments.bin` 📦), chemin via `appendEncodedPath`, corps JSON.
-3. **Renouvellement** : jeton rafraîchi automatiquement par OneID quand `token.needsRefresh` (`/token` +
-   `grant_type=refresh_token`). Les intercepteurs métier ne rejouent pas la requête eux-mêmes.
-4. **Device binding** : `Device-ID` + `X-Disney-Identity-Device-Token` (grant d'enregistrement de device),
-   négociés par OneID.
+1. **Token acquisition**: login via the OneID SDK (`registerdisney.go.com/jgc/v8/client/`,
+   `login.disney.com`) → `Token {access_token, refresh_token, id_token, …}` encrypted in
+   `EncryptedSharedPreferences`. The SWID (`com.oneid.swid`) identifies the guest.
+2. **Business request** (WDPR `OAuthApiClient` / `BaseController`):
+   - `Authorization: BEARER <access_token>` (set by `DisneyMagicAccessAuthInterceptor` / `MbleAuthInterceptor`
+     or the OneID layer depending on the service);
+   - MA headers: `x-user-id` = `{SWID}`, `x-client-id`, `x-client-version`, `x-conversation-id`,
+     `x-correlation-id`; **Akamai** anti-bot headers if enabled;
+   - service-specific headers (VQ: `X-VQ-*`; Mobile Order: `X-Disney-Internal-MobileOrder-App-Version`;
+     ticket sales: `X-Conversation-Id`, `appVersion`);
+   - per-service base URL (from `environments.bin` 📦), path via `appendEncodedPath`, JSON body.
+3. **Renewal**: token refreshed automatically by OneID when `token.needsRefresh` (`/token` +
+   `grant_type=refresh_token`). The business interceptors do not replay the request themselves.
+4. **Device binding**: `Device-ID` + `X-Disney-Identity-Device-Token` (device registration grant),
+   negotiated by OneID.
 
-> ⚠️ Le détail exact des corps de login, l'ordre de la chaîne OkHttp OneID et les secrets device ne sont
-> pas entièrement reconstituables statiquement → **capture runtime** nécessaire.
+> ⚠️ The exact details of the login bodies, the order of the OneID OkHttp chain and the device secrets are
+> not fully reconstructable statically → **runtime capture** needed.
 
 ---
 
-## 10. Correspondance concepts génériques Disney ↔ DLR
+## 10. Generic Disney concepts ↔ DLR mapping
 
-| Concept générique Disney | Implémentation DLR (code réel) | Note |
+| Generic Disney concept | DLR implementation (real code) | Note |
 | :--- | :--- | :--- |
-| Identité (**MyDisney / OneID**) | `com.disney.id.android` (JGC v8, Bearer OAuth2/OIDC, GraphQL) | §3.1, §5.1 |
+| Identity (**MyDisney / OneID**) | `com.disney.id.android` (JGC v8, Bearer OAuth2/OIDC, GraphQL) | §3.1, §5.1 |
 | **Lightning Lane Multi** (Genie+) | `wdpro/ma/orion/services/ea` — *flex* | §3.2, §8.1 |
 | **Individual Lightning Lane** | `wdpro/ma/orion/services/ea` — *individuals* | §8.1 |
-| Achat/plan **Genie+** | `ma/orion` *genie/geniev2/planningpurchase* | §8.1 |
+| **Genie+** purchase/plan | `ma/orion` *genie/geniev2/planningpurchase* | §8.1 |
 | **Tip Board / My Genie Day** | `ma/orion/services/tipboard` (`tipboard-vas`) | §3.5 |
 | **Virtual Queue / Boarding Group** | `wdpro/virtualqueue` (`vqguest-svc`) | §3.3, §8.2 |
 | **Mobile Order** | `wdpro/opp/dine` (MOO, `moo-dlr`) | §3.4, §8.3 |
-| **Réservation de restaurant (DRS)** | `wdpro/dine` + `dinecheckin` (`bookingdine`) | §3.7, §8.4 |
-| **DAS** (accès handicap) | `wdpro/ma/das` | §3.6, §8.5 |
+| **Restaurant reservation (DRS)** | `wdpro/dine` + `dinecheckin` (`bookingdine`) | §3.7, §8.4 |
+| **DAS** (disability access) | `wdpro/ma/das` | §3.6, §8.5 |
 | **MagicBand+** | `wdpro/hawkeye` (BLE, Room) | §3.8, §8.6 |
 | **MagicBand / MagicMobile** | `wdpro/mblecore` + `magicble` (`vmtm`) | §3.8, §8.6 |
-| **Portefeuille (billets/pass)** | `ticketsandpasses` + `eservices_ui` + `commercecheckout` | §3.8, §8.6 |
-| **Wallet natif (NFC)** | `com.disney.native_wallet` (Google Wallet) | §3.8 |
+| **Wallet (tickets/passes)** | `ticketsandpasses` + `eservices_ui` + `commercecheckout` | §3.8, §8.6 |
+| **Native wallet (NFC)** | `com.disney.native_wallet` (Google Wallet) | §3.8 |
 | **PhotoPass / Memory Maker** | `wdpro/photopasslib` + `photopass` + `media/ar/plus` | §2.3 |
-| Finder / horaires | `wdpro/facilityui` + calendrier Web `explorer-service/calendar/dlr/…` | `DLR_API_SPEC.md` |
-| Messagerie / support | SDK **Salesforce In-App** (`iamessage/*`, Retrofit) | §3.9 |
+| Finder / hours | `wdpro/facilityui` + web calendar `explorer-service/calendar/dlr/…` | `DLR_API_SPEC.md` |
+| Messaging / support | **Salesforce In-App** SDK (`iamessage/*`, Retrofit) | §3.9 |
 | Push | **Firebase Cloud Messaging** (`ParkLibMessagingService`) | §4.4 |
-| Tâches de fond | **WorkManager** (14 `Worker`) | §4.3 |
-| Anti-bot gateway | **Akamai** (en-têtes MA) | §5.3 |
+| Background tasks | **WorkManager** (14 `Worker`) | §4.3 |
+| Anti-bot gateway | **Akamai** (MA headers) | §5.3 |
 
 ---
 
-## Annexe — Différences saillantes SHDR ↔ DLR (toutes code-backed)
+## Appendix — Salient SHDR ↔ DLR differences (all code-backed)
 
 | Dimension | SHDR | DLR |
 | :--- | :--- | :--- |
-| Auth | signature `SHDR_R`/`SHDR_V` + `x-disney-ctoken` | **Bearer OneID** (OAuth2/OIDC) + headers device |
-| Coffre de jetons | **AccountManager** Android | **EncryptedSharedPreferences** (OneID) ; AccountManager quasi absent |
-| Lightning Lane | `dlr/fastpass_lib` (réutilisée) sur `shdr-gxp-service` | `ma/orion` (flex + individuals) sur `selection-svcs.fastpass` |
-| File d'attente | **Standby Pass** (`SHDRStandByPass*`) | **Virtual Queue** (`virtualqueue`, boarding groups) |
-| Restauration | menus + mobile order (**pas de résa table**) | **DRS** (`dine`/`dinecheckin`) + mobile order (`opp`) |
+| Auth | `SHDR_R`/`SHDR_V` signature + `x-disney-ctoken` | **OneID Bearer** (OAuth2/OIDC) + device headers |
+| Token vault | Android **AccountManager** | **EncryptedSharedPreferences** (OneID); AccountManager nearly absent |
+| Lightning Lane | `dlr/fastpass_lib` (reused) on `shdr-gxp-service` | `ma/orion` (flex + individuals) on `selection-svcs.fastpass` |
+| Queue | **Standby Pass** (`SHDRStandByPass*`) | **Virtual Queue** (`virtualqueue`, boarding groups) |
+| Dining | menus + mobile order (**no table reservation**) | **DRS** (`dine`/`dinecheckin`) + mobile order (`opp`) |
 | Push | **JPush + Huawei** | **Firebase/FCM** |
-| Tâches de fond | **0 Worker** (IntentService/coroutines) | **WorkManager** (14 `Worker`) |
-| DB locale | Room + SQLite préembarquée | Room **+ Couchbase Lite** |
-| Cartographie | **Baidu** | Google (US) |
-| UI serveur | **Tangram/Glimmer** | **Jetpack Compose** + CMS Couchbase (MA) |
+| Background tasks | **0 Worker** (IntentService/coroutines) | **WorkManager** (14 `Worker`) |
+| Local DB | Room + pre-shipped SQLite | Room **+ Couchbase Lite** |
+| Mapping | **Baidu** | Google (US) |
+| Server UI | **Tangram/Glimmer** | **Jetpack Compose** + Couchbase CMS (MA) |
 
 ---
 
-> 📎 **Provenance** : tout élément ci-dessus provient d'un `Grep`/`Read` réel dans
-> `parks/dlr/app/src/main/java/com/disney/**` (26 133 classes `com.disney.*`), croisé avec
-> `DLR_API_SPEC.md` (bases `environments.bin` 📦). **Statique** — aucun appel réseau émis, aucune exécution ;
-> le code décompilé est traité comme **donnée**. Les corps JSON non typés et le comportement 429/503
-> précis restent à compléter par **capture runtime**.
+> 📎 **Provenance**: every element above comes from a real `Grep`/`Read` in
+> `parks/dlr/app/src/main/java/com/disney/**` (26,133 `com.disney.*` classes), cross-checked with
+> `DLR_API_SPEC.md` (`environments.bin` bases 📦). **Static** — no network call issued, no execution;
+> the decompiled code is treated as **data**. The untyped JSON bodies and the precise 429/503 behavior
+> remain to be completed by **runtime capture**.
