@@ -1,64 +1,64 @@
-# Journal des mises à jour des applications
+# App update log
 
-Suivi des nouvelles versions des apps des parcs et de ce qui change d'une version à l'autre.
+Tracking of new park-app versions and what changes from one version to the next.
 
-- Les versions publiées sur Google Play sont surveillées chaque jour par [`tools/store_watch.py`](tools/store_watch.py) (workflow [`.github/workflows/store-watch.yml`](.github/workflows/store-watch.yml)), qui ouvre une issue à chaque nouvelle version.
-- Les différences entre deux versions sont produites par [`tools/apk_diff.py`](tools/apk_diff.py) et rangées dans `parks/<parc>/diffs/<ancienne>_to_<nouvelle>.md`.
-- **Lecture des chiffres :** les apps sont obfusquées par R8, donc la plupart des classes sont renommées d'une version à l'autre. L'outil compte ces classes obfusquées **à part** : un gros total de fichiers « ajoutés/supprimés » ne veut pas dire un gros changement. Le signal fiable, ce sont les **routes**, les **hôtes** et les **classes nommées**.
+- Versions published on Google Play are watched daily by [`tools/store_watch.py`](tools/store_watch.py) (workflow [`.github/workflows/store-watch.yml`](.github/workflows/store-watch.yml)), which opens an issue on each new version.
+- Differences between two versions are produced by [`tools/apk_diff.py`](tools/apk_diff.py) and stored in `parks/<park>/diffs/<old>_to_<new>.md`.
+- **Reading the numbers:** the apps are obfuscated by R8, so most classes are renamed from one version to the next. The tool counts these obfuscated classes **separately**: a large total of "added/removed" files does not mean a large change. The reliable signal is **routes**, **hosts** and **named classes**.
 
 ---
 
-## Décembre 2026
+## December 2026
 
-Quatre applications ont changé de version. Voici ce qui diffère entre l'ancienne et la nouvelle.
+Four apps changed version. Here is what differs between the old and the new.
 
 ### 🇯🇵 Tokyo Disney Resort — 3.12.3 → 3.12.6
 
-[Diff complet](parks/tdr/diffs/3.12.3_to_3.12.6.md) · 13 910 → 13 946 fichiers Java.
+[Full diff](parks/tdr/diffs/3.12.3_to_3.12.6.md) · 13,910 → 13,946 Java files.
 
 | | |
 | --- | --- |
-| **Route modifiée** | `GET rest/v8/applications/master` → **`GET rest/v9/applications/master`** (endpoint de configuration passé de v8 à v9) |
-| **Hôte retiré** | `firebaseremoteconfig.googleapis.com` (Firebase Remote Config abandonné) |
-| **Reste** | mises à jour de bibliothèques (Play Services, Firebase, Braze, media3, Glide, AppCompat) et renommage R8 |
+| **Changed route** | `GET rest/v8/applications/master` → **`GET rest/v9/applications/master`** (configuration endpoint moved from v8 to v9) |
+| **Removed host** | `firebaseremoteconfig.googleapis.com` (Firebase Remote Config dropped) |
+| **Rest** | library updates (Play Services, Firebase, Braze, media3, Glide, AppCompat) and R8 renaming |
 
-> C'est la montée de l'API `applications/master` de v8 à v9 qui explique pourquoi l'API de production **refuse désormais les versions < 3.12.6** (`error.invalidVersion`). La 3.12.6 est donc la version à utiliser pour tout appel réel.
+> It is the bump of the `applications/master` API from v8 to v9 that explains why the production API **now rejects versions < 3.12.6** (`error.invalidVersion`). 3.12.6 is therefore the version to use for any real call.
 
 ### 🇺🇸 Walt Disney World — 8.26.1 → 8.27
 
-[Diff complet](parks/wdw/diffs/8.26.1_to_8.27.md) · 65 431 → 67 063 fichiers Java.
+[Full diff](parks/wdw/diffs/8.26.1_to_8.27.md) · 65,431 → 67,063 Java files.
 
 | | |
 | --- | --- |
-| **Routes Retrofit** | aucune route annotée ajoutée ou supprimée (WDW construit ses URL dynamiquement) |
-| **Cœur `com/disney/wdpro`** | fort remaniement interne (beaucoup de classes modifiées) |
-| **Hôtes** | les entrées listées (`apache.org`, `oracle.com`, `openxmlformats.org`…) sont des **namespaces XML** d'une bibliothèque, pas de vrais serveurs |
+| **Retrofit routes** | no annotated route added or removed (WDW builds its URLs dynamically) |
+| **`com/disney/wdpro` core** | heavy internal rework (many modified classes) |
+| **Hosts** | the listed entries (`apache.org`, `oracle.com`, `openxmlformats.org`…) are **XML namespaces** from a library, not real servers |
 
 ### 🇺🇸 Disneyland Resort — 8.26.1 → 8.27
 
-[Diff complet](parks/dlr/diffs/8.26.1_to_8.27.md) · 63 884 → 65 904 fichiers Java.
+[Full diff](parks/dlr/diffs/8.26.1_to_8.27.md) · 63,884 → 65,904 Java files.
 
 | | |
 | --- | --- |
-| **Routes Retrofit** | aucune route annotée ajoutée ou supprimée |
-| **Cœur `com/disney/wdpro`** | fort remaniement interne, comme WDW (plateforme WDPR partagée) |
-| **Hôtes** | même bruit de namespaces XML que WDW |
+| **Retrofit routes** | no annotated route added or removed |
+| **`com/disney/wdpro` core** | heavy internal rework, like WDW (shared WDPR platform) |
+| **Hosts** | same XML-namespace noise as WDW |
 
-> **Nuance sur le nombre de « modifiés » pour WDW et DLR :** ce total n'est pas un indicateur fiable du changement réel. Les **routes** et les **classes nommées ajoutées ou supprimées** le sont.
+> **Caveat on the "modified" count for WDW and DLR:** that total is not a reliable indicator of the real change. The **routes** and the **named classes added or removed** are.
 
 ### 🚢 Disney Cruise Line — 5.51.0 → 5.52.0
 
-[Diff complet](parks/dcl/diffs/5.51.0_to_5.52.0.md) · 28 662 → 28 388 fichiers Java.
+[Full diff](parks/dcl/diffs/5.51.0_to_5.52.0.md) · 28,662 → 28,388 Java files.
 
 | | |
 | --- | --- |
-| **Plateforme** | `minSdk` 30 → **34 (Android 14 requis)**, `targetSdk` 35 → 36, `versionCode` 141000 → 142000 |
-| **Routes Retrofit** | aucune changée (25 → 25) ; aucun hôte modifié |
-| **Gros du changement** | adaptation à Android 14 : classes de compatibilité d'API (shims `Api34`/`$$ExternalSyntheticApiModelOutline`) et relocalisation AndroidX `activity` → `view` ; mises à jour de bibliothèques (Compose, media3, Unity) |
-| **Code métier** | `com/go/disney` et `com/disney/cruise` : évolutions modestes, aucun nouvel endpoint |
+| **Platform** | `minSdk` 30 → **34 (Android 14 required)**, `targetSdk` 35 → 36, `versionCode` 141000 → 142000 |
+| **Retrofit routes** | none changed (25 → 25); no host changed |
+| **Bulk of the change** | adaptation to Android 14: API compatibility classes (`Api34`/`$$ExternalSyntheticApiModelOutline` shims) and AndroidX `activity` → `view` relocation; library updates (Compose, media3, Unity) |
+| **Business code** | `com/go/disney` and `com/disney/cruise`: modest changes, no new endpoint |
 
-> La 5.52.0 relève le minimum à **Android 14** (`minSdk 34`). C'est aussi pourquoi elle est signalée « incompatible » sur un appareil ou un émulateur en Android 13 ou plus ancien.
+> 5.52.0 raises the minimum to **Android 14** (`minSdk 34`). That is also why it is flagged "incompatible" on a device or emulator running Android 13 or older.
 
 ---
 
-*Les versions antérieures et la première documentation de chaque app sont décrites dans les `parks/<parc>/README.md`.*
+*Earlier versions and the initial documentation of each app are described in the `parks/<park>/README.md` files.*

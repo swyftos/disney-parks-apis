@@ -1,31 +1,29 @@
-[🇫🇷 Français](NOTICE.md)
+# NOTICE — scope, usage and limits
 
-# NOTICE — cadre, usage et limites
+## Nature of the project
 
-## Nature du projet
+An **unofficial** technical project, **for educational and interoperability purposes**, with **no affiliation** to The Walt Disney Company or any of its subsidiaries or partners. It documents the observable behavior of publicly distributed mobile apps, for study and interoperability.
 
-Projet technique **non officiel**, **à but éducatif et d'interopérabilité**, **sans affiliation** avec The Walt Disney Company ni aucune de ses filiales ou partenaires. Il documente le fonctionnement observable d'applications mobiles publiquement distribuées, pour l'étude et l'interopérabilité.
+## Trademarks
 
-## Marques
+"Disney", "Walt Disney World", "Disneyland", "Disney Cruise Line", "Aulani" and the other names and logos referenced are trademarks of **The Walt Disney Company** and its subsidiaries. "Tokyo Disney Resort" is operated by **Oriental Land Co., Ltd.**; "Disneyland Paris" by **Euro Disney Associés S.C.A.** These marks are cited for identification and reference purposes; their use here implies no endorsement or partnership.
 
-« Disney », « Walt Disney World », « Disneyland », « Disney Cruise Line », « Aulani » et les autres noms et logos cités sont des marques de **The Walt Disney Company** et de ses filiales. « Tokyo Disney Resort » est exploité par **Oriental Land Co., Ltd.** ; « Disneyland Paris » par **Euro Disney Associés S.C.A.** Ces marques sont citées à des fins d'identification et de référence ; leur emploi ici n'implique aucune approbation ni partenariat.
+## Content and license
 
-## Contenu et licence
+- **Documentation** (`*.md` files, `openapi.yaml`, diagrams, portal): written for this repository. Reuse for educational and non-commercial purposes, with attribution, within the scope stated here.
+- **Decompiled source code** (`parks/*/app/`, `decompiled/`): this is **analysis data**, not reusable software. The copyright of that code belongs to its respective publishers; it is included only as evidence for the technical claims and is **not** redistributable as a library.
+- **Reference clients** (e.g. `parks/dlp/*.py`, `tools/*.py`): written for this repository, provided as examples without warranty.
 
-- **Documentation** (fichiers `*.md`, `openapi.yaml`, schémas, portail) : rédigée pour ce dépôt. Réutilisation à des fins éducatives et non commerciales, avec attribution, dans le respect du présent cadre.
-- **Code source décompilé** (`parks/*/app/`, `decompiled/`) : il s'agit de **données d'analyse**, pas d'un logiciel réutilisable. Le copyright de ce code appartient à ses éditeurs respectifs ; il est inclus uniquement comme preuve des affirmations techniques et n'est **pas** redistribuable comme bibliothèque.
-- **Clients de référence** (ex. `parks/dlp/*.py`, `tools/*.py`) : écrits pour ce dépôt, fournis à titre d'exemple sans garantie.
+## What the project does not contain
 
-## Ce que le projet ne contient pas
+- **No secrets**: third-party keys, tokens and credentials are consistently replaced with `REDACTED_*` or read from `.env` (see [`.env.example`](.env.example)). No credentials or personal data are distributed.
+- **No protected binary resources** republished (`resources.arsc`, `strings.xml`, Hermes bundles, media assets). APKs are not re-hosted; Releases contain only diff reports.
+- **No calls to protected endpoints**: only public endpoints were observed live; the rest is inferred from the code. The per-app verification level is given in [`INDEX.md`](INDEX.md).
 
-- **Aucun secret** : clés tierces, jetons et identifiants sont systématiquement remplacés par `REDACTED_*` ou lus depuis `.env` (voir [`.env.example`](.env.example)). Aucun identifiant ni donnée personnelle n'est distribué.
-- **Aucune ressource binaire protégée** republiée (`resources.arsc`, `strings.xml`, bundles Hermes, assets média). Les APK ne sont pas rehébergés ; les Releases ne contiennent que des rapports de diff.
-- **Aucun appel aux endpoints protégés** : seuls des endpoints publics ont été observés en direct ; le reste est déduit du code. Le niveau de vérification par application est indiqué dans [`INDEX.md`](INDEX.md).
+## Responsible use
 
-## Usage responsable
+This documentation serves study and interoperability. It must not be used to bypass security controls, reuse embedded keys, access accounts or data that are not yours, or breach the terms of service of the relevant services. Respect rate limits and do not query protected endpoints without authorization.
 
-Cette documentation sert l'étude et l'interopérabilité. Elle ne doit pas servir à contourner des mesures de sécurité, à réutiliser des clés embarquées, à accéder à des comptes ou à des données qui ne vous appartiennent pas, ni à enfreindre les conditions d'utilisation des services concernés. Respectez les limites de débit et n'interrogez pas d'endpoints protégés sans y être autorisé.
+## Takedown
 
-## Retrait
-
-Pour toute demande de retrait ou de correction, ouvrez une *issue* sur le dépôt.
+For any takedown or correction request, open an *issue* on the repository.

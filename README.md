@@ -1,119 +1,119 @@
-[🇫🇷 Français](README.md) | [🇬🇧 English](README.en.md) | [🇪🇸 Español](README.es.md)
+[🇬🇧 English](README.md) | [🇫🇷 Français](README.fr.md) | [🇪🇸 Español](README.es.md)
 
 # Disney Parks APIs
 
-Documentation technique des APIs des applications mobiles officielles des parcs Disney. Pour chaque application, le dépôt réunit les endpoints et leurs modèles de données, le fonctionnement interne (architecture, authentification, flux, stockage, règles métier), un contrat OpenAPI, et la source Java traitée comme donnée. Les nouvelles versions des applications sont suivies et comparées à la précédente.
+Technical documentation of the APIs behind the official Disney park mobile apps. For each app, the repository gathers the endpoints and their data models, how the app works internally (architecture, authentication, flows, storage, business rules), an OpenAPI contract, and the Java source treated as data. New app versions are tracked and compared against the previous one.
 
-Projet non officiel, à but éducatif et d'interopérabilité.
+Unofficial project, for educational and interoperability purposes.
 
-[![Destinations](https://img.shields.io/badge/destinations-8-blue.svg)](#état-du-projet)
+[![Destinations](https://img.shields.io/badge/destinations-8-blue.svg)](#project-status)
 [![Auth](https://img.shields.io/badge/auth-Disney_OneID_JGC_v8-red.svg)](https://registerdisney.go.com)
-[![Suivi](https://img.shields.io/badge/suivi_des_versions-automatique-orange.svg)](./CHANGELOG.md)
-[![OpenAPI](https://img.shields.io/badge/contrats-OpenAPI_3.1-green.svg)](#structure-dun-parc)
+[![Tracking](https://img.shields.io/badge/version_tracking-automatic-orange.svg)](./CHANGELOG.md)
+[![OpenAPI](https://img.shields.io/badge/contracts-OpenAPI_3.1-green.svg)](#structure-of-a-park)
 
 ---
 
-## État du projet
+## Project status
 
-| Destination | Application · version | Pile technique | Documentation |
+| Destination | App · version | Stack | Documentation |
 | :--- | :--- | :--- | :--- |
-| 🇫🇷 **Disneyland Paris** | `fr.disneylandparis.android` · **7.17.2** | React Native + Expo (Hermes) | Spec · internals · OpenAPI · source · clients Python (OneID, DRS) |
-| 🇯🇵 **Tokyo Disney Resort** | `jp.tokyodisneyresort.portalapp` · **3.12.6** | Natif (Oriental Land) | Spec · internals · OpenAPI · source |
-| 🇺🇸 **Walt Disney World** | `com.disney.wdw.android` · **8.27** | Natif WDPR + Flutter/DPEP | Spec · internals · OpenAPI · source |
-| 🇺🇸 **Disneyland Resort** (CA) | `com.disney.wdpro.dlr` · **8.27** | Natif WDPR | Spec · internals · OpenAPI · source |
-| 🇭🇰 **Hong Kong Disneyland** | `com.disney.hongkongdisneyland_goo` · 8.26 | WDPR + SDK Commerce + Unity AR | Spec · internals · OpenAPI · source |
-| 🇨🇳 **Shanghai Disney Resort** | `com.disney.shanghaidisneyland_goo` · 14.1 | Natif WDPR (packer SecNeo) | Spec · internals · OpenAPI · source |
-| 🌺 **Aulani Resort** | `com.disney.myaulanimobile_goo` · 2.4.0 | Flutter (Dart AOT) + natif | Spec · internals · OpenAPI · source |
+| 🇫🇷 **Disneyland Paris** | `fr.disneylandparis.android` · **7.17.2** | React Native + Expo (Hermes) | Spec · internals · OpenAPI · source · Python clients (OneID, DRS) |
+| 🇯🇵 **Tokyo Disney Resort** | `jp.tokyodisneyresort.portalapp` · **3.12.6** | Native (Oriental Land) | Spec · internals · OpenAPI · source |
+| 🇺🇸 **Walt Disney World** | `com.disney.wdw.android` · **8.27** | Native WDPR + Flutter/DPEP | Spec · internals · OpenAPI · source |
+| 🇺🇸 **Disneyland Resort** (CA) | `com.disney.wdpro.dlr` · **8.27** | Native WDPR | Spec · internals · OpenAPI · source |
+| 🇭🇰 **Hong Kong Disneyland** | `com.disney.hongkongdisneyland_goo` · 8.26 | WDPR + Commerce SDK + Unity AR | Spec · internals · OpenAPI · source |
+| 🇨🇳 **Shanghai Disney Resort** | `com.disney.shanghaidisneyland_goo` · 14.1 | Native WDPR (SecNeo packer) | Spec · internals · OpenAPI · source |
+| 🌺 **Aulani Resort** | `com.disney.myaulanimobile_goo` · 2.4.0 | Flutter (Dart AOT) + native | Spec · internals · OpenAPI · source |
 | 🚢 **Disney Cruise Line** | `com.disney.cruise.sept_goo` · **5.52.0** | Kotlin + Flutter + Unity | Spec · internals · OpenAPI · source |
 
-- **Vue d'ensemble chiffrée** (versions, volumes de code, niveau de vérification) : [`INDEX.md`](./INDEX.md)
-- Historique des versions et différences : [`CHANGELOG.md`](./CHANGELOG.md)
-- APK analysés, dans [**Releases**](../../releases), tag `<parc>-v<version>`
+- **Quantitative overview** (versions, code volumes, verification level): [`INDEX.md`](./INDEX.md)
+- Version history and differences: [`CHANGELOG.md`](./CHANGELOG.md)
+- Analyzed APKs, in [**Releases**](../../releases), tag `<park>-v<version>`
 
-Le portail 3D **Atlas** permet d'explorer tout ça visuellement : [`portal/`](./portal) → **https://swyftos.github.io/disney-parks-apis/**
-
----
-
-## Suivi des versions & diffs
-
-Les applications évoluent ; le dépôt le suit.
-
-- **Veille** — [`tools/store_watch.py`](tools/store_watch.py), lancé chaque jour par [`.github/workflows/store-watch.yml`](.github/workflows/store-watch.yml), compare la version publiée sur le store à celle du dépôt ([`tools/store_watch.json`](tools/store_watch.json)) et ouvre une issue quand une version plus récente sort.
-- **Diff entre versions** — [`tools/apk_diff.py`](tools/apk_diff.py) compare deux versions et produit un rapport dans `parks/<parc>/diffs/` : classes Java par paquet, routes Retrofit, hôtes. Les classes renommées par l'obfuscateur (R8) sont comptées à part, pour qu'un gros total de fichiers ne soit pas pris pour un gros changement.
-- **Journal** — [`CHANGELOG.md`](./CHANGELOG.md) résume chaque mise à jour en clair.
-
-Dernières mises à jour : TDR `3.12.3 → 3.12.6` (endpoint de configuration v8 → v9), WDW et DLR `8.26.1 → 8.27`, DCL `5.51.0 → 5.52.0` (montée à Android 14, aucune route ni hôte modifié). Détails dans le [CHANGELOG](./CHANGELOG.md).
+The **Atlas** 3D portal lets you explore all of it visually: [`portal/`](./portal) → **https://swyftos.github.io/disney-parks-apis/**
 
 ---
 
-## Socle partagé
+## Version tracking & diffs
+
+The apps change; the repository keeps up.
+
+- **Store watch** — [`tools/store_watch.py`](tools/store_watch.py), run daily by [`.github/workflows/store-watch.yml`](.github/workflows/store-watch.yml), compares the published store version with the one in the repo ([`tools/store_watch.json`](tools/store_watch.json)) and opens an issue when a newer version ships.
+- **Version diff** — [`tools/apk_diff.py`](tools/apk_diff.py) compares two versions and writes a report in `parks/<park>/diffs/`: Java classes per package, Retrofit routes, hosts. Classes renamed by the obfuscator (R8) are counted separately, so a large file total isn't mistaken for a large change.
+- **Changelog** — [`CHANGELOG.md`](./CHANGELOG.md) summarizes each update in plain language.
+
+Latest updates: TDR `3.12.3 → 3.12.6` (configuration endpoint v8 → v9), WDW and DLR `8.26.1 → 8.27`, DCL `5.51.0 → 5.52.0` (bump to Android 14, no route or host changed). Details in the [CHANGELOG](./CHANGELOG.md).
+
+---
+
+## Shared foundation
 
 ```mermaid
 graph LR
-    APP[App parc] --> OID[Disney OneID<br/>JGC v8 · Bearer + device-id]
-    APP --> WDPR[Plateforme WDPR<br/>com.disney.wdpro.*<br/>OAuthApiClient · aligator · Hawkeye]
-    APP --> GW[Gateways régionaux<br/>*.wdprapps.disney.com · api.wdpro.disney.go.com]
+    APP[Park app] --> OID[Disney OneID<br/>JGC v8 · Bearer + device-id]
+    APP --> WDPR[WDPR platform<br/>com.disney.wdpro.*<br/>OAuthApiClient · aligator · Hawkeye]
+    APP --> GW[Regional gateways<br/>*.wdprapps.disney.com · api.wdpro.disney.go.com]
     OID --> GW
     WDPR --> GW
 ```
 
-La plupart des applications occidentales (DLP, WDW, DLR, Aulani, DCL, HKDL) partagent **Disney OneID** (`registerdisney.go.com/jgc/v8/client/<CLIENT_ID>`, Bearer + en-têtes device) et la **plateforme WDPR** (`com.disney.wdpro.*` : réseau `OAuthApiClient`, navigation `aligator`, MagicBand `Hawkeye`). Shanghai ajoute une pile chinoise (signature maison, TigerTally, JPush, Baidu, FacialPass). Tokyo est seule sur une pile Oriental Land / AWS indépendante.
+Most Western apps (DLP, WDW, DLR, Aulani, DCL, HKDL) share **Disney OneID** (`registerdisney.go.com/jgc/v8/client/<CLIENT_ID>`, Bearer + device headers) and the **WDPR platform** (`com.disney.wdpro.*`: `OAuthApiClient` networking, `aligator` navigation, `Hawkeye` MagicBand). Shanghai adds a Chinese stack (in-house signing, TigerTally, JPush, Baidu, FacialPass). Tokyo stands alone on an independent Oriental Land / AWS stack.
 
 ---
 
-## Profondeur technique
+## Technical depth
 
-Chaque `*_APP_INTERNALS.md` documente ce qu'une simple liste d'endpoints ne couvre pas :
+Each `*_APP_INTERNALS.md` documents what a plain endpoint list does not cover:
 
-- **Shanghai** — signature de requête maison `SHDR_R`/`SHDR_V` (sha256), `x-disney-ctoken`, anti-bot TigerTally, UI serveur Tangram/Glimmer, entrée FacialPass, push JPush/Huawei, cartes Baidu.
-- **WDW / DLR** — Lightning Lane (`ma.orion` : Multi/Single/Premier), Virtual Queue (`vqguest-svc`), Mobile Order, MagicBand+ (BLE `Hawkeye`), persistance Room + Couchbase Lite, WorkManager, push FCM/Braze/Salesforce.
-- **Tokyo** — Disney Premier Access, Priority Pass, Standby Pass, loterie d'entrée, Mobile Order, photos ; auth à trois niveaux (device → `cid` → `ctoken`), paiement VeriTrans 4G, balise BLE, stockage Realm chiffré.
-- **Hong Kong** — SDK Commerce propriétaire (`hkdlcommercelib`, Retrofit annoté, `x-disney-hkdl-a2sAccessToken`), AR Unity/Vuforia/ARCore, catalogue UDS public.
-- **Aulani** — application Flutter (logique métier en Dart AOT), clé de chambre BLE Assa Abloy/Seos, MagicBand NFC, API ORE `ore-m.wdprapps.disney.com`.
-- **Disney Cruise Line** — multi-runtime (Kotlin + Flutter + Unity) ; résolution d'hôtes à l'exécution via Vendomatic, passerelle à bord Megalodon, chat Room + XMPP/Openfire, bases Room chiffrées SQLCipher, court-circuit réseau à bord (HTTP 499).
-- **Disneyland Paris** — application React Native / Expo (logique dans le bundle Hermes), GraphQL `api.disneylandparis.com`, DRS Dining, clé de chambre Allegion BLE, push géolocalisé Airship.
+- **Shanghai** — in-house request signing `SHDR_R`/`SHDR_V` (sha256), `x-disney-ctoken`, TigerTally anti-bot, Tangram/Glimmer server-driven UI, FacialPass entry, JPush/Huawei push, Baidu maps.
+- **WDW / DLR** — Lightning Lane (`ma.orion`: Multi/Single/Premier), Virtual Queue (`vqguest-svc`), Mobile Order, MagicBand+ (BLE `Hawkeye`), Room + Couchbase Lite persistence, WorkManager, FCM/Braze/Salesforce push.
+- **Tokyo** — Disney Premier Access, Priority Pass, Standby Pass, entry lottery, Mobile Order, photos; three-tier auth (device → `cid` → `ctoken`), VeriTrans 4G payment, BLE beacon, encrypted Realm storage.
+- **Hong Kong** — proprietary Commerce SDK (`hkdlcommercelib`, annotated Retrofit, `x-disney-hkdl-a2sAccessToken`), Unity/Vuforia/ARCore AR, public UDS catalog.
+- **Aulani** — Flutter app (business logic in Dart AOT), Assa Abloy/Seos BLE room key, NFC MagicBand, ORE API `ore-m.wdprapps.disney.com`.
+- **Disney Cruise Line** — multi-runtime (Kotlin + Flutter + Unity); runtime host resolution via Vendomatic, onboard gateway Megalodon, Room + XMPP/Openfire chat, SQLCipher-encrypted Room databases, onboard network short-circuit (HTTP 499).
+- **Disneyland Paris** — React Native / Expo app (logic in the Hermes bundle), GraphQL `api.disneylandparis.com`, DRS Dining, Allegion BLE room key, geo-targeted Airship push.
 
-Chaque document inclut la table des intercepteurs et en-têtes dynamiques, les schémas des modèles de données, les réponses d'erreur (401/403/429/503…), les flux de bout en bout et les règles métier.
+Each document includes the table of interceptors and dynamic headers, the data-model schemas, the error responses (401/403/429/503…), the end-to-end flows and the business rules.
 
 ---
 
-## Structure d'un parc
+## Structure of a park
 
 ```
-parks/<parc>/
-├── <PARC>_API_SPEC.md        # endpoints, hôtes, auth, modèles
-├── <PARC>_APP_INTERNALS.md   # architecture, flux, intercepteurs, modèles, règles métier
-├── openapi.yaml              # contrat OpenAPI
-├── diffs/                    # différences entre versions successives
-└── app/src/main/java/        # source Java (donnée)
+parks/<park>/
+├── <PARK>_API_SPEC.md        # endpoints, hosts, auth, models
+├── <PARK>_APP_INTERNALS.md   # architecture, flows, interceptors, models, business rules
+├── openapi.yaml              # OpenAPI contract
+├── diffs/                    # differences between successive versions
+└── app/src/main/java/        # Java source (data)
 ```
 
 ---
 
-## Démarrage rapide — Disneyland Paris
+## Quick start — Disneyland Paris
 
 ```bash
 cd parks/dlp
-cp ../../.env.example .env        # renseigner DLP_DRS_API_KEY (clé non publiée)
-python dining_scanner.py 2026-11-27 --popular          # horaires resto publics (sans compte)
+cp ../../.env.example .env        # set DLP_DRS_API_KEY (unpublished key)
+python dining_scanner.py 2026-11-27 --popular          # public restaurant hours (no account)
 python auth_manager.py login                            # OneID
-python dining_scanner.py 2026-11-27 -r P1AR00 --drs --covers 2   # créneaux DRS
+python dining_scanner.py 2026-11-27 -r P1AR00 --drs --covers 2   # DRS slots
 ```
 
-Détails : [`parks/dlp/DISNEYLAND_PARIS_API_SPEC.md`](./parks/dlp/DISNEYLAND_PARIS_API_SPEC.md).
+Details: [`parks/dlp/DISNEYLAND_PARIS_API_SPEC.md`](./parks/dlp/DISNEYLAND_PARIS_API_SPEC.md).
 
 ---
 
-## Principes
+## Principles
 
-- **Appuyé sur le code** : chaque affirmation renvoie à une classe ou un fichier. Marqueurs : 🧵 code · 📦 config · 🧾 ressources · 🔍 inféré.
-- **Endpoints publics uniquement** observés en direct (calendrier web, API DLP avec compte propre) ; le reste est déduit du code, sans appel aux endpoints protégés.
-- **Aucun secret** : les clés tierces (Google, NewRelic, WeChat, Baidu, `x-api-key`, JWT…) sont systématiquement remplacées par `REDACTED_*` ou lues depuis `.env`. Les ressources binaires ne sont pas publiées.
+- **Backed by code**: every claim points to a class or file. Markers: 🧵 code · 📦 config · 🧾 resources · 🔍 inferred.
+- **Public endpoints only** observed live (web calendar, DLP API with one's own account); everything else is inferred from the code, with no calls to protected endpoints.
+- **No secrets**: third-party keys (Google, NewRelic, WeChat, Baidu, `x-api-key`, JWT…) are always replaced with `REDACTED_*` or read from `.env`. Binary resources are not published.
 
 ---
 
-## Clause de non-responsabilité
+## Disclaimer
 
-Projet technique **à but éducatif et d'interopérabilité**, non officiel et **sans affiliation** avec Disney. Toutes les marques appartiennent à **The Walt Disney Company**, **Euro Disney Associés S.C.A.** et **Oriental Land Co., Ltd.** Aucun identifiant, secret ni donnée personnelle n'est distribué. Pour un retrait : ouvrir une *issue*.
+A technical project **for educational and interoperability purposes**, unofficial and **not affiliated** with Disney. All trademarks belong to **The Walt Disney Company**, **Euro Disney Associés S.C.A.** and **Oriental Land Co., Ltd.** No credentials, secrets or personal data are distributed. For takedown: open an *issue*.
 
-Cadre complet, marques, licence et limites : [`NOTICE.md`](./NOTICE.md).
+Full scope, trademarks, licensing and limits: [`NOTICE.md`](./NOTICE.md).
