@@ -1,18 +1,18 @@
-"""Compare deux exports décompilés d'une même app (ancienne et nouvelle version).
+"""Compare two decompiled exports of the same app (old and new version).
 
-Entrées : deux dossiers d'export au format du dépôt (`<export>/src/main/java`, et si
-présent `<export>/src/main/resources/raw_apk`).
-Sorties :
-  - un rapport Markdown  parks/<parc>/diffs/<ancienne>_to_<nouvelle>.md
-  - un résumé JSON       parks/<parc>/diffs/<ancienne>_to_<nouvelle>.json
-  - (option --portal) l'entrée correspondante dans portal/src/diffs.ts
+Inputs: two export folders in the repository format (`<export>/src/main/java`, and if
+present `<export>/src/main/resources/raw_apk`).
+Outputs:
+  - a Markdown report  parks/<park>/diffs/<old>_to_<new>.md
+  - a JSON summary     parks/<park>/diffs/<old>_to_<new>.json
+  - (option --portal) the matching entry in portal/src/diffs.ts
 
-Ce qui est comparé : fichiers Java (par paquet, contenu normalisé), routes Retrofit,
-hôtes cités dans le code, permissions et composants Android (manifeste), ressources.
-Le rapport ne cite jamais de valeur de chaîne littérale : seulement des chemins, des
-routes, des noms d'hôtes, de permissions et de classes.
+What is compared: Java files (per package, normalized content), Retrofit routes,
+hosts cited in the code, Android permissions and components (manifest), resources.
+The report never cites a literal string value: only paths, routes, host names,
+permissions and class names.
 
-Exemple :
+Example:
     python tools/apk_diff.py --park dlp --from 7.16 --to 7.17.2 \
         --old parks/dlp/app-7.16 --new parks/dlp/app --out parks/dlp/diffs --portal portal/src/diffs.ts
 """
@@ -66,13 +66,13 @@ def is_obfuscated(rel: str) -> bool:
 def pkg_key(rel: str) -> str:
     segs = rel.split("/")[:-1]
     depth = 3 if segs and segs[0] in ("com", "org", "jp", "fr", "io", "net", "expo", "androidx") else 2
-    return "/".join(segs[:depth]) or "(racine)"
+    return "/".join(segs[:depth]) or "(root)"
 
 
 def scan_java(root: Path) -> dict:
     files, routes, hosts = {}, set(), set()
     if not root.is_dir():
-        sys.exit(f"Dossier Java introuvable : {root}")
+        sys.exit(f"Java directory not found: {root}")
     for dp, _, fn in os.walk(root):
         for f in fn:
             if not f.endswith(".java"):
@@ -115,15 +115,15 @@ def set_diff(old: set, new: set) -> tuple[list, list]:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Diff entre deux exports décompilés d'une app.")
+    ap = argparse.ArgumentParser(description="Diff between two decompiled exports of an app.")
     ap.add_argument("--park", required=True)
-    ap.add_argument("--from", dest="v_from", required=True, help="ancienne version, ex. 7.16")
-    ap.add_argument("--to", dest="v_to", required=True, help="nouvelle version, ex. 7.17.2")
-    ap.add_argument("--old", required=True, type=Path, help="export de l'ancienne version")
-    ap.add_argument("--new", required=True, type=Path, help="export de la nouvelle version")
-    ap.add_argument("--out", required=True, type=Path, help="dossier de sortie (parks/<parc>/diffs)")
-    ap.add_argument("--portal", type=Path, help="portal/src/diffs.ts à mettre à jour")
-    ap.add_argument("--note", default="", help="remarque ajoutée en tête du rapport")
+    ap.add_argument("--from", dest="v_from", required=True, help="old version, e.g. 7.16")
+    ap.add_argument("--to", dest="v_to", required=True, help="new version, e.g. 7.17.2")
+    ap.add_argument("--old", required=True, type=Path, help="export of the old version")
+    ap.add_argument("--new", required=True, type=Path, help="export of the new version")
+    ap.add_argument("--out", required=True, type=Path, help="output folder (parks/<park>/diffs)")
+    ap.add_argument("--portal", type=Path, help="portal/src/diffs.ts to update")
+    ap.add_argument("--note", default="", help="note added at the top of the report")
     args = ap.parse_args()
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -182,68 +182,68 @@ def main() -> int:
     stem = f"{args.v_from}_to_{args.v_to}"  # noms explicites : with_suffix casserait une version comme 3.12.6
     (args.out / (stem + ".json")).write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (args.out / (stem + ".md")).write_text(render_md(summary, added, removed), encoding="utf-8")
-    print(f"Rapport : {args.out / (stem + '.md')}")
-    print(f"Java : +{len(added)} −{len(removed)} ~{len(modified)} | routes : +{len(r_add)} −{len(r_rem)} | hôtes : +{len(h_add)} −{len(h_rem)}")
+    print(f"Report: {args.out / (stem + '.md')}")
+    print(f"Java: +{len(added)} −{len(removed)} ~{len(modified)} | routes: +{len(r_add)} −{len(r_rem)} | hosts: +{len(h_add)} −{len(h_rem)}")
 
     if args.portal:
         update_portal(args.portal, summary)
-        print(f"Portail : {args.portal}")
+        print(f"Portal: {args.portal}")
     return 0
 
 
 def render_md(s: dict, added: list, removed: list) -> str:
     j, r, h, res = s["java"], s["routes"], s["hosts"], s["resources"]
-    L = [f"# Diff {s['park'].upper()} : {s['from']} → {s['to']}", "",
-         "> Différences entre deux versions de l'application : classes Java par paquet, routes Retrofit et hôtes.",
-         "> Les classes renommées par l'obfuscateur (R8) changent à chaque version ; elles sont comptées à part et ne sont pas détaillées.",
-         "> Aucune valeur de chaîne littérale n'est reproduite.", ""]
+    L = [f"# Diff {s['park'].upper()}: {s['from']} → {s['to']}", "",
+         "> Differences between two versions of the application: Java classes per package, Retrofit routes and hosts.",
+         "> Classes renamed by the obfuscator (R8) change with each version; they are counted separately and not detailed.",
+         "> No literal string value is reproduced.", ""]
     if s["note"]:
         L += [f"> {s['note']}", ""]
-    L += ["## Résumé", "", "| | Ajoutés | Supprimés | Modifiés |", "| --- | ---: | ---: | ---: |",
-          f"| Fichiers Java ({j['oldTotal']} → {j['newTotal']}) | {j['added']} | {j['removed']} | {j['modified']} |",
-          f"| dont obfusqués | {j['obfuscated'].get('added', 0)} | {j['obfuscated'].get('removed', 0)} | {j['obfuscated'].get('modified', 0)} |",
-          f"| Routes Retrofit ({r['oldTotal']} → {r['newTotal']}) | {len(r['added'])} | {len(r['removed'])} | — |",
-          f"| Hôtes cités dans le code | {len(h['added'])} | {len(h['removed'])} | — |"]
+    L += ["## Summary", "", "| | Added | Removed | Modified |", "| --- | ---: | ---: | ---: |",
+          f"| Java files ({j['oldTotal']} → {j['newTotal']}) | {j['added']} | {j['removed']} | {j['modified']} |",
+          f"| of which obfuscated | {j['obfuscated'].get('added', 0)} | {j['obfuscated'].get('removed', 0)} | {j['obfuscated'].get('modified', 0)} |",
+          f"| Retrofit routes ({r['oldTotal']} → {r['newTotal']}) | {len(r['added'])} | {len(r['removed'])} | — |",
+          f"| Hosts cited in the code | {len(h['added'])} | {len(h['removed'])} | — |"]
     if res:
-        L += [f"| Ressources (hors `resources.arsc` et bundle) | {res['added']} | {res['removed']} | {res['modified']} |",
+        L += [f"| Resources (excluding `resources.arsc` and bundle) | {res['added']} | {res['removed']} | {res['modified']} |",
               f"| Permissions | {len(res['permissions']['added'])} | {len(res['permissions']['removed'])} | — |",
-              f"| Composants Android (activités, services…) | {res['components']['addedTotal']} | {res['components']['removedTotal']} | — |"]
+              f"| Android components (activities, services…) | {res['components']['addedTotal']} | {res['components']['removedTotal']} | — |"]
     else:
-        L += ["| Ressources, permissions, composants | non comparés : une des deux versions n'a pas de `raw_apk` | | |"]
+        L += ["| Resources, permissions, components | not compared: one of the two versions has no `raw_apk` | | |"]
     L.append("")
 
     def section(title, add, rem, fmt=lambda x: f"`{x}`"):
         out = [f"## {title}", ""]
         if not add and not rem:
-            return out + ["Aucun changement.", ""]
+            return out + ["No change.", ""]
         if add:
-            out += [f"**Ajouté(s) ({len(add)})**", ""] + [f"- {fmt(x)}" for x in add] + [""]
+            out += [f"**Added ({len(add)})**", ""] + [f"- {fmt(x)}" for x in add] + [""]
         if rem:
-            out += [f"**Supprimé(s) ({len(rem)})**", ""] + [f"- {fmt(x)}" for x in rem] + [""]
+            out += [f"**Removed ({len(rem)})**", ""] + [f"- {fmt(x)}" for x in rem] + [""]
         return out
 
-    L += section("Routes Retrofit", r["added"], r["removed"], lambda x: f"`{x['method']} {x['path']}`")
-    L += section("Hôtes", h["added"], h["removed"])
+    L += section("Retrofit routes", r["added"], r["removed"], lambda x: f"`{x['method']} {x['path']}`")
+    L += section("Hosts", h["added"], h["removed"])
     if res:
         L += section("Permissions", res["permissions"]["added"], res["permissions"]["removed"])
-        L += section("Composants Android", res["components"]["added"], res["components"]["removed"])
-        L += section("Assets modifiés", res["assets"]["added"], res["assets"]["removed"])
-    L += ["## Paquets les plus touchés (hors obfusqués)", "", "| Paquet | Ajoutés | Supprimés | Modifiés |", "| --- | ---: | ---: | ---: |"]
+        L += section("Android components", res["components"]["added"], res["components"]["removed"])
+        L += section("Modified assets", res["assets"]["added"], res["assets"]["removed"])
+    L += ["## Most affected packages (excluding obfuscated)", "", "| Package | Added | Removed | Modified |", "| --- | ---: | ---: | ---: |"]
     L += [f"| `{p['pkg']}` | {p['added']} | {p['removed']} | {p['modified']} |" for p in s["packages"]] or ["| — | | | |"]
     L.append("")
     stable_add = [f for f in added if not is_obfuscated(f)]
     stable_rem = [f for f in removed if not is_obfuscated(f)]
-    L += [f"## Classes nommées ajoutées ({len(stable_add)})", ""] + [f"- `{f}`" for f in stable_add[:200]]
+    L += [f"## Named classes added ({len(stable_add)})", ""] + [f"- `{f}`" for f in stable_add[:200]]
     if len(stable_add) > 200:
-        L.append(f"- … et {len(stable_add) - 200} autres")
-    L += ["", f"## Classes nommées supprimées ({len(stable_rem)})", ""] + [f"- `{f}`" for f in stable_rem[:200]]
+        L.append(f"- … and {len(stable_add) - 200} more")
+    L += ["", f"## Named classes removed ({len(stable_rem)})", ""] + [f"- `{f}`" for f in stable_rem[:200]]
     if len(stable_rem) > 200:
-        L.append(f"- … et {len(stable_rem) - 200} autres")
+        L.append(f"- … and {len(stable_rem) - 200} more")
     return "\n".join(L) + "\n"
 
 
-PORTAL_HEAD = """// Généré par tools/apk_diff.py — ne pas modifier à la main.
-// Diffs entre versions successives d'une app, affichés dans le tiroir « APK 1 ⇄ APK 2 ».
+PORTAL_HEAD = """// Generated by tools/apk_diff.py — do not edit by hand.
+// Diffs between successive versions of an app, shown in the "APK 1 ⇄ APK 2" drawer.
 
 export type ApkDiff = {
   park: string; from: string; to: string; generated: string; report: string; note: string;
