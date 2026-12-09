@@ -1,46 +1,46 @@
 # 🇨🇳 Shanghai Disney Resort (`com.disney.shanghaidisneyland_goo`)
 
-- **Package ID** : `com.disney.shanghaidisneyland_goo` *(⚠️ et non `…resort_goo`)*
-- **Version analysée** : `14.1` (`versionCode 140100044`, `minSdkVersion 29`, `targetSdkVersion 36`)
-- **Architecture** : Android natif sur **plateforme Disney WDPR** (`com.disney.wdpro.*`) localisée Chine · **packé SecNeo/Bangcle** · **pas Flutter** (REA observé)
-- **Google Play** : https://play.google.com/store/search?q=Shanghai%20Disney%20Resort&c=apps
-- **APKPure** : https://apkpure.com/search?q=Shanghai+Disney+Resort
-- **Statut** : 📄 **Spec API + internals (statique)** — ~17 services apigw / ~58 chemins REST + carte `environments.json` complète. Le packer SecNeo est déballé statiquement (6 DEX, ~39 500 classes) ; [`app/`](./app/) contient les 4 485 classes `com.disney.*` décompilées, clés tierces masquées. Aucun appel live vérifié ; voir [`SHDR_API_SPEC.md`](./SHDR_API_SPEC.md) §0 et §8.
+- **Package ID**: `com.disney.shanghaidisneyland_goo` *(⚠️ not `…resort_goo`)*
+- **Analyzed version**: `14.1` (`versionCode 140100044`, `minSdkVersion 29`, `targetSdkVersion 36`)
+- **Architecture**: Native Android on the **Disney WDPR platform** (`com.disney.wdpro.*`) localized for China · **packed with SecNeo/Bangcle** · **not Flutter** (observed via REA)
+- **Google Play**: https://play.google.com/store/search?q=Shanghai%20Disney%20Resort&c=apps
+- **APKPure**: https://apkpure.com/search?q=Shanghai+Disney+Resort
+- **Status**: 📄 **API spec + internals (static)** — ~17 apigw services / ~58 REST paths + complete `environments.json` map. The SecNeo packer is unpacked statically (6 DEX, ~39,500 classes); [`app/`](./app/) contains the 4,485 decompiled `com.disney.*` classes, third-party keys masked. No live call verified; see [`SHDR_API_SPEC.md`](./SHDR_API_SPEC.md) §0 and §8.
 
-## Points clés
+## Key points
 
-- **Socle = plateforme WDPR** (`OAuthApiClient`, `facility`, `park`, `support/acp`), comme WDW/DLR/HKDL/DCL — **pas** une stack chinoise ad hoc.
-- **Localisation Chine** : Baidu Maps, Alipay/WeChat/UnionPay, JPush (极光), Ali number-auth + cmpassport (login opérateur), Sensors (神策) analytics, TingYun (听云) APM, TigerTally anti-fraude, **entrée par reconnaissance faciale** (`facialpass` 刷脸), terre **Zootopia** (AR).
+- **Base = WDPR platform** (`OAuthApiClient`, `facility`, `park`, `support/acp`), like WDW/DLR/HKDL/DCL — **not** an ad-hoc Chinese stack.
+- **China localization**: Baidu Maps, Alipay/WeChat/UnionPay, JPush (极光), Ali number-auth + cmpassport (carrier login), Sensors (神策) analytics, TingYun (听云) APM, TigerTally anti-fraud, **facial-recognition entry** (`facialpass` 刷脸), **Zootopia** land (AR).
 
-## Domaines & endpoints (provenance : 📦 `environments.json` · 🧵 string pool dex · 🧾 ressources)
+## Domains & endpoints (provenance: 📦 `environments.json` · 🧵 dex string pool · 🧾 resources)
 
-- **API Gateway (prod)** : `https://app.apigw.shanghaidisneyresort.com` (tiers `latest-app`/`sl-app`/`stage-app`/`ddp`)
-- **OAuth CuroAuth** : `https://authorization.shanghaidisneyresort.com/curoauth/v1` · client `DPRD-SHDR.MOBILE.ANDROID-PROD`
-- **Commerce/H5** : `https://central.shanghaidisneyresort.com` · **Portail** : `https://www.shanghaidisneyresort.com`
-- **Destinations (WDPR global)** : `https://api.wdpro.disney.go.com/mobile-service/public/destinations`
-- **AR** : `https://prod.api.zootopia-ar.shanghaidisneyresort.com` · **Analytics** : `data/sfo.sensors.shanghaidisneyresort.com`
-- **Services clés** (sur apigw) : `resource-assembler-platform` (wait-times), `ticket-order/management-service`, `shdr-gxp-service` (FastPass), `facial-recognition-view-assembler-service`, `earlyaccess-*`, `shdr-cart/myplan-service`, `unified-messaging/share`, `search-orchestration-service`, `z-assembler-service` (Zootopia), `ctoken-service`.
+- **API Gateway (prod)**: `https://app.apigw.shanghaidisneyresort.com` (tiers `latest-app`/`sl-app`/`stage-app`/`ddp`)
+- **CuroAuth OAuth**: `https://authorization.shanghaidisneyresort.com/curoauth/v1` · client `DPRD-SHDR.MOBILE.ANDROID-PROD`
+- **Commerce/H5**: `https://central.shanghaidisneyresort.com` · **Portal**: `https://www.shanghaidisneyresort.com`
+- **Destinations (global WDPR)**: `https://api.wdpro.disney.go.com/mobile-service/public/destinations`
+- **AR**: `https://prod.api.zootopia-ar.shanghaidisneyresort.com` · **Analytics**: `data/sfo.sensors.shanghaidisneyresort.com`
+- **Key services** (on apigw): `resource-assembler-platform` (wait-times), `ticket-order/management-service`, `shdr-gxp-service` (FastPass), `facial-recognition-view-assembler-service`, `earlyaccess-*`, `shdr-cart/myplan-service`, `unified-messaging/share`, `search-orchestration-service`, `z-assembler-service` (Zootopia), `ctoken-service`.
 
-## Outillage REA
+## REA tooling
 
-Installé et câblé dans `C:\Users\elia\rea-tools\` (`apktool 3.0.3`, `jadx-headless-mcp 0.7.1`, `JDK 21`) via `REA_APKTOOL_COMMAND` / `REA_JADX_MCP_JAR` / `JAVA_HOME`.
+Installed and wired in `C:\Users\elia\rea-tools\` (`apktool 3.0.3`, `jadx-headless-mcp 0.7.1`, `JDK 21`) via `REA_APKTOOL_COMMAND` / `REA_JADX_MCP_JAR` / `JAVA_HOME`.
 
-## Déballage du code (SecNeo) — résolu, statiquement
+## Code unpacking (SecNeo) — solved, statically
 
-Le packer SecNeo ne masque que les **premiers 128 Ko de chaque DEX** ; le reste est en clair. L'outil [`tools/secneo_dex_unpack.py`](./tools/secneo_dex_unpack.py) reconstruit les **6 vrais DEX** (~39 500 classes) **sans device ni root** (reconstruction en-tête + `string_ids` depuis le `map_list`), puis `jadx` donne le vrai code `com.disney.wdpro.*`. Détails : `SHDR_API_SPEC.md` §8.
+The SecNeo packer masks only the **first 128 KB of each DEX**; the rest is in the clear. The tool [`tools/secneo_dex_unpack.py`](./tools/secneo_dex_unpack.py) rebuilds the **6 real DEX** (~39,500 classes) **without a device or root** (header + `string_ids` reconstruction from the `map_list`), then `jadx` yields the real `com.disney.wdpro.*` code. Details: `SHDR_API_SPEC.md` §8.
 
 ```bash
 python tools/secneo_dex_unpack.py classes.dex out/
 jadx --no-res -d src out/classes*.dex
 ```
 
-Seuls les **corps requête/réponse JSON en direct** des endpoints **non typés** (FacialPass = `HashMap`) nécessitent encore une capture runtime ; les DTO typés sont décompilés.
+Only the **live JSON request/response bodies** of the **untyped** endpoints (FacialPass = `HashMap`) still require a runtime capture; the typed DTOs are decompiled.
 
 ## Documents
 
-- [`SHDR_API_SPEC.md`](./SHDR_API_SPEC.md) — spécification API (hosts, endpoints, auth, signature, inventaire code-backed).
-- [`SHDR_APP_INTERNALS.md`](./SHDR_APP_INTERNALS.md) — **niveau DLP** : architecture interne, écrans/ViewModels/navigation, flux de bout en bout, stockage/tâches de fond/notifications, schémas DTO des API protégées, headers dynamiques & intercepteurs, règles métier (Premier Access/DPA, restauration, portefeuille, files virtuelles), réponses négatives `401/403/429/503`.
-- [`openapi.yaml`](./openapi.yaml) — contrats OpenAPI observés (sous-ensemble représentatif).
-- [`app/src/main/java/`](./app/src/main/java/) — code `com.disney.*` décompilé après déballage SecNeo (4 485 classes ; bibliothèques tierces non versionnées).
-- [`tools/secneo_dex_unpack.py`](./tools/secneo_dex_unpack.py) — déballage statique SecNeo.
-- [`tools/shdr_reference_client.py`](./tools/shdr_reference_client.py) — client de référence (signature `SHDR_R`/`SHDR_V`/`x-disney-ctoken`, dry-run par défaut).
+- [`SHDR_API_SPEC.md`](./SHDR_API_SPEC.md) — API specification (hosts, endpoints, auth, signature, code-backed inventory).
+- [`SHDR_APP_INTERNALS.md`](./SHDR_APP_INTERNALS.md) — **DLP level**: internal architecture, screens/ViewModels/navigation, end-to-end flows, storage/background tasks/notifications, DTO schemas of the protected APIs, dynamic headers & interceptors, business rules (Premier Access/DPA, dining, wallet, virtual queues), negative responses `401/403/429/503`.
+- [`openapi.yaml`](./openapi.yaml) — observed OpenAPI contracts (representative subset).
+- [`app/src/main/java/`](./app/src/main/java/) — `com.disney.*` code decompiled after SecNeo unpacking (4,485 classes; third-party libraries not versioned).
+- [`tools/secneo_dex_unpack.py`](./tools/secneo_dex_unpack.py) — static SecNeo unpacking.
+- [`tools/shdr_reference_client.py`](./tools/shdr_reference_client.py) — reference client (`SHDR_R`/`SHDR_V`/`x-disney-ctoken` signature, dry-run by default).
