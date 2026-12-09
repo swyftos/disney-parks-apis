@@ -1,42 +1,42 @@
 # 🚢 Disney Cruise Line Navigator (`com.disney.cruise.sept_goo`)
 
-Analyse non officielle de l'application Android **DCL Navigator**.
+Unofficial analysis of the **DCL Navigator** Android app.
 
-- **Package ID** : `com.disney.cruise.sept_goo`
-- **Version analysée** : `5.51.0` (`versionCode 141000`, `minSdkVersion 30`, `targetSdkVersion 35`)
-- **Dernière version suivie** : `5.52.0` (`versionCode 142000`) — montée à **Android 14** (`minSdk 34`, `targetSdk 36`) ; aucune route ni hôte modifié. Voir le [diff 5.51.0 → 5.52.0](diffs/5.51.0_to_5.52.0.md).
-- **Architecture** : multi-runtime — natif Kotlin (Retrofit2/OkHttp3) + Flutter (`dcl_commons`) + Unity AR (« Quest Engine ») ; chat Room + XMPP/Openfire (la lib Couchbase Lite est embarquée mais inerte, cf. [`DCL_APP_INTERNALS.md`](./DCL_APP_INTERNALS.md) §1.4).
-- **Google Play** : https://play.google.com/store/search?q=Disney%20Cruise%20Line%20Navigator&c=apps
-- **APKPure** : https://apkpure.com/search?q=Disney+Cruise+Line+Navigator
-- **Statut** : 📄 **Analyse statique complète** — export décompilé intégral dans [`app/`](./app/), internals de niveau DLP dans [`DCL_APP_INTERNALS.md`](./DCL_APP_INTERNALS.md), spec API (`26` interfaces Retrofit / `~91` endpoints) dans [`DCL_API_SPEC.md`](./DCL_API_SPEC.md) et contrats dans [`openapi.yaml`](./openapi.yaml). ⚠️ **Aucun appel live** : rien n'a été vérifié contre les serveurs Disney (voir [`DCL_API_SPEC.md`](./DCL_API_SPEC.md) §0 et §9).
+- **Package ID**: `com.disney.cruise.sept_goo`
+- **Analyzed version**: `5.51.0` (`versionCode 141000`, `minSdkVersion 30`, `targetSdkVersion 35`)
+- **Latest tracked version**: `5.52.0` (`versionCode 142000`) — bumped to **Android 14** (`minSdk 34`, `targetSdk 36`); no route or host changed. See the [5.51.0 → 5.52.0 diff](diffs/5.51.0_to_5.52.0.md).
+- **Architecture**: multi-runtime — native Kotlin (Retrofit2/OkHttp3) + Flutter (`dcl_commons`) + Unity AR ("Quest Engine"); Room + XMPP/Openfire chat (the Couchbase Lite library is bundled but inert, see [`DCL_APP_INTERNALS.md`](./DCL_APP_INTERNALS.md) §1.4).
+- **Google Play**: https://play.google.com/store/search?q=Disney%20Cruise%20Line%20Navigator&c=apps
+- **APKPure**: https://apkpure.com/search?q=Disney+Cruise+Line+Navigator
+- **Status**: 📄 **Full static analysis** — complete decompiled export in [`app/`](./app/), DLP-level internals in [`DCL_APP_INTERNALS.md`](./DCL_APP_INTERNALS.md), API spec (`26` Retrofit interfaces / `~91` endpoints) in [`DCL_API_SPEC.md`](./DCL_API_SPEC.md) and contracts in [`openapi.yaml`](./openapi.yaml). ⚠️ **No live calls**: nothing was verified against Disney servers (see [`DCL_API_SPEC.md`](./DCL_API_SPEC.md) §0 and §9).
 
 ## Documents
 
-- [Spécification et modèles](DCL_API_SPEC.md) : interfaces Retrofit, hôtes, authentification OneID / Vendomatic, modèles observés statiquement.
-- [Internals de l'application](DCL_APP_INTERNALS.md) — **niveau DLP** : architecture multi-runtime, écrans / ViewModels / navigation, flux de bout en bout (Vendomatic, folio, itinéraire, chat XMPP), stockage (15 bases Room SQLCipher), tâches de fond, pile d'intercepteurs & headers, schémas DTO, règles métier (compte de bord, files virtuelles de débarquement, muster drill, PIN mineurs COPPA), réponses négatives `401/403/429/499/500/503`.
-- [OpenAPI](openapi.yaml) : contrats **observés statiquement** (sous-ensemble représentatif).
-- [Source Java décompilée](app/src/main/java) : 27 158 classes reconstruites par jadx, traitées comme **données**.
+- [Specification and models](DCL_API_SPEC.md): Retrofit interfaces, hosts, OneID / Vendomatic authentication, statically observed models.
+- [App internals](DCL_APP_INTERNALS.md) — **DLP level**: multi-runtime architecture, screens / ViewModels / navigation, end-to-end flows (Vendomatic, folio, itinerary, XMPP chat), storage (15 SQLCipher Room databases), background tasks, interceptor & header stack, DTO schemas, business rules (onboard account, disembarkation virtual queues, muster drill, COPPA minor PIN), negative responses `401/403/429/499/500/503`.
+- [OpenAPI](openapi.yaml): **statically observed** contracts (representative subset).
+- [Decompiled Java source](app/src/main/java): 27,158 classes reconstructed by jadx, treated as **data**.
 
-## Domaines observés (dans l'APK)
+## Observed domains (in the APK)
 
-> 🔩 en dur dans le code · 🧩 asset Flutter/contenu · ☁️ livré à runtime via Vendomatic (absent du package).
+> 🔩 hard-coded in the code · 🧩 Flutter asset/content · ☁️ delivered at runtime via Vendomatic (absent from the package).
 
-- **🔩 Authentification** : `https://registerdisney.go.com/jgc/v8/client/`, `https://cdn.registerdisney.go.com`, `https://log.go.com/` (OneID JGC v8) · `https://authorization.go.com` (Vendomatic/LightBox `/token`)
-- **🔩 Portail & Check-in** : `https://disneycruise.disney.go.com`, `https://onlinecheckin.disneycruise.disney.go.com` (OLCI, hybride)
-- **🔩 À bord / médias** : `https://latest.guestdclm.dcl.wdpr.disney.com/dclm-product-spa/…`, `https://mxms.dcl.disney.go.com/html/mobile`, `https://cdn1.parksmedia.wdprapps.disney.com`
-- **🔩 Chatbot (Cloud Run)** : `https://dclchat-wh-316068959745.us-east1.run.app/ccai/jwt`
-- **🧩 WebView hybride** : `https://api.dcl.disney.go.com/products/port-adventures` (excursions, deeplink Flutter — pas un endpoint REST natif ; `https://api.dcl.disney.go.com/cove` relevé en reconnaissance initiale n'est **pas** un client REST natif dans le code, cf. spec §7.3 et §7.11)
-- **Réservations & profil** (reconnaissance initiale, non retrouvés en dur dans les interfaces Retrofit) : `https://dcl-ressvc.wdprapps.disney.com/`, `https://dclmreservation.wdprapps.disney.com/dclm-reservation-svc/...`, `https://api.wdpro.disney.go.com/profile-service`
-- **☁️ Config runtime** : `GET /lists-service/configurations/MODEL_DCL_NAVIGATOR_Settings_V1/MODEL_DCL_NAVIGATOR_Settings_Latest_V1` (fournit `assemblyServiceUrl`, `baseDCLMReservationServiceV2Url`, `baseOlciUrl`, etc.)
+- **🔩 Authentication**: `https://registerdisney.go.com/jgc/v8/client/`, `https://cdn.registerdisney.go.com`, `https://log.go.com/` (OneID JGC v8) · `https://authorization.go.com` (Vendomatic/LightBox `/token`)
+- **🔩 Portal & Check-in**: `https://disneycruise.disney.go.com`, `https://onlinecheckin.disneycruise.disney.go.com` (OLCI, hybrid)
+- **🔩 Onboard / media**: `https://latest.guestdclm.dcl.wdpr.disney.com/dclm-product-spa/…`, `https://mxms.dcl.disney.go.com/html/mobile`, `https://cdn1.parksmedia.wdprapps.disney.com`
+- **🔩 Chatbot (Cloud Run)**: `https://dclchat-wh-316068959745.us-east1.run.app/ccai/jwt`
+- **🧩 Hybrid WebView**: `https://api.dcl.disney.go.com/products/port-adventures` (excursions, Flutter deeplink — not a native REST endpoint; `https://api.dcl.disney.go.com/cove` noted during initial reconnaissance is **not** a native REST client in the code, see spec §7.3 and §7.11)
+- **Reservations & profile** (initial reconnaissance, not found hard-coded in the Retrofit interfaces): `https://dcl-ressvc.wdprapps.disney.com/`, `https://dclmreservation.wdprapps.disney.com/dclm-reservation-svc/...`, `https://api.wdpro.disney.go.com/profile-service`
+- **☁️ Runtime config**: `GET /lists-service/configurations/MODEL_DCL_NAVIGATOR_Settings_V1/MODEL_DCL_NAVIGATOR_Settings_Latest_V1` (provides `assemblyServiceUrl`, `baseDCLMReservationServiceV2Url`, `baseOlciUrl`, etc.)
 
-## client_ids (en dur)
+## client_ids (hard-coded)
 
 - `TPR-DCL-NAVIGATOR-LBSDK.AND-PROD` (Vendomatic, prod)
 - `TPR-DCL-NAVIGATOR-LBSDK.AND-STAGE` / `TPR-DCLMNAVIGATOR.IOS-STAGE` (stage)
-- `client_id` OneID : ☁️ fourni à runtime (non présent dans le binaire)
+- OneID `client_id`: ☁️ provided at runtime (not present in the binary)
 
-## Services « Megalodon » à bord
+## Onboard "Megalodon" services
 
-`dclm-navigator-assembly-svc` (folio/facturation, files virtuelles, muster/check-in, MagicBand) · `dclm-megalodon-guest-svc` (guest, PIN, chat *sea-chat*) · `dclm-reservation-svc` (my-plans, réservations) · `dclm-magicband-assembly-svc` · `dcl-shipboard-guest-messaging-svc`.
+`dclm-navigator-assembly-svc` (folio/billing, virtual queues, muster/check-in, MagicBand) · `dclm-megalodon-guest-svc` (guest, PIN, *sea-chat* chat) · `dclm-reservation-svc` (my-plans, reservations) · `dclm-magicband-assembly-svc` · `dcl-shipboard-guest-messaging-svc`.
 
-> ⚠️ **Statique uniquement** — aucun endpoint DCL n'a été appelé en production. La plupart des hôtes de microservices « à bord » (`dclm-*`) sont résolus **à l'exécution** via Vendomatic (`/lists-service`) et ne figurent pas dans le binaire ; beaucoup de services ne répondent d'ailleurs que **sur le réseau du navire**. Aucun secret n'est publié (clés éventuelles → `REDACTED_*`).
+> ⚠️ **Static only** — no DCL endpoint was called in production. Most of the "onboard" microservice hosts (`dclm-*`) are resolved **at runtime** via Vendomatic (`/lists-service`) and are not present in the binary; many services only respond **on the ship's network**. No secrets are published (any keys → `REDACTED_*`).
