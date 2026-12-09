@@ -1,63 +1,63 @@
-# 🏰 Disneyland Paris - Spécification Complète de l'Application & Guide des APIs Officielles
+# 🏰 Disneyland Paris - Complete App Specification & Official API Guide
 
-> **Dernière version analysée** : `7.17.2` (`versionCode 1017172292`, `minSdkVersion 29` / Android 10+, `targetSdkVersion 36`, App ID `fr.disneylandparis.android` — diff complet depuis `7.16.0`)  
-> **Type d'architecture** : React Native + Expo SDK 53 (Hermes Bytecode v96) + SDKs Natifs Android (Kotlin / Java)  
-> **Cible de ce document** : Développeurs & Agents IA souhaitant comprendre l'architecture interne complète de l'application Disneyland Paris et intégrer directement ses API officielles (WaitTimes, Schedules, GraphQL, DRS, OneID) de manière robuste.
+> **Latest analyzed version**: `7.17.2` (`versionCode 1017172292`, `minSdkVersion 29` / Android 10+, `targetSdkVersion 36`, App ID `fr.disneylandparis.android` — full diff from `7.16.0`)  
+> **Architecture type**: React Native + Expo SDK 53 (Hermes Bytecode v96) + Native Android SDKs (Kotlin / Java)  
+> **Target of this document**: Developers & AI agents who want to understand the complete internal architecture of the Disneyland Paris app and integrate its official APIs directly (WaitTimes, Schedules, GraphQL, DRS, OneID) in a robust way.
 
 ---
 
-## 0. Nouveautés & Diff `7.16.0` → `7.17.2`
+## 0. What's new & diff `7.16.0` → `7.17.2`
 
-| Catégorie | Changement observé dans la `v7.17.2` |
+| Category | Change observed in `v7.17.2` |
 | :--- | :--- |
-| **Build & SDK** | `version: 7.17.2` (`versionCode 1017172292`), packaging **Split APKs**, `minSdkVersion` relevé à **29 (Android 10)**, `targetSdkVersion: 36`. |
-| **GraphQL `activities`** | Ajout du champ `medias { type media { url } }` sur les entités retournées par `query activities`. |
-| **GraphQL `page`** | Ajout du champ `borderColor` dans `StandardGlobal.keyReasons`. |
-| **Pass & Réservations** | Ajout de `AP_RESERVATIONS_QUERY_KEY` (*Disneyland Pass*) ; retrait de `getMagicPassSummaryQuery`, `FEATURE_TICKET_LINKING` et `RNPassKitHelper`. |
-| **Cartographie** | `tilesConfig714.json` → `tilesConfig717.json` (+2 307 tuiles zoom 17) ; ajout de `ORION_PREMIER_ACCESS_ICON`, `REFURBISHMENT_POI_ICON`, `PIN_TEARDROP_PATH_D`. |
-| **Sécurité / Logs** | Ajout de masquage PII (`********`) sur `/bookings/`, `/orders/`, `/pass/apple/`, `/pass/id/`, `/payment/`, `/reservations/`, `/ticket/`, `/unlink/`. Suppression de `/guest/profile/consent` et `OLCI_NOTIFICATIONS_CONSENT_SECTION`. |
-| **Stack Technique** | Migration réseau vers `ExpoNetwork` (remplace `RNCNetInfo` / `generate_204`), `ExpoLinearGradient`, support Android Edge-to-Edge (`IS_ANDROID_EDGE_TO_EDGE`), bandeau *Pull-to-refresh* sur `virtualQueue`. |
+| **Build & SDK** | `version: 7.17.2` (`versionCode 1017172292`), **Split APKs** packaging, `minSdkVersion` raised to **29 (Android 10)**, `targetSdkVersion: 36`. |
+| **GraphQL `activities`** | Added the `medias { type media { url } }` field on the entities returned by `query activities`. |
+| **GraphQL `page`** | Added the `borderColor` field in `StandardGlobal.keyReasons`. |
+| **Passes & Reservations** | Added `AP_RESERVATIONS_QUERY_KEY` (*Disneyland Pass*); removed `getMagicPassSummaryQuery`, `FEATURE_TICKET_LINKING` and `RNPassKitHelper`. |
+| **Mapping** | `tilesConfig714.json` → `tilesConfig717.json` (+2,307 zoom-17 tiles); added `ORION_PREMIER_ACCESS_ICON`, `REFURBISHMENT_POI_ICON`, `PIN_TEARDROP_PATH_D`. |
+| **Security / Logs** | Added PII masking (`********`) on `/bookings/`, `/orders/`, `/pass/apple/`, `/pass/id/`, `/payment/`, `/reservations/`, `/ticket/`, `/unlink/`. Removed `/guest/profile/consent` and `OLCI_NOTIFICATIONS_CONSENT_SECTION`. |
+| **Tech stack** | Network migration to `ExpoNetwork` (replaces `RNCNetInfo` / `generate_204`), `ExpoLinearGradient`, Android Edge-to-Edge support (`IS_ANDROID_EDGE_TO_EDGE`), *Pull-to-refresh* banner on `virtualQueue`. |
 
 ---
 
-## Table des Matières
-1. [Architecture Interne de l'Application Mobile](#1-architecture-interne-de-lapplication-mobile)
-2. [Cartographie Complète des APIs & Endpoints Officiels](#2-cartographie-complète-des-apis--endpoints-officiels)
-   - [2.1 API WaitTimes : Temps d'Attente Temps Réel](#21-api-waittimes--temps-dattente-temps-réel)
-   - [2.2 API Schedules & Entités : Requêtes GraphQL Officielles](#22-api-schedules--entités--requêtes-graphql-officielles)
-   - [2.3 API Disney OneID : Authentification & Guest Controller](#23-api-disney-oneid--authentification--guest-controller)
-   - [2.4 Services Billetterie, MagicMobile & Premier Access](#24-services-billetterie-magicmobile--premier-access)
-   - [2.5 Services Hôteliers & Clé de Chambre Bluetooth (Allegion BLE)](#25-services-hôteliers--clé-de-chambre-bluetooth-allegion-ble)
-3. [Analyse de Sécurité : Passerelle AWS, Akamai & Diagnostic du 403](#3-analyse-de-sécurité--passerelle-aws-akamai--diagnostic-du-403)
-4. [Accès direct](#4-accès-direct)
-5. [Contrats de Données & Modèles de Types (TypeScript & Pydantic)](#5-contrats-de-données--modèles-de-types-typescript--pydantic)
-6. [Règles d'Ingénierie pour Agents Autonomes ("Ne Rien Casser")](#6-règles-dingénierie-pour-agents-autonomes-ne-rien-casser)
-7. [Client de Référence Python Asynchrone](#7-client-de-référence-python-asynchrone)
-8. [Cas d'Usage Avancés & Idées de Projets](#8-cas-dusage-avancés--idées-de-projets)
+## Table of contents
+1. [Mobile App Internal Architecture](#1-mobile-app-internal-architecture)
+2. [Complete Map of Official APIs & Endpoints](#2-complete-map-of-official-apis--endpoints)
+   - [2.1 WaitTimes API: Real-Time Wait Times](#21-waittimes-api-real-time-wait-times)
+   - [2.2 Schedules & Entities API: Official GraphQL Queries](#22-schedules--entities-api-official-graphql-queries)
+   - [2.3 Disney OneID API: Authentication & Guest Controller](#23-disney-oneid-api-authentication--guest-controller)
+   - [2.4 Ticketing, MagicMobile & Premier Access Services](#24-ticketing-magicmobile--premier-access-services)
+   - [2.5 Hotel Services & Bluetooth Room Key (Allegion BLE)](#25-hotel-services--bluetooth-room-key-allegion-ble)
+3. [Security Analysis: AWS Gateway, Akamai & 403 Diagnosis](#3-security-analysis-aws-gateway-akamai--403-diagnosis)
+4. [Direct access](#4-direct-access)
+5. [Data Contracts & Type Models (TypeScript & Pydantic)](#5-data-contracts--type-models-typescript--pydantic)
+6. [Engineering Rules for Autonomous Agents ("Don't Break Anything")](#6-engineering-rules-for-autonomous-agents-dont-break-anything)
+7. [Asynchronous Python Reference Client](#7-asynchronous-python-reference-client)
+8. [Advanced Use Cases & Project Ideas](#8-advanced-use-cases--project-ideas)
 
 ---
 
-## 1. Architecture Interne de l'Application Mobile
+## 1. Mobile App Internal Architecture
 
-L'application officielle Disneyland Paris v7.16 est une application hybride de haute technicité, combinant une interface réactive multiplateforme et une couche de microservices natifs en Java/Kotlin :
+The official Disneyland Paris v7.16 app is a highly technical hybrid application, combining a reactive cross-platform interface with a layer of native Java/Kotlin microservices:
 
 ```mermaid
 graph TD
-    subgraph UI_Layer [Couche Présentation - React Native]
-        Hermes[Moteur Hermes JS Bytecode v96<br/>37.5 Mo - 53 751 fonctions]
-        Reanimated[Reanimated v3 - Animations 60/120 fps]
-        Apollo[Apollo Client - Requêtes GraphQL & Cache]
+    subgraph UI_Layer [Presentation layer - React Native]
+        Hermes[Hermes JS Bytecode engine v96<br/>37.5 MB - 53,751 functions]
+        Reanimated[Reanimated v3 - 60/120 fps animations]
+        Apollo[Apollo Client - GraphQL queries & cache]
     end
 
-    subgraph Native_Bridge [Bridge JNI / TurboModules]
-        DLPModule[com.dlp.DLPModule<br/>Services Système & Localisation]
-        BleModule[com.allegion.accessblecredential<br/>Clé Numérique Bluetooth Chambre]
-        OneIDModule[com.disney.id.android<br/>SDK d'Authentification Globale Disney]
-        AirshipModule[com.urbanairship<br/>Moteur Push & Messagerie In-App]
-        AppDynamicsModule[com.appdynamics.eumagent<br/>Télémétrie Réseau & APM]
+    subgraph Native_Bridge [JNI / TurboModules bridge]
+        DLPModule[com.dlp.DLPModule<br/>System services & location]
+        BleModule[com.allegion.accessblecredential<br/>Bluetooth digital room key]
+        OneIDModule[com.disney.id.android<br/>Disney global authentication SDK]
+        AirshipModule[com.urbanairship<br/>Push & in-app messaging engine]
+        AppDynamicsModule[com.appdynamics.eumagent<br/>Network telemetry & APM]
     end
 
-    subgraph Disney_Cloud [Infrastructure Cloud Disney WDPR]
+    subgraph Disney_Cloud [Disney WDPR Cloud Infrastructure]
         OneID_GC[Disney OneID Guest Controller<br/>registerdisney.go.com]
         APIGW[AWS API Gateway & CloudFront<br/>*.wdprapps.disney.com]
         AkamaiWAF[Akamai Edge & Waiting Room<br/>register.disneylandparis.com]
@@ -71,49 +71,49 @@ graph TD
 
     OneIDModule --> OneID_GC
     Apollo --> AkamaiWAF
-    OneIDModule -.->|Injection Tokens JWT| APIGW
+    OneIDModule -.->|JWT token injection| APIGW
 ```
 
-### Principaux Composants Natifs Découverts dans le Code (`app/`) :
-1. **`com.disney.id.android (OneID SDK)`** :
-   - Le système d'authentification centralisé de The Walt Disney Company.
-   - Gère le cycle de vie des sessions visiteurs (`GuestHandler`, `Token`, `Session`).
-   - Implémente `AuthorizationInterceptor` qui injecte dynamiquement les jetons Bearer (`Authorization: BEARER <token>`) ou clés API (`Authorization: APIKEY <key>`).
-2. **`com.allegion.accessblecredential`** :
-   - Module matériel Bluetooth Low Energy (BLE).
-   - Permet de transformer le smartphone en clé dématérialisée pour déverrouiller la porte des chambres des hôtels Disney (*Disneyland Hotel*, *Disney Hotel New York - The Art of Marvel*, *Newport Bay Club*, etc.).
-3. **`com.urbanairship` (Airship SDK)** :
-   - Moteur d'engagement temps réel gérant les notifications push géolocalisées, le déclenchement d'alertes lors de l'arrivée dans le parc et les notifications de rappel pour les files d'attente virtuelles.
-4. **`com.appdynamics.eumagent.runtime`** :
-   - Outil de métrique et de surveillance réseau (End User Monitoring) interceptant toutes les requêtes OkHttp pour auditer les temps de réponse et détecter les anomalies réseau.
+### Main native components discovered in the code (`app/`):
+1. **`com.disney.id.android (OneID SDK)`**:
+   - The centralized authentication system of The Walt Disney Company.
+   - Manages the guest session lifecycle (`GuestHandler`, `Token`, `Session`).
+   - Implements `AuthorizationInterceptor`, which dynamically injects the Bearer tokens (`Authorization: BEARER <token>`) or API keys (`Authorization: APIKEY <key>`).
+2. **`com.allegion.accessblecredential`**:
+   - Bluetooth Low Energy (BLE) hardware module.
+   - Turns the smartphone into a digital key to unlock the door of Disney hotel rooms (*Disneyland Hotel*, *Disney Hotel New York - The Art of Marvel*, *Newport Bay Club*, etc.).
+3. **`com.urbanairship` (Airship SDK)**:
+   - Real-time engagement engine handling geolocated push notifications, alert triggering on arrival in the park, and reminder notifications for virtual queues.
+4. **`com.appdynamics.eumagent.runtime`**:
+   - Metrics and network-monitoring tool (End User Monitoring) intercepting every OkHttp request to audit response times and detect network anomalies.
 
 ---
 
-## 2. Cartographie Complète des APIs & Endpoints Officiels
+## 2. Complete Map of Official APIs & Endpoints
 
-Toutes les données officielles proviennent de deux infrastructures distinctes : le cluster **WDPRApps** (sur AWS) et l'infrastructure **GraphQL / Web** (sur Akamai).
+All official data comes from two distinct infrastructures: the **WDPRApps** cluster (on AWS) and the **GraphQL / Web** infrastructure (on Akamai).
 
 ---
 
-### 2.1 API WaitTimes : Temps d'Attente Temps Réel (Confirmé en Direct)
+### 2.1 WaitTimes API: Real-Time Wait Times (Confirmed Live)
 
-* **URL Principale (Live Production)** : `https://dlp-wt.wdprapps.disney.com/prod/v1/waitTimes`
-* **Méthode** : `GET`
-* **Protocole** : HTTPS / REST JSON (HTTP/2)
-* **Authentification** : Clé API fixe (aucun compte utilisateur ni jeton Bearer requis pour le direct)
+* **Main URL (Live Production)**: `https://dlp-wt.wdprapps.disney.com/prod/v1/waitTimes`
+* **Method**: `GET`
+* **Protocol**: HTTPS / REST JSON (HTTP/2)
+* **Authentication**: Fixed API key (no user account or Bearer token required for the live feed)
 
-#### Headers Requis (Capturés & Validés)
+#### Required headers (captured & validated)
 ```http
 GET /prod/v1/waitTimes HTTP/2
 Host: dlp-wt.wdprapps.disney.com
-x-api-key: <valeur embarquée dans l'app, non reproduite>
+x-api-key: <value embedded in the app, not reproduced>
 User-Agent: okhttp/4.12.0
 Accept: application/json, text/plain, */*
 Accept-Encoding: gzip
 ```
 
-#### Schéma et Description des Champs
-La réponse retourne un tableau JSON de toutes les attractions du resort :
+#### Schema and field description
+The response returns a JSON array of all the resort's attractions:
 ```json
 [
   {
@@ -142,25 +142,25 @@ La réponse retourne un tableau JSON de toutes les attractions du resort :
 ]
 ```
 
-* **`status`** :
-  * `OPERATING` : Attraction ouverte, visiteurs acceptés, temps d'attente actif.
-  * `DOWN` : Panne temporaire ou arrêt technique.
-  * `CLOSED` : Fermée pour la journée ou en dehors des horaires d'exploitation (la nuit, l'API renvoie `[]`).
-  * `REFURBISHMENT` : Réhabilitation programmée (travaux).
-* **`postedWaitMinutes`** : Temps d'attente estimé en minutes pour la file standard.
-* **`singleRider`** : Disponibilité et temps d'attente de la file pour passagers seuls.
-* **`premierAccess`** : Disponibilité et tarif unitaire du coupe-file payant *Disney Premier Access One*.
+* **`status`**:
+  * `OPERATING`: Attraction open, accepting guests, active wait time.
+  * `DOWN`: Temporary breakdown or technical stop.
+  * `CLOSED`: Closed for the day or outside operating hours (at night the API returns `[]`).
+  * `REFURBISHMENT`: Scheduled refurbishment (works).
+* **`postedWaitMinutes`**: Estimated wait time in minutes for the standard queue.
+* **`singleRider`**: Availability and wait time of the single-rider queue.
+* **`premierAccess`**: Availability and unit price of the paid *Disney Premier Access One* skip-the-line.
 
 ---
 
-### 2.2 API Schedules & Entités : Endpoint GraphQL Officiel (Confirmé en Direct)
+### 2.2 Schedules & Entities API: Official GraphQL Endpoint (Confirmed Live)
 
-Contrairement aux anciens microservices REST dépréciés (`stage.dlp-sp.wdprapps.disney.com` qui renvoie `403`), l'application mobile v7.16 utilise l'API centrale GraphQL sur **`api.disneylandparis.com`**.
+Unlike the old deprecated REST microservices (`stage.dlp-sp.wdprapps.disney.com`, which returns `403`), the v7.16 mobile app uses the central GraphQL API at **`api.disneylandparis.com`**.
 
-* **URL Officielle (Production)** : `https://api.disneylandparis.com/query`
-* **Méthode** : `POST`
-* **Protocole** : HTTPS / JSON (HTTP/2)
-* **Headers Requis (Testés & 100% Fonctionnels)** :
+* **Official URL (Production)**: `https://api.disneylandparis.com/query`
+* **Method**: `POST`
+* **Protocol**: HTTPS / JSON (HTTP/2)
+* **Required headers (tested & 100% functional)**:
   ```http
   POST /query HTTP/2
   Host: api.disneylandparis.com
@@ -171,8 +171,8 @@ Contrairement aux anciens microservices REST dépréciés (`stage.dlp-sp.wdprapp
   Accept-Encoding: gzip
   ```
 
-#### Requête 1 : `query activitySchedules` (Horaires des Parcs, Spectacles, Parades et Attractions)
-Cette requête unique renvoie l'ensemble des horaires d'ouverture des parcs (y compris créneaux *Extra Magic Hours*), les heures des spectacles, parades, et les fermetures exceptionnelles :
+#### Query 1: `query activitySchedules` (Park, show, parade and attraction hours)
+This single query returns all park opening hours (including *Extra Magic Hours* slots), show times, parades, and exceptional closures:
 
 ```graphql
 query activitySchedules($market: String!, $types: [ActivityScheduleStatusInput]!, $date: String!) {
@@ -220,7 +220,7 @@ fragment location on Location {
 }
 ```
 
-* **Corps JSON complet (Payload de test éprouvé en Python)** :
+* **Full JSON body (payload tested in Python)**:
 ```json
 {
   "query": "query activitySchedules($market:String! $types:[ActivityScheduleStatusInput]! $date:String!){activitySchedules(market:$market,date:$date,types:$types){__typename id name subType url pageLink{url regions{contentId templateId schemaId}}heroMediaMobile{url alt}squareMediaMobile{url alt}hideFunctionality highlightTag containerTcmId urlFriendlyId location{...location}subLocation{...location}type subType schedules(date:$date,types:$types){startTime endTime date status closed language}}}fragment location on Location{id value urlFriendlyId iconFont pageLink{url tcmId title regions{contentId templateId schemaId}}}",
@@ -241,8 +241,8 @@ fragment location on Location {
 }
 ```
 
-* **Exemples d'éléments renvoyés (Status 200)** :
-  * **Parc Disneyland / Disney Adventure World** :
+* **Examples of returned elements (Status 200)**:
+  * **Disneyland Park / Disney Adventure World**:
     ```json
     {
       "id": "P2",
@@ -253,7 +253,7 @@ fragment location on Location {
       ]
     }
     ```
-  * **Spectacles & Parades** :
+  * **Shows & Parades**:
     ```json
     {
       "id": "P1MG86",
@@ -265,7 +265,7 @@ fragment location on Location {
     }
     ```
 
-#### Requête 3 : `query themeParks` (Cartographie, bornes et entrées des parcs)
+#### Query 3: `query themeParks` (Mapping, kiosks and park entrances)
 ```graphql
 query themeParks($market: String!, $types: [String]) {
   activities(market: $market, types: $types) {
@@ -286,10 +286,10 @@ query themeParks($market: String!, $types: [String]) {
   }
 }
 ```
-* **Variables** : `{"market": "fr-fr", "types": ["ThemePark"]}`
-* **Données renvoyées** : Liste des 2 parcs (`P1`: Parc Disneyland, `P2`: Disney Adventure World) avec les coordonnées GPS exactes des entrées (`Guest Entrance`), des limites géographiques (`North East Bounds`, `South West Bounds`) et du logo.
+* **Variables**: `{"market": "fr-fr", "types": ["ThemePark"]}`
+* **Returned data**: List of the 2 parks (`P1`: Disneyland Park, `P2`: Disney Adventure World) with the exact GPS coordinates of the entrances (`Guest Entrance`), the geographic bounds (`North East Bounds`, `South West Bounds`) and the logo.
 
-#### Requête 4 : `query attraction` (Catalogue complet des 62 attractions)
+#### Query 4: `query attraction` (Full catalog of the 62 attractions)
 ```graphql
 query attraction($market: String!, $types: [String]) {
   activities(market: $market, types: $types) {
@@ -309,10 +309,10 @@ query attraction($market: String!, $types: [String]) {
   }
 }
 ```
-* **Variables** : `{"market": "fr-fr", "types": ["Attraction"]}`
-* **Données renvoyées** : L'ensemble des 62 attractions avec leur Land (`Fantasyland`, `Discoveryland`, `Adventureland`, `Frontierland`, `World Premiere Plaza`, etc.) et coordonnées géographiques.
+* **Variables**: `{"market": "fr-fr", "types": ["Attraction"]}`
+* **Returned data**: All 62 attractions with their Land (`Fantasyland`, `Discoveryland`, `Adventureland`, `Frontierland`, `World Premiere Plaza`, etc.) and geographic coordinates.
 
-#### Requête 5 : `query restaurants` (Catalogue des 105 restaurants)
+#### Query 5: `query restaurants` (Catalog of the 105 restaurants)
 ```graphql
 query restaurants($market: String!, $types: [String]) {
   activities(market: $market, types: $types) {
@@ -328,11 +328,11 @@ query restaurants($market: String!, $types: [String]) {
   }
 }
 ```
-* **Variables** : `{"market": "fr-fr", "types": ["Restaurant"]}`
-* **Données renvoyées** : 105 restaurants répertoriés (service à table, buffet à volonté, restauration rapide, bars des hôtels et snacks du Disney Village).
+* **Variables**: `{"market": "fr-fr", "types": ["Restaurant"]}`
+* **Returned data**: 105 listed restaurants (table service, all-you-can-eat buffet, quick service, hotel bars and Disney Village snacks).
 
-##### Disponibilités des Restaurants en Temps Réel (Sans Bearer Token) :
-L'état d'ouverture et les plages horaires de service de chaque restaurant s'obtiennent directement sans aucune authentification :
+##### Real-Time Restaurant Availability (No Bearer Token):
+The open status and service time slots of each restaurant are obtained directly with no authentication:
 ```graphql
 query restaurantAvailabilities($market: String!, $types: [ActivityScheduleStatusInput]!, $date: String!) {
   activitySchedules(market: $market, date: $date, types: $types) {
@@ -351,7 +351,7 @@ query restaurantAvailabilities($market: String!, $types: [ActivityScheduleStatus
   }
 }
 ```
-* **Variables** :
+* **Variables**:
   ```json
   {
     "market": "fr-fr",
@@ -359,39 +359,39 @@ query restaurantAvailabilities($market: String!, $types: [ActivityScheduleStatus
     "date": ""
   }
   ```
-* **Statuts Clés Renvoyés** :
-  * `OPERATING` (`closed: false`) : Restaurant ouvert au service avec les heures de début et fin de service (ex: `11:30:00` - `20:00:00`).
-  * `REFURBISHMENT` (`closed: true`) : Restaurant fermé pour réhabilitation/travaux saisonniers (ex: *Yacht Club*, *Plaza Gardens Restaurant*).
-  * `CLOSED` : Fermé ponctuellement pour la journée.
+* **Key returned statuses**:
+  * `OPERATING` (`closed: false`): Restaurant open for service, with the service start and end times (e.g. `11:30:00` - `20:00:00`).
+  * `REFURBISHMENT` (`closed: true`): Restaurant closed for refurbishment/seasonal works (e.g. *Yacht Club*, *Plaza Gardens Restaurant*).
+  * `CLOSED`: Closed for the day on a one-off basis.
 
-##### Réservation de Tables (DRS - Dining Reservation Service) :
-Pour vérifier la disponibilité de créneaux de table et réserver, Disneyland Paris utilise le microservice officiel AWS WDPRApps :
+##### Table Reservations (DRS - Dining Reservation Service):
+To check table slot availability and to book, Disneyland Paris uses the official AWS WDPRApps microservice:
 
-* **Base URL de Production** : `https://dlp-is-sales-drs-book-dine.wdprapps.disney.com/prod`
-* **API Key Requise** : `<valeur embarquée dans l'app, non reproduite>`
-* **Niveau d'Autorisation Requis** : `Authorization: Bearer <access_token>` avec portée **High-Trust** (`AUTHZ_GUEST_SECURED_SESSION`). Une session non sécurisée (`AUTHZ_GUEST_UNSECURED_SESSION`) renvoie une erreur `FORBIDDEN_SCOPE`.
+* **Production base URL**: `https://dlp-is-sales-drs-book-dine.wdprapps.disney.com/prod`
+* **Required API key**: `<value embedded in the app, not reproduced>`
+* **Required authorization level**: `Authorization: Bearer <access_token>` with **High-Trust** scope (`AUTHZ_GUEST_SECURED_SESSION`). An unsecured session (`AUTHZ_GUEST_UNSECURED_SESSION`) returns a `FORBIDDEN_SCOPE` error.
 
-###### 1. Endpoint Calendrier des Dates Disponibles (`availableDates`)
-* **URL** : `GET /v4/book-dine/availableDates/{market}?restaurantId={id}&sourceSite=web&scope=Restaurant`
-* **Exemple** : `GET https://dlp-is-sales-drs-book-dine.wdprapps.disney.com/prod/v4/book-dine/availableDates/fr-fr?restaurantId=P1AR00&sourceSite=web&scope=Restaurant`
-* **Paramètres Query** :
-  * `restaurantId` : Identifiant officiel du restaurant (ex: `P1AR00` pour *Captain Jack's*, `P2TR02` pour *Bistrot Chez Rémy*, `P1AR06` pour *Agrabah Café*).
-  * `sourceSite` : `web` ou `mobile`.
-  * `scope` : `Restaurant`.
+###### 1. Available-dates calendar endpoint (`availableDates`)
+* **URL**: `GET /v4/book-dine/availableDates/{market}?restaurantId={id}&sourceSite=web&scope=Restaurant`
+* **Example**: `GET https://dlp-is-sales-drs-book-dine.wdprapps.disney.com/prod/v4/book-dine/availableDates/fr-fr?restaurantId=P1AR00&sourceSite=web&scope=Restaurant`
+* **Query parameters**:
+  * `restaurantId`: Official restaurant identifier (e.g. `P1AR00` for *Captain Jack's*, `P2TR02` for *Bistrot Chez Rémy*, `P1AR06` for *Agrabah Café*).
+  * `sourceSite`: `web` or `mobile`.
+  * `scope`: `Restaurant`.
 
-###### 2. Endpoint Créneaux Horaires Disponibles (`availabilities`)
-* **URL** : `POST /v4/book-dine/availabilities/{market}?scope=Restaurant`
-* **Exemple** : `POST https://dlp-is-sales-drs-book-dine.wdprapps.disney.com/prod/v4/book-dine/availabilities/fr-fr?scope=Restaurant`
-* **Headers Requis** :
+###### 2. Available-slots endpoint (`availabilities`)
+* **URL**: `POST /v4/book-dine/availabilities/{market}?scope=Restaurant`
+* **Example**: `POST https://dlp-is-sales-drs-book-dine.wdprapps.disney.com/prod/v4/book-dine/availabilities/fr-fr?scope=Restaurant`
+* **Required headers**:
   ```http
   POST /prod/v4/book-dine/availabilities/fr-fr?scope=Restaurant HTTP/2
   Host: dlp-is-sales-drs-book-dine.wdprapps.disney.com
-  x-api-key: <valeur embarquée dans l'app, non reproduite>
+  x-api-key: <value embedded in the app, not reproduced>
   Authorization: Bearer <access_token_high_trust>
   Content-Type: application/json
   User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
   ```
-* **Corps de la Requête (Payload JSON)** :
+* **Request body (JSON payload)**:
   ```json
   {
     "restaurantId": "P1AR00",
@@ -401,13 +401,13 @@ Pour vérifier la disponibilité de créneaux de table et réserver, Disneyland 
     "sourceSite": "web"
   }
   ```
-  * `restaurantId` : ID du restaurant cible.
-  * `date` : Date au format ISO `YYYY-MM-DD`.
-  * `partyMix` : Nombre total de couverts (adultes + enfants).
-  * `session` : `0` (pour tous les services de la journée) ou ID de service spécifique (`1` pour midi, `2` pour soir).
-  * `sourceSite` : Origine de la requête (`web` ou `mobile`).
+  * `restaurantId`: Target restaurant ID.
+  * `date`: Date in ISO format `YYYY-MM-DD`.
+  * `partyMix`: Total number of covers (adults + children).
+  * `session`: `0` (for all the day's services) or a specific service ID (`1` for lunch, `2` for dinner).
+  * `sourceSite`: Origin of the request (`web` or `mobile`).
 
-* **Contrat de Réponse JSON (`slotList`)** :
+* **JSON response contract (`slotList`)**:
   ```json
   [
     {
@@ -436,20 +436,20 @@ Pour vérifier la disponibilité de créneaux de table et réserver, Disneyland 
   ]
   ```
 
-###### 3. Règles Métier de Réservation (Booking Window & Hôtels Disney)
-* **Visiteurs sans hébergement Disney (Grand Public)** :
-  * Les réservations ouvrent exactement **60 jours à l'avance** (vers minuit CET).
-  * Les dates au-delà de 60 jours sont grisées et inaccessibles sans réservation d'hôtel liée.
-* **Visiteurs résidant en Hôtel Disney (Avantage Séjour)** :
-  * Ouverture prioritaire jusqu'à **12 mois à l'avance** dès la confirmation du forfait séjour.
-  * L'association du dossier hôtel s'effectue via le compte MyDisney (`SWID`), débloquant l'accès étendu dans l'API DRS.
-* **Restaurants à Très Forte Demande (Pic d'affluence)** :
-  * Pour les restaurants comme *Captain Jack's*, *Bistrot Chez Rémy* ou *Auberge de Cendrillon*, les créneaux lors des périodes phares (Halloween, Noël, vacances scolaires) affichent rapidement complet (`⊘` sur le calendrier, `available: "false"` sur tous les slots).
-  * Un scanner de désistement automatisé permet d'intercepter les créneaux libérés par annulation en temps réel.
+###### 3. Booking Business Rules (Booking Window & Disney Hotels)
+* **Guests without a Disney stay (General Public)**:
+  * Reservations open exactly **60 days in advance** (around midnight CET).
+  * Dates beyond 60 days are greyed out and inaccessible without a linked hotel reservation.
+* **Guests staying at a Disney Hotel (Stay Benefit)**:
+  * Priority opening up to **12 months in advance** as soon as the stay package is confirmed.
+  * The hotel record is linked via the MyDisney account (`SWID`), unlocking extended access in the DRS API.
+* **Very-high-demand restaurants (Peak attendance)**:
+  * For restaurants like *Captain Jack's*, *Bistrot Chez Rémy* or *Auberge de Cendrillon*, slots during flagship periods (Halloween, Christmas, school holidays) quickly show fully booked (`⊘` on the calendar, `available: "false"` on every slot).
+  * An automated cancellation scanner can intercept slots freed by cancellation in real time.
 
 ---
 
-#### Requête 6 : `query entertainment` (Spectacles, Parades & Rencontres Personnages - 137 éléments)
+#### Query 6: `query entertainment` (Shows, Parades & Character Meet & Greets - 137 items)
 ```graphql
 query entertainment($market: String!, $types: [String]) {
   activities(market: $market, types: $types) {
@@ -465,14 +465,14 @@ query entertainment($market: String!, $types: [String]) {
   }
 }
 ```
-* **Variables** : `{"market": "fr-fr", "types": ["Entertainment"]}`
-* **Données renvoyées** : 137 spectacles, parades, animations nocturnes et points de rencontre avec les personnages Disney/Marvel/Pixar.
+* **Variables**: `{"market": "fr-fr", "types": ["Entertainment"]}`
+* **Returned data**: 137 shows, parades, nighttime spectaculars and meet-and-greet points with Disney/Marvel/Pixar characters.
 
-#### Requête 7 : `query shops` & `query resorts` (71 Boutiques et 18 Hôtels)
-* **Boutiques (`types: ["Shop"]`)** : 71 boutiques réparties dans les deux parcs, le Disney Village et les hôtels.
-* **Hôtels (`types: ["Resort"]`)** : 18 établissements (Disneyland Hotel, Disney Hotel New York - The Art of Marvel, Newport Bay Club, Sequoia Lodge, Hotel Cheyenne, Hotel Santa Fe, Davy Crockett Ranch et hôtels partenaires du Val d'Europe).
+#### Query 7: `query shops` & `query resorts` (71 Shops and 18 Hotels)
+* **Shops (`types: ["Shop"]`)**: 71 shops spread across the two parks, Disney Village and the hotels.
+* **Hotels (`types: ["Resort"]`)**: 18 establishments (Disneyland Hotel, Disney Hotel New York - The Art of Marvel, Newport Bay Club, Sequoia Lodge, Hotel Cheyenne, Hotel Santa Fe, Davy Crockett Ranch and the Val d'Europe partner hotels).
 
-#### Requête 8 : `query search` (Moteur de recherche unifié du catalogue)
+#### Query 8: `query search` (Unified catalog search engine)
 ```graphql
 query search($site: String!, $market: String!, $types: [String], $searchInput: SearchInput) {
   search(site: $site, market: $market, types: $types, searchInput: $searchInput) {
@@ -487,72 +487,72 @@ query search($site: String!, $market: String!, $types: [String], $searchInput: S
 }
 ```
 
-#### 2.2.1 CDN Cartographique & Tuiles Park Map
-L'application télécharge la configuration de ses tuiles de cartes vectorielles et raster via le CDN média officiel :
-* **Configuration des tuiles** : `GET https://media.disneylandparis.com/mapTilesMobile/images/tilesConfig714.json`
-* **Métadonnées des calques** : `GET https://media.disneylandparis.com/mapTilesMobile/images/tilesConfig714-tiles.json`
-* Permet d'afficher la carte interactive, les zones piétonnes, les bâtiments 2D/3D et les repères GPS sans dépendre de Google Maps ou d'APIs payantes.
+#### 2.2.1 Map CDN & Park Map Tiles
+The app downloads the configuration of its vector and raster map tiles via the official media CDN:
+* **Tile configuration**: `GET https://media.disneylandparis.com/mapTilesMobile/images/tilesConfig714.json`
+* **Layer metadata**: `GET https://media.disneylandparis.com/mapTilesMobile/images/tilesConfig714-tiles.json`
+* Lets the app display the interactive map, pedestrian zones, 2D/3D buildings and GPS markers without relying on Google Maps or paid APIs.
 
 ---
 
-### 2.3 API Disney OneID (MyDisney) : Architecture & Guest Controller (JGC v8)
+### 2.3 Disney OneID (MyDisney) API: Architecture & Guest Controller (JGC v8)
 
-L'authentification mobile Disneyland Paris repose sur le système centralisé **Disney OneID / MyDisney** (SDK natif `com.disney.id.android` version 4.12.5 couplé au service cloud **JGC - Java Guest Controller v8**).
+Disneyland Paris mobile authentication relies on the centralized **Disney OneID / MyDisney** system (native SDK `com.disney.id.android` version 4.12.5 coupled with the cloud service **JGC - Java Guest Controller v8**).
 
-#### Architecture Globale de Connexion :
-1. **Module Web Lightbox (SPApp)** :
-   L'application télécharge dynamiquement depuis le CDN Disney un bundle HTML/JS autonome :
+#### Overall login architecture:
+1. **Web Lightbox module (SPApp)**:
+   The app dynamically downloads a self-contained HTML/JS bundle from the Disney CDN:
    `GET https://cdn.registerdisney.go.com/v4/bundle/mobile/TPR-DLP.WEB-PROD/fr-FR`
-   Ce bundle est exécuté dans un `WebView` sécurisé (`OneIDWebView.java`).
-2. **Pont JavaScript Natif (`didWebToNative` / `didNativeToWeb`)** :
-   La WebView communique avec le code Java/React Native via des messages JSON standardisés (`event:login`, `event:logout`, `event:refresh`).
-3. **Appels Directs au Guest Controller (JGC v8)** :
-   Toutes les requêtes d'authentification ciblent le cluster d'identité officiel de The Walt Disney Company.
+   This bundle runs inside a secure `WebView` (`OneIDWebView.java`).
+2. **Native JavaScript bridge (`didWebToNative` / `didNativeToWeb`)**:
+   The WebView communicates with the Java/React Native code via standardized JSON messages (`event:login`, `event:logout`, `event:refresh`).
+3. **Direct calls to the Guest Controller (JGC v8)**:
+   All authentication requests target The Walt Disney Company's official identity cluster.
 
-* **Base URL de Production** :
+* **Production base URL**:
   `https://registerdisney.go.com/jgc/v8/client/TPR-DLP.WEB-PROD/`
-* **Client ID Officiel** : `TPR-DLP.WEB-PROD` (ou `TPR-DLP.AND-PROD` pour les builds natifs).
+* **Official Client ID**: `TPR-DLP.WEB-PROD` (or `TPR-DLP.AND-PROD` for native builds).
 
 ```mermaid
 sequenceDiagram
     autonumber
-    participant App as App DLP / Script Python
+    participant App as DLP App / Python script
     participant JGC as Disney JGC v8 (registerdisney.go.com)
-    participant DLP as API Disneyland Paris (api.disneylandparis.com)
+    participant DLP as Disneyland Paris API (api.disneylandparis.com)
 
-    Note over App,JGC: 1. Détection de compte (Guest Flow)
+    Note over App,JGC: 1. Account detection (Guest Flow)
     App->>JGC: POST /guest-flow {"email": "guest@example.com"}
     JGC-->>App: 200 OK {"data": {"guestFlow": "LOGIN_FLOW"}}
 
-    Note over App,JGC: 2. Authentification primaire
+    Note over App,JGC: 2. Primary authentication
     App->>JGC: POST /guest/login {"loginValue": "guest@example.com", "password": "***"}
-    alt Identifiants Valides
+    alt Valid credentials
         JGC-->>App: 200 OK {"data": {"token": {"access_token": "...", "refresh_token": "...", "swid": "{...}"}}}
-    else Identifiants Invalides
+    else Invalid credentials
         JGC-->>App: 400 Bad Request {"error": {"errors": [{"code": "AUTHORIZATION_CREDENTIALS"}]}}
     end
 
-    Note over App,DLP: 3. Requêtes Authentifiées (Wallet, Billets, Pass)
+    Note over App,DLP: 3. Authenticated requests (Wallet, Tickets, Passes)
     App->>DLP: POST /query (GraphQL) [Header: Authorization: BEARER <access_token>]
     DLP-->>App: 200 OK {"data": {"Wallet": {...}}}
 
-    Note over App,JGC: 4. Renouvellement silencieux
+    Note over App,JGC: 4. Silent renewal
     App->>JGC: POST /guest/refresh-auth {"refreshToken": "..."}
-    JGC-->>App: 200 OK {"data": {"token": {"access_token": "<nouveau>"}}}
+    JGC-->>App: 200 OK {"data": {"token": {"access_token": "<new>"}}}
 ```
 
-#### Endpoints JGC v8 Découverts & Validés en Direct :
+#### JGC v8 endpoints discovered & validated live:
 
-| Méthode & Endpoint | Description | Payload JSON | Réponse Clé (Vérifiée en Direct) |
+| Method & endpoint | Description | JSON payload | Key response (verified live) |
 | :--- | :--- | :--- | :--- |
-| `POST /guest-flow` | Détection de compte Disney | `{"email": "user@domain.com"}` | `{"data": {"guestFlow": "LOGIN_FLOW"}}` |
-| `POST /notification/otp/recovery` | Déclenchement du code OTP par e-mail | `?intent=recaptcha&langPref=fr-FR` | `{"data": {"sessionId": "uuid", "expirationTime": 1789519863}}` |
-| `POST /otp/redeem` | Validation du code OTP à 6 chiffres | `{"passcode": "968261", "sessionIds": ["uuid"]}` | `{"data": {"access_token": "...", "swid": "{...}", "ttl": 900}}` |
-| `POST /guest/login/recoveryToken` | Récupération du profil complet après OTP | `?expand=profile&expand=displayNames` | Profil utilisateur (`swid`, `firstName`, `lastName`, `email`, `status: ACTIVE`) |
-| `POST /guest/refresh-auth` | Renouvellement silencieux du jeton | `{"refreshToken": "..."}` | Nouveau `access_token` (`ttl: 86400`) & nouveau `refresh_token` (`refresh_ttl: 15552000`) |
-| `POST /guest/{swid}/logout` | Invalidation serveur de la session | `{}` | Confirmation de déconnexion |
+| `POST /guest-flow` | Disney account detection | `{"email": "user@domain.com"}` | `{"data": {"guestFlow": "LOGIN_FLOW"}}` |
+| `POST /notification/otp/recovery` | Trigger the OTP code by email | `?intent=recaptcha&langPref=fr-FR` | `{"data": {"sessionId": "uuid", "expirationTime": 1789519863}}` |
+| `POST /otp/redeem` | Validate the 6-digit OTP code | `{"passcode": "968261", "sessionIds": ["uuid"]}` | `{"data": {"access_token": "...", "swid": "{...}", "ttl": 900}}` |
+| `POST /guest/login/recoveryToken` | Retrieve the full profile after OTP | `?expand=profile&expand=displayNames` | User profile (`swid`, `firstName`, `lastName`, `email`, `status: ACTIVE`) |
+| `POST /guest/refresh-auth` | Silent token renewal | `{"refreshToken": "..."}` | New `access_token` (`ttl: 86400`) & new `refresh_token` (`refresh_ttl: 15552000`) |
+| `POST /guest/{swid}/logout` | Server-side session invalidation | `{}` | Logout confirmation |
 
-#### Exemple Concret de Validation OTP (Réponse Directe Serveur Disney 200 OK) :
+#### Concrete OTP validation example (Disney server direct response 200 OK):
 ```http
 POST /jgc/v8/client/TPR-DLP.WEB-PROD/otp/redeem?langPref=fr-FR HTTP/2
 Host: registerdisney.go.com
@@ -573,7 +573,7 @@ Content-Type: application/json
 }
 ```
 
-#### Exemple Concret de Renouvellement Silencieux (Réponse Serveur Disney 200 OK) :
+#### Concrete silent-renewal example (Disney server response 200 OK):
 ```http
 POST /jgc/v8/client/TPR-DLP.WEB-PROD/guest/refresh-auth HTTP/2
 Host: registerdisney.go.com
@@ -598,58 +598,58 @@ Content-Type: application/json
 }
 ```
 
-#### Structure Complète du Profil & Jetons Utilisateur (`Token.java`) :
-* `access_token` : Jeton Bearer utilisé pour les requêtes privées (`ttl: 86400` secondes / 24 heures).
-* `refresh_token` : Jeton de renouvellement longue durée (`refresh_ttl: 15552000` secondes / 180 jours) permettant de maintenir la session ouverte pendant 6 mois sans re-saisie de mot de passe ni de code OTP !
-* `id_token` : Jeton signé RSA RS256 JWT émis par `https://authorization.go.com` contenant l'identité vérifiée Disney.
-* `swid` : Identifiant universel unique Disney du compte client (ex: `{66C83228-53D6-4189-BB29-0BED7CE9231C}`).
+#### Full structure of the user profile & tokens (`Token.java`):
+* `access_token`: Bearer token used for private requests (`ttl: 86400` seconds / 24 hours).
+* `refresh_token`: Long-lived renewal token (`refresh_ttl: 15552000` seconds / 180 days) that keeps the session open for 6 months without re-entering a password or an OTP code!
+* `id_token`: RSA RS256 JWT signed token issued by `https://authorization.go.com`, containing the verified Disney identity.
+* `swid`: Disney's universal unique identifier for the customer account (e.g. `{66C83228-53D6-4189-BB29-0BED7CE9231C}`).
 
-#### Cookies de Session Officiels Associés (`.disneylandparis.com`) :
-Lors d'une connexion réussie, Disney positionne un ensemble de cookies de contexte :
-* `SWID` : Identifiant visiteur persistant (`{...}`).
-* `TPR-DLP.WEB-PROD.token` : Jeton complet encodé base64 + JWT.
-* `TPR-DLP.WEB-PROD.api` : Signature d'authentification API OkHttp.
-* `TPR-DLP.WEB-PROD.rt` : Jeton de rotation rapide.
-* `pep_oauth_token` : Jeton OAuth de passerelle e-commerce / billetterie.
-* `QueueITAccepted-SDFrts345E-V3_dlpmarketing` : Jeton d'autorisation coupe-file de la file d'attente Akamai Queue-it.
+#### Associated official session cookies (`.disneylandparis.com`):
+On a successful login, Disney sets a group of context cookies:
+* `SWID`: Persistent guest identifier (`{...}`).
+* `TPR-DLP.WEB-PROD.token`: Full token encoded base64 + JWT.
+* `TPR-DLP.WEB-PROD.api`: OkHttp API authentication signature.
+* `TPR-DLP.WEB-PROD.rt`: Fast rotation token.
+* `pep_oauth_token`: OAuth token for the e-commerce / ticketing gateway.
+* `QueueITAccepted-SDFrts345E-V3_dlpmarketing`: Skip-the-line authorization token for the Akamai Queue-it waiting room.
 
-#### Sécurité & Protection Bot (Arkose Labs & reCAPTCHA Enterprise) :
-Disney protège le endpoint de connexion contre le brute-force et le credential-stuffing via deux mécanismes intégrés dans le bundle :
-1. **Google reCAPTCHA Enterprise** : Clé de site mobile intégrée `6Ld5uOsZAAAAAECd028f0quHKrxief9FP9L4W4me`.
-2. **Arkose Labs (FunCaptcha)** : Point de contrôle sur `https://disney-api.arkoselabs.com/v2/`.
-3. **Code d'erreur `PALOMINO_CHECK_FAILED`** : Renvoyé lors d'un mot de passe incorrect ou d'un déclenchement de détection comportementale suspecte.
-
----
-
-### 2.4 Services Authentifiés : Billetterie, Portefeuille & Premier Access
-
-Une fois le `access_token` OneID obtenu, il s'injecte dans le header `Authorization: BEARER <access_token>` de `https://api.disneylandparis.com/query` pour accéder aux opérations privées :
-
-* **`query getWallet`** : Résumé complet des billets digitaux, pass parcs et réservations d'hôtels associées au compte.
-* **`query getAnnualPass`** : Données des Pass Disneyland / Pass Annuels (QR code / code-barres `qrCodeData`, dates de validité, nom du titulaire principal).
-* **`query getVirtualQueue`** : Système de file d'attente virtuelle / Standby Pass (identifiant de vague `waveId`, heure estimée de retour, option d'annulation).
-* **`query getPremierAccessUltimate` & `getPremierAccessOne`** : Billets coupe-file Disney Premier Access (QR code d'accès rapide, liste des attractions incluses).
-* **`query GetMagicMobile`** : Clés de chambre d'hôtel dématérialisées et pass NFC/Bluetooth pour franchir les tourniquets.
-* **`query getMeetAndGreet`** : Réservation de créneaux exclusifs de rencontres avec les personnages dans les hôtels Disney.
-* **`query GetPackagePortfolioTabs` & `mutation RetrievePackage`** : Liaison d'un dossier de séjour (numéro de réservation + nom de famille) au compte mobile.
-* **`query clickAndCollectWalletLabelsRessource`** : Commande mobile et Click & Collect pour les restaurants du parc.
+#### Security & Bot Protection (Arkose Labs & reCAPTCHA Enterprise):
+Disney protects the login endpoint against brute-force and credential-stuffing via two mechanisms integrated in the bundle:
+1. **Google reCAPTCHA Enterprise**: Embedded mobile site key `6Ld5uOsZAAAAAECd028f0quHKrxief9FP9L4W4me`.
+2. **Arkose Labs (FunCaptcha)**: Checkpoint at `https://disney-api.arkoselabs.com/v2/`.
+3. **Error code `PALOMINO_CHECK_FAILED`**: Returned on an incorrect password or when suspicious behavioral detection is triggered.
 
 ---
 
-### 2.5 Services Hôteliers & Clé de Chambre Bluetooth (Allegion BLE)
+### 2.4 Authenticated Services: Ticketing, Wallet & Premier Access
 
-Le package `com.allegion.accessblecredential` gère le cycle de vie de la clé numérique d'hôtel :
-* L'application s'authentifie auprès du service de réservation hôtelière Disney (`/v2/packages:portfolio`).
-* Les accréditations chiffrées sont téléchargées en mémoire locale.
-* Le module `BluetoothManager` émet les trames Bluetooth Low Energy (BLE) au contact des serrures compatibles de la chambre, autorisant l'accès sans carte physique.
+Once the OneID `access_token` is obtained, it is injected into the `Authorization: BEARER <access_token>` header of `https://api.disneylandparis.com/query` to access private operations:
+
+* **`query getWallet`**: Full summary of the digital tickets, park passes and hotel reservations linked to the account.
+* **`query getAnnualPass`**: Disneyland Pass / Annual Pass data (QR code / barcode `qrCodeData`, validity dates, main holder's name).
+* **`query getVirtualQueue`**: Virtual queue / Standby Pass system (wave identifier `waveId`, estimated return time, cancellation option).
+* **`query getPremierAccessUltimate` & `getPremierAccessOne`**: Disney Premier Access skip-the-line tickets (quick-access QR code, list of included attractions).
+* **`query GetMagicMobile`**: Dematerialized hotel room keys and NFC/Bluetooth passes to pass through the turnstiles.
+* **`query getMeetAndGreet`**: Booking of exclusive character meet-and-greet slots in the Disney hotels.
+* **`query GetPackagePortfolioTabs` & `mutation RetrievePackage`**: Linking a stay record (reservation number + surname) to the mobile account.
+* **`query clickAndCollectWalletLabelsRessource`**: Mobile order and Click & Collect for the park restaurants.
 
 ---
 
-## 3. Analyse de Sécurité : Passerelle AWS, Akamai & Diagnostic du 403
+### 2.5 Hotel Services & Bluetooth Room Key (Allegion BLE)
 
-### Pourquoi `stage.dlp-sp.wdprapps.disney.com/stage/v1/schedulesPark` renvoie `403 Forbidden` ?
+The `com.allegion.accessblecredential` package manages the lifecycle of the digital hotel key:
+* The app authenticates with the Disney hotel reservation service (`/v2/packages:portfolio`).
+* The encrypted credentials are downloaded into local memory.
+* The `BluetoothManager` module emits the Bluetooth Low Energy (BLE) frames on contact with the room's compatible locks, granting access without a physical card.
 
-Nos tests réseau ont confirmé l'erreur suivante sur cet appel :
+---
+
+## 3. Security Analysis: AWS Gateway, Akamai & 403 Diagnosis
+
+### Why does `stage.dlp-sp.wdprapps.disney.com/stage/v1/schedulesPark` return `403 Forbidden`?
+
+Our network tests confirmed the following error on this call:
 ```http
 HTTP/1.1 403 Forbidden
 x-amzn-ErrorType: ForbiddenException
@@ -657,23 +657,23 @@ x-amz-apigw-id: Dq-OGF2CDoEEaTg=
 {"message":"Forbidden"}
 ```
 
-**Causes vérifiées dans le code :**
-1. **Sous-domaine `stage.` (Pré-production)** :  
-   Cette URL issue du bundle est un reliquat d'environnement de test interne. La passerelle AWS API Gateway n'autorise que les machines situées sur le réseau VPN interne de Disney ou disposant de clés de test spécifiques.
-2. **Absence du Jeton OneID** :  
-   Sur les domaines de production (`dlp-wt.wdprapps.disney.com`), la passerelle AWS bloque toute requête qui ne transmet pas le header `Authorization: BEARER <jwt_token>` émis par OneID.
-3. **Protection Akamai Waiting Room** :  
-   Sur les domaines `register.disneylandparis.com`, une requête automatisée non authentifiée est redirigée en `302` vers `https://waitingroom.disneylandparis.com/` pour prévenir les robots et le scraping intensif.
+**Causes verified in the code:**
+1. **`stage.` subdomain (Pre-production)**:  
+   This URL from the bundle is a leftover from an internal test environment. The AWS API Gateway only allows machines on Disney's internal VPN network or those holding specific test keys.
+2. **Missing OneID token**:  
+   On the production domains (`dlp-wt.wdprapps.disney.com`), the AWS gateway blocks any request that does not pass the `Authorization: BEARER <jwt_token>` header issued by OneID.
+3. **Akamai Waiting Room protection**:  
+   On the `register.disneylandparis.com` domains, an unauthenticated automated request is redirected with a `302` to `https://waitingroom.disneylandparis.com/` to prevent bots and intensive scraping.
 
 ---
 
-## 4. Accès direct
+## 4. Direct access
 
-L'accès direct aux serveurs de production passe par un jeton **OneID** valide (`Authorization: BEARER <jwt>`) obtenu avec un compte propre. Le client de référence [`auth_manager.py`](./auth_manager.py) gère la connexion et le rafraîchissement du jeton ; ce jeton permet ensuite d'interroger `dlp-wt.wdprapps.disney.com` et l'API DRS décrites ci-dessus.
+Direct access to the production servers goes through a valid **OneID** token (`Authorization: BEARER <jwt>`) obtained with your own account. The reference client [`auth_manager.py`](./auth_manager.py) handles login and token refresh; that token then lets you query `dlp-wt.wdprapps.disney.com` and the DRS API described above.
 
 ---
 
-## 5. Contrats de Données & Modèles de Types (TypeScript & Pydantic)
+## 5. Data Contracts & Type Models (TypeScript & Pydantic)
 
 ### TypeScript
 
@@ -691,7 +691,7 @@ export interface PremierAccessInfo {
 }
 
 export interface AttractionWaitTime {
-  id: string; // Ex: 'P1AA01'
+  id: string; // e.g. 'P1AA01'
   name: string;
   entityType: 'Attraction' | 'Entertainment' | 'Restaurant';
   parkId: 'P1' | 'P2' | string; // P1 = Disneyland Park, P2 = Walt Disney Studios / Adventure World
@@ -766,10 +766,10 @@ class RestaurantAvailability(BaseModel):
     class Config:
         populate_by_name = True
 
-### 5.1 Explication Complète des Schémas JSON
+### 5.1 Full explanation of the JSON schemas
 
-#### 1. Format du Fichier de Session (`authenticated_session.json`)
-Ce fichier stocke l'intégralité du contexte d'authentification Disney OneID et des cookies de session :
+#### 1. Session file format (`authenticated_session.json`)
+This file stores the entire Disney OneID authentication context and the session cookies:
 ```json
 {
   "cookies": [
@@ -808,16 +808,16 @@ Ce fichier stocke l'intégralité du contexte d'authentification Disney OneID et
   }
 }
 ```
-* **Champs clés** :
-  * `access_token` : Jeton Bearer injecté dans les requêtes DRS et GraphQL sécurisées.
-  * `refresh_token` : Jeton de réarmement silencieux (durée de vie : 180 jours / 6 mois).
-  * `scope` :
-    * `AUTHZ_GUEST_UNSECURED_SESSION` : Session standard (suffisant pour le panier, mais bloqué par le DRS).
-    * `AUTHZ_GUEST_SECURED_SESSION` : Session High-Trust (élevée par mot de passe ou validation OTP 6 chiffres, requise par le DRS).
-  * `high_trust_expires_in` : Durée de validité de l'élévation haute sécurité (~30 minutes / 1800s).
+* **Key fields**:
+  * `access_token`: Bearer token injected into the secured DRS and GraphQL requests.
+  * `refresh_token`: Silent re-arm token (lifetime: 180 days / 6 months).
+  * `scope`:
+    * `AUTHZ_GUEST_UNSECURED_SESSION`: Standard session (enough for the cart, but blocked by the DRS).
+    * `AUTHZ_GUEST_SECURED_SESSION`: High-Trust session (elevated by password or 6-digit OTP validation, required by the DRS).
+  * `high_trust_expires_in`: Validity of the high-security elevation (~30 minutes / 1800s).
 
-#### 2. Format de Requête & Réponse DRS (`book-dine/availabilities`)
-* **Requête (`POST`)** :
+#### 2. DRS request & response format (`book-dine/availabilities`)
+* **Request (`POST`)**:
   ```json
   {
     "restaurantId": "P1AR00",
@@ -827,7 +827,7 @@ Ce fichier stocke l'intégralité du contexte d'authentification Disney OneID et
     "sourceSite": "web"
   }
   ```
-* **Réponse (`200 OK`)** :
+* **Response (`200 OK`)**:
   ```json
   [
     {
@@ -855,8 +855,8 @@ Ce fichier stocke l'intégralité du contexte d'authentification Disney OneID et
   ]
   ```
 
-#### 3. Format des Horaires GraphQL (`activitySchedules`)
-* Renvoyé sans authentification via `POST https://api.disneylandparis.com/query` :
+#### 3. GraphQL schedules format (`activitySchedules`)
+* Returned without authentication via `POST https://api.disneylandparis.com/query`:
   ```json
   {
     "data": {
@@ -884,22 +884,22 @@ Ce fichier stocke l'intégralité du contexte d'authentification Disney OneID et
 
 ---
 
-## 6. Règles d'Ingénierie pour Agents Autonomes ("Ne Rien Casser")
+## 6. Engineering Rules for Autonomous Agents ("Don't Break Anything")
 
-Tout agent autonome interagissant avec l'infrastructure Disney doit respecter ces principes stricts :
+Any autonomous agent interacting with Disney's infrastructure must respect these strict principles:
 
-1. **Cadence de Polling ($\ge 60$ secondes)** :
-   Le cache CDN CloudFront de Disney sur les temps d'attente est configuré entre 60 et 120 secondes. Toute requête effectuée à un intervalle inférieur surcharge inutilement la passerelle et déclenche les protections anti-DDoS.
-2. **Gestion du cycle de vie du Jeton JWT (`transientToken`)** :
-   Le jeton OneID possède une durée de vie limitée (15 à 60 min). En cas de réception d'un code `401 Unauthorized` ou `403 Forbidden`, l'agent doit renouveler son jeton sans planter son pipeline principal.
-3. **Immuabilité des Identifiants Techniques** :
-   Fondez toujours la logique sur les identifiants techniques (`P1` pour le Parc Disneyland, `P2` pour Walt Disney Studios / Disney Adventure World) et jamais sur les noms textuels, sujets à des modifications marketing.
-4. **Lissage des Changements d'État ("Anti-Flapping")** :
-   Lorsqu'une attraction quitte le statut `DOWN`, attendez 2 cycles de confirmation avant de déclencher des alertes critiques aux utilisateurs afin d'éviter les faux positifs lors de tests techniques.
+1. **Polling cadence ($\ge 60$ seconds)**:
+   Disney's CloudFront CDN cache on wait times is configured between 60 and 120 seconds. Any request at a shorter interval needlessly overloads the gateway and triggers the anti-DDoS protections.
+2. **JWT token lifecycle management (`transientToken`)**:
+   The OneID token has a limited lifetime (15 to 60 min). On receiving a `401 Unauthorized` or `403 Forbidden` code, the agent must renew its token without crashing its main pipeline.
+3. **Immutability of the technical identifiers**:
+   Always base logic on the technical identifiers (`P1` for Disneyland Park, `P2` for Walt Disney Studios / Disney Adventure World) and never on the text names, which are subject to marketing changes.
+4. **State-change smoothing ("Anti-Flapping")**:
+   When an attraction leaves the `DOWN` status, wait 2 confirmation cycles before triggering critical user alerts, to avoid false positives during technical tests.
 
 ---
 
-## 7. Client de Référence Python Asynchrone
+## 7. Asynchronous Python Reference Client
 
 ```python
 import asyncio
@@ -911,7 +911,7 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("DLPDirectClient")
 
 class DisneylandParisDirectClient:
-    """Client officiel direct et testé pour Disneyland Paris (WaitTimes & Schedules)."""
+    """Official, direct and tested client for Disneyland Paris (WaitTimes & Schedules)."""
     
     WAIT_TIMES_URL = "https://dlp-wt.wdprapps.disney.com/prod/v1/waitTimes"
     GRAPHQL_URL = "https://api.disneylandparis.com/query"
@@ -923,7 +923,7 @@ class DisneylandParisDirectClient:
         self._last_wt_fetch = 0
 
     async def fetch_wait_times(self) -> list:
-        """Interroge le endpoint officiel des temps d'attente (Status 200 garanti)."""
+        """Queries the official wait-times endpoint (Status 200 guaranteed)."""
         now = asyncio.get_event_loop().time()
         if self._cached_wait_times and (now - self._last_wt_fetch < 60):
             return self._cached_wait_times
@@ -943,14 +943,14 @@ class DisneylandParisDirectClient:
                     self._last_wt_fetch = now
                     return self._cached_wait_times
                 else:
-                    logger.error(f"Erreur WaitTimes HTTP {response.status_code}: {response.text}")
+                    logger.error(f"WaitTimes HTTP error {response.status_code}: {response.text}")
                     return self._cached_wait_times or []
             except Exception as e:
-                logger.error(f"Erreur réseau WaitTimes: {e}")
+                logger.error(f"WaitTimes network error: {e}")
                 return self._cached_wait_times or []
 
     async def fetch_schedules(self, market: str = "fr-fr", date: str = "") -> list:
-        """Interroge l'API GraphQL officielle pour obtenir les horaires des parcs, spectacles et animations."""
+        """Queries the official GraphQL API to get park, show and event hours."""
         query = (
             "query activitySchedules($market:String! $types:[ActivityScheduleStatusInput]! $date:String!)"
             "{activitySchedules(market:$market,date:$date,types:$types){"
@@ -993,14 +993,14 @@ class DisneylandParisDirectClient:
                     data = response.json()
                     return data.get("data", {}).get("activitySchedules", [])
                 else:
-                    logger.error(f"Erreur Schedules HTTP {response.status_code}: {response.text}")
+                    logger.error(f"Schedules HTTP error {response.status_code}: {response.text}")
                     return []
             except Exception as e:
-                logger.error(f"Erreur réseau Schedules: {e}")
+                logger.error(f"Schedules network error: {e}")
                 return []
 
     async def fetch_catalog(self, types: Optional[List[str]] = None, market: str = "fr-fr") -> list:
-        """Récupère l'ensemble des entités du parc (Attractions, Restaurants, Spectacles, Boutiques, Hôtels)."""
+        """Retrieves all the park entities (Attractions, Restaurants, Shows, Shops, Hotels)."""
         if types is None:
             types = ["ThemePark", "Attraction", "Restaurant", "Entertainment", "Shop", "Resort"]
 
@@ -1026,11 +1026,11 @@ class DisneylandParisDirectClient:
                     return response.json().get("data", {}).get("activities", [])
                 return []
             except Exception as e:
-                logger.error(f"Erreur catalogue: {e}")
+                logger.error(f"Catalog error: {e}")
                 return []
 
     async def check_guest_flow(self, email: str) -> Optional[str]:
-        """Vérifie l'existence d'un compte Disney via l'API Guest Controller v8 (OneID)."""
+        """Checks whether a Disney account exists via the Guest Controller v8 API (OneID)."""
         url = "https://registerdisney.go.com/jgc/v8/client/TPR-DLP.WEB-PROD/guest-flow"
         headers = {
             "Content-Type": "application/json",
@@ -1042,14 +1042,14 @@ class DisneylandParisDirectClient:
                 response = await client.post(url, json={"email": email}, headers=headers)
                 if response.status_code == 200:
                     flow = response.json().get("data", {}).get("guestFlow")
-                    logger.info(f"Guest Flow pour {email}: {flow}")
+                    logger.info(f"Guest Flow for {email}: {flow}")
                     return flow
             except Exception as e:
-                logger.error(f"Erreur check_guest_flow: {e}")
+                logger.error(f"check_guest_flow error: {e}")
         return None
 
     async def login(self, login_value: str, password: str) -> Optional[dict]:
-        """Tente l'authentification directe auprès de Disney Guest Controller (JGC v8)."""
+        """Attempts direct authentication with the Disney Guest Controller (JGC v8)."""
         url = "https://registerdisney.go.com/jgc/v8/client/TPR-DLP.WEB-PROD/guest/login"
         headers = {
             "Content-Type": "application/json",
@@ -1063,17 +1063,17 @@ class DisneylandParisDirectClient:
                 if response.status_code == 200:
                     data = response.json()
                     tokens = data.get("data", {}).get("token", {})
-                    logger.info(f"Connexion réussie ! SWID: {tokens.get('swid')}")
+                    logger.info(f"Login successful! SWID: {tokens.get('swid')}")
                     return tokens
                 else:
-                    logger.warning(f"Échec de connexion (HTTP {response.status_code}): {response.text}")
+                    logger.warning(f"Login failed (HTTP {response.status_code}): {response.text}")
                     return None
             except Exception as e:
-                logger.error(f"Erreur réseau login: {e}")
+                logger.error(f"login network error: {e}")
                 return None
 
     async def refresh_auth(self, refresh_token: str) -> Optional[dict]:
-        """Renouvelle silencieusement le jeton access_token à l'aide du refresh_token."""
+        """Silently renews the access_token using the refresh_token."""
         url = "https://registerdisney.go.com/jgc/v8/client/TPR-DLP.WEB-PROD/guest/refresh-auth"
         headers = {
             "Content-Type": "application/json",
@@ -1086,27 +1086,27 @@ class DisneylandParisDirectClient:
                 if response.status_code == 200:
                     return response.json().get("data", {}).get("token", {})
             except Exception as e:
-                logger.error(f"Erreur refresh_auth: {e}")
+                logger.error(f"refresh_auth error: {e}")
         return None
 
 async def main():
     client = DisneylandParisDirectClient()
     
-    print("--- 1. Récupération des temps d'attente (WaitTimes) ---")
+    print("--- 1. Fetching wait times (WaitTimes) ---")
     wait_times = await client.fetch_wait_times()
-    print(f"Attractions en direct : {len(wait_times)}")
+    print(f"Live attractions: {len(wait_times)}")
 
-    print("\n--- 2. Récupération des horaires & spectacles (Schedules) ---")
+    print("\n--- 2. Fetching hours & shows (Schedules) ---")
     schedules = await client.fetch_schedules(market="fr-fr")
-    print(f"Éléments avec horaires récupérés : {len(schedules)}")
+    print(f"Items with hours retrieved: {len(schedules)}")
 
-    print("\n--- 3. Récupération du catalogue complet ---")
+    print("\n--- 3. Fetching the full catalog ---")
     catalog = await client.fetch_catalog()
-    print(f"Entités répertoriées dans le catalogue : {len(catalog)}")
+    print(f"Entities listed in the catalog: {len(catalog)}")
 
-    print("\n--- 4. Test du Guest Flow OneID ---")
+    print("\n--- 4. OneID Guest Flow test ---")
     flow = await client.check_guest_flow("guest@disney.com")
-    print(f"Résultat du flow utilisateur : {flow}")
+    print(f"User flow result: {flow}")
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -1114,25 +1114,25 @@ if __name__ == "__main__":
 
 ---
 
-## 7.5 Microservice Disney DRS (Dining Reservation Service — Tables & Restaurants)
+## 7.5 Disney DRS Microservice (Dining Reservation Service — Tables & Restaurants)
 
-Le système de réservation de restaurants de Disneyland Paris (accessible sur l'application mobile et sur `bookrestaurants.disneylandparis.com`) s'appuie sur le microservice AWS DRS hébergé sur le domaine privé **`dlp-is-sales-drs-book-dine.wdprapps.disney.com`**.
+The Disneyland Paris restaurant reservation system (available on the mobile app and on `bookrestaurants.disneylandparis.com`) relies on the AWS DRS microservice hosted on the private domain **`dlp-is-sales-drs-book-dine.wdprapps.disney.com`**.
 
-* **Base URL** : `https://dlp-is-sales-drs-book-dine.wdprapps.disney.com/prod/v4/book-dine`
-* **Clé API Requise** : `x-api-key: <valeur embarquée dans l'app, non reproduite>`
-* **Authentification** : Requiert un jeton Bearer OneID en état **High-Trust** (`AUTHZ_GUEST_SECURED_SESSION`). Un jeton non sécurisé ou expiré renvoie `403 FORBIDDEN_SCOPE`.
+* **Base URL**: `https://dlp-is-sales-drs-book-dine.wdprapps.disney.com/prod/v4/book-dine`
+* **Required API key**: `x-api-key: <value embedded in the app, not reproduced>`
+* **Authentication**: Requires a OneID Bearer token in a **High-Trust** state (`AUTHZ_GUEST_SECURED_SESSION`). An unsecured or expired token returns `403 FORBIDDEN_SCOPE`.
 
-### Endpoints DRS Testés & Vérifiés
+### Tested & verified DRS endpoints
 
-#### 1. Calendrier des Dates Disponibles (`availableDates`)
-Renvoie la liste exacte des dates ouvertes à la réservation pour un restaurant (jusqu'à 62 jours à l'avance pour les visiteurs standard).
+#### 1. Available-dates calendar (`availableDates`)
+Returns the exact list of dates open for reservation at a restaurant (up to 62 days in advance for standard guests).
 ```http
 GET /prod/v4/book-dine/availableDates/{market}?restaurantId={restaurantId}&sourceSite=web&scope=Restaurant HTTP/1.1
 Host: dlp-is-sales-drs-book-dine.wdprapps.disney.com
-x-api-key: <valeur embarquée dans l'app, non reproduite>
+x-api-key: <value embedded in the app, not reproduced>
 Authorization: Bearer <HIGH_TRUST_ACCESS_TOKEN>
 ```
-*Exemple de Réponse :*
+*Example response:*
 ```json
 {
   "restaurantId": "P1AR00",
@@ -1146,12 +1146,12 @@ Authorization: Bearer <HIGH_TRUST_ACCESS_TOKEN>
 }
 ```
 
-#### 2. Créneaux de Réservation en Direct (`availabilities`)
-Interroge la disponibilité en temps réel de chaque quart d'heure pour le déjeuner et le dîner.
+#### 2. Live reservation slots (`availabilities`)
+Queries the real-time availability of each fifteen-minute slot for lunch and dinner.
 ```http
 POST /prod/v4/book-dine/availabilities/{market}?scope=Restaurant HTTP/1.1
 Host: dlp-is-sales-drs-book-dine.wdprapps.disney.com
-x-api-key: <valeur embarquée dans l'app, non reproduite>
+x-api-key: <value embedded in the app, not reproduced>
 Authorization: Bearer <HIGH_TRUST_ACCESS_TOKEN>
 Content-Type: application/json
 
@@ -1163,7 +1163,7 @@ Content-Type: application/json
   "sourceSite": "web"
 }
 ```
-*Structure de Réponse :*
+*Response structure:*
 ```json
 [
   {
@@ -1186,26 +1186,26 @@ Content-Type: application/json
 ]
 ```
 
-#### 3. Récupération des Réservations du Visiteur (`retrieve`)
-Récupère les réservations de table actives associées au compte Disney connecté.
+#### 3. Retrieving the guest's reservations (`retrieve`)
+Retrieves the active table reservations linked to the connected Disney account.
 ```http
 POST /prod/v4/book-dine/retrieve/{market} HTTP/1.1
 Host: dlp-is-sales-drs-book-dine.wdprapps.disney.com
-x-api-key: <valeur embarquée dans l'app, non reproduite>
+x-api-key: <value embedded in the app, not reproduced>
 Authorization: Bearer <HIGH_TRUST_ACCESS_TOKEN>
 Content-Type: application/json
 
 {}
 ```
 
-#### 4. Restaurants d'Hôtel Réservés (`restrictedHotelRestaurants`)
-Liste les restaurants soumis à une restriction stricte (réservés uniquement aux résidents des hôtels Disney).
+#### 4. Reserved hotel restaurants (`restrictedHotelRestaurants`)
+Lists the restaurants subject to a strict restriction (reserved for Disney hotel residents only).
 ```http
 GET /prod/v4/book-dine/restrictedHotelRestaurants HTTP/1.1
 Host: dlp-is-sales-drs-book-dine.wdprapps.disney.com
-x-api-key: <valeur embarquée dans l'app, non reproduite>
+x-api-key: <value embedded in the app, not reproduced>
 ```
-*Réponse constatée en production :*
+*Response observed in production:*
 ```json
 [
   {
@@ -1214,13 +1214,13 @@ x-api-key: <valeur embarquée dans l'app, non reproduite>
   }
 ]
 ```
-*(H01R01 correspond à La Table de Lumière au Disneyland Hotel).*
+*(H01R01 corresponds to La Table de Lumière at the Disneyland Hotel).*
 
-#### 5. Création d'une Réservation de Table (`book`)
+#### 5. Creating a table reservation (`book`)
 ```http
 POST /prod/v4/book-dine/book/{market} HTTP/1.1
 Host: dlp-is-sales-drs-book-dine.wdprapps.disney.com
-x-api-key: <valeur embarquée dans l'app, non reproduite>
+x-api-key: <value embedded in the app, not reproduced>
 Authorization: Bearer <HIGH_TRUST_ACCESS_TOKEN>
 Content-Type: application/json
 
@@ -1247,40 +1247,40 @@ Content-Type: application/json
   "message": ""
 }
 ```
-*Réponse :* Renvoie `{ "data": { "bookId": "..." } }`.
+*Response:* Returns `{ "data": { "bookId": "..." } }`.
 
 ---
 
-## 7.6 API Profil Privé OneID JGC v8 & Cycle de Vie des Jetons
+## 7.6 Private OneID JGC v8 Profile API & Token Lifecycle
 
-Disney OneID segmente strictement les jetons en 3 durées de vie distinctes :
+Disney OneID strictly segments the tokens into 3 distinct lifetimes:
 
-| Type de Jeton | Durée de Validité | Scope Associé | Capacités Débloquées |
+| Token type | Validity | Associated scope | Unlocked capabilities |
 | :--- | :--- | :--- | :--- |
-| **High-Trust Bearer** | **30 minutes** (`1800s`) | `AUTHZ_GUEST_SECURED_SESSION` | Réservations DRS (availabilities, book, cancel, retrieve) |
-| **Standard Bearer** | **24 heures** (`86400s`) | `AUTHZ_GUEST_UNSECURED_SESSION` | Consultation du profil OneID, wallet, entitlements |
-| **Refresh Token** | **180 jours** (`15552000s`) | N/A | Rotation silencieuse sans navigateur via `/guest/refresh-auth` |
+| **High-Trust Bearer** | **30 minutes** (`1800s`) | `AUTHZ_GUEST_SECURED_SESSION` | DRS reservations (availabilities, book, cancel, retrieve) |
+| **Standard Bearer** | **24 hours** (`86400s`) | `AUTHZ_GUEST_UNSECURED_SESSION` | OneID profile lookup, wallet, entitlements |
+| **Refresh Token** | **180 days** (`15552000s`) | N/A | Silent rotation without a browser via `/guest/refresh-auth` |
 
-### Consultation du Profil Visiteur Connecté (`/guest/{swid}`)
+### Looking up the connected guest profile (`/guest/{swid}`)
 ```http
 GET /jgc/v8/client/TPR-DLP.WEB-PROD/guest/{swid} HTTP/1.1
 Host: registerdisney.go.com
 Authorization: BEARER <ACCESS_TOKEN>
 User-Agent: Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36
 ```
-*Renvoie le profil complet du visiteur : nom, prénom, email vérifié, date d'anniversaire, pays détecté, statut actif et abonnements marketing.*
+*Returns the guest's full profile: last name, first name, verified email, birthday, detected country, active status and marketing subscriptions.*
 
 ---
 
-## 8. Cas d'Usage Avancés & Idées de Projets
+## 8. Advanced Use Cases & Project Ideas
 
-1. **Moniteur d'Affluence en Temps Réel** :
-   Agrégation des temps d'attente moyens par zone géographique (Fantasyland, Discoveryland, Avengers Campus) et analyse d'impact des pannes techniques.
-2. **Détecteur de Réouverture d'Attractions ("Ride Sniper")** :
-   Notification push instantanée lorsqu'une attraction majeure quitte l'état `DOWN` pour `OPERATING`.
-3. **Planificateur d'Itinéraire Dynamique** :
-   Calcul du chemin optimal et prédiction de la file d'attente à l'heure estimée d'arrivée devant chaque attraction.
-4. **Superviseur de Disponibilité Disney Premier Access** :
-   Suivi de l'évolution des tarifs dynamiques et des disponibilités du coupe-file payant en fonction de l'affluence de la journée.
-5. **Sniper de Tables de Restaurant (DRS Automated Table Snatcher)** :
-   Surveillance continue à la seconde via `dining_scanner.py` des annulations de tables très convoitées (Captain Jack's, Bistrot Chez Rémy) avec notification ou réservation instantanée.
+1. **Real-time crowd monitor**:
+   Aggregation of average wait times by geographic zone (Fantasyland, Discoveryland, Avengers Campus) and impact analysis of technical breakdowns.
+2. **Attraction reopening detector ("Ride Sniper")**:
+   Instant push notification when a major attraction leaves the `DOWN` state for `OPERATING`.
+3. **Dynamic itinerary planner**:
+   Computation of the optimal path and prediction of the queue at the estimated arrival time in front of each attraction.
+4. **Disney Premier Access availability supervisor**:
+   Tracking the evolution of the dynamic prices and availability of the paid skip-the-line based on the day's crowds.
+5. **Restaurant table sniper (DRS Automated Table Snatcher)**:
+   Continuous, second-by-second monitoring via `dining_scanner.py` of cancellations of highly coveted tables (Captain Jack's, Bistrot Chez Rémy) with notification or instant booking.
