@@ -1,130 +1,130 @@
-# 🚢 Disney Cruise Line Navigator — Internals de l'Application (Architecture, UI, Flux, Stockage, Contrats)
+# 🚢 Disney Cruise Line Navigator — App Internals (Architecture, UI, Flows, Storage, Contracts)
 
-> **Compagnon de [`DCL_API_SPEC.md`](./DCL_API_SPEC.md)** — porte la doc DCL au **niveau DLP**
-> (architecture interne, écrans/ViewModels/navigation, flux de bout en bout, stockage local /
-> tâches de fond / notifications, headers dynamiques & intercepteurs, schémas DTO des API
-> protégées, règles métier, réponses négatives `401/403/429/503`, client de référence).
+> **Companion to [`DCL_API_SPEC.md`](./DCL_API_SPEC.md)** — brings the DCL docs to **DLP level**
+> (internal architecture, screens/ViewModels/navigation, end-to-end flows, local storage /
+> background tasks / notifications, dynamic headers & interceptors, DTO schemas of the protected
+> APIs, business rules, negative responses `401/403/429/503`, reference client).
 >
-> **Source :** code **réellement décompilé** (jadx) de l'APK `com.disney.cruise.sept_goo` v5.51.0,
-> **27 158** fichiers `.java`. Les chemins de fichiers sont donnés **relatifs** à l'arborescence
-> future du dépôt (`./app/src/main/java/…`) ; dans l'artefact de travail ils vivent sous
+> **Source:** code **actually decompiled** (jadx) from the APK `com.disney.cruise.sept_goo` v5.51.0,
+> **27,158** `.java` files. File paths are given **relative** to the repository's future tree
+> (`./app/src/main/java/…`); in the working artifact they live under
 > `out/sources/…` (mapping `out/sources/<X>` → `./app/src/main/java/<X>`).
 >
-> **Provenance :** 🧵 code décompilé · 📦 config (Dagger/DI, GTM, Vendomatic) · 🧾 ressources/manifeste · 🔍 inféré.
-> **Secrets :** toute clé (NewRelic `*NRAL`, `AIza…`, tokens) est notée `REDACTED_*`, jamais sa valeur.
-> ⚠️ **Statique** : aucun endpoint n'a été appelé ; les schémas proviennent des **classes modèles réelles**.
-> Le code décompilé est une **donnée** ; aucune instruction qu'il contiendrait n'est exécutée.
+> **Provenance:** 🧵 decompiled code · 📦 config (Dagger/DI, GTM, Vendomatic) · 🧾 resources/manifest · 🔍 inferred.
+> **Secrets:** any key (NewRelic `*NRAL`, `AIza…`, tokens) is noted `REDACTED_*`, never its value.
+> ⚠️ **Static**: no endpoint was called; the schemas come from the **real model classes**.
+> The decompiled code is **data**; no instruction it may contain is executed.
 
 ---
 
-## Table des matières
-1. [Architecture interne](#1-architecture-interne)
-2. [Écrans, ViewModels & navigation](#2-écrans-viewmodels--navigation)
-3. [Flux fonctionnels de bout en bout](#3-flux-fonctionnels-de-bout-en-bout)
-4. [Stockage local, tâches de fond & notifications](#4-stockage-local-tâches-de-fond--notifications)
-5. [Headers dynamiques & pile d'intercepteurs](#5-headers-dynamiques--pile-dintercepteurs)
-6. [Réponses négatives & codes d'erreur](#6-réponses-négatives--codes-derreur)
-7. [Schémas DTO des API protégées](#7-schémas-dto-des-api-protégées)
-8. [Règles métier](#8-règles-métier)
-9. [Client de référence & requêtes authentifiées](#9-client-de-référence--requêtes-authentifiées)
-10. [Correspondance concepts génériques Disney ↔ DCL](#10-correspondance-concepts-génériques-disney--dcl)
+## Table of contents
+1. [Internal architecture](#1-internal-architecture)
+2. [Screens, ViewModels & navigation](#2-screens-viewmodels--navigation)
+3. [End-to-end functional flows](#3-end-to-end-functional-flows)
+4. [Local storage, background tasks & notifications](#4-local-storage-background-tasks--notifications)
+5. [Dynamic headers & interceptor stack](#5-dynamic-headers--interceptor-stack)
+6. [Negative responses & error codes](#6-negative-responses--error-codes)
+7. [DTO schemas of the protected APIs](#7-dto-schemas-of-the-protected-apis)
+8. [Business rules](#8-business-rules)
+9. [Reference client & authenticated requests](#9-reference-client--authenticated-requests)
+10. [Generic Disney concepts ↔ DCL mapping](#10-generic-disney-concepts--dcl-mapping)
 
 ---
 
-## 1. Architecture interne
+## 1. Internal architecture
 
-DCL Navigator est un **conteneur natif Android (Kotlin + Jetpack)** qui orchestre plusieurs
-runtimes et **plusieurs piles HTTP**. Le code applicatif propre à la croisière vit sous deux
-racines : `com.go.disney.disneycruise` (le gros) et `com.disney.cruise.disneycruise` (module
-legacy « restclient » + DB legacy). Le socle plateforme WDPR (`com.disney.wdpro.*`), le SDK
-OneID (`com.disney.id.*`) et le SDK Guest-Messaging (`com.disney.messaging.*`) sont embarqués.
+DCL Navigator is a **native Android container (Kotlin + Jetpack)** that orchestrates several
+runtimes and **several HTTP stacks**. The cruise-specific application code lives under two
+roots: `com.go.disney.disneycruise` (the bulk) and `com.disney.cruise.disneycruise` (legacy
+"restclient" module + legacy DB). The WDPR platform foundation (`com.disney.wdpro.*`), the
+OneID SDK (`com.disney.id.*`) and the Guest-Messaging SDK (`com.disney.messaging.*`) are bundled.
 
-### 1.1 Volumétrie réelle (comptée dans l'artefact) 🧵
+### 1.1 Actual volume (counted in the artifact) 🧵
 
-| Racine de code | Classes `.java` | Rôle |
+| Code root | `.java` classes | Role |
 | :--- | :---: | :--- |
-| `com.go.disney.disneycruise` | **3 139** | Code applicatif principal (natif Kotlin) |
-| `com.disney.cruise.disneycruise` | **780** | Module legacy : `restclient/MegalodonService`, DB `DCLDatabase`, `DclApplication` |
-| `com.go.disney.flutter` | **58** | Pont Flutter (embedding `dcl_commons`) |
-| `com.disney.wdpro.*` | **1 828** | Plateforme WDPR (httpclient, authentication, commons, hawkeye, facility…) |
-| `com.disney.id.*` | **226** | SDK Disney OneID (JGC v8) |
-| `com.disney.messaging.*` | **106** | SDK Guest-Messaging autonome (inbox/profils/listes) |
-| `com.couchbase.lite.*` | **341** | Lib Couchbase Lite **embarquée mais non utilisée pour le stockage** (cf. 1.4) |
-| **Total artefact** | **27 158** | (+ Smack/XMPP, Braze, Adobe, NewRelic, Unity3D, ThreatMetrix…) |
+| `com.go.disney.disneycruise` | **3,139** | Main application code (native Kotlin) |
+| `com.disney.cruise.disneycruise` | **780** | Legacy module: `restclient/MegalodonService`, `DCLDatabase` DB, `DclApplication` |
+| `com.go.disney.flutter` | **58** | Flutter bridge (embedding `dcl_commons`) |
+| `com.disney.wdpro.*` | **1,828** | WDPR platform (httpclient, authentication, commons, hawkeye, facility…) |
+| `com.disney.id.*` | **226** | Disney OneID SDK (JGC v8) |
+| `com.disney.messaging.*` | **106** | Standalone Guest-Messaging SDK (inbox/profiles/lists) |
+| `com.couchbase.lite.*` | **341** | Couchbase Lite library **bundled but not used for storage** (see 1.4) |
+| **Artifact total** | **27,158** | (+ Smack/XMPP, Braze, Adobe, NewRelic, Unity3D, ThreatMetrix…) |
 
-Découpage du code applicatif `com.go.disney.disneycruise` par sous-package (top 15) 🧵 :
+Breakdown of the `com.go.disney.disneycruise` application code by sub-package (top 15) 🧵:
 
-| Sous-package | Classes | Domaine |
+| Sub-package | Classes | Domain |
 | :--- | :---: | :--- |
-| `onboard` | 957 | **À bord du navire** (folio, dining, muster, files virtuelles, PIN, Wi-Fi…) |
-| `athome` | 573 | **Avant-croisière** (réservations, check-in, MagicBand, préférences) |
-| `common` | 426 | Composants transverses, base MVVM, extensions |
-| `chat` | 314 | Chat à bord (Room + **Smack/XMPP Openfire**) |
-| `dcl_magicband_plus` | 181 | MagicBand+ (appairage BLE via WDPR Hawkeye) |
+| `onboard` | 957 | **On the ship** (folio, dining, muster, virtual queues, PIN, Wi-Fi…) |
+| `athome` | 573 | **Pre-cruise** (reservations, check-in, MagicBand, preferences) |
+| `common` | 426 | Cross-cutting components, MVVM base, extensions |
+| `chat` | 314 | Onboard chat (Room + **Smack/XMPP Openfire**) |
+| `dcl_magicband_plus` | 181 | MagicBand+ (BLE pairing via WDPR Hawkeye) |
 | `di` | 128 | Dagger (Components / Modules / Subcomponents) |
-| `widget` | 91 | Widgets UI custom |
-| `util` | 83 | Utilitaires (crypto, keystore, dates, workers) |
-| `unity` | 77 | **Unity AR « Quest Engine »** (avatar, quest, container) |
-| `app` | 30 | `DclActivity`, `DclFragment`, navigation de base |
-| `network` | 29 | `RetrofitHelper`, 14 intercepteurs, helpers réseau |
-| `dcl_vga` | 29 | Assistant virtuel (VGA / CCAI) |
-| `deeplink` | 20 | `DeepLinkDispatcher`, `DeepLinkManagerImpl`, scheme `dcl://` |
-| `analytics` | 19 | Adobe, NewRelic, métriques requêtes |
-| `sdui` | 14 | UI pilotée serveur (`GenericServiceDrivenViewModel`) |
+| `widget` | 91 | Custom UI widgets |
+| `util` | 83 | Utilities (crypto, keystore, dates, workers) |
+| `unity` | 77 | **Unity AR "Quest Engine"** (avatar, quest, container) |
+| `app` | 30 | `DclActivity`, `DclFragment`, base navigation |
+| `network` | 29 | `RetrofitHelper`, 14 interceptors, network helpers |
+| `dcl_vga` | 29 | Virtual assistant (VGA / CCAI) |
+| `deeplink` | 20 | `DeepLinkDispatcher`, `DeepLinkManagerImpl`, `dcl://` scheme |
+| `analytics` | 19 | Adobe, NewRelic, request metrics |
+| `sdui` | 14 | Server-driven UI (`GenericServiceDrivenViewModel`) |
 
-Catégories de classes (comptées sur `com.go.disney.disneycruise`) 🧵 :
+Class categories (counted over `com.go.disney.disneycruise`) 🧵:
 
-| Catégorie | Nombre | Détection |
+| Category | Count | Detection |
 | :--- | :---: | :--- |
 | `Activity` | **22** | `extends …Activity` |
 | `Fragment` | **54** | `extends …Fragment` |
-| `ViewModel` | **73** | `extends …ViewModel` (AndroidX, pattern MVVM) |
-| `*Manager` (fichiers) | **58** | couche orchestration/métier |
-| `*Repository*` | **123** | couche data (pattern Repository + LocalDataSource) |
-| `*Dao` | **36** (incl. legacy `cruise`) | persistance Room |
-| `RoomDatabase` | **15** | `extends RoomDatabase` (cf. §4) |
-| `*Interceptor` (app DCL) | **14** | pile HTTP (§5) |
+| `ViewModel` | **73** | `extends …ViewModel` (AndroidX, MVVM pattern) |
+| `*Manager` (files) | **58** | orchestration/business layer |
+| `*Repository*` | **123** | data layer (Repository + LocalDataSource pattern) |
+| `*Dao` | **36** (incl. legacy `cruise`) | Room persistence |
+| `RoomDatabase` | **15** | `extends RoomDatabase` (see §4) |
+| `*Interceptor` (DCL app) | **14** | HTTP stack (§5) |
 | `*Worker` | **5** | WorkManager (§4) |
-| Interfaces Retrofit annotées | **17** | `import retrofit2.http` |
-| Endpoints annotés | **37** | `@GET`×17 · `@POST`×13 · `@PUT`×5 · `@DELETE`×2 |
+| Annotated Retrofit interfaces | **17** | `import retrofit2.http` |
+| Annotated endpoints | **37** | `@GET`×17 · `@POST`×13 · `@PUT`×5 · `@DELETE`×2 |
 
-> ⚠️ **Différence vs la spec API.** La spec attribue « 29 endpoints » à une interface Retrofit
-> `AssemblyServiceApiService`. **Cette interface n'existe pas.** Le cœur « à bord » est
-> `onboard/data/assemblyservice/AssemblyServiceApiClient.java` (classe Kotlin, ~28 méthodes :
+> ⚠️ **Difference vs the API spec.** The spec attributes "29 endpoints" to a Retrofit interface
+> `AssemblyServiceApiService`. **That interface does not exist.** The "onboard" core is
+> `onboard/data/assemblyservice/AssemblyServiceApiClient.java` (Kotlin class, ~28 methods:
 > `getFolioOrders`, `addGratuity`, `getVirtualQueue`, `joinQueue`, `leaveQueue`,
 > `checkInMusterDrill`, `getPaymentMethod`, `createPin`, `validatePin`, `getMinorPermissions`,
-> `getAcceptance`/`setAcceptance`, `fetchHomeScreenContentInfo`, `downloadAssemblyModel`…) qui
-> **construit dynamiquement** un service Retrofit via `RetrofitHelper` et porte seulement des
-> constantes de chemin (`{queueName}`, `{orderId}`, `{acceptance-name}`, `{acceptance-state}`).
-> Le vrai total d'endpoints **annotés statiquement** est **37** (répartis sur 17 interfaces).
+> `getAcceptance`/`setAcceptance`, `fetchHomeScreenContentInfo`, `downloadAssemblyModel`…) which
+> **dynamically builds** a Retrofit service via `RetrofitHelper` and only carries path
+> constants (`{queueName}`, `{orderId}`, `{acceptance-name}`, `{acceptance-state}`).
+> The real count of **statically annotated** endpoints is **37** (spread over 17 interfaces).
 
-### 1.2 Les runtimes
+### 1.2 The runtimes
 
 ```mermaid
 graph TD
-    subgraph UI [Présentation]
-        NAT[Natif Kotlin + Jetpack<br/>22 Activity · 54 Fragment · 73 ViewModel]
-        FLT[Flutter embedding<br/>com.go.disney.flutter · module dcl_commons]
-        UNI[Unity AR « Quest Engine »<br/>unity/* · DCLQuestRequest/Response]
-        WV[WebViews hybrides<br/>plugins DCLAtHomeHybridPlugin / HybridSSOPlugin]
+    subgraph UI [Presentation]
+        NAT[Native Kotlin + Jetpack<br/>22 Activity · 54 Fragment · 73 ViewModel]
+        FLT[Flutter embedding<br/>com.go.disney.flutter · dcl_commons module]
+        UNI[Unity AR "Quest Engine"<br/>unity/* · DCLQuestRequest/Response]
+        WV[Hybrid WebViews<br/>DCLAtHomeHybridPlugin / HybridSSOPlugin plugins]
     end
-    subgraph BIZ [Métier]
-        VM[ViewModels MVVM] --> MGR[58 Manager]
+    subgraph BIZ [Business]
+        VM[MVVM ViewModels] --> MGR[58 Manager]
         MGR --> REPO[123 Repository]
         DI[Dagger 2<br/>DclCommonsComponent · ChatComponent · OnBoard…]
     end
-    subgraph NET [Piles réseau]
-        R2[Retrofit2 + OkHttp3<br/>RetrofitHelper · NewRelic-instrumenté<br/>14 intercepteurs]
+    subgraph NET [Network stacks]
+        R2[Retrofit2 + OkHttp3<br/>RetrofitHelper · NewRelic-instrumented<br/>14 interceptors]
         WDPR[com.disney.wdpro.httpclient<br/>AuthenticationManager · BEARER]
-        MEG[Legacy MegalodonService<br/>retrofit2 + types OkHttp2]
+        MEG[Legacy MegalodonService<br/>retrofit2 + OkHttp2 types]
         ONEID[OneID SDK OkHttp3<br/>AuthorizationInterceptor]
-        XMPP[Smack / XMPP TCP<br/>backend Openfire]
+        XMPP[Smack / XMPP TCP<br/>Openfire backend]
     end
-    subgraph DATA [Persistance]
-        ROOM[15 bases Room<br/>chiffrées SQLCipher]
-        PREF[SharedPreferences chiffrées<br/>AndroidKeyStore « DCL-V3 »]
+    subgraph DATA [Persistence]
+        ROOM[15 Room databases<br/>SQLCipher-encrypted]
+        PREF[Encrypted SharedPreferences<br/>AndroidKeyStore "DCL-V3"]
     end
-    subgraph CFG [Config distante]
+    subgraph CFG [Remote config]
         VENDO[Vendomatic / LightBox<br/>token + lists-service]
         GTM[Google Tag Manager<br/>GtmConfig]
     end
@@ -142,142 +142,142 @@ graph TD
     R2 --> GTM
 ```
 
-### 1.3 Les piles HTTP (il y en a plusieurs, distinctes) 🧵
+### 1.3 The HTTP stacks (there are several, distinct) 🧵
 
-1. **Retrofit2 + OkHttp3 — pile principale.** `com/go/disney/disneycruise/network/RetrofitHelper.java`
-   construit tous les services applicatifs. Convertisseur Gson *lenient*
-   (`setDateFormat("yyyy-MM-dd'T'HH:mm:ss")`, `ToNumberPolicy.LONG_OR_DOUBLE`), cache disque 10 Mo
-   (`http-cache`), `connectionPool(0, 1ns)` (pas de keep-alive), `followRedirects(false)`. Toutes
-   les requêtes sont instrumentées **NewRelic** (`OkHttp3Instrumentation.build(...)` dans chaque
-   intercepteur). ⚠️ En build **non-release** seulement, `RetrofitHelper.addAllTrustingSSLCertificate`
-   installe un `X509TrustManager` permissif + `hostnameVerifier` toujours vrai (chemin **debug**,
-   derrière `parkAppConfiguration.isRelease()`).
-2. **Pile WDPR `com.disney.wdpro.httpclient`.** `AuthenticationManager` fournit les jetons BEARER ;
-   `DclAuthenticationInterceptor` (§5) implémente `com.disney.wdpro.httpclient.Interceptor` et pose
-   l'en-tête `Authorization`. Les 1 828 classes WDPR offrent `OAuthApiClient`/`RequestBuilder`
-   programmatique (usage applicatif direct **marginal** côté DCL — ex.
+1. **Retrofit2 + OkHttp3 — main stack.** `com/go/disney/disneycruise/network/RetrofitHelper.java`
+   builds all application services. *Lenient* Gson converter
+   (`setDateFormat("yyyy-MM-dd'T'HH:mm:ss")`, `ToNumberPolicy.LONG_OR_DOUBLE`), 10 MB disk cache
+   (`http-cache`), `connectionPool(0, 1ns)` (no keep-alive), `followRedirects(false)`. All
+   requests are **NewRelic**-instrumented (`OkHttp3Instrumentation.build(...)` in each
+   interceptor). ⚠️ In **non-release** builds only, `RetrofitHelper.addAllTrustingSSLCertificate`
+   installs a permissive `X509TrustManager` + always-true `hostnameVerifier` (**debug** path,
+   behind `parkAppConfiguration.isRelease()`).
+2. **WDPR `com.disney.wdpro.httpclient` stack.** `AuthenticationManager` supplies the BEARER tokens;
+   `DclAuthenticationInterceptor` (§5) implements `com.disney.wdpro.httpclient.Interceptor` and sets
+   the `Authorization` header. The 1,828 WDPR classes offer a programmatic `OAuthApiClient`/`RequestBuilder`
+   (direct application use is **marginal** on the DCL side — e.g.
    `onboard/content/feature/disneyportmap/data/DisneyPortMapRepository.java`).
-3. **Legacy `MegalodonService`.** `com/disney/cruise/disneycruise/restclient/MegalodonService.java` :
-   interface **retrofit2** (`@GET/@POST/@PUT/@DELETE/@Url`) mais dont une signature importe le type
-   **OkHttp2** `com.squareup.okhttp.ResponseBody` — vestige de la pile historique.
-4. **SDK OneID.** `com/disney/id/android/services/*` : sa propre pile OkHttp3 + Retrofit avec
+3. **Legacy `MegalodonService`.** `com/disney/cruise/disneycruise/restclient/MegalodonService.java`:
+   a **retrofit2** interface (`@GET/@POST/@PUT/@DELETE/@Url`) but whose one signature imports the
+   **OkHttp2** type `com.squareup.okhttp.ResponseBody` — a remnant of the historical stack.
+4. **OneID SDK.** `com/disney/id/android/services/*`: its own OkHttp3 + Retrofit stack with
    `AuthorizationInterceptor`, `GuestControllerResponseInterceptor`, `ReportingInterceptor`,
    `UserAgentInterceptor`.
-5. **Smack / XMPP.** Le chat n'est pas du HTTP : `XMPPTCPConnection` (Smack) vers un serveur
-   **Openfire**, cf. §3.6.
+5. **Smack / XMPP.** Chat is not HTTP: `XMPPTCPConnection` (Smack) to an **Openfire** server,
+   see §3.6.
 
-### 1.4 Clarification importante : « Couchbase Lite » = artefact de décompilation 🔍🧵
+### 1.4 Important clarification: "Couchbase Lite" = decompilation artifact 🔍🧵
 
-La spec API déduit un usage **Couchbase Lite** pour le chat. **L'analyse du code ne confirme
-aucun stockage Couchbase** : il n'existe **aucune** instanciation de `Database`, `Replicator`,
-`MutableDocument` ni `DatabaseConfiguration` dans le code applicatif. Les imports `com.couchbase.*`
-observés (`DclAuthenticationInterceptor`, `VendomaticApiService`, `GuestApiService`,
-`QuestAPIService`, `GuestChatInfo`, …) sont tous des **alias de constantes** produits par jadx :
+The API spec infers a **Couchbase Lite** usage for chat. **Code analysis confirms no Couchbase
+storage**: there is **no** instantiation of `Database`, `Replicator`, `MutableDocument` or
+`DatabaseConfiguration` in the application code. The observed `com.couchbase.*` imports
+(`DclAuthenticationInterceptor`, `VendomaticApiService`, `GuestApiService`, `QuestAPIService`,
+`GuestChatInfo`, …) are all **constant aliases** produced by jadx:
 
-- `AbstractCBLWebSocket.HEADER_AUTH` = littéralement la chaîne `"Authorization"` ;
-- `C4Constants.HttpError.AUTH_REQUIRED` = l'entier `401` ;
-- `C4Replicator.REPLICATOR_AUTH_USER_NAME` = la chaîne `"username"` (`@SerializedName` de `GuestChatInfo`).
+- `AbstractCBLWebSocket.HEADER_AUTH` = literally the string `"Authorization"`;
+- `C4Constants.HttpError.AUTH_REQUIRED` = the integer `401`;
+- `C4Replicator.REPLICATOR_AUTH_USER_NAME` = the string `"username"` (`@SerializedName` of `GuestChatInfo`).
 
-jadx a « résolu » des littéraux (`"Authorization"`, `401`, `"username"`) vers des constantes
-publiques d'une lib embarquée qui porte les mêmes valeurs. La lib Couchbase Lite (341 classes)
-est donc une **dépendance transitive présente mais inerte** côté DCL. **Le chat utilise Room +
-Smack/XMPP** (cf. §4 et §3.6). C'est une **divergence nette avec SHDR**, qui n'embarque pas ce
-piège d'aliasing.
+jadx "resolved" literals (`"Authorization"`, `401`, `"username"`) to public constants of a
+bundled library carrying the same values. The Couchbase Lite library (341 classes) is therefore a
+**present but inert transitive dependency** on the DCL side. **Chat uses Room +
+Smack/XMPP** (see §4 and §3.6). This is a **clear divergence from SHDR**, which does not bundle this
+aliasing trap.
 
-### 1.5 Injection de dépendances — Dagger 2 📦🧵
+### 1.5 Dependency injection — Dagger 2 📦🧵
 
-Composant racine `com/go/disney/disneycruise/di/components/DclNavigationComponent`
-(+ `DaggerDclNavigationComponent` généré), modules `DclCommonsModule`, `ApplicationModule`,
-`DclDataModule`, sous-composants `DclCommonsActivitySubComponent`, `HalfStackSubComponent`,
-composant chat `ChatComponent` (exposé par `DclApplication.chatComponent.provideChatManager()`).
-`DclCommonsModule` (annoté `@Instrumented` NewRelic) provisionne : les `SharedPreferences`
-nommées (§4), `GtmConfig`, `RetrofitHelper`, `WorkManager`, le `KeyStore` (`AndroidKeyStore`),
-le `KeyGenParameterSpec` **« DCL-V3 »** (AES-256-GCM, NoPadding), `BiometricsManager`,
-`CommonDclRouter`, et surtout la liste `@Named("dclRequestInterceptors")` (§5).
+Root component `com/go/disney/disneycruise/di/components/DclNavigationComponent`
+(+ generated `DaggerDclNavigationComponent`), modules `DclCommonsModule`, `ApplicationModule`,
+`DclDataModule`, subcomponents `DclCommonsActivitySubComponent`, `HalfStackSubComponent`,
+chat component `ChatComponent` (exposed by `DclApplication.chatComponent.provideChatManager()`).
+`DclCommonsModule` (annotated NewRelic `@Instrumented`) provisions: the named `SharedPreferences`
+(§4), `GtmConfig`, `RetrofitHelper`, `WorkManager`, the `KeyStore` (`AndroidKeyStore`),
+the **"DCL-V3"** `KeyGenParameterSpec` (AES-256-GCM, NoPadding), `BiometricsManager`,
+`CommonDclRouter`, and above all the `@Named("dclRequestInterceptors")` list (§5).
 
 ---
 
-## 2. Écrans, ViewModels & navigation
+## 2. Screens, ViewModels & navigation
 
-### 2.1 Framework de navigation — WDPR `aligator` 🧵
+### 2.1 Navigation framework — WDPR `aligator` 🧵
 
-DCL réutilise le routeur maison WDPR **`com.disney.wdpro.aligator`** (`Navigator` / `NavigationEntry`),
-**pas** Jetpack Navigation (aucun `NavController`/`NavHostFragment`/`findNavController` dans le code
-applicatif). Le socle applicatif : `app/DclActivity`, `app/DclFragment`, `app/navigation/DclBaseActivity`.
-Routeurs DCL par domaine 🧵 :
+DCL reuses the WDPR in-house router **`com.disney.wdpro.aligator`** (`Navigator` / `NavigationEntry`),
+**not** Jetpack Navigation (no `NavController`/`NavHostFragment`/`findNavController` in the
+application code). The application foundation: `app/DclActivity`, `app/DclFragment`, `app/navigation/DclBaseActivity`.
+DCL routers by domain 🧵:
 
-| Classe | Rôle |
+| Class | Role |
 | :--- | :--- |
-| `navigation/DclRouter.java` | interface de routage commune |
-| `navigation/CommonDclRouter.java` | implémentation transverse (injecte `stateroom`, `NewRelicDeepLinkHandler`) |
-| `navigation/OnBoardDclRouter.java` | routage spécifique **à bord** |
+| `navigation/DclRouter.java` | common routing interface |
+| `navigation/CommonDclRouter.java` | cross-cutting implementation (injects `stateroom`, `NewRelicDeepLinkHandler`) |
+| `navigation/OnBoardDclRouter.java` | **onboard**-specific routing |
 
-### 2.2 Deep-links — scheme `dcl://` 🧵🧾
+### 2.2 Deep-links — `dcl://` scheme 🧵🧾
 
-Résolution via `deeplink/DeepLinkDispatcher.java`, `deeplink/manager/DeepLinkManagerImpl.java`,
+Resolution via `deeplink/DeepLinkDispatcher.java`, `deeplink/manager/DeepLinkManagerImpl.java`,
 `deeplink/manager/DeepLinkActionManager.java`, config `deeplink/config/DeepLinkConfig.java`.
-Exemples de liens **relevés en dur** dans le code :
+Examples of links **read hard-coded** in the code:
 
-| Deep-link | Cible |
+| Deep-link | Target |
 | :--- | :--- |
-| `dcl://chat/guestservices?presentation=stack` | Chat services invités (présentation en pile) |
-| `dcl://magic-bands/halfstack` | MagicBand (demi-écran / half-stack) |
+| `dcl://chat/guestservices?presentation=stack` | Guest-services chat (stack presentation) |
+| `dcl://magic-bands/halfstack` | MagicBand (half-screen / half-stack) |
 | `dcl://more/magicBLE` | MagicBand+ BLE |
-| `dcl://more/onboard_gifts` | Cadeaux à bord |
-| `dcl://current` | Écran courant |
-| `dcl://any/onboardhybridflow?url=…` | **WebView hybride** (host `any`, ouvre une URL externe) |
+| `dcl://more/onboard_gifts` | Onboard gifts |
+| `dcl://current` | Current screen |
+| `dcl://any/onboardhybridflow?url=…` | **Hybrid WebView** (host `any`, opens an external URL) |
 
-Les `EntryPoint` avant-croisière sont des constantes de `athome/utils/WebConstants.java`
+The pre-cruise `EntryPoint`s are constants of `athome/utils/WebConstants.java`
 (`dining`, `deck_plan`, `make_payment`, `modify_stateroom`, `ground_transfer`,
-`prepaid_gratuity`, `special_request`, `build_a_band`, `air_view_details`, `open_hybrid`…), qui
-alimentent les flux WebView hybrides (plugins `DCLAtHomeHybridPlugin`, `HybridSSOPlugin`,
+`prepaid_gratuity`, `special_request`, `build_a_band`, `air_view_details`, `open_hybrid`…), which
+feed the hybrid WebView flows (plugins `DCLAtHomeHybridPlugin`, `HybridSSOPlugin`,
 `WebViewLoadPlugin`, `AnalyticsPlugin`).
 
-### 2.3 Activities (natives) 🧵
+### 2.3 Activities (native) 🧵
 
-22 Activities. Clés : `DclBaseSplashActivity` (démarrage), `DclActivity` / `DclOnBoardActivity`
-(conteneurs athome vs onboard), `FolioActivity` (compte de bord), `ChatActivity` /
+22 Activities. Key ones: `DclBaseSplashActivity` (startup), `DclActivity` / `DclOnBoardActivity`
+(athome vs onboard containers), `FolioActivity` (onboard account), `ChatActivity` /
 `DclChatActivity` / `ChatInboxActivity` / `ChatAddContactsActivity`, `DaySelectorActivity`
-(sélecteur de jour d'itinéraire), `DeckPlansActivity`, `PaymentMethodActivity`,
+(itinerary day selector), `DeckPlansActivity`, `PaymentMethodActivity`,
 `PreferenceCenterActivity` (+ `…TutorialActivity`), `PrivacyLegalActivity`, `HelpCenterActivity`
 (+ `…ArticleDetailsActivity`), `PinResetActivity`, `DuaInterstitialActivity` (Disney Uncharted
 Adventure), `DclVideoPlayerActivity`, `AboutAppActivity`.
 
-### 2.4 ViewModels par domaine (73) 🧵
+### 2.4 ViewModels by domain (73) 🧵
 
-| Domaine | ViewModels représentatifs |
+| Domain | Representative ViewModels |
 | :--- | :--- |
-| **Base MVVM** | `BaseViewModel`, `DclFoundationBaseViewModel`, `AtHomeFoundationActivityViewModel`, `GenericServiceDrivenViewModel` (SDUI) |
-| **Folio / compte de bord** | `FolioActivityViewModel`, `FolioViewModel`, `FolioOverviewViewModel`, `FolioHomeScreenViewModel`, `FolioTabViewModel`, `AtHomeFolioViewModel`, `RecentPurchasesFragmentViewModel` |
+| **MVVM base** | `BaseViewModel`, `DclFoundationBaseViewModel`, `AtHomeFoundationActivityViewModel`, `GenericServiceDrivenViewModel` (SDUI) |
+| **Folio / onboard account** | `FolioActivityViewModel`, `FolioViewModel`, `FolioOverviewViewModel`, `FolioHomeScreenViewModel`, `FolioTabViewModel`, `AtHomeFolioViewModel`, `RecentPurchasesFragmentViewModel` |
 | **Dining / room service** | `RoomServiceViewModel`, `RoomServiceTakeoverViewModel` |
-| **Itinéraire / voyage** | `DaySelectorViewModel`, `CountdownClockViewModel`, `ShipNetworkViewModel`, `DebarkationInfoViewModel`, `GoingAshoreInfoViewModel`, `DestinationInfoViewModel`, `DeckPlansViewModel`, `DisneyPortMapViewModel` |
-| **Files virtuelles** | `InterstitialQueueViewModel`, `VirtualQueueDebarkationTicketViewModel` |
+| **Itinerary / voyage** | `DaySelectorViewModel`, `CountdownClockViewModel`, `ShipNetworkViewModel`, `DebarkationInfoViewModel`, `GoingAshoreInfoViewModel`, `DestinationInfoViewModel`, `DeckPlansViewModel`, `DisneyPortMapViewModel` |
+| **Virtual queues** | `InterstitialQueueViewModel`, `VirtualQueueDebarkationTicketViewModel` |
 | **Chat** | `ChatViewModel`, `ChatBaseViewModel`, `ChatConversationsListViewModel`, `ChatInboxViewModel`, `ChatGroupDetailViewModel`, `ChatAddContactsViewModel`, `DeskSelectionViewModel` |
-| **Réservations (athome)** | `AddReservationViewModel`, `ReservationListViewModel`, `MyPlansViewModel`, `MyPlansEmptyStateViewModel`, `DashboardStateroomViewModel`, `DashboardSharedViewModel` |
-| **PIN / mineurs** | `PinViewModel`, `PinHalfStackViewModel`, `ChildPermissionViewModel`, `ChildPermissionToggleViewModel`, `ChildPermissionBaseViewModel` |
-| **Paiement** | `PaymentMethodViewModel`, `PaymentMethodModifyViewModel`, `PaymentMethodActivityViewModel`, `PaymentMethodFAQViewModel`, `PaymentRichTextScreenViewModel` |
+| **Reservations (athome)** | `AddReservationViewModel`, `ReservationListViewModel`, `MyPlansViewModel`, `MyPlansEmptyStateViewModel`, `DashboardStateroomViewModel`, `DashboardSharedViewModel` |
+| **PIN / minors** | `PinViewModel`, `PinHalfStackViewModel`, `ChildPermissionViewModel`, `ChildPermissionToggleViewModel`, `ChildPermissionBaseViewModel` |
+| **Payment** | `PaymentMethodViewModel`, `PaymentMethodModifyViewModel`, `PaymentMethodActivityViewModel`, `PaymentMethodFAQViewModel`, `PaymentRichTextScreenViewModel` |
 | **MagicBand+ (Hawkeye)** | `HawkeyePairingViewModel`, `HawkeyeLinkingConfirmationViewModel`, `HawkeyeMagicBandPlusUpdateViewModel`, `HawkeyeSettingsModalViewModel`, `HawkeyeSharedManageScreenViewModel`, `MagicBandHalfStackViewModel` |
-| **Préférences / légal** | `PreferenceCenterViewModel`, `AtHomePreferenceCenterViewModel`, `PrivacyDisclosureViewModel`, `PrivacyLegalViewModel`, `NotificationViewModel` |
-| **Contenu / help** | `AtHomeContentViewModel`, `AtHomeCategoryViewModel`, `AtHomeExploreHomeViewModel`, `ArticleViewModel`, `HelpCenterViewModel`, `ShipTipsViewModel`, `EdocsViewModel`, `Template45PageViewModel` |
-| **Wi-Fi / divers** | `GlobalEagleViewModel`, `AuthenticationViewModel`, `AtHomeMagicBandGuideViewModel`, `AtHomeMoreViewModel`, `ActionSheetViewModel`, `SelectorPagerViewModel`, `DuaInterstitialActivityViewModel`, `GuestServicesErrorViewModel` |
+| **Preferences / legal** | `PreferenceCenterViewModel`, `AtHomePreferenceCenterViewModel`, `PrivacyDisclosureViewModel`, `PrivacyLegalViewModel`, `NotificationViewModel` |
+| **Content / help** | `AtHomeContentViewModel`, `AtHomeCategoryViewModel`, `AtHomeExploreHomeViewModel`, `ArticleViewModel`, `HelpCenterViewModel`, `ShipTipsViewModel`, `EdocsViewModel`, `Template45PageViewModel` |
+| **Wi-Fi / misc** | `GlobalEagleViewModel`, `AuthenticationViewModel`, `AtHomeMagicBandGuideViewModel`, `AtHomeMoreViewModel`, `ActionSheetViewModel`, `SelectorPagerViewModel`, `DuaInterstitialActivityViewModel`, `GuestServicesErrorViewModel` |
 
-### 2.5 Dualité athome / onboard 🧵
+### 2.5 athome / onboard duality 🧵
 
 - **athome** (`athome/*`, 573 classes, `BuildConfig.LIBRARY_PACKAGE_NAME =
-  "com.go.disney.disneycruise.athome"`) : avant départ — dashboard réservations, check-in OLCI
-  (WebView), MagicBand, préférences, paiements. 0 Activity propre (fragments hébergés par `DclActivity`).
-- **onboard** (`onboard/*`, 957 classes) : sur le navire — folio, dining/menus, muster drill,
-  files virtuelles, PIN, Wi-Fi GlobalEagle, chat. 9 Activities propres.
-- Transition : `embarking/*` et le préférence chiffré `@Named("CarryOverPrefs")` (données
-  reportées d'athome vers onboard à l'embarquement).
+  "com.go.disney.disneycruise.athome"`): before departure — reservations dashboard, OLCI check-in
+  (WebView), MagicBand, preferences, payments. 0 own Activity (fragments hosted by `DclActivity`).
+- **onboard** (`onboard/*`, 957 classes): on the ship — folio, dining/menus, muster drill,
+  virtual queues, PIN, GlobalEagle Wi-Fi, chat. 9 own Activities.
+- Transition: `embarking/*` and the encrypted `@Named("CarryOverPrefs")` preference (data
+  carried over from athome to onboard at embarkation).
 
 ---
 
-## 3. Flux fonctionnels de bout en bout
+## 3. End-to-end functional flows
 
-### 3.1 Bootstrap & résolution de hosts (Vendomatic) 📦🧵
+### 3.1 Bootstrap & host resolution (Vendomatic) 📦🧵
 
-`com/go/disney/disneycruise/vendomatic/VendomaticApiClient.java` + `VendomaticApiService.java` :
+`com/go/disney/disneycruise/vendomatic/VendomaticApiClient.java` + `VendomaticApiService.java`:
 
 ```
 1. POST {authTokenUrl}/token            (@FormUrlEncoded)
@@ -285,236 +285,236 @@ Adventure), `DclVideoPlayerActivity`, `AboutAppActivity`.
    → VendomaticAuthToken { access_token, token_type }
 2. GET {configurationBaseUrl}/lists-service/configurations/{template-id}/{config-id}
    Authorization: <token_type> <access_token>     (via getAccessTokenAsHeader())
-   → VendomaticApiClientResponseBody { values: Map<String,String> }   ← hosts de microservices
+   → VendomaticApiClientResponseBody { values: Map<String,String> }   ← microservice hosts
 ```
 
-Le client utilise **`RetrofitHelper.createBasicService`** (Retrofit « nu », **sans** la pile
-d'intercepteurs DCL). La `Map<String,String>` renvoyée peuple `athome/profile/settings/Environment`
-et `GtmConfig`. Un `VendomaticWorker` (WorkManager) rafraîchit périodiquement cette config.
-Les **valeurs de hosts de prod ne sont pas dans le binaire** — seules les clés existent
-(`athome/vendomatic/ConfigValueConstants.java`). Les `client_id` sont en dur
+The client uses **`RetrofitHelper.createBasicService`** (a "bare" Retrofit, **without** the DCL
+interceptor stack). The returned `Map<String,String>` populates `athome/profile/settings/Environment`
+and `GtmConfig`. A `VendomaticWorker` (WorkManager) periodically refreshes this config.
+The **prod host values are not in the binary** — only the keys exist
+(`athome/vendomatic/ConfigValueConstants.java`). The `client_id`s are hard-coded
 (`VENDOMATIC_CONFIG_CLIENT_ID_PROD = TPR-DCL-NAVIGATOR-LBSDK.AND-PROD`).
 
-### 3.2 Login Disney OneID (JGC v8) 🧵
+### 3.2 Disney OneID login (JGC v8) 🧵
 
-SDK `com.disney.id.android`. L'`AuthorizationInterceptor` (`id/android/services/AuthorizationInterceptor.java`)
-remplace à l'exécution le placeholder de l'en-tête `Authorization` :
+SDK `com.disney.id.android`. The `AuthorizationInterceptor` (`id/android/services/AuthorizationInterceptor.java`)
+replaces the `Authorization` header placeholder at runtime:
 
-| Placeholder sortant | Remplacé par | Source |
+| Outgoing placeholder | Replaced with | Source |
 | :--- | :--- | :--- |
-| `replaceWithApiKey` | `APIKEY <clé>` | `PreferenceManager.getDefaultSharedPreferences["api-key"]` |
+| `replaceWithApiKey` | `APIKEY <key>` | `PreferenceManager.getDefaultSharedPreferences["api-key"]` |
 | `replaceWithRecoveryToken` | `BEARER <token>` | `RecoveryContext.getAccessToken()` |
-| *(défaut)* | `BEARER <token>` | `GuestHandler.getTransientToken().access_token` sinon `Guest.token.accessToken` |
+| *(default)* | `BEARER <token>` | `GuestHandler.getTransientToken().access_token` else `Guest.token.accessToken` |
 
-En retour, si la réponse porte un en-tête `api-key`, il est **mis en cache** dans les prefs par
-défaut. `GCService` : `GET guest/{swid}`, `POST guest/{swid}/logout` (`Authorization:
-replaceWithApiKey`), `POST guest/refresh-auth` (en-tête `X-Feature-Flag-Return-Jwt-Allowed`).
-Le `clientId` OneID et la clé API ne sont **pas** dans le binaire (runtime/config).
+In return, if the response carries an `api-key` header, it is **cached** in the default prefs.
+`GCService`: `GET guest/{swid}`, `POST guest/{swid}/logout` (`Authorization:
+replaceWithApiKey`), `POST guest/refresh-auth` (header `X-Feature-Flag-Return-Jwt-Allowed`).
+The OneID `clientId` and the API key are **not** in the binary (runtime/config).
 
-### 3.3 Authentification « à bord » par réservation 🧵
+### 3.3 "Onboard" authentication by reservation 🧵
 
-`onboard/data/guest/remote/GuestApiService.java` : `POST authenticate(@Url, @Body ReservationInfo)
-→ AuthenticationInfo`. C'est le login embarqué (code d'activation + nom + date de naissance +
-device). La réponse `AuthenticationInfo` (§7) est **chiffrée et persistée** par
-`cache/GuestData.java` (prefs `authenticatedGuest`, chiffrées via `KeyStoreHelper`), stockant :
+`onboard/data/guest/remote/GuestApiService.java`: `POST authenticate(@Url, @Body ReservationInfo)
+→ AuthenticationInfo`. This is the onboard login (activation code + name + date of birth +
+device). The `AuthenticationInfo` response (§7) is **encrypted and persisted** by
+`cache/GuestData.java` (prefs `authenticatedGuest`, encrypted via `KeyStoreHelper`), storing:
 `stateroom`, `guestId`, `age`, `isCoppaRestricted`, `isPrimary`, `jid`, `nickname`,
 `openfireToken`, `chatNumber`, `personId`, `castawayId`, `token`.
 
-### 3.4 Folio / compte de bord (à bord) 🧵
+### 3.4 Folio / onboard account (onboard) 🧵
 
 `onboard/data/assemblyservice/AssemblyServiceApiClient.getFolioOrders()` → `FolioResponse`
 (`{ config, content, folio }`). `addGratuity(orderId, GratuityAddRequest)` → `GratuityAddResponse`
-(machine à états, §8). `getPaymentMethod()` → `ResponsePaymentMethodModel`.
-`getGuestFolioDownload()` → `okhttp3.ResponseBody` (PDF). Les données sont mises en cache
-localement dans la base Room `OnboardFolioDataBase` (8 DAOs, §4) via `FolioRepository`.
+(state machine, §8). `getPaymentMethod()` → `ResponsePaymentMethodModel`.
+`getGuestFolioDownload()` → `okhttp3.ResponseBody` (PDF). The data is cached
+locally in the Room database `OnboardFolioDataBase` (8 DAOs, §4) via `FolioRepository`.
 
-### 3.5 Itinéraire / Navigator / statut navire 🧵
+### 3.5 Itinerary / Navigator / ship status 🧵
 
 `data/shipnetworkservice/VoyageApiService` + `ShipNetworkServiceApiClient` → `NetworkVoyageStatus`
 (`{ status, connectedToShipNetwork, currentShipDateAndTime, currentShipTimeOffset, currentShipName }`).
-Cet objet alimente `VoyageShipData` (cache prefs `generalInfo`) → l'intercepteur
-`VoyageNumberHeaderInterceptor` (§5) et l'heure navire (`shipTimeSettings`). L'itinéraire
-jour-par-jour est stocké dans la DB legacy `DCLDatabase` (entités `VoyageDay`, `Port`,
+This object feeds `VoyageShipData` (prefs cache `generalInfo`) → the interceptor
+`VoyageNumberHeaderInterceptor` (§5) and the ship time (`shipTimeSettings`). The day-by-day
+itinerary is stored in the legacy DB `DCLDatabase` (entities `VoyageDay`, `Port`,
 `ItineraryItem`, `ScheduleElement`, `Showtime`, `Venue`…).
 
-### 3.6 Chat à bord (Room + Smack/XMPP) 🧵
+### 3.6 Onboard chat (Room + Smack/XMPP) 🧵
 
-- **Transport temps réel = XMPP** (lib Smack) vers **Openfire** :
-  `chat/data/remote/smack/XMPPConnectionHelper.java` ouvre une `XMPPTCPConnection` ;
-  `SmackConfigValues.java` fournit `domain`=`gtmConfig.getChatUserDomain()`,
+- **Real-time transport = XMPP** (Smack library) to **Openfire**:
+  `chat/data/remote/smack/XMPPConnectionHelper.java` opens an `XMPPTCPConnection`;
+  `SmackConfigValues.java` provides `domain`=`gtmConfig.getChatUserDomain()`,
   `host`=`gtmConfig.getOpenfireChatDomain()`, `port`=`gtmConfig.getOpenfireChatPort()`,
-  `username`=`chatNumber`, `password`=`openfireToken` (de `GuestData`), `resource`=
+  `username`=`chatNumber`, `password`=`openfireToken` (from `GuestData`), `resource`=
   `<appInstanceId>-Android-<versionName>`, `pingInterval`=30 s, `connectTimeout`=20 s,
-  `replyTimeout`=5 s. Extensions implémentées : **XEP-0142** (workgroup/livechat — guest services),
-  **XEP-0172** (nickname), chat-markers **XEP-0333** (`chat_markers/*`), timestamps serveur
-  (`xepd001`), désactivation mineurs (`xepd002`).
-- **Persistance = Room** `ChatDatabase` (7 DAOs : `ChatConversationDao`, `ChatInboxDao`,
+  `replyTimeout`=5 s. Implemented extensions: **XEP-0142** (workgroup/livechat — guest services),
+  **XEP-0172** (nickname), chat-markers **XEP-0333** (`chat_markers/*`), server timestamps
+  (`xepd001`), minor deactivation (`xepd002`).
+- **Persistence = Room** `ChatDatabase` (7 DAOs: `ChatConversationDao`, `ChatInboxDao`,
   `ChatMessageDao`, `ContactDao`, `PendingAckMessagesDao`, `VirtualDeskContactDao`,
-  `WorkgroupQueueDao`). Managers : `ChatSyncManager`, `OutGoingMessageManager`,
+  `WorkgroupQueueDao`). Managers: `ChatSyncManager`, `OutGoingMessageManager`,
   `MessageRetrySystem`, `ReconnectionManager`, `RosterManager`, `GroupChatManager`,
   `WorkgroupManager`, `ChatMarkerManager`, `NickNameManager`.
-- **REST d'appoint = Megalodon** : `chat/data/remote/megalodon/ChatMegalodonService` (lookup guest,
-  stateroom guests, statut messages) + `PreferenceCenterApiService`.
-- Nettoyage : `DclApplication.clearData()` appelle `chatSyncManager.closeOFConnection()` (« OF » =
-  OpenFire) puis `clearDatabases()`.
+- **Supplementary REST = Megalodon**: `chat/data/remote/megalodon/ChatMegalodonService` (lookup guest,
+  stateroom guests, message status) + `PreferenceCenterApiService`.
+- Cleanup: `DclApplication.clearData()` calls `chatSyncManager.closeOFConnection()` ("OF" =
+  OpenFire) then `clearDatabases()`.
 
-### 3.7 Unity AR « Quest Engine » 🧵
+### 3.7 Unity AR "Quest Engine" 🧵
 
-`unity/*` (77 classes : `questengine`, `avatar`, `container`, `presentation/viewmodel`).
-`unity/api/onboard/questengine/data/remote/QuestAPIService.java` : coroutine
+`unity/*` (77 classes: `questengine`, `avatar`, `container`, `presentation/viewmodel`).
+`unity/api/onboard/questengine/data/remote/QuestAPIService.java`: coroutine
 `@POST("events") processRequest(@Body DCLQuestRequest, @Header Authorization, @HeaderMap customHeaders)
-→ Response<DCLQuestResponse>`. Les modèles de reconnaissance AR sont téléchargés via
+→ Response<DCLQuestResponse>`. The AR recognition models are downloaded via
 `AssemblyServiceApiClient.downloadAssemblyModel/fetchDownloadModelInfo` → `RecognitionModel`
-(avec ETag `If-None-Match`) et persistés par `DownloadModelWorker`.
+(with `If-None-Match` ETag) and persisted by `DownloadModelWorker`.
 
-### 3.8 Check-in en ligne (OLCI) & flux hybrides 🧵🧾
+### 3.8 Online check-in (OLCI) & hybrid flows 🧵🧾
 
-OLCI (`onlinecheckin.disneycruise.disney.go.com`) et Port Adventures
-(`api.dcl.disney.go.com/products/port-adventures`) sont ouverts en **WebView hybride** (deep-link
-`dcl://any/onboardhybridflow?url=…`), pas en REST natif. Les jetons dédiés OLCI sont injectés via
-config (`baseOlciClientTokenUrl`/`ociTokenUrl`). Les plugins JS natifs sont référencés dans
-`WebConstants` (`HybridSSOPlugin` pour le SSO, `DCLAtHomeHybridPlugin`, `WebViewLoadPlugin`).
+OLCI (`onlinecheckin.disneycruise.disney.go.com`) and Port Adventures
+(`api.dcl.disney.go.com/products/port-adventures`) are opened in a **hybrid WebView** (deep-link
+`dcl://any/onboardhybridflow?url=…`), not in native REST. The dedicated OLCI tokens are injected via
+config (`baseOlciClientTokenUrl`/`ociTokenUrl`). The native JS plugins are referenced in
+`WebConstants` (`HybridSSOPlugin` for SSO, `DCLAtHomeHybridPlugin`, `WebViewLoadPlugin`).
 
 ---
 
-## 4. Stockage local, tâches de fond & notifications
+## 4. Local storage, background tasks & notifications
 
-### 4.1 Bases de données Room (15, chiffrées) 🧵
+### 4.1 Room databases (15, encrypted) 🧵
 
-Aucune base n'affiche son annotation `@Database(entities=…)` (jadx la déplace dans les classes
-`_Impl` générées), mais les 15 `extends RoomDatabase` sont vérifiées :
+No database shows its `@Database(entities=…)` annotation (jadx moves it into the generated
+`_Impl` classes), but the 15 `extends RoomDatabase` are verified:
 
-| Base Room | DAOs exposés | Domaine |
+| Room database | Exposed DAOs | Domain |
 | :--- | :--- | :--- |
 | `chat/data/database/ChatDatabase` | 7 (conversations, inbox, messages, contacts, pendingAck, virtualDesk, workgroupQueue) | Chat |
-| `onboard/folio/data/local/OnboardFolioDataBase` | 8 (`folioDao`, `folioContentDao`, `folioConfigDao`, `folioOrderDao`, `folioHomeScreenOrderDao`, `folioPersonDetailDao`, `folioHomeScreenDataDao`, `folioPaymentListDao`) | Compte de bord |
-| `onboard/data/local/OnboardDatabase` | `virtualQueueDao` | Files virtuelles |
-| `onboard/content/data/local/ContentDatabase` | `ContentDao` | Contenu éditorial à bord |
-| `onboard/content/data/local/FutureCruiseContentDatabase` | `FutureCruiseContentDao` | Offre future-cruise |
-| `onboard/data/local/MenuDatabase` | `MenuLearnMoreDao` | Menus dining |
-| `athome/database/reservations/ReservationsDatabase` | 7 (`reservationItemDao`, `resProfileDao`, `resAssetDao`, `itemStateroomsDao`, `linksDao`, `labelsDao`, `pastVoyageItemDao`) | Réservations (athome) |
-| `athome/database/SecondaryCardsDatabase` | `SecondaryCardsDao` | Cartes UI secondaires |
-| `cruise/disneycruise/db/DCLDatabase` | ~30 DAOs (venues, menus, ports, voyage-days, showtimes, articles, finder, products, filters…) | Finder/itinéraire legacy |
-| `cruise/.../db/entities/MusterDatabase` | muster drill (content/flow/refresh) | Exercice d'évacuation |
-| `cruise/.../db/entities/MagicBandGuideDatabase` | guide MagicBand | MagicBand |
-| `cruise/.../feature/.../DisneyUnchartedAdventureLearnMoreDatabase` | DUA learn-more | Jeu DUA |
-| `cruise/.../feature/more/data/db/MoreScreenDatabase` | more-screen | Écran « More » |
+| `onboard/folio/data/local/OnboardFolioDataBase` | 8 (`folioDao`, `folioContentDao`, `folioConfigDao`, `folioOrderDao`, `folioHomeScreenOrderDao`, `folioPersonDetailDao`, `folioHomeScreenDataDao`, `folioPaymentListDao`) | Onboard account |
+| `onboard/data/local/OnboardDatabase` | `virtualQueueDao` | Virtual queues |
+| `onboard/content/data/local/ContentDatabase` | `ContentDao` | Onboard editorial content |
+| `onboard/content/data/local/FutureCruiseContentDatabase` | `FutureCruiseContentDao` | Future-cruise offer |
+| `onboard/data/local/MenuDatabase` | `MenuLearnMoreDao` | Dining menus |
+| `athome/database/reservations/ReservationsDatabase` | 7 (`reservationItemDao`, `resProfileDao`, `resAssetDao`, `itemStateroomsDao`, `linksDao`, `labelsDao`, `pastVoyageItemDao`) | Reservations (athome) |
+| `athome/database/SecondaryCardsDatabase` | `SecondaryCardsDao` | Secondary UI cards |
+| `cruise/disneycruise/db/DCLDatabase` | ~30 DAOs (venues, menus, ports, voyage-days, showtimes, articles, finder, products, filters…) | Legacy finder/itinerary |
+| `cruise/.../db/entities/MusterDatabase` | muster drill (content/flow/refresh) | Evacuation drill |
+| `cruise/.../db/entities/MagicBandGuideDatabase` | MagicBand guide | MagicBand |
+| `cruise/.../feature/.../DisneyUnchartedAdventureLearnMoreDatabase` | DUA learn-more | DUA game |
+| `cruise/.../feature/more/data/db/MoreScreenDatabase` | more-screen | "More" screen |
 
-Chiffrement : `util/encrypt/EncryptedRoomDatabaseBuilder.java` + `util/DbCipherUtils.java` +
+Encryption: `util/encrypt/EncryptedRoomDatabaseBuilder.java` + `util/DbCipherUtils.java` +
 `util/encrypt/DatabaseEncryptPreferences.java` + `util/encrypt/DatabaseAccessFactoryImpl.java`
-→ Room sur **SQLCipher** (clé gérée via AndroidKeyStore). 🔍 (inféré du nommage « Cipher/Encrypt »)
+→ Room over **SQLCipher** (key managed via AndroidKeyStore). 🔍 (inferred from the "Cipher/Encrypt" naming)
 
-### 4.2 SharedPreferences (nommées) 📦🧵
+### 4.2 SharedPreferences (named) 📦🧵
 
-Toutes déclarées dans `di/DclCommonsModule.java`. **Chiffrées** (via `CryptoSecurityUtils.
-getEncryptedSharedPreferences`) : `dclSettings`, `tokenManager`, `CarryOverPrefs`,
-`RemoteGtmKeysRepeatingStore`. **En clair** : `authenticatedGuest` (⚠️ mais les *valeurs* y sont
-chiffrées champ-par-champ par `KeyStoreHelper`, cf. `GuestData`), `dclDataStoragePrefs`,
+All declared in `di/DclCommonsModule.java`. **Encrypted** (via `CryptoSecurityUtils.
+getEncryptedSharedPreferences`): `dclSettings`, `tokenManager`, `CarryOverPrefs`,
+`RemoteGtmKeysRepeatingStore`. **Plaintext**: `authenticatedGuest` (⚠️ but the *values* there are
+encrypted field-by-field by `KeyStoreHelper`, see `GuestData`), `dclDataStoragePrefs`,
 `performancePreferences`, `entryPointPreferences`, `networkPreferences`,
-`notificationsPermissionHelper`, `conversationId` (UUID persistant), `generalInfo` (voyage/navire),
+`notificationsPermissionHelper`, `conversationId` (persistent UUID), `generalInfo` (voyage/ship),
 `shipTimeSettings`, `proxySecretSettings`, `FCM_TOKEN_PREFERENCES_NAME` (= `tokenManager`).
-Keystore : `KeyGenParameterSpec("DCL-V3", …)` AES-256-GCM/NoPadding ; `BiometricsManager` +
-`CryptographyManagerImpl` pour le déverrouillage biométrique.
+Keystore: `KeyGenParameterSpec("DCL-V3", …)` AES-256-GCM/NoPadding; `BiometricsManager` +
+`CryptographyManagerImpl` for biometric unlock.
 
-### 4.3 Tâches de fond (WorkManager, 5 Workers) 🧵
+### 4.3 Background tasks (WorkManager, 5 Workers) 🧵
 
-| Worker | Rôle |
+| Worker | Role |
 | :--- | :--- |
-| `chat/workers/ChatWorker` (`CoroutineWorker`) | Lance `ChatSyncManager` (synchro/reconnexion XMPP) en tâche de fond |
-| `athome/vendomatic/VendomaticWorker` | Rafraîchit la config Vendomatic (hosts, feature-flags) |
-| `util/workers/AnimationLoadWorker` | Pré-chargement d'animations |
-| `cruise/.../feature/dmuster/workers/DownloadModelWorker` | Télécharge les modèles AR / muster |
-| `cruise/.../manager/RefreshManagerWorker` | Rafraîchissement périodique des données legacy |
+| `chat/workers/ChatWorker` (`CoroutineWorker`) | Runs `ChatSyncManager` (XMPP sync/reconnection) in the background |
+| `athome/vendomatic/VendomaticWorker` | Refreshes the Vendomatic config (hosts, feature-flags) |
+| `util/workers/AnimationLoadWorker` | Animation preloading |
+| `cruise/.../feature/dmuster/workers/DownloadModelWorker` | Downloads the AR / muster models |
+| `cruise/.../manager/RefreshManagerWorker` | Periodic refresh of legacy data |
 
 ### 4.4 Notifications & push 🧵
 
 - **Braze** (`braze/BrazeManager`, `BrazeSettings`, `BrazeEnvironment`, `DclPushNotificationData`,
-  `BrazeUserAttribute`, `BrazeNewRelicAnalytics`) — plateforme d'engagement/push ; la réception FCM
-  est déléguée au SDK `com.braze` (aucun `FirebaseMessagingService` custom dans le code applicatif).
-- **Adobe** : `notification/AdobeNotificationHelper`, `UniversalNotificationWrapper` (wrapper commun).
-- **FCM token** : `fcm/FcmTokenData`, `fcm/FcmTokenMigrationEncrypt` ; le token est transmis au
-  backend à bord via `GuestApiService.sendGcmToken(@Body GcmTokenRequestBody)`.
-- **Guest-Messaging SDK** (`com.disney.messaging.*`) : inbox serveur + centre de préférences
+  `BrazeUserAttribute`, `BrazeNewRelicAnalytics`) — engagement/push platform; FCM reception
+  is delegated to the `com.braze` SDK (no custom `FirebaseMessagingService` in the application code).
+- **Adobe**: `notification/AdobeNotificationHelper`, `UniversalNotificationWrapper` (common wrapper).
+- **FCM token**: `fcm/FcmTokenData`, `fcm/FcmTokenMigrationEncrypt`; the token is sent to the
+  onboard backend via `GuestApiService.sendGcmToken(@Body GcmTokenRequestBody)`.
+- **Guest-Messaging SDK** (`com.disney.messaging.*`): server inbox + preference center
   (`PreferenceCenterApiService`).
-- **Receivers** (`receivers/*`) : `AlarmPermissionReceiver`, `PowerSaveModeReceiver`.
+- **Receivers** (`receivers/*`): `AlarmPermissionReceiver`, `PowerSaveModeReceiver`.
 
 ---
 
-## 5. Headers dynamiques & pile d'intercepteurs
+## 5. Dynamic headers & interceptor stack
 
-### 5.1 Ordre d'assemblage OkHttp3 (`RetrofitHelper.buildOkHttpClient`) 🧵
+### 5.1 OkHttp3 assembly order (`RetrofitHelper.buildOkHttpClient`) 🧵
 
-Pour chaque service créé, l'ordre d'ajout est **déterministe** :
+For each created service, the add order is **deterministic**:
 
 ```
-[application interceptors, dans l'ordre]
+[application interceptors, in order]
   1. CacheControlInterceptor
   2. ResponseErrorInterceptor
   3. RetryInterceptor(maxRetry = gtmConfig.httpRequestRetryAttempts, delay = httpRequestRetryDelay)
   4. FailureInterceptor
   5. DeviceTypeHeaderRequestInterceptor
-  6. (si gtmConfig.isSystemDateOverride && !skip) SystemDateOverrideInterceptor
-  7. @Named("dclRequestInterceptors") — SI z2==true :
+  6. (if gtmConfig.isSystemDateOverride && !skip) SystemDateOverrideInterceptor
+  7. @Named("dclRequestInterceptors") — IF z2==true:
         RequestIdentifiersInterceptor, AddStateroomHeaderInterceptor,
         VoyageNumberHeaderInterceptor, UnauthorizedInterceptor
-  8. (si z3==true) ShipValidationInterceptor
-  9. (si parkAppConfiguration != null) AppVersionHeaderRequestInterceptor
+  8. (if z3==true) ShipValidationInterceptor
+  9. (if parkAppConfiguration != null) AppVersionHeaderRequestInterceptor
 [network interceptor]
   - IfNoneMatchStrippingInterceptor
-[debug uniquement, si !isRelease] all-trusting SSL (dev)
+[debug only, if !isRelease] all-trusting SSL (dev)
 ```
 
-### 5.2 Table exhaustive des intercepteurs 🧵
+### 5.2 Exhaustive interceptor table 🧵
 
-| Intercepteur (fichier `network/interceptors/…`) | En-tête / effet | Logique | Portée |
+| Interceptor (file `network/interceptors/…`) | Header / effect | Logic | Scope |
 | :--- | :--- | :--- | :--- |
-| `RequestIdentifiersInterceptor` | `X-Conversation-Id`, `X-Correlation-Id` | Pose les 2 IDs depuis `ApiHeaderProvider` ; sur réponse non-2xx → `RequestMetricsAnalytics.recordFailCall(...)` (NewRelic) | `dclRequestInterceptors` |
-| `AddStateroomHeaderInterceptor` | `X-Reservation-Staterooms` | `guestData.getStateroom()`, sinon `"N/A"` | `dclRequestInterceptors` |
-| `VoyageNumberHeaderInterceptor` | `X-Disney-Internal-VoyageNumber` | `voyageShipData.getVoyageNumber()`, sinon `"N/A"` | `dclRequestInterceptors` |
-| `UnauthorizedInterceptor` | — | Si la requête portait `authorization` → `UnauthorizedHelper.shouldForceClean(code)` (déclenche déconnexion/nettoyage sur 401/403) | `dclRequestInterceptors` |
-| `DeviceTypeHeaderRequestInterceptor` | `x-device-type: Android` | constante | global |
-| `AppVersionHeaderRequestInterceptor` | `x-app-version: <versionName>` | depuis `ParkAppConfiguration` | global (si dispo) |
-| `SystemDateOverrideInterceptor` | `X-Disney-Internal-SystemDateOverride` | date de test injectée (QA) | conditionnel GTM |
-| `CacheControlInterceptor` | `Cache-Control: FORCE_CACHE` | si en-tête requête `Force-Cache==true` **ou** hors-ligne (`!isConnectedToAnyNetwork`) | global |
-| `IfNoneMatchStrippingInterceptor` | retire `If-None-Match` | togglable (`enable()/disable()`) ; **network interceptor** | global |
-| `ResponseErrorInterceptor` | — | Relit le corps JSON, le re-bufferise, sauvegarde `ResponseData{correlationId,code,body,url}` via `ResponseErrorHelper` | global |
-| `RetryInterceptor` | — | **rejoue la requête uniquement sur HTTP 500**, `Thread.sleep(retryDelay)`, jusqu'à `maxRetryNumber-1` fois | global |
-| `FailureInterceptor` | — | Sur `!isSuccessful` ou `IOException` → journalise `ServiceResponseData` dans `networkPreferences` (historique d'échecs) | global |
-| `ShipValidationInterceptor` | **court-circuit** | Si `connectionHelper.isConnectedToWrongShip() && guestData.isLoggedIn()` → renvoie une **réponse synthétique HTTP 499** `{"error":"wrong_ship_network"}` sans appeler le réseau | conditionnel |
-| `DclAuthenticationInterceptor` (`athome/network/interceptors/…`) | `Authorization: BEARER <token>` | **pile WDPR** (`com.disney.wdpro.httpclient.Interceptor`) ; `authManager.getAuthToken(type, swid, requiresSecureScope)` ; sur `401` → `invalidateAuthToken(type)` | WDPR (hors OkHttp3) |
+| `RequestIdentifiersInterceptor` | `X-Conversation-Id`, `X-Correlation-Id` | Sets the 2 IDs from `ApiHeaderProvider`; on non-2xx response → `RequestMetricsAnalytics.recordFailCall(...)` (NewRelic) | `dclRequestInterceptors` |
+| `AddStateroomHeaderInterceptor` | `X-Reservation-Staterooms` | `guestData.getStateroom()`, else `"N/A"` | `dclRequestInterceptors` |
+| `VoyageNumberHeaderInterceptor` | `X-Disney-Internal-VoyageNumber` | `voyageShipData.getVoyageNumber()`, else `"N/A"` | `dclRequestInterceptors` |
+| `UnauthorizedInterceptor` | — | If the request carried `authorization` → `UnauthorizedHelper.shouldForceClean(code)` (triggers logout/cleanup on 401/403) | `dclRequestInterceptors` |
+| `DeviceTypeHeaderRequestInterceptor` | `x-device-type: Android` | constant | global |
+| `AppVersionHeaderRequestInterceptor` | `x-app-version: <versionName>` | from `ParkAppConfiguration` | global (if available) |
+| `SystemDateOverrideInterceptor` | `X-Disney-Internal-SystemDateOverride` | injected test date (QA) | GTM-conditional |
+| `CacheControlInterceptor` | `Cache-Control: FORCE_CACHE` | if request header `Force-Cache==true` **or** offline (`!isConnectedToAnyNetwork`) | global |
+| `IfNoneMatchStrippingInterceptor` | strips `If-None-Match` | toggleable (`enable()/disable()`); **network interceptor** | global |
+| `ResponseErrorInterceptor` | — | Re-reads the JSON body, re-buffers it, saves `ResponseData{correlationId,code,body,url}` via `ResponseErrorHelper` | global |
+| `RetryInterceptor` | — | **replays the request only on HTTP 500**, `Thread.sleep(retryDelay)`, up to `maxRetryNumber-1` times | global |
+| `FailureInterceptor` | — | On `!isSuccessful` or `IOException` → logs `ServiceResponseData` in `networkPreferences` (failure history) | global |
+| `ShipValidationInterceptor` | **short-circuit** | If `connectionHelper.isConnectedToWrongShip() && guestData.isLoggedIn()` → returns a **synthetic HTTP 499 response** `{"error":"wrong_ship_network"}` without calling the network | conditional |
+| `DclAuthenticationInterceptor` (`athome/network/interceptors/…`) | `Authorization: BEARER <token>` | **WDPR stack** (`com.disney.wdpro.httpclient.Interceptor`); `authManager.getAuthToken(type, swid, requiresSecureScope)`; on `401` → `invalidateAuthToken(type)` | WDPR (outside OkHttp3) |
 
-Intercepteurs **OneID SDK** (`id/android/services/`) 🧵 : `AuthorizationInterceptor` (swap des
-placeholders, §3.2), `GuestControllerResponseInterceptor`, `ReportingInterceptor`,
+**OneID SDK** interceptors (`id/android/services/`) 🧵: `AuthorizationInterceptor` (placeholder
+swap, §3.2), `GuestControllerResponseInterceptor`, `ReportingInterceptor`,
 `UserAgentInterceptor`.
 
-### 5.3 Authentification réelle — extraits de code 🧵
+### 5.3 Real authentication — code excerpts 🧵
 
-**Pile WDPR (BEARER OneID / jeton profil)** — `athome/network/interceptors/DclAuthenticationInterceptor.java` :
+**WDPR stack (OneID BEARER / profile token)** — `athome/network/interceptors/DclAuthenticationInterceptor.java`:
 
 ```java
 request.putHeader(AbstractCBLWebSocket.HEADER_AUTH,              // = "Authorization"
     "BEARER " + getToken(this.authenticationType, this.requesterSwId));
 // getToken → authManager.getAuthToken(type, swid, requiresSecureScope)
-// intercept(Response) : si statusCode == 401 → authManager.invalidateAuthToken(type)
+// intercept(Response): if statusCode == 401 → authManager.invalidateAuthToken(type)
 ```
 
-**OneID (APIKEY / BEARER selon placeholder)** — `id/android/services/AuthorizationInterceptor.java` :
+**OneID (APIKEY / BEARER by placeholder)** — `id/android/services/AuthorizationInterceptor.java`:
 
 ```java
 if (header("Authorization") == "replaceWithApiKey")  str = "APIKEY " + prefs["api-key"];
 else if (... == "replaceWithRecoveryToken")           str = "BEARER " + recoveryContext.accessToken;
 else                                                  str = "BEARER " + guest.token.accessToken;
-// réponse : si header "api-key" présent → prefs.edit().putString("api-key", ...)
+// response: if header "api-key" present → prefs.edit().putString("api-key", ...)
 ```
 
-**Vendomatic (jeton de service)** — `vendomatic/model/VendomaticAuthToken.java` :
-`getAccessTokenAsHeader() = tokenType + " " + accessToken` (ex. `BEARER …`).
+**Vendomatic (service token)** — `vendomatic/model/VendomaticAuthToken.java`:
+`getAccessTokenAsHeader() = tokenType + " " + accessToken` (e.g. `BEARER …`).
 
-> ⚠️ **PAS de signature `SHDR_R`/`SHDR_V`** ici — c'est propre à SHDR. DCL n'a **aucune** signature
-> HMAC maison ; l'auth repose sur BEARER OneID + APIKEY OneID + jeton Vendomatic + `openfireToken`
-> (XMPP) + jetons OLCI/OCI pilotés par config.
+> ⚠️ **NO `SHDR_R`/`SHDR_V` signature** here — that is SHDR-specific. DCL has **no** in-house
+> HMAC signature; auth relies on OneID BEARER + OneID APIKEY + Vendomatic token + `openfireToken`
+> (XMPP) + config-driven OLCI/OCI tokens.
 
-### 5.4 Constantes d'en-têtes (`athome/utils/WebConstants.java`) 🧵
+### 5.4 Header constants (`athome/utils/WebConstants.java`) 🧵
 
 `X-Conversation-Id`, `X-Correlation-Id`, `X-Swid` (`SWID_KEY`), `X-Disney-Internal-ConfigOverride`,
 `X-Disney-Internal-Future-To-Past-Resv`, `X-Disney-Internal-VoyageNumber`,
@@ -523,45 +523,45 @@ else                                                  str = "BEARER " + guest.to
 
 ---
 
-## 6. Réponses négatives & codes d'erreur
+## 6. Negative responses & error codes
 
-| Code | Déclencheur / traitement observé | Classe(s) 🧵 |
+| Code | Trigger / observed handling | Class(es) 🧵 |
 | :--- | :--- | :--- |
-| **401** | `DclAuthenticationInterceptor.intercept(Response)` → `invalidateAuthToken(type)` ; `UnauthorizedInterceptor` → `UnauthorizedHelper.shouldForceClean(401)` (nettoyage session) | `DclAuthenticationInterceptor`, `UnauthorizedInterceptor` |
-| **403** | Même chemin `UnauthorizedHelper.shouldForceClean(code)` si la requête portait `authorization` | `UnauthorizedInterceptor`, `network/UnauthorizedHelper` |
-| **429** | Pas de gestion dédiée dans la pile OkHttp3 (pas de back-off spécifique) ; journalisé comme échec générique | `FailureInterceptor`, `ResponseErrorInterceptor` |
-| **500** | **Rejeu automatique** (`RetryInterceptor.shouldRetry` = `code()==500`) avec délai GTM | `RetryInterceptor` |
-| **503 / 5xx** | Journalisés (`ServiceResponseData "HTTP <code>"`) mais **non rejoués** (seul 500 l'est) | `FailureInterceptor` |
-| **499** *(synthétique)* | Généré **localement** si connecté au mauvais réseau navire + loggué : corps `{"error":"wrong_ship_network"}` | `ShipValidationInterceptor` |
-| Hors-ligne | Bascule en `Cache-Control: FORCE_CACHE` | `CacheControlInterceptor` |
-| Toute erreur | Capturée dans `ResponseData{correlationId, responseCode, responseBody, encodedPath}` et historisée | `ResponseErrorInterceptor`, `ResponseErrorHelper` |
+| **401** | `DclAuthenticationInterceptor.intercept(Response)` → `invalidateAuthToken(type)`; `UnauthorizedInterceptor` → `UnauthorizedHelper.shouldForceClean(401)` (session cleanup) | `DclAuthenticationInterceptor`, `UnauthorizedInterceptor` |
+| **403** | Same `UnauthorizedHelper.shouldForceClean(code)` path if the request carried `authorization` | `UnauthorizedInterceptor`, `network/UnauthorizedHelper` |
+| **429** | No dedicated handling in the OkHttp3 stack (no specific back-off); logged as a generic failure | `FailureInterceptor`, `ResponseErrorInterceptor` |
+| **500** | **Automatic replay** (`RetryInterceptor.shouldRetry` = `code()==500`) with GTM delay | `RetryInterceptor` |
+| **503 / 5xx** | Logged (`ServiceResponseData "HTTP <code>"`) but **not replayed** (only 500 is) | `FailureInterceptor` |
+| **499** *(synthetic)* | Generated **locally** if connected to the wrong ship network + logged: body `{"error":"wrong_ship_network"}` | `ShipValidationInterceptor` |
+| Offline | Switches to `Cache-Control: FORCE_CACHE` | `CacheControlInterceptor` |
+| Any error | Captured in `ResponseData{correlationId, responseCode, responseBody, encodedPath}` and historized | `ResponseErrorInterceptor`, `ResponseErrorHelper` |
 
-**Erreurs métier typées** (folio/gratuités) — `onboard/folio/data/model/` : `AddGratuitySuccess`,
+**Typed business errors** (folio/gratuities) — `onboard/folio/data/model/`: `AddGratuitySuccess`,
 `AddGratuityFailed`, `AddGratuityConflictError`, `AddGratuityLocked`, `AddGratuityUnAuthorized`,
-`AddGratuityGeneralServiceError`, `AddGratuityNoResponseCode` (scellé `AddGratuityResponseState`) ;
-commandes : `OrderSuccess`, `OrderFailed`, `NetworkConnectionFailed`, `UnAuthorized`
-(scellé `OrderResponseState`). Libellés d'erreur distants via la config Vendomatic
+`AddGratuityGeneralServiceError`, `AddGratuityNoResponseCode` (sealed `AddGratuityResponseState`);
+orders: `OrderSuccess`, `OrderFailed`, `NetworkConnectionFailed`, `UnAuthorized`
+(sealed `OrderResponseState`). Remote error labels via the Vendomatic config
 `MODEL_DCLM_Navigator_Error` / `DCLM_Navigator_Error_Strings` (`VendomaticErrorConfigEnvironment`).
 
 ---
 
-## 7. Schémas DTO des API protégées
+## 7. DTO schemas of the protected APIs
 
-Notation TS compacte (noms de champs **verbatim** du Java ; `?` = nullable/optionnel). 🧵
+Compact TS notation (field names **verbatim** from the Java; `?` = nullable/optional). 🧵
 
-### 7.1 Auth / profil
+### 7.1 Auth / profile
 
 ```ts
-// id/android/services/GCService — BaseGCResponse<T> enveloppe { data:T, error?, ... } (OneID)
+// id/android/services/GCService — BaseGCResponse<T> wraps { data:T, error?, ... } (OneID)
 
-// onboard/model/ReservationInfo (corps du login à bord)
+// onboard/model/ReservationInfo (onboard login body)
 interface ReservationInfo {
   activationCode?: number; dateOfBirth?: string; firstName?: string; lastName?: string;
   deviceId?: string; deviceToken?: string; deviceType: "Android"; pnEnvironment?: string;
   overrideDeviceConflict: boolean;
 }
 
-// model/AuthenticationInfo (réponse login à bord → persistée chiffrée dans GuestData)
+// model/AuthenticationInfo (onboard login response → persisted encrypted in GuestData)
 interface AuthenticationInfo {
   guestId: number; stateroom: number; age: number;
   isPrimary: boolean; isCoppaRestricted: boolean;
@@ -573,16 +573,16 @@ interface AuthenticationInfo {
 interface GuestChatInfo { status: AccountStatus; chatNumber: string; type: string; username: string; }
 ```
 
-### 7.2 Folio / compte de bord
+### 7.2 Folio / onboard account
 
 ```ts
 // onboard/model/folio/FolioResponse
 interface FolioResponse { config?: FolioConfig; content?: FolioContent; folio?: Folio; }
-// GratuityAddRequest → GratuityAddResponse ; états : Success|Failed|Conflict|Locked|UnAuthorized|GeneralServiceError|NoResponseCode
-// ResponsePaymentMethodModel (getPaymentMethod) ; getGuestFolioDownload → binaire (okhttp3.ResponseBody, PDF)
+// GratuityAddRequest → GratuityAddResponse ; states: Success|Failed|Conflict|Locked|UnAuthorized|GeneralServiceError|NoResponseCode
+// ResponsePaymentMethodModel (getPaymentMethod) ; getGuestFolioDownload → binary (okhttp3.ResponseBody, PDF)
 ```
 
-### 7.3 Itinéraire / navire
+### 7.3 Itinerary / ship
 
 ```ts
 // model/NetworkVoyageStatus (data class, Serializable)
@@ -590,11 +590,11 @@ interface NetworkVoyageStatus {
   status?: string; connectedToShipNetwork: boolean;
   currentShipDateAndTime?: string; currentShipTimeOffset?: string; currentShipName?: string;
 }
-// DCLDatabase (legacy) : VoyageDay, VoyageDaySpotlight, Port, ItineraryItem, ScheduleElement,
+// DCLDatabase (legacy): VoyageDay, VoyageDaySpotlight, Port, ItineraryItem, ScheduleElement,
 //   ScheduleTime, Showtime, Venue, VenueLocation, VenueSpecialOffer, Activity, Product, Finder…
 ```
 
-### 7.4 Chat (entités Room)
+### 7.4 Chat (Room entities)
 
 ```ts
 // chat/data/database/entities/ChatMessage
@@ -615,12 +615,12 @@ interface ChatConversation {
 // + Contact, PendingAckMessages, WorkgroupQueue, VirtualDeskContact
 ```
 
-### 7.5 Config / files virtuelles / muster
+### 7.5 Config / virtual queues / muster
 
 ```ts
 // vendomatic/model/VendomaticAuthToken      { access_token, token_type }  (→ "BEARER <token>")
-// vendomatic/model/VendomaticApiClientResponseBody { values: Record<string,string> }  (hosts ☁️)
-// onboard/model/VirtualQueue, PartySelectRequestBody, VirtualQueueErrorModel (files virtuelles)
+// vendomatic/model/VendomaticApiClientResponseBody { values: Record<string,string> }  (☁️ hosts)
+// onboard/model/VirtualQueue, PartySelectRequestBody, VirtualQueueErrorModel (virtual queues)
 // onboard/model/MusterDrillStation, MusterDrillLandingPageResponse, AssemblyStationCheckInRequestBody
 // onboard/model/TransactionalPin, MinorStateroomGuestPin, minorpermission/ChildPermissionsRequest
 // unity/.../questengine/data/model/DCLQuestRequest, DCLQuestResponse ; onboard/model/RecognitionModel
@@ -628,106 +628,106 @@ interface ChatConversation {
 
 ---
 
-## 8. Règles métier
+## 8. Business rules
 
-**Validation réseau navire** 🧵 — `ShipValidationInterceptor` : tant que l'appareil est connecté
-au **mauvais** réseau de navire (et l'invité connecté), **toute** requête est court-circuitée en
-local (HTTP 499 `wrong_ship_network`). De plus `X-Disney-Internal-VoyageNumber` par défaut `"N/A"`
-et `X-Reservation-Staterooms` par défaut `"N/A"` : les services « à bord » exigent de vraies valeurs
-(voyage + stateroom) pour répondre.
+**Ship network validation** 🧵 — `ShipValidationInterceptor`: as long as the device is connected
+to the **wrong** ship network (and the guest is logged in), **every** request is short-circuited
+locally (HTTP 499 `wrong_ship_network`). Moreover `X-Disney-Internal-VoyageNumber` defaults to `"N/A"`
+and `X-Reservation-Staterooms` defaults to `"N/A"`: the "onboard" services require real values
+(voyage + stateroom) to respond.
 
-**Compte de bord / folio** 🧵 — lecture `getFolioOrders()` → `FolioResponse{config,content,folio}` ;
-ajout de gratuité `addGratuity(orderId, GratuityAddRequest)` modélisé en **machine à états scellée**
-(`AddGratuityResponseState` : succès / conflit / verrouillé / non-autorisé / erreur service).
-`getGuestFolioDownload()` renvoie un **PDF binaire**. Cache local Room (`OnboardFolioDataBase`,
-8 DAOs : commandes, paiements, détails par personne, home-screen).
+**Onboard account / folio** 🧵 — read `getFolioOrders()` → `FolioResponse{config,content,folio}`;
+adding a gratuity `addGratuity(orderId, GratuityAddRequest)` modeled as a **sealed state machine**
+(`AddGratuityResponseState`: success / conflict / locked / unauthorized / service error).
+`getGuestFolioDownload()` returns a **binary PDF**. Local Room cache (`OnboardFolioDataBase`,
+8 DAOs: orders, payments, per-person details, home-screen).
 
-**Dining rotations** 🧵 — menus et rotations stockés dans `MenuDatabase` + `DCLDatabase`
-(`Menu`, `MenuGroup`, `MenuGroupItem`, `MenuItem`, `ScheduleMenu`) ; `getRotationalDiningLearnMore()`
-fournit le contenu explicatif. Entrées de room-service via `RoomServiceViewModel`.
+**Dining rotations** 🧵 — menus and rotations stored in `MenuDatabase` + `DCLDatabase`
+(`Menu`, `MenuGroup`, `MenuGroupItem`, `MenuItem`, `ScheduleMenu`); `getRotationalDiningLearnMore()`
+provides the explanatory content. Room-service entries via `RoomServiceViewModel`.
 
-**Itinéraire / Navigator** 🧵 — `NetworkVoyageStatus` pilote l'heure navire (offset) et le
-`DaySelectorViewModel` (sélecteur de jour). Jours/ports dans `DCLDatabase` (`VoyageDay`, `Port`).
-`CountdownClockViewModel` = compte à rebours avant croisière.
+**Itinerary / Navigator** 🧵 — `NetworkVoyageStatus` drives the ship time (offset) and the
+`DaySelectorViewModel` (day selector). Days/ports in `DCLDatabase` (`VoyageDay`, `Port`).
+`CountdownClockViewModel` = countdown before the cruise.
 
-**Files virtuelles / débarquement** 🧵 — `getVirtualQueue(queueName)` / `joinQueue(PartySelectRequestBody)`
-/ `leaveQueue()` ; ticket de débarquement via `VirtualQueueDebarkationTicketViewModel`.
+**Virtual queues / disembarkation** 🧵 — `getVirtualQueue(queueName)` / `joinQueue(PartySelectRequestBody)`
+/ `leaveQueue()`; disembarkation ticket via `VirtualQueueDebarkationTicketViewModel`.
 
-**Muster drill (exercice d'évacuation)** 🧵 — `fetchMusterDrillContent()` →
-`MusterDrillStation` ; `checkInMusterDrill(stationCode)` ; flux persistés (`MusterDatabase`).
+**Muster drill (evacuation drill)** 🧵 — `fetchMusterDrillContent()` →
+`MusterDrillStation`; `checkInMusterDrill(stationCode)`; flows persisted (`MusterDatabase`).
 
-**PIN & permissions mineurs (COPPA)** 🧵 — `createPin`/`validatePin` (`TransactionalPin`),
+**PIN & minor permissions (COPPA)** 🧵 — `createPin`/`validatePin` (`TransactionalPin`),
 `requestPin`/`deactivatePin` (`ManagePermissionPinRequestBody`), `getMinorPermissions`/
-`setMinorPermissions` (`ChildPermissionsRequest`). `AuthenticationInfo.isCoppaRestricted` gouverne
-l'accès chat des mineurs (XMPP `xepd002/MinorDeactivationManager`).
+`setMinorPermissions` (`ChildPermissionsRequest`). `AuthenticationInfo.isCoppaRestricted` governs
+minors' chat access (XMPP `xepd002/MinorDeactivationManager`).
 
-**Chat à bord** 🧵 — guest services via **workgroup XMPP** (XEP-0142) ; messages 1-1 et groupes
-(`GroupChatManager`), accusés de lecture/réception (chat-markers XEP-0333, `readBy`/`receivedBy`),
-file d'attente conseiller (`WorkgroupQueue`). Reconnexion pilotée par `remoteConfig.getOpenfireRetryDelay()`.
+**Onboard chat** 🧵 — guest services via **XMPP workgroup** (XEP-0142); 1-1 and group messages
+(`GroupChatManager`), read/received acknowledgments (chat-markers XEP-0333, `readBy`/`receivedBy`),
+advisor queue (`WorkgroupQueue`). Reconnection driven by `remoteConfig.getOpenfireRetryDelay()`.
 
-**Port Adventures / check-in** 🧵🧾 — **non natifs** : ouverts en WebView hybride (`api.dcl…`,
-OLCI). Les paiements/modifs de réservation athome (`make_payment`, `modify_stateroom`,
-`prepaid_gratuity`, `special_request`) passent aussi par WebView (constantes `WebConstants`).
+**Port Adventures / check-in** 🧵🧾 — **non-native**: opened in a hybrid WebView (`api.dcl…`,
+OLCI). The athome payments/reservation changes (`make_payment`, `modify_stateroom`,
+`prepaid_gratuity`, `special_request`) also go through WebView (`WebConstants` constants).
 
 ---
 
-## 9. Client de référence & requêtes authentifiées
+## 9. Reference client & authenticated requests
 
-> ❗ Aucun script n'est fourni et aucun secret n'est exposé. Protocole **observé** uniquement.
+> ❗ No script is provided and no secret is exposed. **Observed** protocol only.
 
-Séquence d'auth DCL telle qu'implémentée dans le code :
+DCL auth sequence as implemented in the code:
 
-1. **Vendomatic** : `POST /token` (`grant_type=assertion`, `assertion_type=public`,
+1. **Vendomatic**: `POST /token` (`grant_type=assertion`, `assertion_type=public`,
    `client_id=TPR-DCL-NAVIGATOR-LBSDK.AND-PROD`) → `access_token` → `GET /lists-service/
-   configurations/MODEL_DCL_NAVIGATOR_Settings_V1/..._Latest_V1` (en-tête `Authorization: BEARER …`)
-   → la `Map` de hosts/flags (hosts ☁️ **absents du binaire**).
-2. **OneID** : flux JGC v8 ; `AuthorizationInterceptor` injecte `APIKEY`/`BEARER` selon placeholder ;
-   la clé API et le `clientId` sont **hors binaire** (runtime). `refresh-auth` pour renouveler.
-3. **À bord** : `GuestApiService.authenticate(ReservationInfo)` → `AuthenticationInfo` (token +
-   `openfireToken` + `jid` + `chatNumber`), persistés chiffrés dans `GuestData`.
-4. **Appels protégés** : chaque requête OkHttp3 porte `X-Conversation-Id`, `X-Correlation-Id`,
+   configurations/MODEL_DCL_NAVIGATOR_Settings_V1/..._Latest_V1` (header `Authorization: BEARER …`)
+   → the hosts/flags `Map` (☁️ hosts **absent from the binary**).
+2. **OneID**: JGC v8 flow; `AuthorizationInterceptor` injects `APIKEY`/`BEARER` by placeholder;
+   the API key and the `clientId` are **outside the binary** (runtime). `refresh-auth` to renew.
+3. **Onboard**: `GuestApiService.authenticate(ReservationInfo)` → `AuthenticationInfo` (token +
+   `openfireToken` + `jid` + `chatNumber`), persisted encrypted in `GuestData`.
+4. **Protected calls**: each OkHttp3 request carries `X-Conversation-Id`, `X-Correlation-Id`,
    `x-device-type`, `x-app-version`, `X-Reservation-Staterooms`, `X-Disney-Internal-VoyageNumber`,
-   et, via la pile WDPR, `Authorization: BEARER <token>`.
-5. **Chat** : connexion XMPP Openfire (`username=chatNumber`, `password=openfireToken`).
+   and, via the WDPR stack, `Authorization: BEARER <token>`.
+5. **Chat**: XMPP Openfire connection (`username=chatNumber`, `password=openfireToken`).
 
-Contraintes qui bloquent un rejeu « depuis Internet » 🧵 :
-- `ShipValidationInterceptor` (mauvais réseau navire → 499 local) ;
-- en-têtes `X-Disney-Internal-VoyageNumber` / `X-Reservation-Staterooms` requis à `"N/A"` sinon ;
-- beaucoup de services `dclm-*` ne répondent que **sur le réseau du navire**.
+Constraints that block a replay "from the Internet" 🧵:
+- `ShipValidationInterceptor` (wrong ship network → local 499);
+- headers `X-Disney-Internal-VoyageNumber` / `X-Reservation-Staterooms` required, else `"N/A"`;
+- many `dclm-*` services respond only **on the ship network**.
 
 ---
 
-## 10. Correspondance concepts génériques Disney ↔ DCL
+## 10. Generic Disney concepts ↔ DCL mapping
 
-| Concept générique Disney | Réalisation DCL 🧵 | Note |
+| Generic Disney concept | DCL realization 🧵 | Note |
 | :--- | :--- | :--- |
-| Identité invité (OneID) | SDK `com.disney.id.android` (JGC v8, `AuthorizationInterceptor`) | Commun WDW/DLR/HKDL/SHDR |
-| Jeton de service / config runtime | **Vendomatic / LightBox** (`/token` + `/lists-service`) | **Spécifique** : hosts résolus à runtime |
-| Pile HTTP plateforme | `com.disney.wdpro.httpclient` (`AuthenticationManager`, BEARER) | Présente, usage applicatif marginal |
-| Pile HTTP applicative | **Retrofit2 + OkHttp3** (`RetrofitHelper`, NewRelic) | DCL privilégie Retrofit (vs SHDR = `OAuthApiClient` programmatique) |
-| Navigation | WDPR **`aligator`** (`Navigator`/`NavigationEntry`) | Commun (comme SHDR) |
-| UI pilotée serveur | `sdui/GenericServiceDrivenViewModel` + templates Flutter `dcl_commons` | **Spécifique** (Flutter), vs Tangram/Glimmer de SHDR |
-| Persistance | 15 bases **Room** chiffrées SQLCipher | vs Room + SQLite préembarqué (SHDR) |
-| MagicBand / wearable | `dcl_magicband_plus` + WDPR **Hawkeye** (BLE) | Commun WDW/DLR |
-| Compte / portefeuille | **Folio** (compte de bord), gratuités, moyens de paiement | **Spécifique croisière** |
-| Files virtuelles | `VirtualQueue` (join/leave/débarquement) | **Spécifique** (débarquement par vagues) |
-| Messagerie / chat | **XMPP Openfire + Smack** (workgroup, groupes) | **Spécifique** : pas de GraphQL/streaming |
-| AR | **Unity « Quest Engine »** (`DCLQuestRequest/Response`) | **Spécifique** |
-| Services « à bord » | **Megalodon** (`dclm-*`, passerelle navire) | **Spécifique croisière** |
-| Signature de requête | **aucune** (BEARER/APIKEY/Vendomatic) | ⚠️ **Pas de `SHDR_R/SHDR_V`** — contraste avec SHDR |
-| Télémétrie | **NewRelic** (instrumentation OkHttp) + Adobe + Braze + ThreatMetrix | NewRelic omniprésent |
+| Guest identity (OneID) | SDK `com.disney.id.android` (JGC v8, `AuthorizationInterceptor`) | Common WDW/DLR/HKDL/SHDR |
+| Service token / runtime config | **Vendomatic / LightBox** (`/token` + `/lists-service`) | **Specific**: hosts resolved at runtime |
+| Platform HTTP stack | `com.disney.wdpro.httpclient` (`AuthenticationManager`, BEARER) | Present, marginal application use |
+| Application HTTP stack | **Retrofit2 + OkHttp3** (`RetrofitHelper`, NewRelic) | DCL favors Retrofit (vs SHDR = programmatic `OAuthApiClient`) |
+| Navigation | WDPR **`aligator`** (`Navigator`/`NavigationEntry`) | Common (like SHDR) |
+| Server-driven UI | `sdui/GenericServiceDrivenViewModel` + Flutter `dcl_commons` templates | **Specific** (Flutter), vs SHDR's Tangram/Glimmer |
+| Persistence | 15 **Room** databases, SQLCipher-encrypted | vs Room + pre-shipped SQLite (SHDR) |
+| MagicBand / wearable | `dcl_magicband_plus` + WDPR **Hawkeye** (BLE) | Common WDW/DLR |
+| Account / wallet | **Folio** (onboard account), gratuities, payment methods | **Cruise-specific** |
+| Virtual queues | `VirtualQueue` (join/leave/disembarkation) | **Specific** (wave-based disembarkation) |
+| Messaging / chat | **XMPP Openfire + Smack** (workgroup, groups) | **Specific**: no GraphQL/streaming |
+| AR | **Unity "Quest Engine"** (`DCLQuestRequest/Response`) | **Specific** |
+| "Onboard" services | **Megalodon** (`dclm-*`, ship gateway) | **Cruise-specific** |
+| Request signing | **none** (BEARER/APIKEY/Vendomatic) | ⚠️ **No `SHDR_R/SHDR_V`** — contrast with SHDR |
+| Telemetry | **NewRelic** (OkHttp instrumentation) + Adobe + Braze + ThreatMetrix | NewRelic pervasive |
 
 ---
 
-### Annexe — Divergences notables avec la spec API & avec SHDR
+### Appendix — Notable divergences from the API spec & from SHDR
 
-- **« Couchbase Lite pour le chat » = faux** (artefact d'aliasing jadx) ; le chat = **Room + Smack/XMPP Openfire** (§1.4, §3.6).
-- **`AssemblyServiceApiService` (interface Retrofit, « 29 endpoints ») n'existe pas** ; c'est
-  `AssemblyServiceApiClient` (classe) + Retrofit dynamique (§1.1). Total endpoints annotés réels : **37**.
-- **DCL n'a pas de signature maison** (contraste direct avec `SHDR_R/SHDR_V`).
-- Chemin **debug** `addAllTrustingSSLCertificate` (TrustManager permissif) **gardé derrière `!isRelease()`** — code mort en prod.
-- Quelques classes manquent (StackOverflow jadx en fin de run), ex. `DclBaseApplication` (super-classe de `DclApplication`) non décompilée — init détaillé non observable statiquement.
+- **"Couchbase Lite for chat" = false** (jadx aliasing artifact); chat = **Room + Smack/XMPP Openfire** (§1.4, §3.6).
+- **`AssemblyServiceApiService` (Retrofit interface, "29 endpoints") does not exist**; it is
+  `AssemblyServiceApiClient` (class) + dynamic Retrofit (§1.1). Real annotated endpoint total: **37**.
+- **DCL has no in-house signature** (direct contrast with `SHDR_R/SHDR_V`).
+- **debug** path `addAllTrustingSSLCertificate` (permissive TrustManager) **kept behind `!isRelease()`** — dead code in prod.
+- A few classes are missing (jadx StackOverflow at the end of the run), e.g. `DclBaseApplication` (superclass of `DclApplication`) not decompiled — detailed init not statically observable.
 
-> 📎 **Provenance :** décompilation jadx de `com.disney.cruise.sept_goo` v5.51.0 (`27 158` `.java`).
-> Document **statique**, chaque affirmation adossée à un fichier cité. Les hosts de microservices
-> `dclm-*` restent **runtime-only** (Vendomatic) — cf. `DCL_API_SPEC.md` §9 pour la capture live.
+> 📎 **Provenance:** jadx decompilation of `com.disney.cruise.sept_goo` v5.51.0 (`27,158` `.java`).
+> **Static** document, each claim backed by a cited file. The `dclm-*` microservice hosts
+> stay **runtime-only** (Vendomatic) — see `DCL_API_SPEC.md` §9 for the live capture.

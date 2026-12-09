@@ -1,55 +1,55 @@
-# 🚢 Disney Cruise Line Navigator — Spécification API Complète (`v5.51.0`)
+# 🚢 Disney Cruise Line Navigator — Complete API Specification (`v5.51.0`)
 
-> **Package ID :** `com.disney.cruise.sept_goo`
-> **Version analysée :** `5.51.0` (`versionCode 141000`, `minSdkVersion 30` / Android 11+, `targetSdkVersion 35`)
-> **Architecture :** Application **multi-runtime** — Android natif (Kotlin + Retrofit2/OkHttp3) **+ Flutter** (module `dcl_commons`, UI pilotée par templates) **+ Unity** (moteur AR *Quest Engine*). Chat temps réel = **Room + XMPP/Openfire** (la lib Couchbase Lite est embarquée mais **inerte** — voir [`DCL_APP_INTERNALS.md`](./DCL_APP_INTERNALS.md) §1.4).
-> **Artefact :** base APK extrait du `.xapk` APKPure — `28 660` fichiers `.java` décompilés avec `jadx 1.5.6` + `771` assets inspectés.
+> **Package ID:** `com.disney.cruise.sept_goo`
+> **Analyzed version:** `5.51.0` (`versionCode 141000`, `minSdkVersion 30` / Android 11+, `targetSdkVersion 35`)
+> **Architecture:** **Multi-runtime** app — native Android (Kotlin + Retrofit2/OkHttp3) **+ Flutter** (`dcl_commons` module, template-driven UI) **+ Unity** (*Quest Engine* AR engine). Real-time chat = **Room + XMPP/Openfire** (the Couchbase Lite library is bundled but **inert** — see [`DCL_APP_INTERNALS.md`](./DCL_APP_INTERNALS.md) §1.4).
+> **Artifact:** base APK extracted from the APKPure `.xapk` — `28,660` `.java` files decompiled with `jadx 1.5.6` + `771` assets inspected.
 
 ---
 
-## 0. Méthode, Portée & Niveau de Confiance
+## 0. Method, Scope & Confidence Level
 
-> ⚠️ **À lire avant toute utilisation.** Contrairement à la spec Disneyland Paris (`parks/dlp/`), **aucun endpoint DCL n'a été appelé en production**. Tout ce document est **déduit statiquement** de l'artefact décompilé (interfaces Retrofit, constantes, assets Flutter). Les corps de requête/réponse sont des **types Java/DTO**, pas des captures réseau réelles.
+> ⚠️ **Read before any use.** Unlike the Disneyland Paris spec (`parks/dlp/`), **no DCL endpoint was called in production**. This entire document is **statically inferred** from the decompiled artifact (Retrofit interfaces, constants, Flutter assets). The request/response bodies are **Java types/DTOs**, not real network captures.
 
-**Légende — Provenance de la valeur** (où la donnée a été lue dans l'artefact) :
+**Legend — value provenance** (where the data was read in the artifact):
 
-| Marque | Signification |
+| Mark | Meaning |
 | :---: | :--- |
-| 🔩 | **En dur dans le code** décompilé (constante Java / `@GET`/`@POST`) — fiable. |
-| 🧩 | Présent uniquement dans un **asset Flutter / contenu mock** (`assets/flutter_assets/…`) — indicatif. |
-| ☁️ | **Livré à runtime** via la config Vendomatic (`lists-service`) — **absent du package**, valeur de prod non récupérable statiquement. |
+| 🔩 | **Hard-coded in the decompiled code** (Java constant / `@GET`/`@POST`) — reliable. |
+| 🧩 | Present only in a **Flutter asset / mock content** (`assets/flutter_assets/…`) — indicative. |
+| ☁️ | **Delivered at runtime** via the Vendomatic config (`lists-service`) — **absent from the package**, prod value not recoverable statically. |
 
-**Légende — Statut de vérification :** 🔍 inféré de la décompilation, **jamais appelé en live** (s'applique à **tous** les endpoints ci-dessous).
+**Legend — verification status:** 🔍 inferred from decompilation, **never called live** (applies to **all** the endpoints below).
 
-**Fiabilité globale :** la **documentation des interfaces Retrofit est solide** (chemins relevés verbatim, cités par fichier). La **cartographie des domaines est partielle par conception** : l'app résout la plupart des hosts de services à l'exécution depuis un JSON Vendomatic qui ne se trouve ni dans le `.dex` ni dans les assets (cf. §2b). Récupérer ces hosts exige une capture réseau live (cf. §9).
+**Overall reliability:** the **Retrofit interface documentation is solid** (paths read verbatim, cited per file). The **domain mapping is partial by design**: the app resolves most service hosts at runtime from a Vendomatic JSON that is in neither the `.dex` nor the assets (see §2b). Recovering these hosts requires a live network capture (see §9).
 
 ---
 
-## 1. Architecture Interne de l'Application Mobile
+## 1. Internal Architecture of the Mobile App
 
-L'application DCL Navigator est un conteneur natif Android orchestrant **quatre runtimes** et **deux piles HTTP distinctes**.
+The DCL Navigator app is a native Android container orchestrating **four runtimes** and **two distinct HTTP stacks**.
 
 ```mermaid
 graph TD
-    subgraph UI [Couches de présentation]
-        Native[Natif Kotlin + Jetpack<br/>com.go.disney.disneycruise]
-        Flutter[Flutter / Dart<br/>flutter_assets · package dcl_commons<br/>UI pilotée par templates + deeplinks webview]
+    subgraph UI [Presentation layers]
+        Native[Native Kotlin + Jetpack<br/>com.go.disney.disneycruise]
+        Flutter[Flutter / Dart<br/>flutter_assets · dcl_commons package<br/>template-driven UI + webview deeplinks]
         Unity[Unity AR<br/>Quest Engine · assets/bin/Data]
     end
 
-    subgraph HTTP [Piles réseau]
-        R2[Retrofit2 + OkHttp3<br/>RetrofitHelper · NewRelic-instrumenté]
+    subgraph HTTP [Network stacks]
+        R2[Retrofit2 + OkHttp3<br/>RetrofitHelper · NewRelic-instrumented]
         WDPR[com.disney.wdpro.httpclient<br/>AuthenticationManager · BEARER]
         OK2[OkHttp2 legacy<br/>MegalodonClient]
-        XMPP[Smack XMPP / Openfire + Room<br/>chat temps réel]
+        XMPP[Smack XMPP / Openfire + Room<br/>real-time chat]
     end
 
-    subgraph Cloud [Infrastructure Disney]
+    subgraph Cloud [Disney infrastructure]
         OneID[Disney OneID JGC v8<br/>registerdisney.go.com]
         Vendo[Vendomatic / LightBox<br/>authorization.go.com + lists-service]
-        Guestdclm[Passerelle à bord<br/>guestdclm.dcl.wdpr.disney.com<br/>services Megalodon dclm-*]
-        OLCI[Check-in en ligne<br/>onlinecheckin.disneycruise.disney.go.com]
-        Hybrid[WebViews hybrides<br/>api.dcl.disney.go.com · mxms.dcl.disney.go.com]
+        Guestdclm[Onboard gateway<br/>guestdclm.dcl.wdpr.disney.com<br/>Megalodon services dclm-*]
+        OLCI[Online check-in<br/>onlinecheckin.disneycruise.disney.go.com]
+        Hybrid[Hybrid WebViews<br/>api.dcl.disney.go.com · mxms.dcl.disney.go.com]
     end
 
     Native --> R2
@@ -63,97 +63,97 @@ graph TD
     Native --> OLCI
 ```
 
-### 1.1 Disposition réelle des packages (corrige la spec précédente)
+### 1.1 Actual package layout (corrects the previous spec)
 
-| Package | Rôle réel |
+| Package | Actual role |
 | :--- | :--- |
-| `com.go.disney.disneycruise` | **Code applicatif principal** (sous-arbres `athome`, `onboard`, `chat`, `vendomatic`, `network`, `di`, `dcl_vga`, `unity`…). `BuildConfig.LIBRARY_PACKAGE_NAME = "com.go.disney.disneycruise.athome"`. |
-| `com.disney.cruise.disneycruise` | Module secondaire **legacy** : `restclient/MegalodonClient`+`MegalodonService`, `utils/AtHomeUrlsProviderImpl`, `utils/TrustDefenderHelper` (ThreatMetrix). |
-| `com.disney.cruise.sept_goo` | **`applicationId` uniquement** — ne contient que `R.java` (ressources). *Ce n'est pas une racine de code.* |
-| `com.disney.id.android` | SDK **Disney OneID** vendu (identité visiteur). |
-| `com.disney.wdpro.*` | Librairies **WDPR** vendues : `httpclient` (pile HTTP custom), `authentication.AuthenticationManager`, `commons`, `service`, `facility`, `hawkeye`, `friendsservices`, `analytics`. |
-| `com.disney.messaging.mobile.android.lib` | SDK autonome **Disney Guest Messaging** (inbox / profils / listes / push). |
+| `com.go.disney.disneycruise` | **Main application code** (`athome`, `onboard`, `chat`, `vendomatic`, `network`, `di`, `dcl_vga`, `unity`… subtrees). `BuildConfig.LIBRARY_PACKAGE_NAME = "com.go.disney.disneycruise.athome"`. |
+| `com.disney.cruise.disneycruise` | **Legacy** secondary module: `restclient/MegalodonClient`+`MegalodonService`, `utils/AtHomeUrlsProviderImpl`, `utils/TrustDefenderHelper` (ThreatMetrix). |
+| `com.disney.cruise.sept_goo` | **`applicationId` only** — contains only `R.java` (resources). *This is not a code root.* |
+| `com.disney.id.android` | Vendored **Disney OneID** SDK (guest identity). |
+| `com.disney.wdpro.*` | Vendored **WDPR** libraries: `httpclient` (custom HTTP stack), `authentication.AuthenticationManager`, `commons`, `service`, `facility`, `hawkeye`, `friendsservices`, `analytics`. |
+| `com.disney.messaging.mobile.android.lib` | Standalone **Disney Guest Messaging** SDK (inbox / profiles / lists / push). |
 
-### 1.2 Composants natifs notables
+### 1.2 Notable native components
 
-* **Couchbase Lite** — bibliothèque embarquée (341 classes) mais **non utilisée** : aucune instanciation de `Database` ni de `Replicator`. Le nom d'en-tête `Authorization` vient de la constante `AbstractCBLWebSocket.HEADER_AUTH`, par aliasing JADX. Le chat repose sur **Room + Smack/XMPP (Openfire)** ; voir [`DCL_APP_INTERNALS.md`](./DCL_APP_INTERNALS.md) §1.4.
-* **Unity** — moteur AR *Quest Engine* (`com/go/disney/disneycruise/unity/api/onboard/questengine/…`, blobs `assets/bin/Data/`).
-* **ThreatMetrix** — `TrustDefenderHelper` : `orgId = s5ai0yv2`, `fpServer = fp.disney.go.com` (empreinte anti-fraude).
-* **NewRelic** — instrumente toutes les requêtes OkHttp (`OkHttp3Instrumentation.build`).
-* **Pas de GraphQL / bamgrid / edge** — l'app est **100 % REST**, contrairement aux apps Disney à streaming.
+* **Couchbase Lite** — bundled library (341 classes) but **unused**: no instantiation of `Database` or `Replicator`. The `Authorization` header name comes from the `AbstractCBLWebSocket.HEADER_AUTH` constant, via JADX aliasing. Chat relies on **Room + Smack/XMPP (Openfire)**; see [`DCL_APP_INTERNALS.md`](./DCL_APP_INTERNALS.md) §1.4.
+* **Unity** — *Quest Engine* AR engine (`com/go/disney/disneycruise/unity/api/onboard/questengine/…`, `assets/bin/Data/` blobs).
+* **ThreatMetrix** — `TrustDefenderHelper`: `orgId = s5ai0yv2`, `fpServer = fp.disney.go.com` (anti-fraud fingerprinting).
+* **NewRelic** — instruments all OkHttp requests (`OkHttp3Instrumentation.build`).
+* **No GraphQL / bamgrid / edge** — the app is **100% REST**, unlike the streaming Disney apps.
 
 ---
 
-## 2. Domaines & Infrastructure de Production
+## 2. Domains & Production Infrastructure
 
-> 🔎 **Provenance avant tout.** Chaque host ci-dessous est étiqueté par *où* il a été lu. La spec précédente attribuait toute la table à `AtHomeUrlsProviderImpl.java` — **faux** : ce fichier ne contient que **4** constantes (§2a).
+> 🔎 **Provenance first.** Each host below is tagged by *where* it was read. The previous spec attributed the whole table to `AtHomeUrlsProviderImpl.java` — **wrong**: that file contains only **4** constants (§2a).
 
-### 2a. Hosts en dur dans le code (🔩)
+### 2a. Hosts hard-coded in the code (🔩)
 
-| Rôle | Host / Base URL | Fichier source |
+| Role | Host / Base URL | Source file |
 | :--- | :--- | :--- |
 | OneID Guest Controller (PROD) | `https://registerdisney.go.com/jgc/v8/client/` | `com/disney/id/android/EnvironmentConfiguration.java` |
-| OneID Bundler / CDN (PROD) | `https://cdn.registerdisney.go.com` | idem |
-| OneID Logging (PROD) | `https://log.go.com/` | idem |
-| Autorisation OAuth (Vendomatic) | `https://authorization.go.com` | `com/disney/cruise/disneycruise/utils/AtHomeUrlsProviderImpl.java` |
-| Portail DCL | `https://disneycruise.disney.go.com` | idem |
-| Check-in en ligne (OLCI) | `https://onlinecheckin.disneycruise.disney.go.com` | idem (`productionOLCIUrl`, stocké sans schéma) |
-| APIM (⚠️ littéral corrompu) | `https://https://api.wdprapps.disney.com` | idem (`productionBaseUrl`, **double `https://` — bug de l'app**, cf. §8) |
-| Streaming média à bord | `https://mxms.dcl.disney.go.com/html/mobile` | `onboard/data/config/model/ConfigSetting.java` |
-| Auth chatbot (VGA/CCAI) | `https://dclchat-wh-316068959745.us-east1.run.app/ccai/jwt` | idem (**Google Cloud Run**, host non-Disney) |
-| Photos de croisière | `https://oga.ourcruisephotos.com/api/v1/latest-photo` | idem |
-| SPA services invités à bord | `https://latest.guestdclm.dcl.wdpr.disney.com/dclm-product-spa/bookables/appointments` | `onboard/folio/utils/FolioConstants.java` |
-| CDN média | `https://cdn1.parksmedia.wdprapps.disney.com` | `athome/…/AtHomeEntryItem.java` |
+| OneID Bundler / CDN (PROD) | `https://cdn.registerdisney.go.com` | same |
+| OneID Logging (PROD) | `https://log.go.com/` | same |
+| OAuth authorization (Vendomatic) | `https://authorization.go.com` | `com/disney/cruise/disneycruise/utils/AtHomeUrlsProviderImpl.java` |
+| DCL portal | `https://disneycruise.disney.go.com` | same |
+| Online check-in (OLCI) | `https://onlinecheckin.disneycruise.disney.go.com` | same (`productionOLCIUrl`, stored without a scheme) |
+| APIM (⚠️ corrupted literal) | `https://https://api.wdprapps.disney.com` | same (`productionBaseUrl`, **double `https://` — app bug**, see §8) |
+| Onboard media streaming | `https://mxms.dcl.disney.go.com/html/mobile` | `onboard/data/config/model/ConfigSetting.java` |
+| Chatbot auth (VGA/CCAI) | `https://dclchat-wh-316068959745.us-east1.run.app/ccai/jwt` | same (**Google Cloud Run**, non-Disney host) |
+| Cruise photos | `https://oga.ourcruisephotos.com/api/v1/latest-photo` | same |
+| Onboard guest-services SPA | `https://latest.guestdclm.dcl.wdpr.disney.com/dclm-product-spa/bookables/appointments` | `onboard/folio/utils/FolioConstants.java` |
+| Media CDN | `https://cdn1.parksmedia.wdprapps.disney.com` | `athome/…/AtHomeEntryItem.java` |
 
-> `latest.` est le sous-domaine **stage/preview** ; la passerelle de prod « à bord » est `guestdclm.dcl.wdpr.disney.com` (préfixe `latest.` retiré) — à confirmer par capture.
+> `latest.` is the **stage/preview** subdomain; the "onboard" prod gateway is `guestdclm.dcl.wdpr.disney.com` (`latest.` prefix removed) — to be confirmed by capture.
 
-### 2b. Hosts pilotés par config à runtime (☁️ — **absents du package**)
+### 2b. Runtime-config-driven hosts (☁️ — **absent from the package**)
 
-La plupart des hosts de microservices sont injectés dans `athome/profile/settings/Environment.java` depuis la config **Vendomatic** (`MODEL_DCL_NAVIGATOR_Settings…`). **Leurs valeurs de prod ne sont ni dans le `.dex` ni dans les assets** — seules les *clés* existent (`athome/vendomatic/ConfigValueConstants.java`) :
+Most microservice hosts are injected into `athome/profile/settings/Environment.java` from the **Vendomatic** config (`MODEL_DCL_NAVIGATOR_Settings…`). **Their prod values are in neither the `.dex` nor the assets** — only the *keys* exist (`athome/vendomatic/ConfigValueConstants.java`):
 
 `authzServiceUrl` · `baseDisneyCruiseUrl` · `baseDCLMReservationServiceV2Url` · `dclmReservationServiceContentUrl` · `baseOlciUrl` · `baseOlciClientTokenUrl` · `ociUrl` · `ociTokenUrl` · `serviceBaseUrl` · `profileServiceBaseUrl` · `apimServiceBaseUrl` · `apimExpandServiceUrl` · `assemblyServiceUrl` · `gamAssemblyServiceUrl` · `xbmsServiceUrl` · `chargeAccountWebvanUrl` · `grxUrl` · `registerURL` · `remoteConfigurationUrl` · `remoteErrorConfigurationUrl` · `umBaseServiceUrl` · `umAuthServiceUrl`
 
-> 🎯 **Pour obtenir ces hosts de prod :** intercepter l'appel `GET /lists-service/configurations/MODEL_DCL_NAVIGATOR_Settings_V1/MODEL_DCL_NAVIGATOR_Settings_Latest_V1` (cf. §9).
+> 🎯 **To obtain these prod hosts:** intercept the `GET /lists-service/configurations/MODEL_DCL_NAVIGATOR_Settings_V1/MODEL_DCL_NAVIGATOR_Settings_Latest_V1` call (see §9).
 
-### 2c. Hosts observés dans les assets Flutter (🧩)
+### 2c. Hosts observed in the Flutter assets (🧩)
 
-| Host | Contexte (asset) |
+| Host | Context (asset) |
 | :--- | :--- |
-| `api.dcl.disney.go.com/products/port-adventures` | **Deeplink webview hybride** `dcl://any/onboardhybridflow?url=…` — `flutter_assets/.../template_501.json`. *Ce n'est pas un endpoint REST natif* (cf. §7.11). |
-| `latest.guestdclm.dcl.wdpr.disney.com/dclm-navigator-assembly-svc/media/image` | `flutter_assets/assets/mocks/content/template_500_mock.json` (média assembly). |
-| `latest.cdnvisiondam.parksmedia.wdprapps.disney.com` | DAM média (33 occurrences). |
-| `stage.dcldrmdscribeweb.dcl.wdpr.disney.com` | Web DRM/« dscribe » stage (41 occurrences). |
+| `api.dcl.disney.go.com/products/port-adventures` | **Hybrid webview deeplink** `dcl://any/onboardhybridflow?url=…` — `flutter_assets/.../template_501.json`. *This is not a native REST endpoint* (see §7.11). |
+| `latest.guestdclm.dcl.wdpr.disney.com/dclm-navigator-assembly-svc/media/image` | `flutter_assets/assets/mocks/content/template_500_mock.json` (assembly media). |
+| `latest.cdnvisiondam.parksmedia.wdprapps.disney.com` | DAM media (33 occurrences). |
+| `stage.dcldrmdscribeweb.dcl.wdpr.disney.com` | DRM/"dscribe" web stage (41 occurrences). |
 
 ---
 
-## 3. Authentification
+## 3. Authentication
 
-L'app combine **trois** systèmes d'identité/jetons.
+The app combines **three** identity/token systems.
 
-### 3.1 Disney OneID (JGC v8) — matrice d'environnements
+### 3.1 Disney OneID (JGC v8) — environment matrix
 
-`com/disney/id/android/EnvironmentConfiguration.java` (🔩) :
+`com/disney/id/android/EnvironmentConfiguration.java` (🔩):
 
-| Env | Guest Controller | Bundler/CDN | Télémétrie (FEET) |
+| Env | Guest Controller | Bundler/CDN | Telemetry (FEET) |
 | :--- | :--- | :--- | :--- |
 | **PROD** | `registerdisney.go.com/jgc/v8/client/` | `cdn.registerdisney.go.com` | `log.go.com/` |
 | STAGE | `stg.registerdisney.go.com/jgc/v8/client/` | `stg.cdn.registerdisney.go.com` | `feet-stg.segds.engsvc.go.com/` |
 | QA | `qa.registerdisney.go.com/jgc/v8/client/` | `qa.cdn.registerdisney.go.com` | `feet-qa.segds.engsvc.go.com/` |
 | VAL | `val.registerdisney.go.com/jgc/v8/client/` | `val.cdn.registerdisney.go.com` | `feet-qa.segds.engsvc.go.com/` |
 
-* URL finale construite dans `com/disney/id/android/dagger/OneIDModule.java` :
+* Final URL built in `com/disney/id/android/dagger/OneIDModule.java`:
   `guestControllerURL + clientId + "-" + clientIDEnvKey + "/"`.
-* **Le `clientId` OneID est ☁️ piloté par config** (`Environment.oneIdClientId` / `oneIdEnv`) — pas de littéral DCL OneID dans le Java. `com/disney/id/android/Config.java` se contente de passer le `clientId` en majuscules.
+* **The OneID `clientId` is ☁️ config-driven** (`Environment.oneIdClientId` / `oneIdEnv`) — no DCL OneID literal in the Java. `com/disney/id/android/Config.java` merely passes the `clientId` in uppercase.
 
-### 3.2 Clé API OneID — **jamais en dur** (swap à runtime)
+### 3.2 OneID API key — **never hard-coded** (runtime swap)
 
-* `GCService.java` déclare `@Headers({"Authorization: replaceWithApiKey"})` ; `AuthorizationInterceptor.java` remplace à l'exécution par `APIKEY <key>`, la clé étant lue depuis `SharedPreferences["api-key"]` (émise/cachée côté serveur).
-* Autres placeholders remplacés dynamiquement : `replaceWithRecoveryToken` → `BEARER <token>` ; jeton d'accès visiteur → `BEARER <token>`.
-* ❌ **Aucun** littéral `x-api-key`, Bearer en dur ou secret dans le code cruise.
+* `GCService.java` declares `@Headers({"Authorization: replaceWithApiKey"})`; `AuthorizationInterceptor.java` replaces it at runtime with `APIKEY <key>`, the key being read from `SharedPreferences["api-key"]` (issued/cached server-side).
+* Other placeholders replaced dynamically: `replaceWithRecoveryToken` → `BEARER <token>`; guest access token → `BEARER <token>`.
+* ❌ **No** `x-api-key` literal, hard-coded Bearer or secret in the cruise code.
 
-### 3.3 Vendomatic / LightBox (OAuth config & jetons de service)
+### 3.3 Vendomatic / LightBox (OAuth config & service tokens)
 
-`com/go/disney/disneycruise/vendomatic/VendomaticApiService.java` + `VendomaticApiClient.java` (🔩) :
+`com/go/disney/disneycruise/vendomatic/VendomaticApiService.java` + `VendomaticApiClient.java` (🔩):
 
 ```http
 POST /token                       (host ☁️ = authzServiceUrl)
@@ -169,22 +169,22 @@ GET /lists-service/configurations/{template-id}/{config-id}
 Authorization: BEARER <access_token>
 ```
 
-**client_ids Vendomatic en dur** (`athome/vendomatic/ConfigValueConstants.java`, `VendomaticConfigEnvironment.java`) :
+**Hard-coded Vendomatic client_ids** (`athome/vendomatic/ConfigValueConstants.java`, `VendomaticConfigEnvironment.java`):
 
-| Constante | Valeur |
+| Constant | Value |
 | :--- | :--- |
 | `VENDOMATIC_CONFIG_CLIENT_ID_PROD` | `TPR-DCL-NAVIGATOR-LBSDK.AND-PROD` |
 | `VENDOMATIC_CONFIG_CLIENT_ID` / `AUTHZ_CLIENT_ID_DEFAULT` (stage) | `TPR-DCL-NAVIGATOR-LBSDK.AND-STAGE` |
 | `AUTHZ_CLIENT_ID_IOS_DEFAULT` | `TPR-DCLMNAVIGATOR.IOS-STAGE` |
 
-### 3.4 Pile WDPR BEARER & intercepteurs OkHttp3
+### 3.4 WDPR BEARER stack & OkHttp3 interceptors
 
-* **BEARER WDPR** — `athome/network/interceptors/DclAuthenticationInterceptor.java` : `Authorization: BEARER <authManager.getAuthToken(type, swid, requiresSecureScope)>` ; sur `401` → `invalidateAuthToken(type)`.
-* **En-têtes applicatifs injectés** (un intercepteur par en-tête ; constantes dans `athome/utils/WebConstants.java`) :
+* **WDPR BEARER** — `athome/network/interceptors/DclAuthenticationInterceptor.java`: `Authorization: BEARER <authManager.getAuthToken(type, swid, requiresSecureScope)>`; on `401` → `invalidateAuthToken(type)`.
+* **Injected application headers** (one interceptor per header; constants in `athome/utils/WebConstants.java`):
 
-| En-tête | Intercepteur / source |
+| Header | Interceptor / source |
 | :--- | :--- |
-| `X-Conversation-Id` (UUID persistant) + `X-Correlation-Id` | `RequestIdentifiersInterceptor.java` |
+| `X-Conversation-Id` (persistent UUID) + `X-Correlation-Id` | `RequestIdentifiersInterceptor.java` |
 | `x-device-type: Android` | `DeviceTypeHeaderRequestInterceptor.java` |
 | `x-app-version` | `AppVersionHeaderRequestInterceptor.java` |
 | `X-Reservation-Staterooms` | `AddStateroomHeaderInterceptor.java` |
@@ -193,80 +193,80 @@ Authorization: BEARER <access_token>
 | `X-Swid` · `X-Disney-Internal-ConfigOverride` · `X-Disney-Internal-Future-To-Past-Resv` | `WebConstants.java` |
 | `Force-Cache` / `If-None-Match` | `CacheControlInterceptor` / `IfNoneMatchStrippingInterceptor` |
 
-Également enregistrés : `ResponseErrorInterceptor`, `RetryInterceptor` (compte/délai depuis `GtmConfig`), `FailureInterceptor`, `UnauthorizedInterceptor`, `ShipValidationInterceptor`.
+Also registered: `ResponseErrorInterceptor`, `RetryInterceptor` (count/delay from `GtmConfig`), `FailureInterceptor`, `UnauthorizedInterceptor`, `ShipValidationInterceptor`.
 
 ---
 
-## 4. Index des Endpoints
+## 4. Endpoint Index
 
-> **Total : 26 interfaces Retrofit, ~91 endpoints.** `@Url` = URL complète construite à runtime (host ☁️, cf. §2b). Toutes les lignes sont 🔍 (inféré, jamais appelé).
+> **Total: 26 Retrofit interfaces, ~91 endpoints.** `@Url` = full URL built at runtime (host ☁️, see §2b). All rows are 🔍 (inferred, never called).
 
-| Domaine | Interface (fichier) | Nb | Host | Section |
+| Domain | Interface (file) | Count | Host | Section |
 | :--- | :--- | :---: | :--- | :--- |
 | OneID / Auth | `id/android/services/GCService` · `BundlerService` · `LogGoService` | 7 | 🔩 registerdisney / cdn / log.go.com | [5](#5-disney-oneid-jgc-v8) |
 | Vendomatic / Config | `vendomatic/VendomaticApiService` · `onboard/.../ConfigApiService` · `PlayRemoteConfigApiService` | 4 | ☁️ authz / serviceBaseUrl | [6](#6-vendomatic--configuration) |
-| À bord — Assembly/Folio/Muster/Queues | `onboard/data/assemblyservice/AssemblyServiceApiService` | 29 | ☁️ assemblyServiceUrl (`dclm-navigator-assembly-svc`, `dclm-magicband-assembly-svc`) | [7.1](#71-assemblyserviceapiservice-cœur-à-bord--29-endpoints) |
-| À bord — Folio legacy / Contenu | `onboard/legacyfolio/.../FolioApiService` · `onboard/content/.../ContentApiService` | 3 | ☁️ `megalodon/v2/service/*` · `dclm-megalodon-guest-svc` | [7.2](#72-folio-legacy--contenu) |
-| Réservations / My Plans | `cruise/disneycruise/restclient/MegalodonService` · `onboard/.../FavoritesApiService` | 9 | ☁️ `dclm-reservation-svc` · `megalodon/v2/service` | [7.3](#73-réservations--my-plans--vacation-planning) |
-| À bord — Guest / PIN / Push | `onboard/.../GuestApiService` · `PinApiService` · `xcontrol/XControlRegisterApiService` | 9 | ☁️ `dclm-megalodon-guest-svc` | [7.4](#74-guest-à-bord--pin--enregistrement-appareil) |
+| Onboard — Assembly/Folio/Muster/Queues | `onboard/data/assemblyservice/AssemblyServiceApiService` | 29 | ☁️ assemblyServiceUrl (`dclm-navigator-assembly-svc`, `dclm-magicband-assembly-svc`) | [7.1](#71-assemblyserviceapiservice-onboard-core--29-endpoints) |
+| Onboard — Legacy folio / Content | `onboard/legacyfolio/.../FolioApiService` · `onboard/content/.../ContentApiService` | 3 | ☁️ `megalodon/v2/service/*` · `dclm-megalodon-guest-svc` | [7.2](#72-legacy-folio--content) |
+| Reservations / My Plans | `cruise/disneycruise/restclient/MegalodonService` · `onboard/.../FavoritesApiService` | 9 | ☁️ `dclm-reservation-svc` · `megalodon/v2/service` | [7.3](#73-reservations--my-plans--vacation-planning) |
+| Onboard — Guest / PIN / Push | `onboard/.../GuestApiService` · `PinApiService` · `xcontrol/XControlRegisterApiService` | 9 | ☁️ `dclm-megalodon-guest-svc` | [7.4](#74-onboard-guest--pin--device-registration) |
 | Voyage / Quest / MBLE | `data/shipnetworkservice/VoyageApiService` · `unity/.../QuestAPIService` · `network/mble/MBleUiNASApiService` | 3 | ☁️ `dclm-navigator-assembly-svc/voyage-status` | [7.5](#75-voyage--quest-ar--mble) |
-| Chat / Préférences | `chat/.../megalodon/ChatMegalodonService` · `guestmessaging/.../PreferenceCenterApiService` | 5 | ☁️ `dclm-megalodon-guest-svc/sea-chat` · `dcl-shipboard-guest-messaging-svc` | [7.6](#76-chat-à-bord--centre-de-préférences) |
-| Assistant virtuel (VGA) | `dcl_vga/.../VirtualAssistantAuthenticationApiService` | 1 | 🔩 Cloud Run `/ccai/jwt` | [7.7](#77-assistant-virtuel-vga) |
-| Wi-Fi à bord (GlobalEagle) | `onboard/data/globaleagle/.../GlobalEagleApiService` | 3 | ☁️ GlobalEagle | [7.8](#78-wi-fi-à-bord-globaleagle) |
-| SDK Messaging Disney | `messaging/.../{AuthZ,Guest,Inbox,List,Profile}WebService` | 18 | ☁️ `umBaseServiceUrl` (chemins absolus) | [8](#8-sdk-disney-guest-messaging) |
-| Flutter hybride / WebView | templates `dcl_commons` | — | 🧩 `api.dcl.disney.go.com`, OLCI, `mxms` | [7.11](#711-flux-hybrides-flutter--webview) |
+| Chat / Preferences | `chat/.../megalodon/ChatMegalodonService` · `guestmessaging/.../PreferenceCenterApiService` | 5 | ☁️ `dclm-megalodon-guest-svc/sea-chat` · `dcl-shipboard-guest-messaging-svc` | [7.6](#76-onboard-chat--preference-center) |
+| Virtual assistant (VGA) | `dcl_vga/.../VirtualAssistantAuthenticationApiService` | 1 | 🔩 Cloud Run `/ccai/jwt` | [7.7](#77-virtual-assistant-vga) |
+| Onboard Wi-Fi (GlobalEagle) | `onboard/data/globaleagle/.../GlobalEagleApiService` | 3 | ☁️ GlobalEagle | [7.8](#78-onboard-wi-fi-globaleagle) |
+| Disney Messaging SDK | `messaging/.../{AuthZ,Guest,Inbox,List,Profile}WebService` | 18 | ☁️ `umBaseServiceUrl` (absolute paths) | [8](#8-disney-guest-messaging-sdk) |
+| Hybrid Flutter / WebView | `dcl_commons` templates | — | 🧩 `api.dcl.disney.go.com`, OLCI, `mxms` | [7.11](#711-hybrid-flutter--webview-flows) |
 
 ---
 
 ## 5. Disney OneID (JGC v8)
 
-`com/disney/id/android/services/` (🔩). Chemins **relatifs** au Guest Controller (§3.1).
+`com/disney/id/android/services/` (🔩). Paths **relative** to the Guest Controller (§3.1).
 
-| Méthode | Chemin | Fonction | En-têtes notables |
+| Method | Path | Function | Notable headers |
 | :--- | :--- | :--- | :--- |
-| `GET` | `guest/{swid}` | `getGuest` | `conversation-id`, `action-name` (placeholders remplacés à runtime) |
+| `GET` | `guest/{swid}` | `getGuest` | `conversation-id`, `action-name` (placeholders replaced at runtime) |
 | `POST` | `guest/{swid}/logout` | `logout` | `Authorization: replaceWithApiKey` → `APIKEY <key>` |
-| `POST` | `guest/refresh-auth` | `refreshAuth` (2 surcharges) | `X-Feature-Flag-Return-Jwt-Allowed` |
+| `POST` | `guest/refresh-auth` | `refreshAuth` (2 overloads) | `X-Feature-Flag-Return-Jwt-Allowed` |
 
-> ⚠️ **Correction** : l'en-tête `Authorization: replaceWithApiKey` est sur **`logout()`**, pas sur `getGuest` (la spec précédente l'attribuait à `getGuest`).
+> ⚠️ **Correction**: the `Authorization: replaceWithApiKey` header is on **`logout()`**, not on `getGuest` (the previous spec attributed it to `getGuest`).
 
-* `BundlerService.java` (`@Url`) : `GET getSiteConfig` (en-tête `transaction-id`) ; `GET @Streaming requestBundle` (`transaction-id`, `If-None-Match`).
-* `LogGoService.java` : `GET` `sendEvent` (`@QueryMap encoded=false`) → télémétrie `log.go.com`.
+* `BundlerService.java` (`@Url`): `GET getSiteConfig` (header `transaction-id`); `GET @Streaming requestBundle` (`transaction-id`, `If-None-Match`).
+* `LogGoService.java`: `GET` `sendEvent` (`@QueryMap encoded=false`) → `log.go.com` telemetry.
 
-Le partage de refresh-token OneID avec les autres parcs Disney occidentaux est géré par `shared/oneid_auth.py` (client réutilisable), le `client_id` DCL devant être récupéré à runtime (§3.1).
+OneID refresh-token sharing with the other Western Disney parks is handled by `shared/oneid_auth.py` (reusable client), the DCL `client_id` having to be obtained at runtime (§3.1).
 
 ---
 
 ## 6. Vendomatic & Configuration
 
-`com/go/disney/disneycruise/vendomatic/VendomaticApiService.java` (🔩) :
+`com/go/disney/disneycruise/vendomatic/VendomaticApiService.java` (🔩):
 
-| Méthode | Chemin | Détail |
+| Method | Path | Detail |
 | :--- | :--- | :--- |
-| `POST` | `/token` | `@FormUrlEncoded` : `grant_type=assertion`, `assertion_type=public`, `client_id` → `VendomaticAuthToken` |
-| `GET` | `/lists-service/configurations/{template-id}/{config-id}` | `Authorization: BEARER` → JSON de config (contient les hosts ☁️) |
+| `POST` | `/token` | `@FormUrlEncoded`: `grant_type=assertion`, `assertion_type=public`, `client_id` → `VendomaticAuthToken` |
+| `GET` | `/lists-service/configurations/{template-id}/{config-id}` | `Authorization: BEARER` → config JSON (contains the ☁️ hosts) |
 
-**Configs connues :**
+**Known configs:**
 `MODEL_DCL_NAVIGATOR_Settings_V1` / `MODEL_DCL_NAVIGATOR_Settings_Latest_V1` (settings) ·
-`MODEL_DCLM_Navigator_Error` / `DCLM_Navigator_Error_Strings` (libellés d'erreur).
+`MODEL_DCLM_Navigator_Error` / `DCLM_Navigator_Error_Strings` (error labels).
 
-* `onboard/data/config/remote/ConfigApiService.java` : `GET @Url getConfig` → résout `/megalodon/v2/service/config`, `/static-service/megalodon/v2/service/config`.
-* `…/disneyUnchartedAdventure/settings/.../PlayRemoteConfigApiService.java` : `GET @Url getData` → `PlayRemoteConfigDto`.
+* `onboard/data/config/remote/ConfigApiService.java`: `GET @Url getConfig` → resolves `/megalodon/v2/service/config`, `/static-service/megalodon/v2/service/config`.
+* `…/disneyUnchartedAdventure/settings/.../PlayRemoteConfigApiService.java`: `GET @Url getData` → `PlayRemoteConfigDto`.
 
 ---
 
-## 7. Services À Bord (« Megalodon »)
+## 7. Onboard Services ("Megalodon")
 
-Noms de services Megalodon (préfixes de chemin résolus sur un host ☁️) :
+Megalodon service names (path prefixes resolved on a ☁️ host):
 `dclm-navigator-assembly-svc`, `dclm-magicband-assembly-svc`, `dclm-megalodon-guest-svc`, `dclm-reservation-svc`, `dcl-shipboard-guest-messaging-svc`, `dclm-static-service`, `megalodon/v2/service/*`, `megalodon/favorites-services/v2`.
 
-### 7.1 `AssemblyServiceApiService` (cœur à bord — 29 endpoints)
+### 7.1 `AssemblyServiceApiService` (onboard core — 29 endpoints)
 
-`com/go/disney/disneycruise/onboard/data/assemblyservice/AssemblyServiceApiService.java` — tous `@Url` + `Authorization`.
+`com/go/disney/disneycruise/onboard/data/assemblyservice/AssemblyServiceApiService.java` — all `@Url` + `Authorization`.
 
-| Méthode | Chemin | Fonction |
+| Method | Path | Function |
 | :--- | :--- | :--- |
-| `GET` | `/orders` | `getFolioOrders` → `FolioResponse` (facturation à bord) |
+| `GET` | `/orders` | `getFolioOrders` → `FolioResponse` (onboard billing) |
 | `POST` | `/orders/{orderId}/gratuities` | `addFolioOrderGratuities` (`GratuityAddRequest`) |
 | `GET` | `/guest/folio` | `getGuestFolioDownload` → PDF (`ResponseBody`) |
 | `GET` | `/payments` | `getPaymentsMethod` → `ResponsePaymentMethodModel` |
@@ -290,42 +290,42 @@ Noms de services Megalodon (préfixes de chemin résolus sur un host ☁️) :
 | `GET` | `/guest-services-contacts-info` | `getVirtualGuestServiceContacts` |
 | `GET` | *(MagicBand)* `/dclm-magicband-assembly-svc/screens/guide` | `fetchAssemblyMagicBandGuideContent` |
 | `GET` | `/dclm-magicband-assembly-svc/screens/manage-details` | `fetchAssemblyMagicBandUpdateMediaInformation` |
-| `GET` | `/dclm-magicband-assembly-svc/magicband-firmware` | `fetchAssemblyMagicBandFirmwareUpdate` (+ fichier binaire) |
+| `GET` | `/dclm-magicband-assembly-svc/magicband-firmware` | `fetchAssemblyMagicBandFirmwareUpdate` (+ binary file) |
 | `GET` | *(landing)* | `fetchAssemblyMagicBandContent` → `MagicBandLandingPageResponse` |
-| `GET` | *(modèle)* | `downloadAssemblyModel` / `fetchDownloadModelInfo` → `RecognitionModel` (reconnaissance AR, `If-None-Match`) |
+| `GET` | *(model)* | `downloadAssemblyModel` / `fetchDownloadModelInfo` → `RecognitionModel` (AR recognition, `If-None-Match`) |
 
-> 💎 **Endpoints à forte valeur** : `getFolioOrders`, `getGuestFolioDownload`, `getPaymentsMethod`, `addFolioOrderGratuities` (facturation), `getVirtualQueue`/`joinQueue`/`leaveQueue` (files virtuelles), `checkInMusterDill` (exercice d'évacuation).
+> 💎 **High-value endpoints**: `getFolioOrders`, `getGuestFolioDownload`, `getPaymentsMethod`, `addFolioOrderGratuities` (billing), `getVirtualQueue`/`joinQueue`/`leaveQueue` (virtual queues), `checkInMusterDill` (evacuation drill).
 
-### 7.2 Folio legacy & Contenu
+### 7.2 Legacy folio & content
 
-* `onboard/legacyfolio/data/remote/FolioApiService.java` : `GET @Url getFolio` → `/megalodon/v2/service/folio` (`Authorization` + en-tête booléen `Force-Cache`).
-* `onboard/content/data/remote/ContentApiService.java` : `GET getContentTmp` (`@Query imgRoot`) ; `GET getFutureCruiseContent` → `/dclm-megalodon-guest-svc/future-cruise/content`.
+* `onboard/legacyfolio/data/remote/FolioApiService.java`: `GET @Url getFolio` → `/megalodon/v2/service/folio` (`Authorization` + boolean `Force-Cache` header).
+* `onboard/content/data/remote/ContentApiService.java`: `GET getContentTmp` (`@Query imgRoot`); `GET getFutureCruiseContent` → `/dclm-megalodon-guest-svc/future-cruise/content`.
 
-### 7.3 Réservations / My Plans / Vacation-Planning
+### 7.3 Reservations / My Plans / Vacation planning
 
-`com/disney/cruise/disneycruise/restclient/MegalodonService.java` (module legacy, OkHttp2) :
+`com/disney/cruise/disneycruise/restclient/MegalodonService.java` (legacy module, OkHttp2):
 
-| Méthode | Chemin | Fonction |
+| Method | Path | Function |
 | :--- | :--- | :--- |
 | `POST` | *(booking)* | `createBookingOrder` (`BookingOrderBody`) → `JsonObject` |
 | `GET` | `/dclm-reservation-svc/screens/my-plans` · `/megalodon/v2/service/myplans` | `getMyPlans` → `MyPlans` |
 | `PUT` | `/megalodon/v2/service/guest/{guest-id}/vp-queue` | `addToVacationPlanningDeskQueue` → `PositionInLine` |
 | `GET` | *(position)* | `getGuestPositionInLine` → `PositionInLine` |
 | `DELETE` | *(queue)* | `removeFromQueue` |
-| `PUT` | *(favorites)* | `putContent` (`FavoritesBody`, en-têtes `x-imgRoot`, `If-None-Match`) |
+| `PUT` | *(favorites)* | `putContent` (`FavoritesBody`, headers `x-imgRoot`, `If-None-Match`) |
 | `GET` | *(content)* | `getContent` (`@Query imgRoot`) |
 
-* `onboard/data/favorites/remote/FavoritesApiService.java` : `PUT @Url updateFavorite` → `/megalodon/favorites-services/v2/favorites/guests/{guest-id}` (`FavoriteRemote`).
+* `onboard/data/favorites/remote/FavoritesApiService.java`: `PUT @Url updateFavorite` → `/megalodon/favorites-services/v2/favorites/guests/{guest-id}` (`FavoriteRemote`).
 
-> ⚠️ **Correction** : la réservation DCL passe par `createBookingOrder` (générique) + `my-plans`. Il n'y a **pas** d'endpoint dédié excursions/dining comme le laissait entendre la section « Cove » de l'ancienne spec (cf. §7.11).
+> ⚠️ **Correction**: DCL booking goes through `createBookingOrder` (generic) + `my-plans`. There is **no** dedicated excursions/dining endpoint as the old spec's "Cove" section implied (see §7.11).
 
-### 7.4 Guest à bord / PIN / Enregistrement appareil
+### 7.4 Onboard guest / PIN / Device registration
 
-`onboard/data/guest/remote/GuestApiService.java` :
+`onboard/data/guest/remote/GuestApiService.java`:
 
-| Méthode | Chemin | Fonction |
+| Method | Path | Function |
 | :--- | :--- | :--- |
-| `POST` | *(authenticate)* | `authenticate` (`ReservationInfo` → `AuthenticationInfo`) — **login par réservation** |
+| `POST` | *(authenticate)* | `authenticate` (`ReservationInfo` → `AuthenticationInfo`) — **reservation login** |
 | `POST` | *(update)* | `updateGuest` (`UpdateGuestRequestBody`) |
 | `POST` | *(pin)* | `requestPin` → `MinorStateroomGuestPin` |
 | `POST` | *(deactivate)* | `deactivatePin` (`ManagePermissionPinRequestBody`) |
@@ -333,112 +333,112 @@ Noms de services Megalodon (préfixes de chemin résolus sur un host ☁️) :
 | `PUT` | `/dclm-megalodon-guest-svc/guests/{guest-id}/messaging` | `sendGcmToken` (`GcmTokenRequestBody`) |
 | `DELETE` | *(logout)* | `logout` |
 
-* `onboard/pin/data/remote/PinApiService.java` : `GET @Url getPinStatus` → `/dclm-megalodon-guest-svc/guests/{guest-id}/pin`.
-* `onboard/remote/xcontrol/XControlRegisterApiService.java` : `POST @Url registerDevice` (`XControlRegisterDeviceRequest` → `XControlRegisterDeviceResponse`).
+* `onboard/pin/data/remote/PinApiService.java`: `GET @Url getPinStatus` → `/dclm-megalodon-guest-svc/guests/{guest-id}/pin`.
+* `onboard/remote/xcontrol/XControlRegisterApiService.java`: `POST @Url registerDevice` (`XControlRegisterDeviceRequest` → `XControlRegisterDeviceResponse`).
 
 ### 7.5 Voyage / Quest (AR) / MBLE
 
-* `data/shipnetworkservice/VoyageApiService.java` : `GET @Url getVoyageStatus` → `/dclm-navigator-assembly-svc/voyage-status` → `NetworkVoyageStatus`.
-* `unity/api/onboard/questengine/data/remote/QuestAPIService.java` : `POST events` `processRequest` (`DCLQuestRequest`, `Authorization`, `@HeaderMap`) → `DCLQuestResponse`.
-* `com/disney/cruise/disneycruise/network/mble/MBleUiNASApiService.java` : `GET @Url getJsonResponse` → `JsonElement` (`Authorization`).
+* `data/shipnetworkservice/VoyageApiService.java`: `GET @Url getVoyageStatus` → `/dclm-navigator-assembly-svc/voyage-status` → `NetworkVoyageStatus`.
+* `unity/api/onboard/questengine/data/remote/QuestAPIService.java`: `POST events` `processRequest` (`DCLQuestRequest`, `Authorization`, `@HeaderMap`) → `DCLQuestResponse`.
+* `com/disney/cruise/disneycruise/network/mble/MBleUiNASApiService.java`: `GET @Url getJsonResponse` → `JsonElement` (`Authorization`).
 
-### 7.6 Chat à bord / Centre de préférences
+### 7.6 Onboard chat / Preference center
 
-`chat/data/remote/megalodon/ChatMegalodonService.java` :
+`chat/data/remote/megalodon/ChatMegalodonService.java`:
 
-| Méthode | Chemin | Fonction |
+| Method | Path | Function |
 | :--- | :--- | :--- |
 | `POST` | `/dclm-megalodon-guest-svc/sea-chat/stateroom/guests` | `getStateroomGuests` (`GetStateroomGuestsRequestBody`) |
 | `GET` | `/dclm-megalodon-guest-svc/sea-chat/guest` | `lookupGuest` → `Contact` |
 | `POST` | `/dclm-megalodon-guest-svc/sea-chat/update` · `/dcl-shipboard-guest-messaging-svc/status/messages` | `updateMessagesStatus` (`MessagesStatusBody`) |
 
-* `chat/feature/guestmessaging/data/remote/PreferenceCenterApiService.java` : `GET getPromoPreferenceOptions` → `Map<String,PromoPreferenceOption>` ; `PUT updatePromoPreferenceOptions`.
+* `chat/feature/guestmessaging/data/remote/PreferenceCenterApiService.java`: `GET getPromoPreferenceOptions` → `Map<String,PromoPreferenceOption>`; `PUT updatePromoPreferenceOptions`.
 
-### 7.7 Assistant virtuel (VGA)
+### 7.7 Virtual assistant (VGA)
 
-`dcl_vga/data/remote/VirtualAssistantAuthenticationApiService.java` : `POST @Url authenticate` (`@Headers user-agent: NavApp/Android`, `VirtualAssistantAuthenticationRequest` → `String` token). Backend d'auth = **Google Cloud Run** `dclchat-wh-316068959745.us-east1.run.app/ccai/jwt` (CCAI).
+`dcl_vga/data/remote/VirtualAssistantAuthenticationApiService.java`: `POST @Url authenticate` (`@Headers user-agent: NavApp/Android`, `VirtualAssistantAuthenticationRequest` → `String` token). Auth backend = **Google Cloud Run** `dclchat-wh-316068959745.us-east1.run.app/ccai/jwt` (CCAI).
 
-### 7.8 Wi-Fi à bord (GlobalEagle)
+### 7.8 Onboard Wi-Fi (GlobalEagle)
 
-`onboard/data/globaleagle/remote/GlobalEagleApiService.java` :
+`onboard/data/globaleagle/remote/GlobalEagleApiService.java`:
 
-| Méthode | Fonction | Corps / retour |
+| Method | Function | Body / return |
 | :--- | :--- | :--- |
 | `POST` | `registerMacAddress` | `GlobalEagleRegisterMacAddressBody` (`Authorization`) |
 | `POST` | `requestAccessToken` | `GlobalEagleRequestTokenBody` → `GlobalEagleAccessToken` |
 | `GET` | `retrieveMacAddress` (`@Url`) | — |
 
-### 7.11 Flux hybrides Flutter / WebView
+### 7.11 Hybrid Flutter / WebView flows
 
-Le module Flutter rend des écrans **template-driven** qui ouvrent des WebViews hybrides via deeplinks `dcl://any/onboardhybridflow?url=…` (🧩, assets de templates) :
+The Flutter module renders **template-driven** screens that open hybrid WebViews via `dcl://any/onboardhybridflow?url=…` deeplinks (🧩, template assets):
 
-| URL cible | Usage |
+| Target URL | Usage |
 | :--- | :--- |
-| `https://api.dcl.disney.go.com/products/port-adventures` | **Excursions / Port Adventures** — ouvert en WebView, **pas** un appel REST natif. *(Remplace la section « Cove » erronée de l'ancienne spec.)* |
-| `https://onlinecheckin.disneycruise.disney.go.com` | Check-in en ligne (OLCI) en WebView (jetons dédiés `baseOlciClientTokenUrl`/`ociTokenUrl`). |
-| `https://mxms.dcl.disney.go.com/html/mobile` | Messagerie/streaming à bord. |
+| `https://api.dcl.disney.go.com/products/port-adventures` | **Excursions / Port Adventures** — opened in a WebView, **not** a native REST call. *(Replaces the erroneous "Cove" section of the old spec.)* |
+| `https://onlinecheckin.disneycruise.disney.go.com` | Online check-in (OLCI) in a WebView (dedicated tokens `baseOlciClientTokenUrl`/`ociTokenUrl`). |
+| `https://mxms.dcl.disney.go.com/html/mobile` | Onboard messaging/streaming. |
 
 ---
 
-## 8. SDK Disney Guest Messaging
+## 8. Disney Guest Messaging SDK
 
-`com/disney/messaging/mobile/android/lib/webService/` — SDK autonome, **chemins absolus** sur `umBaseServiceUrl` (☁️). Auth via `AuthZWebService` (OAuth client-credentials distinct).
+`com/disney/messaging/mobile/android/lib/webService/` — standalone SDK, **absolute paths** on `umBaseServiceUrl` (☁️). Auth via `AuthZWebService` (separate OAuth client-credentials).
 
-* **`authz/AuthZWebService.java`** : `POST token` `getNewToken` (`@FormUrlEncoded` : `grant_type`, `scope`, `client_id`, `client_secret`).
-* **`guest/GuestWebService.java`** :
+* **`authz/AuthZWebService.java`**: `POST token` `getNewToken` (`@FormUrlEncoded`: `grant_type`, `scope`, `client_id`, `client_secret`).
+* **`guest/GuestWebService.java`**:
   * `POST guests` · `GET guests/{externalId}` (`If-None-Match`)
   * `POST guests/{externalId}/profiles/{profileId}/memberships?createList=false&forceUpdate=false&returnUpdatedGuest=true`
   * `POST …/memberships/{listId}/{enable|disable}` · `DELETE …/memberships/{membershipId}`
-* **`inbox/InboxWebService.java`** :
+* **`inbox/InboxWebService.java`**:
   * `GET guests/{externalId}/inboxes/{inboxId}/messages/` (`@Query offset, limit`)
   * `GET …/messages/{messageId}` · `DELETE /…/messages/{messageId}`
   * `POST …/messages/{messageId}/{read|unread}`
-* **`profile/ProfileWebService.java`** :
+* **`profile/ProfileWebService.java`**:
   * `POST guests/{externalId}/profiles` (`If-Match`) · `POST …/profiles/{profileId}`
   * `POST …/profiles/{profileId}/{enable|disable}` · `PUT …/profiles/{profileId}/location`
-* **`list/ListWebService.java`** : `GET lists` (`@Query offset, tag, limit, includeBuProps`) · `GET lists/{id}`.
+* **`list/ListWebService.java`**: `GET lists` (`@Query offset, tag, limit, includeBuProps`) · `GET lists/{id}`.
 
 ---
 
-## 9. Méthodologie pour Passer en « Live »
+## 9. Methodology for Going "Live"
 
-Pour transformer cette spec statique en contrat vérifié (comme DLP) :
+To turn this static spec into a verified contract (like DLP):
 
-1. **Récupérer les hosts ☁️** : intercepter (mitmproxy / HTTP Toolkit sur émulateur, cert pinning à contourner) le bootstrap
+1. **Recover the ☁️ hosts**: intercept (mitmproxy / HTTP Toolkit on an emulator, cert pinning to bypass) the bootstrap
    `GET /lists-service/configurations/MODEL_DCL_NAVIGATOR_Settings_V1/MODEL_DCL_NAVIGATOR_Settings_Latest_V1`
-   après le `POST /token` Vendomatic (`client_id=TPR-DCL-NAVIGATOR-LBSDK.AND-PROD`). Le JSON renvoyé contient `assemblyServiceUrl`, `baseDCLMReservationServiceV2Url`, `baseOlciUrl`, etc.
-2. **Capturer un flux authentifié** : login OneID → `GCService guest/{swid}` + `refresh-auth`, puis les appels `dclm-*` à bord (nécessite souvent d'être physiquement sur un navire / réseau ship, cf. `ShipValidationInterceptor`).
-3. **Confirmer `guestdclm.dcl.wdpr.disney.com`** (préfixe `latest.` = stage ; prod à valider).
-4. **Marquer chaque endpoint `✅`** une fois une réponse réelle capturée, et ajouter les schémas JSON observés.
+   after the Vendomatic `POST /token` (`client_id=TPR-DCL-NAVIGATOR-LBSDK.AND-PROD`). The returned JSON contains `assemblyServiceUrl`, `baseDCLMReservationServiceV2Url`, `baseOlciUrl`, etc.
+2. **Capture an authenticated flow**: OneID login → `GCService guest/{swid}` + `refresh-auth`, then the onboard `dclm-*` calls (often requires being physically on a ship / ship network, see `ShipValidationInterceptor`).
+3. **Confirm `guestdclm.dcl.wdpr.disney.com`** (`latest.` prefix = stage; prod to be validated).
+4. **Mark each endpoint `✅`** once a real response is captured, and add the observed JSON schemas.
 
 ---
 
-## 10. Référentiel des Identifiants
+## 10. Identifier Reference
 
-| Clé | Valeur | Source |
+| Key | Value | Source |
 | :--- | :--- | :--- |
 | `applicationId` | `com.disney.cruise.sept_goo` | manifest |
 | `versionName` / `versionCode` | `5.51.0` / `141000` | `manifest.json` (xapk) |
 | `minSdk` / `targetSdk` | `30` / `35` | `manifest.json` (xapk) |
 | OneID Guest Controller (PROD) | `registerdisney.go.com/jgc/v8/client/` | `EnvironmentConfiguration.java` 🔩 |
-| client_id Vendomatic (PROD) | `TPR-DCL-NAVIGATOR-LBSDK.AND-PROD` | `ConfigValueConstants.java` 🔩 |
-| client_id Vendomatic (STAGE) | `TPR-DCL-NAVIGATOR-LBSDK.AND-STAGE` | idem 🔩 |
+| Vendomatic client_id (PROD) | `TPR-DCL-NAVIGATOR-LBSDK.AND-PROD` | `ConfigValueConstants.java` 🔩 |
+| Vendomatic client_id (STAGE) | `TPR-DCL-NAVIGATOR-LBSDK.AND-STAGE` | same 🔩 |
 | Config settings (model id) | `MODEL_DCL_NAVIGATOR_Settings(_Latest)_V1` | 🔩 |
 | ThreatMetrix orgId / FP | `s5ai0yv2` / `fp.disney.go.com` | `TrustDefenderHelper.java` 🔩 |
-| `Environment.getSite()` | `dlr` *(réutilise l'infra WDPR/DLR)* | 🔩 |
-| Auth chatbot (CCAI) | `dclchat-wh-316068959745.us-east1.run.app` | 🔩 |
+| `Environment.getSite()` | `dlr` *(reuses the WDPR/DLR infra)* | 🔩 |
+| Chatbot auth (CCAI) | `dclchat-wh-316068959745.us-east1.run.app` | 🔩 |
 
 ---
 
-## 11. Règles d'Ingénierie pour Agents ("Ne Rien Casser")
+## 11. Engineering Rules for Agents ("Don't Break Anything")
 
-1. **Ne jamais présenter un endpoint `☁️`/`🔍` comme testé.** Tant qu'aucune capture réelle n'existe, les hosts par-service sont inconnus.
-2. **`api.dcl.disney.go.com` = WebView hybride**, pas une API REST native — ne pas bâtir de client REST dessus sans capture.
-3. **La clé API OneID et le `clientId` OneID ne sont pas dans le binaire** — ils viennent du runtime (SharedPreferences / config). Ne pas inventer de valeurs.
-4. **Beaucoup d'appels à bord exigent le réseau du navire** (`ShipValidationInterceptor`, `X-Disney-Internal-VoyageNumber`) et ne répondront pas depuis Internet.
-5. **Signaler le bug `https://https://…`** (`AtHomeUrlsProviderImpl.productionBaseUrl`) comme code mort, ne pas le recopier tel quel.
-6. **Toujours citer le fichier source** (`package/Classe.java`) pour chaque affirmation technique, comme ci-dessus.
+1. **Never present a `☁️`/`🔍` endpoint as tested.** As long as no real capture exists, the per-service hosts are unknown.
+2. **`api.dcl.disney.go.com` = hybrid WebView**, not a native REST API — do not build a REST client on it without a capture.
+3. **The OneID API key and the OneID `clientId` are not in the binary** — they come from runtime (SharedPreferences / config). Do not invent values.
+4. **Many onboard calls require the ship network** (`ShipValidationInterceptor`, `X-Disney-Internal-VoyageNumber`) and will not respond from the Internet.
+5. **Flag the `https://https://…` bug** (`AtHomeUrlsProviderImpl.productionBaseUrl`) as dead code; do not copy it verbatim.
+6. **Always cite the source file** (`package/Class.java`) for each technical claim, as above.
 
 ---
 
-> 📎 **Provenance :** décompilation `jadx 1.5.6` du base APK `com.disney.cruise.sept_goo` (v5.51.0, `versionCode 141000`), analyse croisée du code (`28 660` `.java`) et des assets (`771`). Aucun appel réseau émis — spec **statique**. Mettre à jour vers `✅` au fil des captures (cf. §9).
+> 📎 **Provenance:** `jadx 1.5.6` decompilation of the base APK `com.disney.cruise.sept_goo` (v5.51.0, `versionCode 141000`), cross-analysis of the code (`28,660` `.java`) and the assets (`771`). No network call made — **static** spec. Update to `✅` as captures are made (see §9).
