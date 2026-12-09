@@ -1,22 +1,22 @@
 # 🇭🇰 Hong Kong Disneyland (`com.disney.hongkongdisneyland_goo`)
 
-- **Package ID** : `com.disney.hongkongdisneyland_goo`
-- **Version analysée** : `8.26` (`versionCode 82603`, `minSdkVersion 29`)
-- **Architecture** : Native Android (`18` fichiers DEX, socle partagé Disney Parks `8.26`)
-- **Google Play** : https://play.google.com/store/apps/details?id=com.disney.hongkongdisneyland_goo
-- **APKPure** : https://apkpure.com/search?q=com.disney.hongkongdisneyland_goo
-- **Statut** : export complet décompilé disponible dans [`app/`](./app/) et analysé dans [`HKDL_APP_INTERNALS.md`](./HKDL_APP_INTERNALS.md) (analyse statique) ; seuls le catalogue et le stock publics du commerce sont vérifiés en production (2026-11-28 UTC) ; bases des environnements déchiffrées ; autres interfaces extraites mais non vérifiées.
+- **Package ID**: `com.disney.hongkongdisneyland_goo`
+- **Analyzed version**: `8.26` (`versionCode 82603`, `minSdkVersion 29`)
+- **Architecture**: Native Android (`18` DEX files, shared Disney Parks base `8.26`)
+- **Google Play**: https://play.google.com/store/apps/details?id=com.disney.hongkongdisneyland_goo
+- **APKPure**: https://apkpure.com/search?q=com.disney.hongkongdisneyland_goo
+- **Status**: full decompiled export available in [`app/`](./app/) and analyzed in [`HKDL_APP_INTERNALS.md`](./HKDL_APP_INTERNALS.md) (static analysis); only the public commerce catalog and inventory are verified in production (2026-11-28 UTC); environment base URLs decrypted; other interfaces extracted but unverified.
 
-## Fichiers
+## Files
 
-- [`app/README.md`](app/README.md) : export complet des classes, DEX et assets de tous les splits.
-- [`decompiled/README.md`](decompiled/README.md) : sources Java décompilées et provenance.
-- [`HKDL_API_SPEC.md`](HKDL_API_SPEC.md) : interfaces extraites, preuves réseau et limites.
-- [`HKDL_APP_INTERNALS.md`](HKDL_APP_INTERNALS.md) : architecture interne, écrans, flux, stockage, schémas DTO et règles métier issus du code décompilé (statique, sans appel réseau).
-- [`openapi.yaml`](openapi.yaml) : contrat des deux routes publiques de commerce vérifiées.
-- [`requests/public.http`](requests/public.http) : requêtes prêtes pour REST Client ou JetBrains HTTP Client.
-- [`tools/verify_endpoints.py`](tools/verify_endpoints.py) : contrôle du schéma en lecture seule, sans dépendance externe ; exécuter `py -3 parks/hkdl/tools/verify_endpoints.py --json` depuis la racine du dépôt, au plus une fois par jour.
+- [`app/README.md`](app/README.md): full export of the classes, DEX files and assets of all splits.
+- [`decompiled/README.md`](decompiled/README.md): decompiled Java sources and provenance.
+- [`HKDL_API_SPEC.md`](HKDL_API_SPEC.md): extracted interfaces, network evidence and limits.
+- [`HKDL_APP_INTERNALS.md`](HKDL_APP_INTERNALS.md): internal architecture, screens, flows, storage, DTO schemas and business rules from the decompiled code (static, no network call).
+- [`openapi.yaml`](openapi.yaml): contract of the two verified public commerce routes.
+- [`requests/public.http`](requests/public.http): requests ready for REST Client or the JetBrains HTTP Client.
+- [`tools/verify_endpoints.py`](tools/verify_endpoints.py): read-only schema check, no external dependency; run `py -3 parks/hkdl/tools/verify_endpoints.py --json` from the repository root, at most once a day.
 
-## Accès confirmé
+## Confirmed access
 
-`GET https://www.hongkongdisneyland.com/uds/svc/v2/products/?productChannel=MOBILE_APP` renvoie le catalogue de commerce mobile; l'inventaire d'un produit est accessible par `GET /uds/svc/products/{productId}/inventory/?skipDetails=true`. Les URL OneID, Edge, Wallet et AR sont présentes dans l'APK, mais leurs flux HKDL ne sont pas validés ici. Aucun endpoint public de temps d'attente ou d'horaires de parc ou de restaurant n'est confirmé.
+`GET https://www.hongkongdisneyland.com/uds/svc/v2/products/?productChannel=MOBILE_APP` returns the mobile commerce catalog; a product's inventory is accessible via `GET /uds/svc/products/{productId}/inventory/?skipDetails=true`. The OneID, Edge, Wallet and AR URLs are present in the APK, but their HKDL flows are not validated here. No public wait-time or park/restaurant-hours endpoint is confirmed.
