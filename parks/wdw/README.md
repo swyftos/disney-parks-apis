@@ -1,15 +1,15 @@
 # Walt Disney World — My Disney Experience
 
-Analyse non officielle de l'application Android `com.disney.wdw.android` **8.26.1**.
+Unofficial analysis of the `com.disney.wdw.android` **8.26.1** Android app.
 
-- [Spécification et preuves](WDW_API_SPEC.md) : inventaire DEX des chemins, authentification, hôtes et résultats des appels en direct.
-- [OpenAPI](openapi.yaml) : contrat du calendrier Web public et de la ressource média vérifiée.
-- [Requêtes publiques](requests/public.http) et [vérificateur](tools/verify_endpoints.py) : deux vues du calendrier Web et un média, sans compte.
+- [Specification and evidence](WDW_API_SPEC.md): DEX inventory of paths, authentication, hosts and live-call results.
+- [OpenAPI](openapi.yaml): contract of the public web calendar and the verified media resource.
+- [Public requests](requests/public.http) and [verifier](tools/verify_endpoints.py): two views of the web calendar and one media asset, no account.
 
-Les chemins d'attente, d'horaires, de restaurants et de Lightning Lane sont présents dans l'APK. L'environnement de production déchiffré confirme leurs bases de services candidates, dont `api.wdpro.disney.go.com`, mais le rattachement de chaque chemin et son contrat restent à établir. La route exacte de destinations répond `401` sans identifiants ; d'autres combinaisons de chemins ont répondu `503`.
+The wait-time, hours, dining and Lightning Lane paths are present in the APK. The decrypted production environment confirms their candidate service bases, including `api.wdpro.disney.go.com`, but the mapping of each path and its contract remain to be established. The exact destinations route returns `401` without credentials; other path combinations returned `503`.
 
-Le calendrier JSON est confirmé en production, mais sa source est le **site Web WDW**, sans preuve que l'application Android emploie le même endpoint.
+The JSON calendar is confirmed in production, but its source is the **WDW website**, with no evidence that the Android app uses the same endpoint.
 
-Les [classes Java décompilées pertinentes](decompiled/README.md) sont intégrées au dépôt avec leur DEX d'origine et leur portée.
+The [relevant decompiled Java classes](decompiled/README.md) are included in the repository with their original DEX and scope.
 
-L'[export complet du code reconstruit, des 37 DEX et des assets de tous les splits](app/README.md) est également disponible.
+The [complete export of the reconstructed code, the 37 DEX and the assets of all splits](app/README.md) is also available.

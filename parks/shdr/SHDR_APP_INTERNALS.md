@@ -1,76 +1,76 @@
-# 🇨🇳 SHDR — Internals de l'Application (Architecture, UI, Flux, Stockage, Contrats)
+# 🇨🇳 SHDR — App Internals (Architecture, UI, Flows, Storage, Contracts)
 
-> **Compagnon de [`SHDR_API_SPEC.md`](./SHDR_API_SPEC.md)** — porte la doc SHDR au **niveau DLP**
-> (cf. `disneyland-paris-app/DISNEYLAND_PARIS_API_SPEC.md`) sur les dimensions que le spec API
-> ne couvrait pas : architecture interne complète, écrans/ViewModels/navigation, flux de bout en
-> bout, stockage local / tâches de fond / notifications, schémas DTO des API protégées, headers
-> dynamiques & intercepteurs, règles métier (Premier Access/DPA, restauration, portefeuille, files
-> virtuelles), réponses négatives `401/403/429/503`, et client de référence.
+> **Companion to [`SHDR_API_SPEC.md`](./SHDR_API_SPEC.md)** — brings the SHDR docs up to the **DLP level**
+> (cf. `disneyland-paris-app/DISNEYLAND_PARIS_API_SPEC.md`) on the dimensions the API spec
+> did not cover: complete internal architecture, screens/ViewModels/navigation, end-to-end
+> flows, local storage / background tasks / notifications, DTO schemas of the protected APIs, dynamic
+> headers & interceptors, business rules (Premier Access/DPA, dining, wallet, virtual
+> queues), negative responses `401/403/429/503`, and reference client.
 >
-> **Source :** code **réellement décompilé** intégré dans `app/src/main/java/com/disney/**`
-> (4 485 classes `com.disney.*`, déballage SecNeo statique — cf. `SHDR_API_SPEC.md` §8).
-> **Provenance :** 🧵 code décompilé · 📦 `environments.json` · 🧾 ressources/manifeste · 🔍 inféré.
-> ⚠️ **Statique** : aucun endpoint appelé en live ; les schémas viennent des **classes modèles réelles**.
+> **Source:** code **actually decompiled** integrated in `app/src/main/java/com/disney/**`
+> (4,485 `com.disney.*` classes, static SecNeo unpacking — cf. `SHDR_API_SPEC.md` §8).
+> **Provenance:** 🧵 decompiled code · 📦 `environments.json` · 🧾 resources/manifest · 🔍 inferred.
+> ⚠️ **Static**: no endpoint called live; the schemas come from the **actual model classes**.
 
 ---
 
-## Table des matières
-1. [Architecture interne complète](#1-architecture-interne-complète)
-2. [Écrans, ViewModels & navigation](#2-écrans-viewmodels--navigation)
-3. [Flux fonctionnels de bout en bout](#3-flux-fonctionnels-de-bout-en-bout)
-4. [Stockage local, tâches de fond & notifications](#4-stockage-local-tâches-de-fond--notifications)
-5. [Headers dynamiques & pile d'intercepteurs](#5-headers-dynamiques--pile-dintercepteurs)
-6. [Réponses négatives & codes d'erreur](#6-réponses-négatives--codes-derreur)
-7. [Schémas DTO des API protégées](#7-schémas-dto-des-api-protégées)
-8. [Règles métier](#8-règles-métier)
-9. [Client de référence & requêtes authentifiées](#9-client-de-référence--requêtes-authentifiées)
-10. [Correspondance DLP ↔ SHDR](#10-correspondance-dlp--shdr)
+## Table of contents
+1. [Complete internal architecture](#1-complete-internal-architecture)
+2. [Screens, ViewModels & navigation](#2-screens-viewmodels--navigation)
+3. [End-to-end functional flows](#3-end-to-end-functional-flows)
+4. [Local storage, background tasks & notifications](#4-local-storage-background-tasks--notifications)
+5. [Dynamic headers & interceptor stack](#5-dynamic-headers--interceptor-stack)
+6. [Negative responses & error codes](#6-negative-responses--error-codes)
+7. [DTO schemas of the protected APIs](#7-dto-schemas-of-the-protected-apis)
+8. [Business rules](#8-business-rules)
+9. [Reference client & authenticated requests](#9-reference-client--authenticated-requests)
+10. [DLP ↔ SHDR mapping](#10-dlp--shdr-mapping)
 
 ---
 
-## 1. Architecture interne complète
+## 1. Complete internal architecture
 
-SHDR est la **plateforme Disney WDPR** (`com.disney.wdpro.*`, partagée avec WDW/DLR/HKDL/DCL)
-ré-habillée pour la Chine, empaquetée par le packer **SecNeo/Bangcle**. Volumétrie du code
-applicatif Disney décompilé :
+SHDR is the **Disney WDPR platform** (`com.disney.wdpro.*`, shared with WDW/DLR/HKDL/DCL)
+re-skinned for China, packed by the **SecNeo/Bangcle** packer. Volume of the decompiled Disney
+application code:
 
-| Catégorie | Nombre | Note |
+| Category | Count | Note |
 | :--- | :---: | :--- |
-| Classes `com.disney.*` | **4 485** | wdpro 4 461 · shdr 22 · shanghaidisneyland_goo 2 🧵 |
-| Modules WDPR (`wdpro/<module>`) | **41** | facilityui 802 · support 614 · myplanrevamp 352 · facialpass 195 · dlr 143 🧵 |
-| `Activity` | 102 | écrans natifs 🧵 |
+| `com.disney.*` classes | **4,485** | wdpro 4,461 · shdr 22 · shanghaidisneyland_goo 2 🧵 |
+| WDPR modules (`wdpro/<module>`) | **41** | facilityui 802 · support 614 · myplanrevamp 352 · facialpass 195 · dlr 143 🧵 |
+| `Activity` | 102 | native screens 🧵 |
 | `Fragment` | 91 | 🧵 |
-| `ViewModel` | 47 | pattern MVVM (AndroidX `ViewModel`) 🧵 |
-| `*Manager` | 92 | couche métier/orchestration 🧵 |
-| `*ApiClient*` | 80 | couche réseau (voir §7 et spec §9) 🧵 |
-| `*Dao` / `*DAO` | 12 | persistance (Room + SQLite offline) 🧵 |
-| `*Interceptor` | 11 | pile HTTP (§5) 🧵 |
+| `ViewModel` | 47 | MVVM pattern (AndroidX `ViewModel`) 🧵 |
+| `*Manager` | 92 | business/orchestration layer 🧵 |
+| `*ApiClient*` | 80 | network layer (see §7 and spec §9) 🧵 |
+| `*Dao` / `*DAO` | 12 | persistence (Room + offline SQLite) 🧵 |
+| `*Interceptor` | 11 | HTTP stack (§5) 🧵 |
 
-### 1.1 Couches
+### 1.1 Layers
 
 ```mermaid
 graph TD
-    subgraph UI [Couche UI]
+    subgraph UI [UI layer]
         ACT[102 Activity / 91 Fragment]
         VM[47 ViewModel]
         NAV[aligator · Navigator / NavigationEntry]
-        DYN[UI dynamique serveur<br/>Tangram · Glimmer · mstemplate]
+        DYN[server-driven UI<br/>Tangram · Glimmer · mstemplate]
     end
-    subgraph BIZ [Couche métier]
+    subgraph BIZ [Business layer]
         MGR[92 Manager]
-        DI[DI Dagger<br/>Component / Module / *_Factory / *_MembersInjector]
+        DI[Dagger DI<br/>Component / Module / *_Factory / *_MembersInjector]
     end
-    subgraph NET [Couche réseau]
-        OAC[httpclient.OAuthApiClient<br/>+ RequestBuilder programmatique]
+    subgraph NET [Network layer]
+        OAC[httpclient.OAuthApiClient<br/>+ programmatic RequestBuilder]
         INT[11 Interceptors §5]
         AUTH[AuthenticationManager<br/>AccountManager tokens]
     end
-    subgraph DATA [Persistance]
+    subgraph DATA [Persistence]
         ROOM[Room: TangramRoomDataBase · BadgeCounterDatabase]
-        SQL[facilities.db offline préembarquée]
+        SQL[facilities.db offline pre-embedded]
         PREF[SharedPreferences · AccountManager]
     end
-    subgraph CFG [Config distante]
+    subgraph CFG [Remote config]
         ACP[support/acp · ACPUtils]
         ENV[environments.json 📦]
     end
@@ -85,191 +85,191 @@ graph TD
     OAC --> ENV
 ```
 
-- **Injection de dépendances** : **Dagger 2** (générés `*_Factory`, `*_MembersInjector`,
-  `*Component`, `*Module` partout ; ex. `shdr/push_lib/di/PushComponent`, `PushModule`). Chaque
-  module expose un `*UIComponent` + `*UIModule` (ex. `shdr_binding_lib` : `BindingUIComponent`,
+- **Dependency injection**: **Dagger 2** (generated `*_Factory`, `*_MembersInjector`,
+  `*Component`, `*Module` everywhere; e.g. `shdr/push_lib/di/PushComponent`, `PushModule`). Each
+  module exposes a `*UIComponent` + `*UIModule` (e.g. `shdr_binding_lib`: `BindingUIComponent`,
   `BindingUIModule_ProvidePartyConfirmViewModelFactory`). 🧵
-- **Réseau** : **pas de Retrofit annoté** — tout passe par `OAuthApiClient` + `RequestBuilder`
-  **programmatique** (`.get(url, Type).withGuestAuthentication()/.withPublicAuthentication()
-  .acceptsJson().withResponseDecoder(...).execute()`). Voir `PathDistanceApiClientImpl` comme
-  exemple minimal. 🧵
-- **UI pilotée serveur** : moteurs **Tangram** (Alibaba, `tangram`+`tangram_ui`, 349 classes) et
-  **Glimmer**/`mstemplate` → des écrans entiers (cartes, listes, popups) sont décrits par des
-  données **ACP/serveur**, pas codés en dur. 🧵
-- **Config distante** : `support/acp/ACPUtils` injecte des feature-flags / contenus / messages
-  partout (ex. messages d'erreur HTTP, §6). Chargée au démarrage (spec §9.5 « ACP »). 🧵📦
+- **Network**: **no annotated Retrofit** — everything goes through `OAuthApiClient` + a
+  **programmatic** `RequestBuilder` (`.get(url, Type).withGuestAuthentication()/.withPublicAuthentication()
+  .acceptsJson().withResponseDecoder(...).execute()`). See `PathDistanceApiClientImpl` as a
+  minimal example. 🧵
+- **Server-driven UI**: the **Tangram** engines (Alibaba, `tangram`+`tangram_ui`, 349 classes) and
+  **Glimmer**/`mstemplate` → entire screens (cards, lists, popups) are described by
+  **ACP/server** data, not hard-coded. 🧵
+- **Remote config**: `support/acp/ACPUtils` injects feature-flags / content / messages
+  everywhere (e.g. HTTP error messages, §6). Loaded at startup (spec §9.5 "ACP"). 🧵📦
 
 ---
 
-## 2. Écrans, ViewModels & navigation
+## 2. Screens, ViewModels & navigation
 
-### 2.1 Framework de navigation — `com.disney.wdpro.aligator` 🧵
+### 2.1 Navigation framework — `com.disney.wdpro.aligator` 🧵
 
-Navigation maison WDPR (pas Jetpack Navigation). Composants :
+WDPR in-house navigation (not Jetpack Navigation). Components:
 
-| Classe | Rôle |
+| Class | Role |
 | :--- | :--- |
-| `Navigator` | point d'entrée ; `navigateTo(NavigationEntry)` |
-| `NavigationEntry` | cible abstraite |
-| `FragmentNavigationEntry` | pousse un `Fragment` (anim, add-to-back-stack) |
-| `IntentNavigationEntry` | lance une `Activity` via `Intent` |
-| `DialogFragmentNavigationEntry` | ouvre un `DialogFragment` |
-| `DeepLinkNavigationEntry` | résout un deep-link → écran |
-| `AuthenticationRequired` | marqueur : cible exigeant un invité connecté (redirige vers login si absent) |
+| `Navigator` | entry point; `navigateTo(NavigationEntry)` |
+| `NavigationEntry` | abstract target |
+| `FragmentNavigationEntry` | pushes a `Fragment` (anim, add-to-back-stack) |
+| `IntentNavigationEntry` | launches an `Activity` via `Intent` |
+| `DialogFragmentNavigationEntry` | opens a `DialogFragment` |
+| `DeepLinkNavigationEntry` | resolves a deep link → screen |
+| `AuthenticationRequired` | marker: target requiring a logged-in guest (redirects to login if absent) |
 
-- **Deep-links** 🧾🧵 : scheme **`wdpr-shdr://`** (ex. `wdpr-shdr://myplan/%s` en callback de
-  liaison billet) ; **App Links** `https://www.shanghaidisneyresort.com/guestapp` et
-  `https://shdr.cn/g`. Résolus via `app-admin-service/api/v1/deeplink` (spec §5.10) +
+- **Deep links** 🧾🧵: scheme **`wdpr-shdr://`** (e.g. `wdpr-shdr://myplan/%s` as a ticket-linking
+  callback); **App Links** `https://www.shanghaidisneyresort.com/guestapp` and
+  `https://shdr.cn/g`. Resolved via `app-admin-service/api/v1/deeplink` (spec §5.10) +
   `DeepLinkNavigationEntry`.
-- Chaque module publie ses entrées via un `*NavigationEntriesProvider`
-  (ex. `shdr_binding_lib/BindingNavigationEntriesProvider`). 🧵
+- Each module publishes its entries via a `*NavigationEntriesProvider`
+  (e.g. `shdr_binding_lib/BindingNavigationEntriesProvider`). 🧵
 
-### 2.2 Écrans clés par domaine (Activity / Fragment / ViewModel) 🧵
+### 2.2 Key screens by domain (Activity / Fragment / ViewModel) 🧵
 
-| Domaine | Écrans (extraits réels) | ViewModel |
+| Domain | Screens (actual excerpts) | ViewModel |
 | :--- | :--- | :--- |
-| **Shell / Accueil** | `park/…` Splash · Home · Settings · `NotificationListActivity` | — |
-| **Finder / Carte** | `facilityui/activities/*` (802 classes) · `MenuListActivity` · détail POI | multiples |
-| **FacialPass 刷脸** | `facialpass/*` (195 classes) — OCR, qualité photo, check | `facialpass/*ViewModel` |
-| **MyPlan** | `myplanrevamp/*` (352 classes) — itinéraire, check-in, partage | multiples |
-| **Billets / Liaison** | `shdr_binding_lib` : `ScanActivity`+`ScanFragment`+**`ScanViewModel`**, `InputNumberActivity`+`InputNumberFragment` | `ScanViewModel`, `PartyConfirmViewModel` |
+| **Shell / Home** | `park/…` Splash · Home · Settings · `NotificationListActivity` | — |
+| **Finder / Map** | `facilityui/activities/*` (802 classes) · `MenuListActivity` · POI detail | multiple |
+| **FacialPass 刷脸** | `facialpass/*` (195 classes) — OCR, photo quality, check | `facialpass/*ViewModel` |
+| **MyPlan** | `myplanrevamp/*` (352 classes) — itinerary, check-in, sharing | multiple |
+| **Tickets / Linking** | `shdr_binding_lib`: `ScanActivity`+`ScanFragment`+**`ScanViewModel`**, `InputNumberActivity`+`InputNumberFragment` | `ScanViewModel`, `PartyConfirmViewModel` |
 | **Premier Access / DPA** | `dlr/fastpass_lib/*` review-and-confirm, choose-party | `fastpassui/*ViewModel` |
 | **Standby Pass** | `dlr/fastpass_lib/shdr_standByPass/SHDRStandByPassLandingActivity` | via `SHDRStandByPassManager` |
-| **Hybride (WebView)** | `hybrid_framework` (287 classes) : `HybridLoginActivity` (one-tap), commerce/cart/hôtel H5 | — |
-| **Zootopia AR** | `zootopia_ui_lib` (146 classes) + `glimmer` | multiples |
+| **Hybrid (WebView)** | `hybrid_framework` (287 classes): `HybridLoginActivity` (one-tap), commerce/cart/hotel H5 | — |
+| **Zootopia AR** | `zootopia_ui_lib` (146 classes) + `glimmer` | multiple |
 
-- **Pattern** : 47 `ViewModel` AndroidX (ex. `ScanViewModel`, injecté par
-  `BindingUIModule_ProvidePartyConfirmViewModelFactory`), état exposé aux `Fragment`, logique
-  déléguée aux `Manager`. Coroutines Kotlin présentes (`ScanFragment$special$$inlined$CoroutineExceptionHandler$1`). 🧵
+- **Pattern**: 47 AndroidX `ViewModel`s (e.g. `ScanViewModel`, injected by
+  `BindingUIModule_ProvidePartyConfirmViewModelFactory`), state exposed to the `Fragment`s, logic
+  delegated to the `Manager`s. Kotlin coroutines present (`ScanFragment$special$$inlined$CoroutineExceptionHandler$1`). 🧵
 
 ---
 
-## 3. Flux fonctionnels de bout en bout
+## 3. End-to-end functional flows
 
-> Chaque flux : **écran → Manager/ApiClient → endpoint (spec §5/§9) → modèle**. Tous 🔭 (inféré du
-> code, jamais appelé live).
+> Each flow: **screen → Manager/ApiClient → endpoint (spec §5/§9) → model**. All 🔭 (inferred from
+> the code, never called live).
 
-### 3.1 Login invité « one-tap » opérateur (sans mot de passe) 🧵
+### 3.1 Guest carrier "one-tap" login (no password) 🧵
 `HybridLoginActivity.initEasyLoginPage()` → `OneKeyLoginManager.oneKeyLogin(ctx, acpUtils,
-getString(R.string.ALI_AUTH_S_VALUE), listener)` → SDK **Ali number-auth** + **cmpassport**
-(China Mobile) obtient un jeton opérateur → `POST api/v1/ext/guest/login-sim-auth`
-(body `OneKeyLoginBody`) → `LoginSIMAuthResponse` → jetons stockés dans `AccountManager`
+getString(R.string.ALI_AUTH_S_VALUE), listener)` → the **Ali number-auth** SDK + **cmpassport**
+(China Mobile) obtains a carrier token → `POST api/v1/ext/guest/login-sim-auth`
+(body `OneKeyLoginBody`) → `LoginSIMAuthResponse` → tokens stored in `AccountManager`
 (`com.disney.wdpro.android.mdx.guest` / `.guest.refresh`).
-*(Login mot de passe = WebView `host/%s/shprofile/login`, spec §9.2.)*
+*(Password login = WebView `host/%s/shprofile/login`, spec §9.2.)*
 
-### 3.2 Entrée par reconnaissance faciale (FacialPass) 🧵
-Écran `facialpass` → capture → `POST facial-recognition-view-assembler-service/v1/check/quality`
-puis `…/one-one-check` / `…/ocr/identification_photo` / `…/upload/basePhoto`
-(corps = `HashMap`, auth **guest**, cf. spec §9.5, 19 endpoints) → association du visage au billet
-(`checkVid`, `tickets/change-apholder-name`). Fonction phare (`facialpass` = 539 occurrences).
+### 3.2 Facial-recognition entry (FacialPass) 🧵
+`facialpass` screen → capture → `POST facial-recognition-view-assembler-service/v1/check/quality`
+then `…/one-one-check` / `…/ocr/identification_photo` / `…/upload/basePhoto`
+(body = `HashMap`, **guest** auth, cf. spec §9.5, 19 endpoints) → association of the face to the ticket
+(`checkVid`, `tickets/change-apholder-name`). Flagship feature (`facialpass` = 539 occurrences).
 
-### 3.3 Liaison d'un billet / pass au compte (portefeuille) 🧵
-`ScanActivity`/`ScanViewModel` (QR) **ou** `InputNumberActivity` (numéro) →
-`BindingAction`/`DefaultBindingAction` → liaison via `shdr-binding` H5
+### 3.3 Linking a ticket / pass to the account (wallet) 🧵
+`ScanActivity`/`ScanViewModel` (QR) **or** `InputNumberActivity` (number) →
+`BindingAction`/`DefaultBindingAction` → linking via the `shdr-binding` H5
 (`central…/commerce/binding?action=%s&vid=%s`, spec §5.11) + `ticket-management-service/v2` →
-callback `wdpr-shdr://myplan/%s`. `ScanJsonBean` = payload du QR scanné.
+callback `wdpr-shdr://myplan/%s`. `ScanJsonBean` = payload of the scanned QR.
 
-### 3.4 Premier Access / DPA (file « coupe-file ») 🧵
-`dlr/fastpass_lib` (réutilise la lib FastPass de Disneyland Resort) :
-1. `GET shdr-gxp-service/services/orchestration/eligible-dates;guest-xids={csv}` → dates éligibles
+### 3.4 Premier Access / DPA (skip-the-line queue) 🧵
+`dlr/fastpass_lib` (reuses the Disneyland Resort FastPass lib):
+1. `GET shdr-gxp-service/services/orchestration/eligible-dates;guest-xids={csv}` → eligible dates
    (`DLRFastPassEligibleDates`).
-2. `POST …/orchestration/park/{parkId}/{date}/offers;guest-xids={csv}` → offres **scorées**
-   (`DLRFastPassOfferResponse`: `score`, fenêtres horaires, `conflicts`).
-3. `POST …/orchestration/inventory/{offerId}` → **verrouille** l'offre (`DLRLockOfferResponse`).
-4. `POST …/orchestration/offer/{offer}` → **réserve** → `DLRBookStatusResponse`
-   (parties confirmées, `eligibleSelectionTime`, sélections restantes).
-5. Annulation : `DELETE …/orchestration/offer;request-id={id}` ou
+2. `POST …/orchestration/park/{parkId}/{date}/offers;guest-xids={csv}` → **scored** offers
+   (`DLRFastPassOfferResponse`: `score`, time windows, `conflicts`).
+3. `POST …/orchestration/inventory/{offerId}` → **locks** the offer (`DLRLockOfferResponse`).
+4. `POST …/orchestration/offer/{offer}` → **books** → `DLRBookStatusResponse`
+   (confirmed parties, `eligibleSelectionTime`, remaining selections).
+5. Cancellation: `DELETE …/orchestration/offer;request-id={id}` or
    `…/orchestration/entitlement;entitlement-ids={csv}`.
-Gestion de **conflits de party** (`DLRFastPassPartyMemberConflict`, `GuestConflicts`,
+**Party-conflict** handling (`DLRFastPassPartyMemberConflict`, `GuestConflicts`,
 `ImpactedScheduleItem`).
 
-### 3.5 Standby Pass (file virtuelle) 🧵
+### 3.5 Standby Pass (virtual queue) 🧵
 `SHDRStandByPassLandingActivity` → `SHDRStandByPassManager` → `shdr-gxp-service` (standby) →
-`SHDRReviewAndConfirmOfferState`. Équivalent SHDR de la « virtual queue » (le module US
-`virtualqueue` est **absent**, cf. spec §1.1).
+`SHDRReviewAndConfirmOfferState`. SHDR equivalent of the "virtual queue" (the US `virtualqueue`
+module is **absent**, cf. spec §1.1).
 
-### 3.6 Restauration (menus + commande) 🧵
-Consultation : `MenuListActivity`/`MenuListFragment` → `MenuApiClientImpl` →
+### 3.6 Dining (menus + order) 🧵
+Browsing: `MenuListActivity`/`MenuListFragment` → `MenuApiClientImpl` →
 `GET product-service/orchestration/menus/{facilityId}` (meal-period, spec §9.5) → `Menus`
-(→ `Menu` → `MenuItem`). Plans repas & périodes via `DiningFacetStrategy`, `DiningDetailConfig`.
-Commande = parcours **commerce H5** (`central…/commerce/*`) + `shdr-cart-core` (pas de service de
-**réservation de table** type DLP DRS).
+(→ `Menu` → `MenuItem`). Meal plans & periods via `DiningFacetStrategy`, `DiningDetailConfig`.
+Ordering = **commerce H5** journey (`central…/commerce/*`) + `shdr-cart-core` (no **table
+reservation** service like DLP's DRS).
 
-### 3.7 MyPlan (itinéraire) 🧵
-`myplanrevamp` → lecture `GET /myplan-vas/{upcoming-plan,plan-query,calendar,ticket-list,…}` ·
-écriture `POST /myplan-service/{plan-create,plan-edit,plan-check-in,plan-share,…}` (spec §9.5).
-`/myplan-vas/ticket-list` est **signé anti-abus RSA** (§5, `SHDRDataAbusePreventionInterceptor`).
+### 3.7 MyPlan (itinerary) 🧵
+`myplanrevamp` → reads `GET /myplan-vas/{upcoming-plan,plan-query,calendar,ticket-list,…}` ·
+writes `POST /myplan-service/{plan-create,plan-edit,plan-check-in,plan-share,…}` (spec §9.5).
+`/myplan-vas/ticket-list` is **RSA anti-abuse signed** (§5, `SHDRDataAbusePreventionInterceptor`).
 
-### 3.8 Notifications / messagerie 🧵
-Au démarrage : `PushManagerImpl` enregistre le device (JPush/Huawei) →
+### 3.8 Notifications / messaging 🧵
+At startup: `PushManagerImpl` registers the device (JPush/Huawei) →
 `POST unified-messaging-platform/tag/device` + `api/jpush/{create,delete}` ·
-`POST park UpdatePushStatusRequest`. Inbox : `GET unified-messaging-platform/v2/guest/messages`.
-Rappels planifiés : `JPushCreateReminderScheduleBody` / `JPushDeleteReminderScheduleBody`.
+`POST park UpdatePushStatusRequest`. Inbox: `GET unified-messaging-platform/v2/guest/messages`.
+Scheduled reminders: `JPushCreateReminderScheduleBody` / `JPushDeleteReminderScheduleBody`.
 
 ---
 
-## 4. Stockage local, tâches de fond & notifications
+## 4. Local storage, background tasks & notifications
 
-### 4.1 Persistance 🧵
+### 4.1 Persistence 🧵
 
-| Mécanisme | Détail |
+| Mechanism | Detail |
 | :--- | :--- |
-| **Room** | `tangram/config/storage/TangramRoomDataBase` (UI dynamique : `PageDao`, `StyleDao`, `TabDao`, `DataSourceDao`, `TangramBaseDao`, `LoadedVersionDao`) · `support/badging/BadgeCounterDatabase` (`BadgeCounterDao`) |
-| **SQLite offline préembarquée** | `assets/.../en_cn/facilities.db` (`environment_db_path` 🧾) — POI/horaires hors-ligne, accédée par `FacilityDAO`, `FacilityLocationDAO`, `FacilityUpdateDAO`, `ScheduleDAO`, `ScheduleUpdateDAO` |
-| **SharedPreferences** | préférences/flags applicatifs |
-| **AccountManager (natif Android)** | jetons : `com.disney.wdpro.android.mdx.guest` (access), `.guest.refresh`, `.public` (spec §9.2) |
-| **Stockage sécurisé** | `assets/keychain.p12` · champs sensibles via Tencent **WBSafeEdit** (spec §7) |
+| **Room** | `tangram/config/storage/TangramRoomDataBase` (dynamic UI: `PageDao`, `StyleDao`, `TabDao`, `DataSourceDao`, `TangramBaseDao`, `LoadedVersionDao`) · `support/badging/BadgeCounterDatabase` (`BadgeCounterDao`) |
+| **Pre-embedded offline SQLite** | `assets/.../en_cn/facilities.db` (`environment_db_path` 🧾) — offline POIs/hours, accessed by `FacilityDAO`, `FacilityLocationDAO`, `FacilityUpdateDAO`, `ScheduleDAO`, `ScheduleUpdateDAO` |
+| **SharedPreferences** | application preferences/flags |
+| **AccountManager (native Android)** | tokens: `com.disney.wdpro.android.mdx.guest` (access), `.guest.refresh`, `.public` (spec §9.2) |
+| **Secure storage** | `assets/keychain.p12` · sensitive fields via Tencent **WBSafeEdit** (spec §7) |
 
-Les tables `*UpdateDAO` (Facility/Schedule) indiquent une **synchronisation incrémentale** des
-données offline (comparaison de version via `…/version/compare`, spec §5.1). 🔍
+The `*UpdateDAO` tables (Facility/Schedule) indicate an **incremental synchronization** of the
+offline data (version comparison via `…/version/compare`, spec §5.1). 🔍
 
-### 4.2 Tâches de fond 🧵
-- **Pas de WorkManager** (0 `*Worker`). Le travail asynchrone passe par **`IntentService`**
-  (ex. `shdr/push_lib/service/PushIntentService`), des `Manager` + coroutines Kotlin, et la
-  synchro facility (update DAOs ci-dessus).
-- Réachabilité réseau surveillée (`dlr/fastpass_lib/common/DLRFastPassNetworkReachabilityManager`). 🧵
+### 4.2 Background tasks 🧵
+- **No WorkManager** (0 `*Worker`). The async work goes through **`IntentService`**
+  (e.g. `shdr/push_lib/service/PushIntentService`), `Manager`s + Kotlin coroutines, and the
+  facility sync (update DAOs above).
+- Network reachability monitored (`dlr/fastpass_lib/common/DLRFastPassNetworkReachabilityManager`). 🧵
 
-### 4.3 Notifications push 🧵
+### 4.3 Push notifications 🧵
 
-Pile **JPush (极光)** + **Huawei Push**, module `com.disney.wdpro.shdr.push_lib` :
+**JPush (极光)** + **Huawei Push** stack, module `com.disney.wdpro.shdr.push_lib`:
 
-| Classe | Rôle |
+| Class | Role |
 | :--- | :--- |
-| `manager/PushManager` + `PushManagerImpl` | enregistrement / désenregistrement, tags, état |
-| `receiver/DisneyJPushMessageReceiver` | réception messages JPush |
-| `receiver/DisneyPushReceiver` | réception générique (deep-link push) |
-| `service/PushIntentService` | traitement asynchrone des pushes |
-| `di/PushComponent` + `PushModule` | DI Dagger du module push |
-| `commons/push/JPushConstant` | constantes JPush |
-| `commons/push/model/PushDeepLinkModel`, `HuaweiPushDeeplinkModel` | mapping push → deep-link |
-| `park/model/UpdatePushStatusRequest/Response` | synchro opt-in/opt-out serveur |
-| `facilityui/model/jpushModel/JPushCreateReminderScheduleBody` · `…Delete…` | **rappels planifiés** (temps d'attente / horaires) via JPush |
-| `shdr/geo_location/manager/LocalNotificationHelper` | notifications **locales** géolocalisées |
+| `manager/PushManager` + `PushManagerImpl` | register / unregister, tags, state |
+| `receiver/DisneyJPushMessageReceiver` | JPush message reception |
+| `receiver/DisneyPushReceiver` | generic reception (deep-link push) |
+| `service/PushIntentService` | asynchronous processing of pushes |
+| `di/PushComponent` + `PushModule` | Dagger DI of the push module |
+| `commons/push/JPushConstant` | JPush constants |
+| `commons/push/model/PushDeepLinkModel`, `HuaweiPushDeeplinkModel` | push → deep-link mapping |
+| `park/model/UpdatePushStatusRequest/Response` | server opt-in/opt-out sync |
+| `facilityui/model/jpushModel/JPushCreateReminderScheduleBody` · `…Delete…` | **scheduled reminders** (wait times / hours) via JPush |
+| `shdr/geo_location/manager/LocalNotificationHelper` | geolocated **local** notifications |
 
-Endpoints associés : `unified-messaging-platform/api/jpush/{create,delete}`, `…/tag/device`,
+Associated endpoints: `unified-messaging-platform/api/jpush/{create,delete}`, `…/tag/device`,
 `…/v2/guest/messages` (spec §5.7).
 
 ---
 
-## 5. Headers dynamiques & pile d'intercepteurs
+## 5. Dynamic headers & interceptor stack
 
-**11 intercepteurs** (code réel). Un `RequestInterceptor` pose des headers à l'aller ; un
-`ResponseInterceptor` traite le code retour. Tableau exhaustif :
+**11 interceptors** (actual code). A `RequestInterceptor` sets headers on the way out; a
+`ResponseInterceptor` handles the return code. Exhaustive table:
 
-| Intercepteur | Header(s) posé(s) | Valeur / logique | Portée |
+| Interceptor | Header(s) set | Value / logic | Scope |
 | :--- | :--- | :--- | :--- |
-| `httpclient/AuthenticationInterceptor` | `timestamp`, `SHDR_R`, `SHDR_V`, `x-disney-ctoken` | signature (voir §5.1) ; `x-disney-ctoken` **seulement** si invité connecté **et** type `…mdx.guest` | par requête authentifiée |
-| `facility/interceptors/AcceptLanguageInterceptor` | `Accept-Language` | locale courante | global |
+| `httpclient/AuthenticationInterceptor` | `timestamp`, `SHDR_R`, `SHDR_V`, `x-disney-ctoken` | signature (see §5.1); `x-disney-ctoken` **only** if guest logged in **and** type `…mdx.guest` | per authenticated request |
+| `facility/interceptors/AcceptLanguageInterceptor` | `Accept-Language` | current locale | global |
 | `support/interceptors/SHDRDDPInterceptor` | `x-ddp-version` | `"d" + ddpPrefix` | global |
-| `support/interceptors/SHDRTokenDirectionInterceptor` | `X-Disney-Internal-SHDR-APIM` | `"true"` | par requête |
-| `support/interceptors/SHDRSoftLaunchInterceptor` | `X-Disney-Internal-PoolOverride-WDPROAPI` | chaîne de **145 × `Y`** (override de pool, soft-launch) | si soft-launch |
-| `support/interceptors/SHDRAliyunTigerTallyRequestInterceptor` | `wToken`, `ali_sign_whash` | `AliyunTigerTallyHelper.generateWHashValue(url)` → `generateWTokenValue(whash)` (anti-bot natif) | togglé par ACP |
-| `support/interceptors/SHDRDataAbusePreventionInterceptor` | `x-encrypted-key`, `x-signature` | signature **RSA** (clés en dur `PUBLIC_KEY_PROD_SL`, `PUBLIC_KEY_DDP_LATEST_STAGE_LT`) | **uniquement** `/myplan-vas/ticket-list` |
-| `payment/httpclient/ConversationIdInterceptor` | `X-Conversation-Id` | id de conversation | paiement |
-| `support/interceptors/Http429ErrorCodeInterceptor` | — (réponse) | bannière ACP sur code spécial (voir §6) | global (okhttp) |
-| `httpclient/RequestInterceptor`, `ResponseInterceptor` | — | interfaces de base de la pile | — |
+| `support/interceptors/SHDRTokenDirectionInterceptor` | `X-Disney-Internal-SHDR-APIM` | `"true"` | per request |
+| `support/interceptors/SHDRSoftLaunchInterceptor` | `X-Disney-Internal-PoolOverride-WDPROAPI` | string of **145 × `Y`** (pool override, soft-launch) | if soft-launch |
+| `support/interceptors/SHDRAliyunTigerTallyRequestInterceptor` | `wToken`, `ali_sign_whash` | `AliyunTigerTallyHelper.generateWHashValue(url)` → `generateWTokenValue(whash)` (native anti-bot) | toggled by ACP |
+| `support/interceptors/SHDRDataAbusePreventionInterceptor` | `x-encrypted-key`, `x-signature` | **RSA** signature (hard-coded keys `PUBLIC_KEY_PROD_SL`, `PUBLIC_KEY_DDP_LATEST_STAGE_LT`) | **only** `/myplan-vas/ticket-list` |
+| `payment/httpclient/ConversationIdInterceptor` | `X-Conversation-Id` | conversation id | payment |
+| `support/interceptors/Http429ErrorCodeInterceptor` | — (response) | ACP banner on a special code (see §6) | global (okhttp) |
+| `httpclient/RequestInterceptor`, `ResponseInterceptor` | — | base interfaces of the stack | — |
 
-### 5.1 Signature de requête (`AuthenticationInterceptor`, code réel) 🧵
+### 5.1 Request signature (`AuthenticationInterceptor`, actual code) 🧵
 
 ```java
 String path   = request.getUrl().getPath();
@@ -288,63 +288,63 @@ request.putHeader("SHDR_R", SHDR_R);
 request.putHeader("SHDR_V", SHDR_V);
 ```
 
-- `withPublicAuthentication()` → type `com.disney.wdpro.android.mdx.public` → **pas** de
-  `x-disney-ctoken` (seulement `timestamp`/`SHDR_R`/`SHDR_V`).
-- `withGuestAuthentication()` → type `…mdx.guest` → ajoute `x-disney-ctoken` si connecté.
+- `withPublicAuthentication()` → type `com.disney.wdpro.android.mdx.public` → **no**
+  `x-disney-ctoken` (only `timestamp`/`SHDR_R`/`SHDR_V`).
+- `withGuestAuthentication()` → type `…mdx.guest` → adds `x-disney-ctoken` if logged in.
 
 ---
 
-## 6. Réponses négatives & codes d'erreur
+## 6. Negative responses & error codes
 
-Gestion réelle des codes retour (depuis `AuthenticationInterceptor` + `Http429ErrorCodeInterceptor`) :
+Actual handling of the return codes (from `AuthenticationInterceptor` + `Http429ErrorCodeInterceptor`):
 
-| Code | Traitement (code réel) 🧵 |
+| Code | Handling (actual code) 🧵 |
 | :---: | :--- |
-| **401** Unauthorized | `AuthenticationInterceptor.intercept(Response)` : `peekAuthToken("…mdx.guest.refresh")` → si présent `refreshGuestToken(refresh)` → **retry** (`shouldRetryRequest` tant que `retryCount < 2`). |
-| **403** Forbidden | `authManager.logout()` (déconnexion de l'invité). |
-| **429** Too Many Requests | `Http429ErrorCodeInterceptor` : récupère `ACPUtils.getStatusCodeMessage()` (liste `HttpStatusCodeMessageEntity{statusCode, message, whiteList}`), et si l'URL n'est pas en whitelist affiche une bannière **MulanBanner** (type ERROR, auto-cancel 2 s). |
-| **503** Service Unavailable (et autres codes « spéciaux ») | même mécanisme ACP que 429 : message piloté serveur via `HttpStatusCodeMessageEntity` → bannière si configuré pour ce code. |
-| 2xx | décodage via `withResponseDecoder(...)` (décodeur par ApiClient). |
+| **401** Unauthorized | `AuthenticationInterceptor.intercept(Response)`: `peekAuthToken("…mdx.guest.refresh")` → if present `refreshGuestToken(refresh)` → **retry** (`shouldRetryRequest` while `retryCount < 2`). |
+| **403** Forbidden | `authManager.logout()` (guest logout). |
+| **429** Too Many Requests | `Http429ErrorCodeInterceptor`: fetches `ACPUtils.getStatusCodeMessage()` (list `HttpStatusCodeMessageEntity{statusCode, message, whiteList}`), and if the URL is not whitelisted shows a **MulanBanner** banner (type ERROR, auto-cancel 2 s). |
+| **503** Service Unavailable (and other "special" codes) | same ACP mechanism as 429: server-driven message via `HttpStatusCodeMessageEntity` → banner if configured for that code. |
+| 2xx | decoding via `withResponseDecoder(...)` (per-ApiClient decoder). |
 
-- Les messages d'erreur affichés sont donc **pilotés par ACP** (configurables à distance), pas
-  codés en dur. 🧵📦
-- Jetons : `POST ctoken-service/api/v1/ext/token/validate` et `…/refresh` (spec §3.2/§9.2)
-  sous-tendent le cycle 401→refresh.
+- The displayed error messages are therefore **ACP-driven** (remotely configurable), not
+  hard-coded. 🧵📦
+- Tokens: `POST ctoken-service/api/v1/ext/token/validate` and `…/refresh` (spec §3.2/§9.2)
+  underpin the 401→refresh cycle.
 
 ---
 
-## 7. Schémas DTO des API protégées
+## 7. DTO schemas of the protected APIs
 
-> Extraits des **classes modèles réelles** (`com.disney.wdpro.*.model`). Types Java → notation
-> compacte. (Avant déballage, ces DTO étaient inaccessibles ; ils le sont désormais.)
+> Extracted from the **actual model classes** (`com.disney.wdpro.*.model`). Java types → compact
+> notation. (Before unpacking, these DTOs were inaccessible; they are now available.)
 
 ### 7.1 Premier Access / DPA (`dlr/fastpass_lib/common/model`) 🧵
 
 ```ts
-// DLRFastPassOfferResponse  (hérite de fastpassui OfferResponse)
+// DLRFastPassOfferResponse  (inherits from fastpassui OfferResponse)
 interface DLRFastPassOfferResponse {
   id: string;
   isLocked: boolean;
-  score: number;                      // offre scorée (pertinence)
+  score: number;                      // scored offer (relevance)
   conflicts: DLRFastPassPartyMemberConflict[];
-  // hérités d'OfferResponse :
-  startDateTime: Date; endDateTime: Date;        // fenêtre de l'offre
-  operationalDate?: Date; /* + 1 date */         // dates opérationnelles
+  // inherited from OfferResponse:
+  startDateTime: Date; endDateTime: Date;        // offer window
+  operationalDate?: Date; /* + 1 date */         // operational dates
   guestConflicts: GuestConflicts[];
-  impactedScheduleItems: ImpactedScheduleItem[]; // impacts sur l'itinéraire
+  impactedScheduleItems: ImpactedScheduleItem[]; // itinerary impacts
 }
 
-// DLRBookStatusResponse  (hérite de BookStatusResponse)
+// DLRBookStatusResponse  (inherits from BookStatusResponse)
 interface DLRBookStatusResponse {
   parties: StandardPartyResponse[];
   remainingSelections: RemainingSelectionResponse[];
   eligibleSelectionTime: DLREligibleSelectionTimeResponse;
 }
-// Voisins : DLRFastPassEligibleDates, DLRLockOfferResponse, DLROfferTime,
-//           DLRFastPassTimeAndExperienceOffers(WithConflicts|ErrorModel)
+// Neighbors: DLRFastPassEligibleDates, DLRLockOfferResponse, DLROfferTime,
+//            DLRFastPassTimeAndExperienceOffers(WithConflicts|ErrorModel)
 ```
 
-### 7.2 Restauration (`facility/model`) 🧵
+### 7.2 Dining (`facility/model`) 🧵
 
 ```ts
 interface Menus {                       // GET product-service/orchestration/menus/{facilityId}
@@ -354,98 +354,98 @@ interface Menus {                       // GET product-service/orchestration/men
 }
 interface MenuItem {
   id: string; names: Names;
-  defaultSelection: boolean; mickeyCheck: boolean;     // plat « healthy » Mickey Check
+  defaultSelection: boolean; mickeyCheck: boolean;     // "healthy" Mickey Check dish
   descriptions?: Descriptions; media?: Media; prices?: Prices;
   allergens: string[]; alternateAllergens: string[]; beverages: Beverage[];
 }
-// + Menu, MenuGroup, RestaurantScheduleDTO (horaires/meal-periods)
+// + Menu, MenuGroup, RestaurantScheduleDTO (hours/meal-periods)
 ```
 
-### 7.3 Auth / jetons (`httpclient/authentication`, `service/model`) 🧵
-- `OneKeyLoginBody` → `LoginSIMAuthResponse` (login opérateur, §3.1).
+### 7.3 Auth / tokens (`httpclient/authentication`, `service/model`) 🧵
+- `OneKeyLoginBody` → `LoginSIMAuthResponse` (carrier login, §3.1).
 - `ValidateToken` body `{encodedAccessToken, channelCode, businessCode, accessToken}` →
   `ValidateTokenResponse`.
 - `Refresh` body `{refreshToken, channelCode, businessCode, signature, timestamp, nonce}` →
-  `RefreshTokenResponse` (spec §9.2 pour les formules).
+  `RefreshTokenResponse` (spec §9.2 for the formulas).
 - `ValidatePushRequestBody`, `UpdatePushStatusRequest/Response` (push).
 
 ### 7.4 FacialPass 🧵
-Corps = **`HashMap<String,Object>`** (pas de DTO typé) : `check/quality`,
+Body = **`HashMap<String,Object>`** (no typed DTO): `check/quality`,
 `one-one-check`, `ocr/identification_photo`, `upload/basePhoto`, `checkVid`,
-`tickets/change-apholder-name`… (19 endpoints, spec §9.5). → à documenter champ-à-champ par
-capture runtime (corps non typés dans le bytecode).
+`tickets/change-apholder-name`… (19 endpoints, spec §9.5). → to be documented field by field via a
+runtime capture (untyped bodies in the bytecode).
 
-### 7.5 Liaison / scan (`shdr_binding_lib`) 🧵
-`ScanJsonBean` (payload du QR), `BindingAction`/`ZootopiaBindingAction` (actions post-scan).
+### 7.5 Linking / scan (`shdr_binding_lib`) 🧵
+`ScanJsonBean` (QR payload), `BindingAction`/`ZootopiaBindingAction` (post-scan actions).
 
 ---
 
-## 8. Règles métier
+## 8. Business rules
 
-### 8.1 Premier Access / DPA (≈ « Lightning Lane ») 🧵
-- Implémenté par **`dlr/fastpass_lib`** (lib FastPass **de Disneyland Resort réutilisée**) sur
+### 8.1 Premier Access / DPA (≈ "Lightning Lane") 🧵
+- Implemented by **`dlr/fastpass_lib`** (Disneyland Resort FastPass lib **reused**) on
   `shdr-gxp-service/services/orchestration/*`.
-- Cycle : **dates éligibles → offres scorées → lock inventaire → booking → entitlement**, avec
-  **résolution de conflits de party** (`DLRFastPassPartyMemberConflict`, `GuestConflicts`) et
-  **impacts sur l'itinéraire** (`ImpactedScheduleItem`). Offres **notées** (`score`) et
-  **verrouillables** (`isLocked`) avant confirmation.
-- Timeout réseau dédié 15 s (`getFastPassServiceUrl()`, spec §9.5), header `X-Guest-ID`.
+- Cycle: **eligible dates → scored offers → inventory lock → booking → entitlement**, with
+  **party-conflict resolution** (`DLRFastPassPartyMemberConflict`, `GuestConflicts`) and
+  **itinerary impacts** (`ImpactedScheduleItem`). Offers are **scored** (`score`) and
+  **lockable** (`isLocked`) before confirmation.
+- Dedicated 15 s network timeout (`getFastPassServiceUrl()`, spec §9.5), header `X-Guest-ID`.
 
-### 8.2 Files virtuelles — Standby Pass 🧵
+### 8.2 Virtual queues — Standby Pass 🧵
 - `SHDRStandByPassManager` + `SHDRStandByPassLandingActivity` + `StandbyPassInfo` =
-  l'équivalent SHDR de la **virtual queue** (le module US `virtualqueue` est absent). Réservation
-  horaire gratuite d'accès à une attraction, confirmée via `SHDRReviewAndConfirmOfferState`.
+  the SHDR equivalent of the **virtual queue** (the US `virtualqueue` module is absent). Free
+  timed reservation of access to an attraction, confirmed via `SHDRReviewAndConfirmOfferState`.
 
-### 8.3 Restauration 🧵
-- **Informationnel + mobile order**, pas de réservation de table (contraste DLP **DRS**) :
-  consultation de menus (`MenuApiClient` → `Menus`), périodes de repas & **dining plans**
-  (`DiningFacetStrategy`, `DiningDetailConfig`), puis commande via **commerce H5** + `shdr-cart-core`.
+### 8.3 Dining 🧵
+- **Informational + mobile order**, no table reservation (contrast with DLP's **DRS**):
+  menu browsing (`MenuApiClient` → `Menus`), meal periods & **dining plans**
+  (`DiningFacetStrategy`, `DiningDetailConfig`), then ordering via **commerce H5** + `shdr-cart-core`.
 
-### 8.4 Portefeuille (billets & pass) 🧵
-- Liaison au compte par **scan QR** (`ScanViewModel`) ou **saisie du numéro**
+### 8.4 Wallet (tickets & passes) 🧵
+- Account linking by **QR scan** (`ScanViewModel`) or **number entry**
   (`InputNumberActivity`) → `BindingAction` → `ticket-management-service/v2` +
-  `central…/commerce/binding`. Gestion des **pass annuels** (upgrade/renew via commerce H5) et des
+  `central…/commerce/binding`. Handling of **annual passes** (upgrade/renew via commerce H5) and
   entitlements (`entitlement-view-assembly-service`, spec §5.4).
-- `/myplan-vas/ticket-list` (liste des billets du portefeuille) est **signé RSA** (anti-abus,
+- `/myplan-vas/ticket-list` (the wallet's ticket list) is **RSA signed** (anti-abuse,
   `SHDRDataAbusePreventionInterceptor`).
 
 ---
 
-## 9. Client de référence & requêtes authentifiées
+## 9. Reference client & authenticated requests
 
-Un client Python de référence (protocole de signature + construction des requêtes publiques et
-invité) est fourni : **[`tools/shdr_reference_client.py`](./tools/shdr_reference_client.py)**.
+A reference Python client (signature protocol + construction of public and guest requests) is
+provided: **[`tools/shdr_reference_client.py`](./tools/shdr_reference_client.py)**.
 
-- Il **calcule** `timestamp`/`SHDR_R`/`SHDR_V` exactement comme `AuthenticationInterceptor` (§5.1).
-- **Requête publique** (`withPublicAuthentication`) : headers `timestamp`/`SHDR_R`/`SHDR_V` seuls.
-- **Requête invité** (`withGuestAuthentication`) : ajoute `x-disney-ctoken =
+- It **computes** `timestamp`/`SHDR_R`/`SHDR_V` exactly like `AuthenticationInterceptor` (§5.1).
+- **Public request** (`withPublicAuthentication`): headers `timestamp`/`SHDR_R`/`SHDR_V` only.
+- **Guest request** (`withGuestAuthentication`): adds `x-disney-ctoken =
   base64(guestToken + "&SHDR_APP_Android&API_GW")`.
-- Par défaut **dry-run** (il imprime la requête signée ; il n'émet rien). N'envoyer une requête
-  réelle que dans le respect des règles du programme (asset en scope, hors fenêtre de maintenance,
-  identification), jamais de scan/automatisation.
+- Defaults to **dry-run** (it prints the signed request; it emits nothing). Issue a real request
+  only in compliance with the program's rules (asset in scope, out of the maintenance window,
+  identification), never scanning/automation.
 
-> ⚠️ Le client **n'embarque aucun secret** : `guestToken`/chemin sont des paramètres.
+> ⚠️ The client **embeds no secret**: `guestToken`/path are parameters.
 
 ---
 
-## 10. Correspondance DLP ↔ SHDR
+## 10. DLP ↔ SHDR mapping
 
-| Concept DLP (spec DLP) | Équivalent SHDR | Note |
+| DLP concept (DLP spec) | SHDR equivalent | Note |
 | :--- | :--- | :--- |
-| Auth **Disney OneID / MyDisney** (JGC) | **CuroAuth** + `ctoken-service` + login **opérateur** one-tap | §3 spec ; pile chinoise |
-| **DRS** (réservation de table) | menus + mobile order (pas de réservation de table) | §8.3 |
+| **Disney OneID / MyDisney** auth (JGC) | **CuroAuth** + `ctoken-service` + **carrier** one-tap login | §3 spec; Chinese stack |
+| **DRS** (table reservation) | menus + mobile order (no table reservation) | §8.3 |
 | **Premier Access** | **DPA** via `dlr/fastpass_lib` + `shdr-gxp-service` | §8.1 |
 | **Virtual Queue** | **Standby Pass** (`SHDRStandByPass*`) | §8.2 |
-| **Portefeuille / billetterie** | liaison scan/numéro + `ticket-management-service` + commerce H5 | §8.4 |
-| **Clé de chambre BLE (Allegion)** | — (absent) | hôtels en H5 (`central…/hotel`) |
-| WaitTimes temps réel | `resource-assembler-platform/public/wait-times/{dest}` | spec §5.1 |
-| Cartographie | **Baidu Maps** (`baidu`, `routematrix`) au lieu de Google | — |
+| **Wallet / ticketing** | scan/number linking + `ticket-management-service` + commerce H5 | §8.4 |
+| **BLE room key (Allegion)** | — (absent) | hotels in H5 (`central…/hotel`) |
+| Real-time WaitTimes | `resource-assembler-platform/public/wait-times/{dest}` | spec §5.1 |
+| Mapping | **Baidu Maps** (`baidu`, `routematrix`) instead of Google | — |
 | Push (FCM) | **JPush + Huawei Push** | §4.3 |
 | Analytics (Adobe) | **SensorsData (神策)** + **TingYun** APM | spec §6 |
-| Anti-abus / gateway | **TigerTally** (`wToken`) + signature `SHDR_V` + RSA ticket-list | §5 |
+| Anti-abuse / gateway | **TigerTally** (`wToken`) + `SHDR_V` signature + RSA ticket-list | §5 |
 
 ---
 
-> 📎 **Provenance** : code décompilé `com.disney.*` (déballage SecNeo statique, `SHDR_API_SPEC.md` §8),
-> croisé avec `environments.json` 📦 et ressources 🧾. **Statique** — aucun appel réseau émis.
-> Compléter les corps JSON non typés (FacialPass, etc.) par capture runtime au fil de l'eau.
+> 📎 **Provenance**: decompiled `com.disney.*` code (static SecNeo unpacking, `SHDR_API_SPEC.md` §8),
+> cross-referenced with `environments.json` 📦 and resources 🧾. **Static** — no network call issued.
+> Complete the untyped JSON bodies (FacialPass, etc.) by runtime capture over time.

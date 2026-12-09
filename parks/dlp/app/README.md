@@ -1,13 +1,13 @@
-# Export de l'application Disneyland Paris 7.17.2
+# Export of the Disneyland Paris app 7.17.2
 
-Cet arbre reprend l'organisation `app/src/main/` des autres parcs. L'APK de base `fr.disneylandparis.android` 7.17.2 (`versionCode 1017172292`, SHA-256 `083d96f1a9e6ece2b816f6573c33a49e5aa479b699fc9317d715510d6481cd78`) provient du XAPK local `Disneyland®+Paris_7.17.2.xapk`.
+This tree follows the `app/src/main/` layout of the other parks. The base APK `fr.disneylandparis.android` 7.17.2 (`versionCode 1017172292`, SHA-256 `083d96f1a9e6ece2b816f6573c33a49e5aa479b699fc9317d715510d6481cd78`) comes from the local XAPK `Disneyland®+Paris_7.17.2.xapk`.
 
-- `src/main/java/` : décompilation des **6 DEX** (29 783 fichiers `.java`) avec JADX 1.5.6 sur JDK 21, DEX par DEX (`-Xmx1500m`, `--no-res --threads-count 1 --show-bad-code`). L'application est en React Native/Expo : le Java contient le shell Android, les modules natifs (`com.dlp`, OneID, Allegion, Airship, AppDynamics, Contentsquare…) et les bibliothèques React Native.
-- `src/main/resources/raw_apk/` : 14 841 fichiers non-DEX des 20 APK du XAPK (sans `app-metadata.properties`), séparés par split, plus `manifest.json`. Extraction : [`tools/export_xapk_resources.py`](../../../tools/export_xapk_resources.py).
-- `jadx-logs/` : un journal par DEX et `status.tsv`. Les 6 DEX sortent avec le code `3` (erreurs partielles, code conservé) : 22 31 12 7 40 72 erreurs selon le DEX.
+- `src/main/java/`: decompilation of the **6 DEX files** (29,783 `.java` files) with JADX 1.5.6 on JDK 21, DEX by DEX (`-Xmx1500m`, `--no-res --threads-count 1 --show-bad-code`). The app is React Native/Expo: the Java holds the Android shell, the native modules (`com.dlp`, OneID, Allegion, Airship, AppDynamics, Contentsquare…) and the React Native libraries.
+- `src/main/resources/raw_apk/`: 14,841 non-DEX files from the 20 APKs of the XAPK (without `app-metadata.properties`), separated by split, plus `manifest.json`. Extraction: [`tools/export_xapk_resources.py`](../../../tools/export_xapk_resources.py).
+- `jadx-logs/`: one log per DEX and `status.tsv`. The 6 DEX files exit with code `3` (partial errors, code kept): 22 31 12 7 40 72 errors depending on the DEX.
 
-**Non publiés** : les DEX (régénérables depuis le XAPK des Releases), les `resources.arsc` (clés tierces) et **`assets/index.android.bundle`**, le bundle Hermes (≈37,5 Mo) qui contient toute la logique JavaScript mais aussi les clés d'API embarquées. Il reste dans l'export local ; [`DLP_APP_INTERNALS.md`](../DLP_APP_INTERNALS.md) documente ce qui en a été extrait.
+**Not published**: the DEX files (regenerable from the XAPK in Releases), the `resources.arsc` files (third-party keys) and **`assets/index.android.bundle`**, the Hermes bundle (≈37.5 MB) which contains all of the JavaScript logic but also the embedded API keys. It stays in the local export; [`DLP_APP_INTERNALS.md`](../DLP_APP_INTERNALS.md) documents what was extracted from it.
 
-**Secrets** : les 17 JWT et 4 constantes de test du SDK Allegion (`com/allegion/accesssdk/BuildConfig.java`, `com/allegion/accesshub/BuildConfig.java`) sont remplacés par `REDACTED_ALLEGION_JWT` et `REDACTED_ALLEGION_VALUE`. Une recherche des autres motifs connus n'a rien trouvé dans les fichiers versionnés.
+**Secrets**: the 17 JWTs and 4 test constants of the Allegion SDK (`com/allegion/accesssdk/BuildConfig.java`, `com/allegion/accesshub/BuildConfig.java`) are replaced by `REDACTED_ALLEGION_JWT` and `REDACTED_ALLEGION_VALUE`. A search for the other known patterns found nothing in the versioned files.
 
-Les fichiers Java sont des reconstructions, pas le code source original ni un projet Android compilable.
+The Java files are reconstructions, not the original source code nor a compilable Android project.

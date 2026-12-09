@@ -1,13 +1,13 @@
-# Source décompilée — Shanghai Disney Resort (`com.disney.shanghaidisneyland_goo` v14.1)
+# Decompiled source — Shanghai Disney Resort (`com.disney.shanghaidisneyland_goo` v14.1)
 
-Code **reverse-engineeré** de l'app SHDR, obtenu **100 % statiquement** (sans device ni root) :
+**Reverse-engineered** code of the SHDR app, obtained **100% statically** (no device, no root):
 
-1. L'APK est packé **SecNeo / Bangcle** — mais SecNeo ne masque que les premiers 128 Ko de chaque DEX.
-2. Les 6 vrais DEX ont été reconstruits avec [`../../../../tools/secneo_dex_unpack.py`](../../../../tools/secneo_dex_unpack.py) (reconstruction en-tête + `string_ids` depuis le `map_list`).
-3. Décompilation `jadx 1.5.6` : `jadx --no-res --no-debug-info -d . out/classes*.dex`.
+1. The APK is packed with **SecNeo / Bangcle** — but SecNeo only masks the first 128 KB of each DEX.
+2. The 6 real DEX files were reconstructed with [`../../../../tools/secneo_dex_unpack.py`](../../../../tools/secneo_dex_unpack.py) (header + `string_ids` reconstruction from the `map_list`).
+3. `jadx 1.5.6` decompilation: `jadx --no-res --no-debug-info -d . out/classes*.dex`.
 
-**Portée :** seul le code applicatif **`com/disney/**`** est conservé (`com.disney.wdpro.*` = plateforme Disney WDPR localisée Chine, `com.disney.shdr.*`, `com.disney.shanghaidisneyland_goo` = ressources `R`). Les SDK tiers décompilés (androidx, baidu, alipay, aliyun, tencent, sensorsdata, bouncycastle, cocos, meicam…) ont été **retirés** (bruit, non spécifiques à SHDR).
+**Scope:** only the application code **`com/disney/**`** is kept (`com.disney.wdpro.*` = the Disney WDPR platform localized for China, `com.disney.shdr.*`, `com.disney.shanghaidisneyland_goo` = `R` resources). The decompiled third-party SDKs (androidx, baidu, alipay, aliyun, tencent, sensorsdata, bouncycastle, cocos, meicam…) have been **removed** (noise, not specific to SHDR).
 
-**Détail des API reconstruites depuis ce code :** voir [`../../../SHDR_API_SPEC.md`](../../../SHDR_API_SPEC.md) §9 (Référence API Code-Backed).
+**Details of the APIs reconstructed from this code:** see [`../../../SHDR_API_SPEC.md`](../../../SHDR_API_SPEC.md) §9 (Code-Backed API Reference).
 
-> ⚠️ Décompilation jadx : noms de variables synthétiques, certains corps avec quelques erreurs résiduelles (`jadx` a signalé un faible taux d'erreurs). Les petits DEX (`classes6/7`) ont une portion chiffrée plus large → classes partielles ; le code applicatif clé est dans les gros DEX. Projet éducatif / interopérabilité.
+> ⚠️ jadx decompilation: synthetic variable names, some bodies with a few residual errors (`jadx` reported a low error rate). The small DEX files (`classes6/7`) have a larger encrypted portion → partial classes; the key application code is in the large DEX files. Educational / interoperability project.

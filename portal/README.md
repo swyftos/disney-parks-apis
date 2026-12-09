@@ -1,62 +1,62 @@
-# 🌐 Atlas — portail 3D Disney Parks
+# 🌐 Atlas — Disney Parks 3D portal
 
-Explorateur **3D interactif** du reverse engineering des applications Disney Parks.
-Une planète que l'on fait tourner pour choisir une destination, puis quatre
-« mondes » 3D par application : architecture, API internes, code source décompilé
-et implémentation. Ton bleu ciel, tout en WebGL (Three.js).
+An **interactive 3D** explorer of the Disney Parks apps reverse engineering.
+A planet you spin to pick a destination, then four 3D "worlds" per app:
+architecture, internal APIs, decompiled source code and implementation.
+Sky-blue tone, all in WebGL (Three.js).
 
-## Expérience
+## Experience
 
-1. **Globe** — faites tourner la Terre, chaque destination est un marqueur par pays.
-   Le jour et la nuit sont calculés en temps réel à partir de l'heure (point subsolaire) : image satellite côté jour,
-   lumières des villes côté nuit, et chaque marqueur indique ☀ jour ou ☾ nuit.
-2. **Hub du parc** — la sphère de l'app au centre, reliée à 4 mondes à explorer.
-   La version d'APK analysée et son état (vérifié en direct / indexé) sont toujours affichés.
-3. **Les 4 mondes 3D :**
-   - **Fonctionnement** — graphe d'architecture : chaque service relié aux autres
-     (client → plateforme → services → stockage / SDK / natif). Cliquez un nœud pour son détail.
-   - **API internes** — le client au centre, les endpoints en étoile, des **paquets animés**
-     qui circulent sur les liens ; chaque endpoint indique méthode, hôte, statut et ce qu'il répond.
-   - **Code source** — nuage de packages dimensionnés à l'**échelle réelle** (nombre de classes
-     décompilées) ; un clic ouvre le package sur GitHub.
-   - **Implémentation** — cartes de commandes/scripts à copier pour rejouer les preuves.
-4. **Historique APK** — bouton version : APK 1 (indexée) ⇄ APK 2 (à importer) + chargement
-   du diff dès qu'une nouvelle version est ajoutée.
+1. **Globe** — spin the Earth; each destination is a per-country marker.
+   Day and night are computed in real time from the clock (subsolar point): satellite imagery on the day side,
+   city lights on the night side, and each marker shows ☀ day or ☾ night.
+2. **Park hub** — the app sphere at the center, linked to 4 worlds to explore.
+   The analyzed APK version and its state (live-verified / indexed) are always shown.
+3. **The 4 3D worlds:**
+   - **How it works** — architecture graph: each service linked to the others
+     (client → platform → services → storage / SDK / native). Click a node for its detail.
+   - **Internal APIs** — the client at the center, endpoints in a star, **animated packets**
+     traveling along the links; each endpoint shows method, host, status and what it returns.
+   - **Source code** — a cloud of packages sized to **real scale** (number of decompiled
+     classes); a click opens the package on GitHub.
+   - **Implementation** — cards of commands/scripts to copy and replay the evidence.
+4. **APK history** — version button: APK 1 (indexed) ⇄ APK 2 (to import) + diff loading
+   as soon as a new version is added.
 
 ## Stack
 
-Vite · TypeScript · Three.js · three-globe · CSS2DRenderer (labels 3D cliquables).
-Aucune donnée dynamique : tout est dérivé statiquement des artefacts du dépôt
-(specs, internals DLP, source décompilée). Aucun secret, aucun endpoint appelé en direct.
+Vite · TypeScript · Three.js · three-globe · CSS2DRenderer (clickable 3D labels).
+No dynamic data: everything is derived statically from the repository artifacts
+(specs, DLP internals, decompiled source). No secrets, no endpoint called live.
 
-## Lancer en local
+## Run locally
 
 ```bash
 cd portal
 npm install
 npm run dev      # http://localhost:5173
-npm run build    # bundle de production → dist/
-npm run preview  # sert dist/
+npm run build    # production bundle → dist/
+npm run preview  # serves dist/
 ```
 
-## Déploiement
+## Deployment
 
-GitHub Pages via `.github/workflows/portal-pages.yml` (build + deploy à chaque push
-sur `main` touchant `portal/`). Activer une fois : **Settings → Pages → Source =
-GitHub Actions**. `base` relatif, le site fonctionne en racine comme sous
+GitHub Pages via `.github/workflows/portal-pages.yml` (build + deploy on every push
+to `main` touching `portal/`). Enable once: **Settings → Pages → Source =
+GitHub Actions**. Relative `base`, the site works at the root as well as under
 `/<repo>/`.
 
-## Langues
+## Languages
 
-Interface et contenus en **français, anglais et espagnol**. Le bouton FR/EN/ES du HUD change
-la langue ; le choix est gardé dans `localStorage` (`atlas-lang`).
+UI and content in **French, English and Spanish**. The FR/EN/ES button in the HUD switches
+the language; the choice is kept in `localStorage` (`atlas-lang`).
 
-- Textes d'interface : `src/i18n.ts` (un dictionnaire par langue, mêmes clés).
-- Contenus des parcs : `src/data.ts` (français, référence), `src/data.en.ts` et `src/data.es.ts`
-  (traductions de la prose uniquement : ids, chemins, hôtes, méthodes et chiffres identiques).
-  Toute modification de `data.ts` doit être reportée dans les deux traductions.
+- UI strings: `src/i18n.ts` (one dictionary per language, same keys).
+- Park content: `src/data.ts` (French, reference), `src/data.en.ts` and `src/data.es.ts`
+  (prose translations only: ids, paths, hosts, methods and numbers identical).
+  Any change to `data.ts` must be mirrored in both translations.
 
-## Données
+## Data
 
-Modèle dans `src/data.ts` : 8 destinations (DLP, TDR, WDW, DLR, HKDL, SHDR, Aulani, DCL),
-leurs graphes d'architecture, endpoints, distribution de packages (comptes réels) et commandes.
+Model in `src/data.ts`: 8 destinations (DLP, TDR, WDW, DLR, HKDL, SHDR, Aulani, DCL),
+their architecture graphs, endpoints, package distribution (real counts) and commands.

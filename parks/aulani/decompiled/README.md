@@ -1,14 +1,14 @@
-# Sources décompilées — Aulani 2.4.0
+# Decompiled sources — Aulani 2.4.0
 
-Ce dossier contient les interfaces Java natives extraites de l'APK de base `com.disney.myaulanimobile_goo.apk` (SHA-256 `360788c53933df17dcb3b5dfbc03260c0327618400b0dce84c7f193f533e6689`) avec JADX 1.5.6. Chaque fichier garde son nom de package et le commentaire JADX qui indique son DEX d'origine (`classes4.dex`). Les trois interfaces OneID sont des sources reconstruites, distinctes du code métier Flutter.
+This folder contains the native Java interfaces extracted from the base APK `com.disney.myaulanimobile_goo.apk` (SHA-256 `360788c53933df17dcb3b5dfbc03260c0327618400b0dce84c7f193f533e6689`) with JADX 1.5.6. Each file keeps its package name and the JADX comment that indicates its source DEX (`classes4.dex`). The three OneID interfaces are reconstructed sources, distinct from the Flutter business code.
 
-| Source | Utilité |
+| Source | Purpose |
 | --- | --- |
-| [`GCService.java`](java/com/disney/id/android/services/GCService.java) | Routes OneID JGC v8. |
-| [`OrchestrationService.java`](java/com/disney/id/android/network/OrchestrationService.java) | Routes de l'orchestration OneID. |
-| [`MigrationService.java`](java/com/disney/id/android/network/MigrationService.java) | Échange du jeton ancien vers OneID. |
-| [`flutter_aot_routes.txt`](flutter_aot_routes.txt) | 73 chaînes `/api/v1/...` trouvées dans `libapp.so`, avec leur offset hexadécimal. |
+| [`GCService.java`](java/com/disney/id/android/services/GCService.java) | OneID JGC v8 routes. |
+| [`OrchestrationService.java`](java/com/disney/id/android/network/OrchestrationService.java) | OneID orchestration routes. |
+| [`MigrationService.java`](java/com/disney/id/android/network/MigrationService.java) | Legacy-token-to-OneID exchange. |
+| [`flutter_aot_routes.txt`](flutter_aot_routes.txt) | 73 `/api/v1/...` strings found in `libapp.so`, with their hexadecimal offset. |
 
-Le code Dart de l'application est compilé AOT dans le split ARM64 `config.arm64_v8a.apk` (SHA-256 `c5b940dbb3630c86a5ddb48b91b0d7e888451461e20d2f5a69aac69f6ab510a5`). REA `inspect-dart-aot` identifie le snapshot (`78da37fed6bf1489361a312568249f3f`, preuve `ev_e9e1de0ac318c88d916f349f80014f5fac371fff952ae5a521f45196f6251459`) mais ne reconstruit pas des fichiers Dart fiables. Le catalogue est donc présenté comme **chaînes du binaire**, sans méthode HTTP ni corps de requête déduits. Les seules réponses réseau confirmées sont celles de la [spécification API](../AULANI_API_SPEC.md).
+The app's Dart code is AOT-compiled into the ARM64 split `config.arm64_v8a.apk` (SHA-256 `c5b940dbb3630c86a5ddb48b91b0d7e888451461e20d2f5a69aac69f6ab510a5`). REA `inspect-dart-aot` identifies the snapshot (`78da37fed6bf1489361a312568249f3f`, evidence `ev_e9e1de0ac318c88d916f349f80014f5fac371fff952ae5a521f45196f6251459`) but does not reconstruct reliable Dart files. The catalog is therefore presented as **binary strings**, with no HTTP method or request body inferred. The only confirmed network responses are those of the [API specification](../AULANI_API_SPEC.md).
 
-Les fichiers sont destinés à l'étude et peuvent contenir des artefacts de décompilation, des noms obfusqués et des références à des classes absentes. Ils ne constituent pas un projet Android compilable.
+The files are for study and may contain decompilation artifacts, obfuscated names and references to missing classes. They do not form a compilable Android project.
