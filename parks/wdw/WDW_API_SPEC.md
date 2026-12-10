@@ -1,6 +1,8 @@
 # Walt Disney World — My Disney Experience (Android 8.26.1)
 
-**Unofficial** specification of the `com.disney.wdw.android` APK. A DEX string proves that a path is embedded in the app; it proves neither its production base URL, nor its HTTP method, nor its anonymous accessibility. No purchase or account flow was called.
+**Unofficial** specification of the `com.disney.wdw.android` APK. A DEX string proves that a path is embedded in the app; it proves neither its production base URL, nor its HTTP method, nor its anonymous accessibility.
+
+> **Runtime-verified companion.** A dynamic reverse-engineering pass on APK **8.27.1** (live network capture + local Couchbase DB dump, `2026-12-10`) documents how the app actually works and how to call its services from the outside. See [`docs/`](docs/README.md): the three-plane architecture (identity, Couchbase **blip** replication, transactional REST), authentication, the **7662-document** catalog extracted from the public sync channel, the data model, and the reproducible method. Extracted data in [`data/`](data/README.md); toolkit in [`tools/re/`](tools/re/README.md). This static spec is inference-level; the `docs/` companion carries per-statement evidence levels (🟢 runtime / 🧩 extracted / 🔵 static / ⚪ unverified).
 
 ## Provenance
 
