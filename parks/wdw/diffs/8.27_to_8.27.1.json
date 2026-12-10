@@ -1,0 +1,184 @@
+{
+  "park": "wdw",
+  "from": "8.27",
+  "to": "8.27.1",
+  "generated": "2026-12-09",
+  "report": "parks/wdw/diffs/8.27_to_8.27.1.md",
+  "note": "8.27.1 decompiled from the APK installed via Play Store on BlueStacks (x86_64, Android 13); 8.27 = repository export. Resources not compared here; named Java, routes and hosts are the reliable signal.",
+  "java": {
+    "added": 2428,
+    "removed": 2425,
+    "modified": 11997,
+    "unchanged": 52606,
+    "oldTotal": 67028,
+    "newTotal": 67031,
+    "obfuscated": {
+      "added": 3,
+      "removed": 3,
+      "modified": 1193
+    }
+  },
+  "packages": [
+    {
+      "pkg": "com/disney/wdpro",
+      "added": 5,
+      "removed": 0,
+      "modified": 6759
+    },
+    {
+      "pkg": "com/google/android",
+      "added": 0,
+      "removed": 0,
+      "modified": 896
+    },
+    {
+      "pkg": "hm0",
+      "added": 608,
+      "removed": 2,
+      "modified": 3
+    },
+    {
+      "pkg": "im0",
+      "added": 0,
+      "removed": 607,
+      "modified": 4
+    },
+    {
+      "pkg": "com/snap/camerakit",
+      "added": 0,
+      "removed": 0,
+      "modified": 252
+    },
+    {
+      "pkg": "androidx/camera/camera2",
+      "added": 0,
+      "removed": 0,
+      "modified": 234
+    },
+    {
+      "pkg": "com/disney/id",
+      "added": 0,
+      "removed": 0,
+      "modified": 159
+    },
+    {
+      "pkg": "th0",
+      "added": 155,
+      "removed": 0,
+      "modified": 1
+    },
+    {
+      "pkg": "uh0",
+      "added": 0,
+      "removed": 153,
+      "modified": 3
+    },
+    {
+      "pkg": "kotlinx/serialization",
+      "added": 0,
+      "removed": 0,
+      "modified": 139
+    },
+    {
+      "pkg": "com/onetrust/otpublishers",
+      "added": 0,
+      "removed": 0,
+      "modified": 136
+    },
+    {
+      "pkg": "com/microblink/blinkcard",
+      "added": 0,
+      "removed": 0,
+      "modified": 88
+    },
+    {
+      "pkg": "kotlinx/coroutines",
+      "added": 0,
+      "removed": 0,
+      "modified": 64
+    },
+    {
+      "pkg": "com/google/common",
+      "added": 0,
+      "removed": 0,
+      "modified": 61
+    },
+    {
+      "pkg": "androidx/compose/foundation",
+      "added": 0,
+      "removed": 0,
+      "modified": 60
+    },
+    {
+      "pkg": "com/contentsquare/android",
+      "added": 0,
+      "removed": 0,
+      "modified": 55
+    },
+    {
+      "pkg": "xo0",
+      "added": 27,
+      "removed": 2,
+      "modified": 24
+    },
+    {
+      "pkg": "yo0",
+      "added": 1,
+      "removed": 24,
+      "modified": 27
+    },
+    {
+      "pkg": "hs0",
+      "added": 48,
+      "removed": 0,
+      "modified": 3
+    },
+    {
+      "pkg": "is0",
+      "added": 0,
+      "removed": 50,
+      "modified": 1
+    },
+    {
+      "pkg": "fc0",
+      "added": 11,
+      "removed": 26,
+      "modified": 11
+    },
+    {
+      "pkg": "kj0",
+      "added": 6,
+      "removed": 36,
+      "modified": 6
+    },
+    {
+      "pkg": "oc0",
+      "added": 46,
+      "removed": 0,
+      "modified": 1
+    },
+    {
+      "pkg": "pc0",
+      "added": 0,
+      "removed": 34,
+      "modified": 13
+    },
+    {
+      "pkg": "ec0",
+      "added": 21,
+      "removed": 9,
+      "modified": 16
+    }
+  ],
+  "routes": {
+    "added": [],
+    "removed": [],
+    "oldTotal": 43,
+    "newTotal": 43
+  },
+  "hosts": {
+    "added": [],
+    "removed": []
+  },
+  "resources": null
+}
