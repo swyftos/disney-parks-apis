@@ -6,14 +6,14 @@ A quantitative summary of the eight documented apps: tracked version, decompiled
 
 | Destination | Package | Tracked version | Analyzed base | Tech stack | Decompiled code | Verif. | Diff |
 | :--- | :--- | :---: | :---: | :--- | :--- | :---: | :---: |
-| 🇫🇷 **Disneyland Paris** | `fr.disneylandparis.android` | `7.17.2` | `7.17.2` | React Native + Expo (Hermes) | 29,783 `.java` files (20 APKs from the XAPK) | ✅ | — |
-| 🇯🇵 **Tokyo Disney Resort** | `jp.tokyodisneyresort.portalapp` | `3.12.6` | `3.12.3` | Native (Oriental Land) | ≈ 9,100 classes · 13,910 `.java` files · 58 services | ✅ | [3.12.3→3.12.6](parks/tdr/diffs/3.12.3_to_3.12.6.md) |
+| 🇫🇷 **Disneyland Paris** | `fr.disneylandparis.android` | `7.18` | `7.18` | React Native + Expo (Hermes) | 30,305 `.java` files (20 APKs from the XAPK) | ✅ | [7.17.2→7.18](parks/dlp/diffs/7.17.2_to_7.18.md) |
+| 🇯🇵 **Tokyo Disney Resort** | `jp.tokyodisneyresort.portalapp` | `3.12.7` | `3.12.7` | Native (Oriental Land) | ≈ 9,100 classes · 13,312 `.java` files · 58 services | ✅ | [3.12.6→3.12.7](parks/tdr/diffs/3.12.6_to_3.12.7.md) |
 | 🇺🇸 **Walt Disney World** | `com.disney.wdw.android` | `8.27` | `8.26.1` | Native WDPR + Flutter/DPEP | 66,311 classes · 6,257 resources | ◑ | [8.26.1→8.27](parks/wdw/diffs/8.26.1_to_8.27.md) |
 | 🇺🇸 **Disneyland Resort** (CA) | `com.disney.wdpro.dlr` | `8.27` | `8.26.1` | Native WDPR | 64,740 classes · 5,935 resources | ◑ | [8.26.1→8.27](parks/dlr/diffs/8.26.1_to_8.27.md) |
 | 🇭🇰 **Hong Kong Disneyland** | `com.disney.hongkongdisneyland_goo` | `8.26` | `8.26` | WDPR + Commerce SDK + Unity AR | full export (18 DEX) | ◑ | — |
 | 🇨🇳 **Shanghai Disney Resort** | `com.disney.shanghaidisneyland_goo` | `14.1` | `14.1` | Native WDPR (SecNeo packer) | ~39,500 classes (6 DEX) · 4,485 `com.disney.*` | 📄 | — |
 | 🌺 **Aulani Resort** | `com.disney.myaulanimobile_goo` | `2.4.0` | `2.4.0` | Flutter AOT + native | DEX + assets (Flutter AOT logic not decompilable) | ◑ | — |
-| 🚢 **Disney Cruise Line** | `com.disney.cruise.sept_goo` | `5.52.0` | `5.51.0` | Kotlin + Flutter + Unity | 27,158 classes · 26 Retrofit interfaces · ~91 endpoints | 📄 | [5.51.0→5.52.0](parks/dcl/diffs/5.51.0_to_5.52.0.md) |
+| 🚢 **Disney Cruise Line** | `com.disney.cruise.sept_goo` | `5.53.0` | `5.53.0` | Kotlin + Flutter + Unity | 28,643 `.java` files · 25 Retrofit interfaces · ~91 endpoints | 📄 | [5.51.0→5.53.0](parks/dcl/diffs/5.51.0_to_5.53.0.md) |
 
 ### Verification-level legend
 

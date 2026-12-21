@@ -17,14 +17,14 @@ Projet non officiel, à but éducatif et d'interopérabilité.
 
 | Destination | Application · version | Pile technique | Documentation |
 | :--- | :--- | :--- | :--- |
-| 🇫🇷 **Disneyland Paris** | `fr.disneylandparis.android` · **7.17.2** | React Native + Expo (Hermes) | Spec · internals · OpenAPI · source · clients Python (OneID, DRS) |
-| 🇯🇵 **Tokyo Disney Resort** | `jp.tokyodisneyresort.portalapp` · **3.12.6** | Natif (Oriental Land) | Spec · internals · OpenAPI · source |
+| 🇫🇷 **Disneyland Paris** | `fr.disneylandparis.android` · **7.18** | React Native + Expo (Hermes) | Spec · internals · OpenAPI · source · clients Python (OneID, DRS) |
+| 🇯🇵 **Tokyo Disney Resort** | `jp.tokyodisneyresort.portalapp` · **3.12.7** | Natif (Oriental Land) | Spec · internals · OpenAPI · source |
 | 🇺🇸 **Walt Disney World** | `com.disney.wdw.android` · **8.27** | Natif WDPR + Flutter/DPEP | Spec · internals · OpenAPI · source |
 | 🇺🇸 **Disneyland Resort** (CA) | `com.disney.wdpro.dlr` · **8.27** | Natif WDPR | Spec · internals · OpenAPI · source |
 | 🇭🇰 **Hong Kong Disneyland** | `com.disney.hongkongdisneyland_goo` · 8.26 | WDPR + SDK Commerce + Unity AR | Spec · internals · OpenAPI · source |
 | 🇨🇳 **Shanghai Disney Resort** | `com.disney.shanghaidisneyland_goo` · 14.1 | Natif WDPR (packer SecNeo) | Spec · internals · OpenAPI · source |
 | 🌺 **Aulani Resort** | `com.disney.myaulanimobile_goo` · 2.4.0 | Flutter (Dart AOT) + natif | Spec · internals · OpenAPI · source |
-| 🚢 **Disney Cruise Line** | `com.disney.cruise.sept_goo` · **5.52.0** | Kotlin + Flutter + Unity | Spec · internals · OpenAPI · source |
+| 🚢 **Disney Cruise Line** | `com.disney.cruise.sept_goo` · **5.53.0** | Kotlin + Flutter + Unity | Spec · internals · OpenAPI · source |
 
 - **Vue d'ensemble chiffrée** (versions, volumes de code, niveau de vérification) : [`INDEX.md`](./INDEX.md)
 - Historique des versions et différences : [`CHANGELOG.md`](./CHANGELOG.md)
@@ -42,7 +42,7 @@ Les applications évoluent ; le dépôt le suit.
 - **Diff entre versions** — [`tools/apk_diff.py`](tools/apk_diff.py) compare deux versions et produit un rapport dans `parks/<parc>/diffs/` : classes Java par paquet, routes Retrofit, hôtes. Les classes renommées par l'obfuscateur (R8) sont comptées à part, pour qu'un gros total de fichiers ne soit pas pris pour un gros changement.
 - **Journal** — [`CHANGELOG.md`](./CHANGELOG.md) résume chaque mise à jour en clair.
 
-Dernières mises à jour : TDR `3.12.3 → 3.12.6` (endpoint de configuration v8 → v9), WDW et DLR `8.26.1 → 8.27`, DCL `5.51.0 → 5.52.0` (montée à Android 14, aucune route ni hôte modifié). Détails dans le [CHANGELOG](./CHANGELOG.md).
+Dernières mises à jour : DLP `7.17.2 → 7.18` (clés de chambre NFC → BLE, analytics Amplitude/Segment, +1 route), DCL `5.52.0 → 5.53.0` (téléchargements PhotoPass, hôte DPI du navire), TDR `3.12.6 → 3.12.7` (interne uniquement, aucune route ni hôte modifié). Détails dans le [CHANGELOG](./CHANGELOG.md).
 
 ---
 
