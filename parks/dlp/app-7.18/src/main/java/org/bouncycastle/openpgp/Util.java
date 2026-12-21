@@ -1,0 +1,24 @@
+package org.bouncycastle.openpgp;
+
+import java.io.IOException;
+import java.io.InputStream;
+import org.bouncycastle.bcpg.BCPGInputStream;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes6.dex */
+abstract class Util {
+    static BCPGInputStream createBCPGInputStream(InputStream inputStream, int i) throws IOException {
+        BCPGInputStream bCPGInputStream = new BCPGInputStream(inputStream);
+        if (bCPGInputStream.nextPacketTag() == i) {
+            return bCPGInputStream;
+        }
+        throw new IOException("unexpected tag " + bCPGInputStream.nextPacketTag() + " encountered");
+    }
+
+    static BCPGInputStream createBCPGInputStream(InputStream inputStream, int i, int i2) throws IOException {
+        BCPGInputStream bCPGInputStream = new BCPGInputStream(inputStream);
+        if (bCPGInputStream.nextPacketTag() == i || bCPGInputStream.nextPacketTag() == i2) {
+            return bCPGInputStream;
+        }
+        throw new IOException("unexpected tag " + bCPGInputStream.nextPacketTag() + " encountered");
+    }
+}

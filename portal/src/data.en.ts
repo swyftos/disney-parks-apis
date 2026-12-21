@@ -11,7 +11,7 @@ export const parksEn: Park[] = [
     country: "France",
     lat: 48.8722,
     lng: 2.7758,
-    version: "7.17.2",
+    version: "7.18",
     packageId: "fr.disneylandparis.android",
     accent: "#8fd2ff",
     stack: "React Native + Expo · native SDKs",
@@ -20,12 +20,12 @@ export const parksEn: Park[] = [
       "The corpus entry point: the only app verified live, with two reference Python clients (OneID + DRS restaurant booking).",
     evidence:
       "Observed live with a dedicated account: OneID (Device Trust, 180-day refresh) and DRS slots. No secrets published.",
-    counts: { java: 29783, dex: 6, endpoints: 8 },
+    counts: { java: 30305, dex: 7, endpoints: 8 },
     arch: {
       nodes: [
         { id: "app", label: "DLP App", kind: "client", detail: "fr.disneylandparis.android · React Native + Expo (Hermes)",
           purpose: "Hybrid React Native + Expo SDK 53 app (Hermes bytecode) built on native SDKs. Public data (hours, wait times) goes through GraphQL and WaitTimes; the account and booking go through OneID + DRS.",
-          resources: ["Hermes engine v96 (~53,751 functions)", "versionCode 1017172292 · minSdk 29 (Android 10+)", "Native modules: com.disney.id.android, com.urbanairship, com.appdynamics, com.allegion.accessblecredential"] },
+          resources: ["Hermes engine v96 (~53,698 functions)", "versionCode 1017180298 · minSdk 29 (Android 10+)", "Native modules: com.disney.id.android, com.urbanairship, com.amplitude, com.allegion.accesssdk (BLE hotel keys)"] },
         { id: "oneid", label: "OneID SDK", kind: "platform", detail: "com.disney.id.android — Disney identity",
           purpose: "Centralized Disney authentication (Guest Controller JGC v8). The AuthorizationInterceptor injects \"Authorization: BEARER <token>\" (or \"APIKEY <key>\") and manages the session lifecycle.",
           resources: ["registerdisney.go.com/jgc/v8/client/", "AuthorizationInterceptor (BEARER / APIKEY)", "GuestHandler · Token · Session"] },
@@ -129,13 +129,13 @@ export const parksEn: Park[] = [
       { name: "Allegion BLE (Seos)", purpose: "Hotel room key over Bluetooth.", usage: "com.allegion.accessblecredential module; requires Disney hotel pairing — not reproducible outside a stay.", keyless: true },
       { name: "Akamai", purpose: "Edge, waiting room (queue) and protection.", usage: "register.disneylandparis.com goes through Akamai Edge; transparent on the client side.", keyless: true },
     ],
-    apks: [{ version: "7.17.2", indexed: true, note: "Verified live — working reference client" }],
+    apks: [{ version: "7.18", indexed: true, note: "Verified live — working reference client; hotel keys moved to BLE (NFC removed)" }, { version: "7.17.2", indexed: true, note: "Previous version" }],
     docs: [
       { label: "API spec", href: `${REPO}/blob/main/parks/dlp/DISNEYLAND_PARIS_API_SPEC.md` },
       { label: "Internals (DLP)", href: `${REPO}/blob/main/parks/dlp/DLP_APP_INTERNALS.md` },
       { label: "OpenAPI", href: `${REPO}/blob/main/parks/dlp/openapi.yaml` },
       { label: "Python clients", href: `${REPO}/tree/main/parks/dlp` },
-      { label: "Source (7.17.2)", href: `${REPO}/tree/main/parks/dlp/app/src/main/java` },
+      { label: "Source (7.18)", href: `${REPO}/tree/main/parks/dlp/app-7.18/src/main/java` },
     ],
   },
 

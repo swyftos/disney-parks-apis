@@ -1,0 +1,38 @@
+package com.airbnb.lottie.parser;
+
+import com.airbnb.lottie.LottieComposition;
+import com.airbnb.lottie.model.animatable.AnimatableFloatValue;
+import com.airbnb.lottie.model.animatable.AnimatableTransform;
+import com.airbnb.lottie.model.content.Repeater;
+import com.airbnb.lottie.parser.moshi.JsonReader;
+import java.io.IOException;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes2.dex */
+abstract class RepeaterParser {
+    private static final JsonReader.Options NAMES = JsonReader.Options.of("nm", "c", "o", "tr", "hd");
+
+    static Repeater parse(JsonReader jsonReader, LottieComposition lottieComposition) throws IOException {
+        String strNextString = null;
+        AnimatableFloatValue animatableFloatValue = null;
+        AnimatableFloatValue animatableFloatValue2 = null;
+        AnimatableTransform animatableTransform = null;
+        boolean zNextBoolean = false;
+        while (jsonReader.hasNext()) {
+            int iSelectName = jsonReader.selectName(NAMES);
+            if (iSelectName == 0) {
+                strNextString = jsonReader.nextString();
+            } else if (iSelectName == 1) {
+                animatableFloatValue = AnimatableValueParser.parseFloat(jsonReader, lottieComposition, false);
+            } else if (iSelectName == 2) {
+                animatableFloatValue2 = AnimatableValueParser.parseFloat(jsonReader, lottieComposition, false);
+            } else if (iSelectName == 3) {
+                animatableTransform = AnimatableTransformParser.parse(jsonReader, lottieComposition);
+            } else if (iSelectName == 4) {
+                zNextBoolean = jsonReader.nextBoolean();
+            } else {
+                jsonReader.skipValue();
+            }
+        }
+        return new Repeater(strNextString, animatableFloatValue, animatableFloatValue2, animatableTransform, zNextBoolean);
+    }
+}

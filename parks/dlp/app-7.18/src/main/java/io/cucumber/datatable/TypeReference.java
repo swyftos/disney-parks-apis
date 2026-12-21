@@ -1,0 +1,21 @@
+package io.cucumber.datatable;
+
+import java.lang.reflect.ParameterizedType;
+import java.lang.reflect.Type;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes5.dex */
+public abstract class TypeReference<T> {
+    private final Type type;
+
+    protected TypeReference() {
+        Type genericSuperclass = getClass().getGenericSuperclass();
+        if (genericSuperclass instanceof Class) {
+            throw new CucumberDataTableException("Missing type parameter: " + genericSuperclass);
+        }
+        this.type = ((ParameterizedType) genericSuperclass).getActualTypeArguments()[0];
+    }
+
+    public Type getType() {
+        return this.type;
+    }
+}

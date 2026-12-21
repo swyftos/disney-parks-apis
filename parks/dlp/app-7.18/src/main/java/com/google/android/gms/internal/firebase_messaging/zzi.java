@@ -1,0 +1,26 @@
+package com.google.android.gms.internal.firebase_messaging;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import org.checkerframework.checker.nullness.compatqual.NullableDecl;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes3.dex */
+public final class zzi {
+    private static final Logger zza = Logger.getLogger(zzi.class.getName());
+
+    public static void zza(@NullableDecl InputStream inputStream) {
+        if (inputStream != null) {
+            try {
+                inputStream.close();
+            } catch (IOException e) {
+                try {
+                    zza.logp(Level.WARNING, "com.google.common.io.Closeables", "close", "IOException thrown while closing Closeable.", (Throwable) e);
+                } catch (IOException e2) {
+                    throw new AssertionError(e2);
+                }
+            }
+        }
+    }
+}

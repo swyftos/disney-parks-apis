@@ -1,0 +1,278 @@
+{
+  "park": "dlp",
+  "from": "7.17.2",
+  "to": "7.18",
+  "generated": "2026-12-20",
+  "report": "parks/dlp/diffs/7.17.2_to_7.18.md",
+  "note": "",
+  "java": {
+    "added": 1418,
+    "removed": 2690,
+    "modified": 4505,
+    "unchanged": 24382,
+    "oldTotal": 31577,
+    "newTotal": 30305,
+    "obfuscated": {
+      "added": 194,
+      "removed": 455,
+      "modified": 281
+    }
+  },
+  "packages": [
+    {
+      "pkg": "com/contentsquare/android",
+      "added": 253,
+      "removed": 724,
+      "modified": 225
+    },
+    {
+      "pkg": "cucumber/api",
+      "added": 194,
+      "removed": 453,
+      "modified": 0
+    },
+    {
+      "pkg": "com/google/android",
+      "added": 0,
+      "removed": 133,
+      "modified": 279
+    },
+    {
+      "pkg": "com/urbanairship/android",
+      "added": 0,
+      "removed": 0,
+      "modified": 306
+    },
+    {
+      "pkg": "org/bouncycastle/asn1",
+      "added": 26,
+      "removed": 0,
+      "modified": 270
+    },
+    {
+      "pkg": "com/fasterxml/jackson",
+      "added": 29,
+      "removed": 0,
+      "modified": 257
+    },
+    {
+      "pkg": "kotlinx/serialization",
+      "added": 0,
+      "removed": 1,
+      "modified": 257
+    },
+    {
+      "pkg": "com/allegion/accesssdk",
+      "added": 109,
+      "removed": 123,
+      "modified": 23
+    },
+    {
+      "pkg": "com/disney/id",
+      "added": 0,
+      "removed": 0,
+      "modified": 223
+    },
+    {
+      "pkg": "org/bouncycastle/math",
+      "added": 0,
+      "removed": 0,
+      "modified": 124
+    },
+    {
+      "pkg": "com/appdynamics/eumagent",
+      "added": 0,
+      "removed": 98,
+      "modified": 19
+    },
+    {
+      "pkg": "com/segment/analytics",
+      "added": 116,
+      "removed": 0,
+      "modified": 0
+    },
+    {
+      "pkg": "com/urbanairship/automation",
+      "added": 0,
+      "removed": 0,
+      "modified": 109
+    },
+    {
+      "pkg": "org/bouncycastle/crypto",
+      "added": 15,
+      "removed": 0,
+      "modified": 87
+    },
+    {
+      "pkg": "org/bouncycastle/oer",
+      "added": 97,
+      "removed": 0,
+      "modified": 0
+    },
+    {
+      "pkg": "org/bouncycastle/jcajce",
+      "added": 5,
+      "removed": 4,
+      "modified": 84
+    },
+    {
+      "pkg": "com/facebook/react",
+      "added": 0,
+      "removed": 3,
+      "modified": 87
+    },
+    {
+      "pkg": "expo/modules/kotlin",
+      "added": 0,
+      "removed": 7,
+      "modified": 83
+    },
+    {
+      "pkg": "com/amplitude/android",
+      "added": 74,
+      "removed": 0,
+      "modified": 0
+    },
+    {
+      "pkg": "androidx/lifecycle",
+      "added": 0,
+      "removed": 73,
+      "modified": 0
+    },
+    {
+      "pkg": "com/amplitude/core",
+      "added": 72,
+      "removed": 0,
+      "modified": 0
+    },
+    {
+      "pkg": "org/bouncycastle/its",
+      "added": 22,
+      "removed": 50,
+      "modified": 0
+    },
+    {
+      "pkg": "androidx/core/view",
+      "added": 0,
+      "removed": 61,
+      "modified": 0
+    },
+    {
+      "pkg": "com/urbanairship/iam",
+      "added": 0,
+      "removed": 0,
+      "modified": 61
+    },
+    {
+      "pkg": "org/apache/commons",
+      "added": 7,
+      "removed": 0,
+      "modified": 51
+    }
+  ],
+  "routes": {
+    "added": [
+      {
+        "method": "POST",
+        "path": "app/api/AccessRights/{accessRightId}/SaveLinkData"
+      }
+    ],
+    "removed": [],
+    "oldTotal": 25,
+    "newTotal": 26
+  },
+  "hosts": {
+    "added": [
+      "apache.org",
+      "api.eu.amplitude.com",
+      "api2.amplitude.com"
+    ],
+    "removed": []
+  },
+  "resources": {
+    "added": 251,
+    "removed": 324,
+    "modified": 13159,
+    "assets": {
+      "added": [],
+      "removed": [],
+      "modified": [
+        "fr.disneylandparis.android/assets/app.config",
+        "fr.disneylandparis.android/assets/dexopt/baseline.prof",
+        "fr.disneylandparis.android/assets/dexopt/baseline.profm",
+        "fr.disneylandparis.android/assets/map/13/4158/2816.jpg",
+        "fr.disneylandparis.android/assets/map/13/4158/2817.jpg",
+        "fr.disneylandparis.android/assets/map/13/4158/2818.jpg",
+        "fr.disneylandparis.android/assets/map/13/4158/2819.jpg",
+        "fr.disneylandparis.android/assets/map/13/4159/2816.jpg",
+        "fr.disneylandparis.android/assets/map/13/4159/2817.jpg",
+        "fr.disneylandparis.android/assets/map/13/4159/2818.jpg",
+        "fr.disneylandparis.android/assets/map/13/4159/2819.jpg",
+        "fr.disneylandparis.android/assets/map/13/4160/2816.jpg",
+        "fr.disneylandparis.android/assets/map/13/4160/2817.jpg",
+        "fr.disneylandparis.android/assets/map/13/4160/2818.jpg",
+        "fr.disneylandparis.android/assets/map/13/4160/2819.jpg",
+        "fr.disneylandparis.android/assets/map/14/8316/5633.jpg",
+        "fr.disneylandparis.android/assets/map/14/8316/5634.jpg",
+        "fr.disneylandparis.android/assets/map/14/8316/5635.jpg",
+        "fr.disneylandparis.android/assets/map/14/8316/5636.jpg",
+        "fr.disneylandparis.android/assets/map/14/8316/5637.jpg",
+        "fr.disneylandparis.android/assets/map/14/8316/5638.jpg",
+        "fr.disneylandparis.android/assets/map/14/8316/5639.jpg",
+        "fr.disneylandparis.android/assets/map/14/8317/5633.jpg",
+        "fr.disneylandparis.android/assets/map/14/8317/5634.jpg",
+        "fr.disneylandparis.android/assets/map/14/8317/5635.jpg",
+        "fr.disneylandparis.android/assets/map/14/8317/5636.jpg",
+        "fr.disneylandparis.android/assets/map/14/8317/5637.jpg",
+        "fr.disneylandparis.android/assets/map/14/8317/5638.jpg",
+        "fr.disneylandparis.android/assets/map/14/8317/5639.jpg",
+        "fr.disneylandparis.android/assets/map/14/8318/5633.jpg",
+        "fr.disneylandparis.android/assets/map/14/8318/5634.jpg",
+        "fr.disneylandparis.android/assets/map/14/8318/5635.jpg",
+        "fr.disneylandparis.android/assets/map/14/8318/5636.jpg",
+        "fr.disneylandparis.android/assets/map/14/8318/5637.jpg",
+        "fr.disneylandparis.android/assets/map/14/8318/5638.jpg",
+        "fr.disneylandparis.android/assets/map/14/8318/5639.jpg",
+        "fr.disneylandparis.android/assets/map/14/8319/5633.jpg",
+        "fr.disneylandparis.android/assets/map/14/8319/5634.jpg",
+        "fr.disneylandparis.android/assets/map/14/8319/5635.jpg",
+        "fr.disneylandparis.android/assets/map/14/8319/5636.jpg",
+        "fr.disneylandparis.android/assets/map/14/8319/5637.jpg",
+        "fr.disneylandparis.android/assets/map/14/8319/5638.jpg",
+        "fr.disneylandparis.android/assets/map/14/8319/5639.jpg",
+        "fr.disneylandparis.android/assets/map/14/8320/5633.jpg",
+        "fr.disneylandparis.android/assets/map/14/8320/5634.jpg",
+        "fr.disneylandparis.android/assets/map/14/8320/5635.jpg",
+        "fr.disneylandparis.android/assets/map/14/8320/5636.jpg",
+        "fr.disneylandparis.android/assets/map/14/8320/5637.jpg",
+        "fr.disneylandparis.android/assets/map/14/8320/5638.jpg",
+        "fr.disneylandparis.android/assets/map/14/8320/5639.jpg",
+        "fr.disneylandparis.android/assets/map/14/8321/5633.jpg",
+        "fr.disneylandparis.android/assets/map/14/8321/5634.jpg",
+        "fr.disneylandparis.android/assets/map/14/8321/5635.jpg",
+        "fr.disneylandparis.android/assets/map/14/8321/5636.jpg",
+        "fr.disneylandparis.android/assets/map/14/8321/5637.jpg",
+        "fr.disneylandparis.android/assets/map/14/8321/5638.jpg",
+        "fr.disneylandparis.android/assets/map/14/8321/5639.jpg",
+        "fr.disneylandparis.android/assets/map/15/16633/11266.jpg",
+        "fr.disneylandparis.android/assets/map/15/16633/11267.jpg",
+        "fr.disneylandparis.android/assets/map/15/16633/11268.jpg"
+      ]
+    },
+    "permissions": {
+      "added": [],
+      "removed": [
+        "android.permission.BIND_NFC_SERVICE",
+        "android.permission.NFC"
+      ]
+    },
+    "components": {
+      "added": [],
+      "removed": [
+        "allegion.accessnfccredential.services.AlAPDUService"
+      ],
+      "addedTotal": 0,
+      "removedTotal": 1
+    }
+  }
+}

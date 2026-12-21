@@ -1,0 +1,43 @@
+package com.google.android.gms.common.api.internal;
+
+import android.os.Looper;
+import com.google.android.gms.common.ConnectionResult;
+import com.google.android.gms.common.api.Api;
+import com.google.android.gms.common.internal.BaseGmsClient;
+import com.google.android.gms.common.internal.Preconditions;
+import java.lang.ref.WeakReference;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes3.dex */
+final class zaal implements BaseGmsClient.ConnectionProgressReportCallbacks {
+    private final WeakReference zaa;
+    private final Api zab;
+    private final boolean zac;
+
+    public zaal(zaaw zaawVar, Api api, boolean z) {
+        this.zaa = new WeakReference(zaawVar);
+        this.zab = api;
+        this.zac = z;
+    }
+
+    @Override // com.google.android.gms.common.internal.BaseGmsClient.ConnectionProgressReportCallbacks
+    public final void onReportServiceBinding(ConnectionResult connectionResult) {
+        zaaw zaawVar = (zaaw) this.zaa.get();
+        if (zaawVar == null) {
+            return;
+        }
+        Preconditions.checkState(Looper.myLooper() == zaawVar.zaa.zag.getLooper(), "onReportServiceBinding must be called on the GoogleApiClient handler thread");
+        zaawVar.zab.lock();
+        try {
+            if (zaawVar.zaG(0)) {
+                if (!connectionResult.isSuccess()) {
+                    zaawVar.zaE(connectionResult, this.zab, this.zac);
+                }
+                if (zaawVar.zaH()) {
+                    zaawVar.zaF();
+                }
+            }
+        } finally {
+            zaawVar.zab.unlock();
+        }
+    }
+}

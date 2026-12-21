@@ -1,0 +1,98 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA1-Digest-Manifest: A6YM1xxc4e0WrT14ZsRMtlO7NJE=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA1-Digest: ILWavPkfe9OZnyoMpVMRhakGFtQ=
+
+Name: lib/arm64-v8a/libVisionCamera.so
+SHA1-Digest: V31/D2MSZM3jPsv47zYXmyCIABY=
+
+Name: lib/arm64-v8a/libanimation-decoder-gif.so
+SHA1-Digest: OEOrig8Pj9V413SsdZvX4s1L0DA=
+
+Name: lib/arm64-v8a/libappmodules.so
+SHA1-Digest: QiCf5LEdquqQNrgwxIZA0kRAz4U=
+
+Name: lib/arm64-v8a/libavif_android.so
+SHA1-Digest: G/kZN26R6rr5hOFPRo2N6MQ13bQ=
+
+Name: lib/arm64-v8a/libbarhopper_v3.so
+SHA1-Digest: gAoLm5xUQ6Blz4GSY+HtOCLqobI=
+
+Name: lib/arm64-v8a/libc++_shared.so
+SHA1-Digest: E6jzg/fxUur6jwrti2hSK2wrxI0=
+
+Name: lib/arm64-v8a/libexpo-modules-core.so
+SHA1-Digest: dR+6Jen8vhkxaYT6D7tMxujVoBA=
+
+Name: lib/arm64-v8a/libfbjni.so
+SHA1-Digest: i9xoA3YpxN2DOCZk57/KXjoQRnA=
+
+Name: lib/arm64-v8a/libgesturehandler.so
+SHA1-Digest: ZMoRNMUY2R1wDkf0yyurf73uAe0=
+
+Name: lib/arm64-v8a/libglide-webp.so
+SHA1-Digest: zRfgFKtS1LTQWE3A/ZVhoIIdW28=
+
+Name: lib/arm64-v8a/libhermes.so
+SHA1-Digest: vKdyRk7I31KmWuKnaki3W0b5N/k=
+
+Name: lib/arm64-v8a/libhermestooling.so
+SHA1-Digest: NPA90792ehDlwi6smRbqusVqsOA=
+
+Name: lib/arm64-v8a/libimage_processing_util_jni.so
+SHA1-Digest: DEqVaVRjl5OdVPdNkmHAu3tt59k=
+
+Name: lib/arm64-v8a/libimagepipeline.so
+SHA1-Digest: oSKgBFxTd/PJl74v1HGclOTbMoA=
+
+Name: lib/arm64-v8a/libjsi.so
+SHA1-Digest: h+KZMm9dkI62LDtCQcDah4DXnxc=
+
+Name: lib/arm64-v8a/libnative-filters.so
+SHA1-Digest: R/qKcsDmbHcC8paP8Y1VN4xHDSs=
+
+Name: lib/arm64-v8a/libnative-imagetranscoder.so
+SHA1-Digest: srPgUs1EYRaDzp5vzYVV7EPzHyw=
+
+Name: lib/arm64-v8a/libpdfium.so
+SHA1-Digest: /2ux4BnWLRsRvYiospRq2SMlP24=
+
+Name: lib/arm64-v8a/libpdfiumandroid.so
+SHA1-Digest: Ajp3ekjsP44qXzxaRN7fWyf1VpI=
+
+Name: lib/arm64-v8a/libreact_codegen_RNCSlider.so
+SHA1-Digest: Yc8Rq2t9Z0qf9C1CeZT7nMU9b9Y=
+
+Name: lib/arm64-v8a/libreact_codegen_rnscreens.so
+SHA1-Digest: /s1fucHNjWXIg3pYc9Zw/DiTprk=
+
+Name: lib/arm64-v8a/libreact_codegen_rnsvg.so
+SHA1-Digest: vPnTKjqy4CwV/2w8a4O0761FXLw=
+
+Name: lib/arm64-v8a/libreact_codegen_safeareacontext.so
+SHA1-Digest: bbrBxUTZ4nxeHG3e97jfisr0DYc=
+
+Name: lib/arm64-v8a/libreactnative.so
+SHA1-Digest: RWJjboh0vpgMfkvLJI5fG8hK8e8=
+
+Name: lib/arm64-v8a/libreanimated.so
+SHA1-Digest: f1iYFlyJ7HJMaCWGgQw+Mh+vLkU=
+
+Name: lib/arm64-v8a/librnscreens.so
+SHA1-Digest: jhPqn1TV9we0ZUzkV+fLbvYEIJ4=
+
+Name: lib/arm64-v8a/librnworklets.so
+SHA1-Digest: tUyGsyL2XkQ++wcz/a5WLWSb+WE=
+
+Name: lib/arm64-v8a/libsqlcipher.so
+SHA1-Digest: cvE+fDiFpJE9F901KQZnFE5bPV4=
+
+Name: lib/arm64-v8a/libworklets.so
+SHA1-Digest: HDssuiLSIRnUa9MZPrOoFEtO1ZA=
+
+Name: stamp-cert-sha256
+SHA1-Digest: Bs40BvDZ1xrbgQrPTD2x5w/NfHQ=
+

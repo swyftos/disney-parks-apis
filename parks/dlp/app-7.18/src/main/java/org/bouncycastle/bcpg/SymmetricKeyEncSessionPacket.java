@@ -1,0 +1,57 @@
+package org.bouncycastle.bcpg;
+
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes6.dex */
+public class SymmetricKeyEncSessionPacket extends ContainedPacket {
+    private int encAlgorithm;
+    private S2K s2k;
+    private byte[] secKeyData;
+    private int version;
+
+    public SymmetricKeyEncSessionPacket(int i, S2K s2k, byte[] bArr) {
+        this.version = 4;
+        this.encAlgorithm = i;
+        this.s2k = s2k;
+        this.secKeyData = bArr;
+    }
+
+    public SymmetricKeyEncSessionPacket(BCPGInputStream bCPGInputStream) throws IOException {
+        this.version = bCPGInputStream.read();
+        this.encAlgorithm = bCPGInputStream.read();
+        this.s2k = new S2K(bCPGInputStream);
+        this.secKeyData = bCPGInputStream.readAll();
+    }
+
+    @Override // org.bouncycastle.bcpg.ContainedPacket
+    public void encode(BCPGOutputStream bCPGOutputStream) throws IOException {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        BCPGOutputStream bCPGOutputStream2 = new BCPGOutputStream(byteArrayOutputStream);
+        bCPGOutputStream2.write(this.version);
+        bCPGOutputStream2.write(this.encAlgorithm);
+        bCPGOutputStream2.writeObject(this.s2k);
+        byte[] bArr = this.secKeyData;
+        if (bArr != null && bArr.length > 0) {
+            bCPGOutputStream2.write(bArr);
+        }
+        bCPGOutputStream2.close();
+        bCPGOutputStream.writePacket(3, byteArrayOutputStream.toByteArray());
+    }
+
+    public int getEncAlgorithm() {
+        return this.encAlgorithm;
+    }
+
+    public S2K getS2K() {
+        return this.s2k;
+    }
+
+    public byte[] getSecKeyData() {
+        return this.secKeyData;
+    }
+
+    public int getVersion() {
+        return this.version;
+    }
+}

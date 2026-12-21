@@ -1,0 +1,44 @@
+package kotlin.jvm.internal;
+
+import kotlin.SinceKotlin;
+import kotlin.reflect.KCallable;
+import kotlin.reflect.KMutableProperty1;
+import kotlin.reflect.KProperty1;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes5.dex */
+public abstract class MutablePropertyReference1 extends MutablePropertyReference implements KMutableProperty1 {
+    public MutablePropertyReference1() {
+    }
+
+    @SinceKotlin(version = "1.1")
+    public MutablePropertyReference1(Object obj) {
+        super(obj);
+    }
+
+    @SinceKotlin(version = "1.4")
+    public MutablePropertyReference1(Object obj, Class cls, String str, String str2, int i) {
+        super(obj, cls, str, str2, i);
+    }
+
+    @Override // kotlin.jvm.internal.CallableReference
+    protected KCallable computeReflected() {
+        return Reflection.mutableProperty1(this);
+    }
+
+    public Object invoke(Object obj) {
+        return get(obj);
+    }
+
+    public KProperty1.Getter getGetter() {
+        return getReflected().getGetter();
+    }
+
+    public KMutableProperty1.Setter getSetter() {
+        return getReflected().getSetter();
+    }
+
+    @SinceKotlin(version = "1.1")
+    public Object getDelegate(Object obj) {
+        return getReflected().getDelegate(obj);
+    }
+}
