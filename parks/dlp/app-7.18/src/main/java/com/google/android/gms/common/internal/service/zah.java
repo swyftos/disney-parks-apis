@@ -1,0 +1,35 @@
+package com.google.android.gms.common.internal.service;
+
+import android.content.Context;
+import android.os.IBinder;
+import android.os.IInterface;
+import android.os.Looper;
+import com.google.android.gms.common.api.GoogleApiClient;
+import com.google.android.gms.common.internal.ClientSettings;
+import com.google.android.gms.common.internal.GmsClient;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes3.dex */
+public final class zah extends GmsClient<zal> {
+    public zah(Context context, Looper looper, ClientSettings clientSettings, GoogleApiClient.ConnectionCallbacks connectionCallbacks, GoogleApiClient.OnConnectionFailedListener onConnectionFailedListener) {
+        super(context, looper, 39, clientSettings, connectionCallbacks, onConnectionFailedListener);
+    }
+
+    @Override // com.google.android.gms.common.internal.BaseGmsClient
+    protected final /* synthetic */ IInterface createServiceInterface(IBinder iBinder) {
+        if (iBinder == null) {
+            return null;
+        }
+        IInterface iInterfaceQueryLocalInterface = iBinder.queryLocalInterface("com.google.android.gms.common.internal.service.ICommonService");
+        return iInterfaceQueryLocalInterface instanceof zal ? (zal) iInterfaceQueryLocalInterface : new zal(iBinder);
+    }
+
+    @Override // com.google.android.gms.common.internal.BaseGmsClient
+    protected final String getServiceDescriptor() {
+        return "com.google.android.gms.common.internal.service.ICommonService";
+    }
+
+    @Override // com.google.android.gms.common.internal.BaseGmsClient
+    public final String getStartServiceAction() {
+        return "com.google.android.gms.common.service.START";
+    }
+}

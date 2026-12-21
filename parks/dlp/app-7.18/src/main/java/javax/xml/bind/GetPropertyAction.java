@@ -1,0 +1,17 @@
+package javax.xml.bind;
+
+import java.security.PrivilegedAction;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes5.dex */
+final class GetPropertyAction implements PrivilegedAction {
+    private final String propertyName;
+
+    public GetPropertyAction(String str) {
+        this.propertyName = str;
+    }
+
+    @Override // java.security.PrivilegedAction
+    public String run() {
+        return System.getProperty(this.propertyName);
+    }
+}

@@ -1,0 +1,16 @@
+package com.google.android.gms.libs.identity;
+
+import com.google.android.gms.tasks.Continuation;
+import com.google.android.gms.tasks.Task;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes3.dex */
+final /* synthetic */ class zzck implements Continuation {
+    static final /* synthetic */ zzck zza = new zzck();
+
+    private /* synthetic */ zzck() {
+    }
+
+    public final /* synthetic */ Object then(Task task) {
+        return null;
+    }
+}

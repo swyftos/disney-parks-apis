@@ -1,0 +1,50 @@
+package org.bouncycastle.crypto.digests;
+
+import org.bouncycastle.crypto.ExtendedDigest;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes6.dex */
+public class NonMemoableDigest implements ExtendedDigest {
+    private ExtendedDigest baseDigest;
+
+    public NonMemoableDigest(ExtendedDigest extendedDigest) {
+        if (extendedDigest == null) {
+            throw new IllegalArgumentException("baseDigest must not be null");
+        }
+        this.baseDigest = extendedDigest;
+    }
+
+    @Override // org.bouncycastle.crypto.Digest
+    public int doFinal(byte[] bArr, int i) {
+        return this.baseDigest.doFinal(bArr, i);
+    }
+
+    @Override // org.bouncycastle.crypto.Digest
+    public String getAlgorithmName() {
+        return this.baseDigest.getAlgorithmName();
+    }
+
+    @Override // org.bouncycastle.crypto.ExtendedDigest
+    public int getByteLength() {
+        return this.baseDigest.getByteLength();
+    }
+
+    @Override // org.bouncycastle.crypto.Digest
+    public int getDigestSize() {
+        return this.baseDigest.getDigestSize();
+    }
+
+    @Override // org.bouncycastle.crypto.Digest
+    public void reset() {
+        this.baseDigest.reset();
+    }
+
+    @Override // org.bouncycastle.crypto.Digest
+    public void update(byte b) {
+        this.baseDigest.update(b);
+    }
+
+    @Override // org.bouncycastle.crypto.Digest
+    public void update(byte[] bArr, int i, int i2) {
+        this.baseDigest.update(bArr, i, i2);
+    }
+}

@@ -1,0 +1,25 @@
+package com.google.android.material.transition;
+
+import android.graphics.Path;
+import android.graphics.PointF;
+import androidx.annotation.NonNull;
+import androidx.transition.PathMotion;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes4.dex */
+public final class MaterialArcMotion extends PathMotion {
+    @NonNull
+    public Path getPath(float f, float f2, float f3, float f4) {
+        Path path = new Path();
+        path.moveTo(f, f2);
+        PointF controlPoint = getControlPoint(f, f2, f3, f4);
+        path.quadTo(controlPoint.x, controlPoint.y, f3, f4);
+        return path;
+    }
+
+    private static PointF getControlPoint(float f, float f2, float f3, float f4) {
+        if (f2 > f4) {
+            return new PointF(f3, f2);
+        }
+        return new PointF(f, f4);
+    }
+}

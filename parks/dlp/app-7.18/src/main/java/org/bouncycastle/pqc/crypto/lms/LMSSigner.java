@@ -1,0 +1,38 @@
+package org.bouncycastle.pqc.crypto.lms;
+
+import java.io.IOException;
+import org.bouncycastle.crypto.CipherParameters;
+import org.bouncycastle.pqc.crypto.MessageSigner;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes6.dex */
+public class LMSSigner implements MessageSigner {
+    private LMSPrivateKeyParameters privKey;
+    private LMSPublicKeyParameters pubKey;
+
+    @Override // org.bouncycastle.pqc.crypto.MessageSigner
+    public byte[] generateSignature(byte[] bArr) {
+        try {
+            return LMS.generateSign(this.privKey, bArr).getEncoded();
+        } catch (IOException e) {
+            throw new IllegalStateException("unable to encode signature: " + e.getMessage());
+        }
+    }
+
+    @Override // org.bouncycastle.pqc.crypto.MessageSigner
+    public void init(boolean z, CipherParameters cipherParameters) {
+        if (z) {
+            this.privKey = (LMSPrivateKeyParameters) cipherParameters;
+        } else {
+            this.pubKey = (LMSPublicKeyParameters) cipherParameters;
+        }
+    }
+
+    @Override // org.bouncycastle.pqc.crypto.MessageSigner
+    public boolean verifySignature(byte[] bArr, byte[] bArr2) {
+        try {
+            return LMS.verifySignature(this.pubKey, LMSSignature.getInstance(bArr2), bArr);
+        } catch (IOException e) {
+            throw new IllegalStateException("unable to decode signature: " + e.getMessage());
+        }
+    }
+}

@@ -6,8 +6,9 @@
 > third-party SDKs, business rules and mapping to the other parks. It **does not duplicate** the spec: each
 > flow points to the spec section that details the protocol.
 >
-> **Target**: `fr.disneylandparis.android` **7.17.2** (`versionCode 1017172292`, `BUILD_LABEL AMERICAN_FALLS`,
-> `BUILD_IDENTIFIER f28b`, `minSdk 29`, `targetSdk 36`), **split APK** packaging (base + 19 `config.*`).
+> **Target**: `fr.disneylandparis.android` **7.18** (`versionCode 1017180298`, `BUILD_LABEL MAPLE_LAKE`,
+> `BUILD_IDENTIFIER 7b9b`, `minSdk 29`, `targetSdk 36`), **split APK** packaging (base + `config.*`).
+> Changes vs 7.17.2 are summarized in [§9](#9-differences-716--7172) and [spec §0](./DISNEYLAND_PARIS_API_SPEC.md#0-whats-new--diff-7172--718).
 > **Hybrid React Native 0.79.4 + Expo SDK 53 app, Hermes engine (bytecode v96), New Architecture
 > enabled.** The business logic lives in `index.android.bundle` (**37.5 MB, 53,698 functions, 83,729 strings**);
 > the native Java (**29,783 decompiled classes**) is a **shell**: bootstrap, RN bridges, third-party SDKs.
@@ -684,6 +685,21 @@ Comparison of the Java exports (`parks/dlp/app/src/main/java` = 7.16, 28,232 fil
 | Targets | `minSdk ?` | `minSdk 29`, `targetSdk 36` | 📦 (spec) |
 | Passes | `getMagicPassSummaryQuery` | `AP_RESERVATIONS_QUERY_KEY` (spec; not found in the strings) | see §3.4 |
 
+### 7.17.2 → 7.18
+
+Comparison of the Java exports (`parks/dlp/app/src/main/java` = 7.17.2; `parks/dlp/app-7.18/src/main/java` = 7.18, 30,305 files). Machine-generated report: [`diffs/7.17.2_to_7.18.md`](./diffs/7.17.2_to_7.18.md).
+
+| Element | 7.17.2 | 7.18 | Reading |
+| :--- | :--- | :--- | :--- |
+| `VERSION_CODE` / label | `1017172292` / `AMERICAN_FALLS` / `f28b` | `1017180298` / `MAPLE_LAKE` / `7b9b` | 📦 |
+| `minSdk` / `targetSdk` | 29 / 36 | 29 / 36 | unchanged |
+| **Room key — NFC path** | Allegion BLE **+ NFC/HCE** (`AlAPDUService`, perms `NFC` + `BIND_NFC_SERVICE`) | **BLE only** — HCE service `AlAPDUService` and both NFC permissions **removed** | NFC fallback retired; see spec §2.5 |
+| **Allegion AccessSDK** | `accesssdk` present | `accesssdk` reworked **+ new `com/allegion/accesshub/*`** (BLE `PlatinumDevice`, managers/delegates, `ParsedJWT`) | new route `POST app/api/AccessRights/{accessRightId}/SaveLinkData` (+ `SaveLinkMAHWebRequest`/`SaveLinkMAHResponse`) |
+| **Analytics** | AppDynamics + Contentsquare + TagCommander | **+ Amplitude** (`com/amplitude/*`, hosts `api.eu.amplitude.com`, `api2.amplitude.com`) **+ Segment** (`com/segment/analytics`); AppDynamics (`eumagent`) reduced | new telemetry stack alongside the existing one |
+| **Crypto** | BouncyCastle (baseline) | BouncyCastle expanded (`asn1`, `oer`, `its`, `crypto`, `jcajce`) | V2X/ITS OER certs for BLE credential provisioning |
+| **Push / OneID / RN** | Airship 19.9.1 / OneID 4.12.5 / RN 0.79.4 | churned (`urbanairship` iam/automation, `com/disney/id`, Expo/RN refactor); `androidx/lifecycle` & `media3` classes dropped | routine SDK bumps |
+| Java files | 31,577 (export basis) | 30,305 | obfuscated (R8) classes rotated |
+
 ---
 
 ## 10. Mapping to the other parks
@@ -696,7 +712,7 @@ Comparison of the Java exports (`parks/dlp/app/src/main/java` = 7.16, 28,232 fil
 | **Identity** | OneID (`com.disney.id.android`) | OneID | **OneID `4.12.5`** RN bridge `com/oneid` (same `jgc/v8` endpoints, `replaceWithApiKey` markers) |
 | **Request signing** | `SHDR_R`/`SHDR_V` (SHDR), WDPR headers | none | none; public `x-api-key` per gateway + `Authorization: BEARER`; contextual `x-app-*` |
 | **Backend** | `*.wdpro.disney.go.com`, `api.wdpro…` | `/api/v1/…` | `api.disneylandparis.com/query` (GraphQL BFF) + `*.wdprapps.disney.com` (AWS API Gateway) + Akamai `register.*` |
-| **Room key** | Disney Digital Key (Assa Abloy Seos/mobilekeys) | Assa Abloy (`com.assaabloy.*`) | **Allegion** (`com.allegion.*`, **Schlage/CISA** locks), `RNCisa` bridge, BLE + NFC/HCE |
+| **Room key** | Disney Digital Key (Assa Abloy Seos/mobilekeys) | Assa Abloy (`com.assaabloy.*`) | **Allegion** (`com.allegion.*`, **Schlage/CISA** locks), `RNCisa` bridge, **BLE only since 7.18** (NFC/HCE path removed) |
 | **Virtual queues / skip-the-line** | Lightning Lane / Genie+ (WDPRO) | — | **Premier Access (DPAO/DPAU)** "Orion", Standby Pass, **Lineberty/HTC** |
 | **Push** | Urban Airship / native | Airship | **Airship 19.9.1** (notif/geoloc/promo consents) |
 | **Telemetry** | Adobe/Omniture + New Relic | Firebase/Adobe | **AppDynamics + Contentsquare + TagCommander** (+ AppCenter via Allegion) |

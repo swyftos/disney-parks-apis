@@ -1,0 +1,40 @@
+package org.bouncycastle.jce.spec;
+
+import java.math.BigInteger;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes6.dex */
+public class GOST3410PublicKeyParameterSetSpec {
+    private BigInteger a;
+    private BigInteger p;
+    private BigInteger q;
+
+    public GOST3410PublicKeyParameterSetSpec(BigInteger bigInteger, BigInteger bigInteger2, BigInteger bigInteger3) {
+        this.p = bigInteger;
+        this.q = bigInteger2;
+        this.a = bigInteger3;
+    }
+
+    public boolean equals(Object obj) {
+        if (!(obj instanceof GOST3410PublicKeyParameterSetSpec)) {
+            return false;
+        }
+        GOST3410PublicKeyParameterSetSpec gOST3410PublicKeyParameterSetSpec = (GOST3410PublicKeyParameterSetSpec) obj;
+        return this.a.equals(gOST3410PublicKeyParameterSetSpec.a) && this.p.equals(gOST3410PublicKeyParameterSetSpec.p) && this.q.equals(gOST3410PublicKeyParameterSetSpec.q);
+    }
+
+    public BigInteger getA() {
+        return this.a;
+    }
+
+    public BigInteger getP() {
+        return this.p;
+    }
+
+    public BigInteger getQ() {
+        return this.q;
+    }
+
+    public int hashCode() {
+        return this.q.hashCode() ^ (this.a.hashCode() ^ this.p.hashCode());
+    }
+}

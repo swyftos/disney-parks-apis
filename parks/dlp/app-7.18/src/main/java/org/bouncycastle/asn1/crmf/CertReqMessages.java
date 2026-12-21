@@ -1,0 +1,47 @@
+package org.bouncycastle.asn1.crmf;
+
+import org.bouncycastle.asn1.ASN1Object;
+import org.bouncycastle.asn1.ASN1Primitive;
+import org.bouncycastle.asn1.ASN1Sequence;
+import org.bouncycastle.asn1.DERSequence;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes6.dex */
+public class CertReqMessages extends ASN1Object {
+    private ASN1Sequence content;
+
+    private CertReqMessages(ASN1Sequence aSN1Sequence) {
+        this.content = aSN1Sequence;
+    }
+
+    public CertReqMessages(CertReqMsg certReqMsg) {
+        this.content = new DERSequence(certReqMsg);
+    }
+
+    public CertReqMessages(CertReqMsg[] certReqMsgArr) {
+        this.content = new DERSequence(certReqMsgArr);
+    }
+
+    public static CertReqMessages getInstance(Object obj) {
+        if (obj instanceof CertReqMessages) {
+            return (CertReqMessages) obj;
+        }
+        if (obj != null) {
+            return new CertReqMessages(ASN1Sequence.getInstance(obj));
+        }
+        return null;
+    }
+
+    @Override // org.bouncycastle.asn1.ASN1Object, org.bouncycastle.asn1.ASN1Encodable
+    public ASN1Primitive toASN1Primitive() {
+        return this.content;
+    }
+
+    public CertReqMsg[] toCertReqMsgArray() {
+        int size = this.content.size();
+        CertReqMsg[] certReqMsgArr = new CertReqMsg[size];
+        for (int i = 0; i != size; i++) {
+            certReqMsgArr[i] = CertReqMsg.getInstance(this.content.getObjectAt(i));
+        }
+        return certReqMsgArr;
+    }
+}

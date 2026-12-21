@@ -1,0 +1,49 @@
+package com.contentsquare.android.sdk;
+
+import ch.qos.logback.core.CoreConstants;
+import java.util.Arrays;
+import kotlin.jvm.internal.Intrinsics;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes2.dex */
+public final class G6 {
+
+    @NotNull
+    public final String a;
+
+    @NotNull
+    public final byte[] b;
+
+    @NotNull
+    public final String c;
+
+    public G6(@NotNull String str, @NotNull byte[] bArr, @NotNull String str2) {
+        Intrinsics.checkNotNullParameter(str, "key");
+        Intrinsics.checkNotNullParameter(bArr, "data");
+        Intrinsics.checkNotNullParameter(str2, "mimeType");
+        this.a = str;
+        this.b = bArr;
+        this.c = str2;
+    }
+
+    public final boolean equals(@Nullable Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (!Intrinsics.areEqual(G6.class, obj != null ? obj.getClass() : null)) {
+            return false;
+        }
+        Intrinsics.checkNotNull(obj, "null cannot be cast to non-null type com.contentsquare.android.internal.features.srm.SrmResource");
+        return Intrinsics.areEqual(this.a, ((G6) obj).a);
+    }
+
+    public final int hashCode() {
+        return this.a.hashCode();
+    }
+
+    @NotNull
+    public final String toString() {
+        return "SrmResource(key=" + this.a + ", data=" + Arrays.toString(this.b) + ", mimeType=" + this.c + CoreConstants.RIGHT_PARENTHESIS_CHAR;
+    }
+}

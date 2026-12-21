@@ -1,0 +1,51 @@
+package org.bouncycastle.pqc.jcajce.provider.newhope;
+
+import java.security.InvalidAlgorithmParameterException;
+import java.security.KeyPair;
+import java.security.KeyPairGenerator;
+import java.security.SecureRandom;
+import java.security.spec.AlgorithmParameterSpec;
+import org.bouncycastle.crypto.AsymmetricCipherKeyPair;
+import org.bouncycastle.crypto.CryptoServicesRegistrar;
+import org.bouncycastle.crypto.KeyGenerationParameters;
+import org.bouncycastle.pqc.crypto.newhope.NHKeyPairGenerator;
+import org.bouncycastle.pqc.crypto.newhope.NHPrivateKeyParameters;
+import org.bouncycastle.pqc.crypto.newhope.NHPublicKeyParameters;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes6.dex */
+public class NHKeyPairGeneratorSpi extends KeyPairGenerator {
+    NHKeyPairGenerator engine;
+    boolean initialised;
+    SecureRandom random;
+
+    public NHKeyPairGeneratorSpi() {
+        super("NH");
+        this.engine = new NHKeyPairGenerator();
+        this.random = CryptoServicesRegistrar.getSecureRandom();
+        this.initialised = false;
+    }
+
+    @Override // java.security.KeyPairGenerator, java.security.KeyPairGeneratorSpi
+    public KeyPair generateKeyPair() {
+        if (!this.initialised) {
+            this.engine.init(new KeyGenerationParameters(this.random, 1024));
+            this.initialised = true;
+        }
+        AsymmetricCipherKeyPair asymmetricCipherKeyPairGenerateKeyPair = this.engine.generateKeyPair();
+        return new KeyPair(new BCNHPublicKey((NHPublicKeyParameters) asymmetricCipherKeyPairGenerateKeyPair.getPublic()), new BCNHPrivateKey((NHPrivateKeyParameters) asymmetricCipherKeyPairGenerateKeyPair.getPrivate()));
+    }
+
+    @Override // java.security.KeyPairGenerator, java.security.KeyPairGeneratorSpi
+    public void initialize(int i, SecureRandom secureRandom) {
+        if (i != 1024) {
+            throw new IllegalArgumentException("strength must be 1024 bits");
+        }
+        this.engine.init(new KeyGenerationParameters(secureRandom, 1024));
+        this.initialised = true;
+    }
+
+    @Override // java.security.KeyPairGenerator, java.security.KeyPairGeneratorSpi
+    public void initialize(AlgorithmParameterSpec algorithmParameterSpec, SecureRandom secureRandom) throws InvalidAlgorithmParameterException {
+        throw new InvalidAlgorithmParameterException("parameter object not recognised");
+    }
+}

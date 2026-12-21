@@ -1,0 +1,26 @@
+package com.google.android.gms.tasks;
+
+import java.util.concurrent.Executor;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes4.dex */
+final class zzd implements zzq {
+    private final Executor zza;
+    private final Continuation zzb;
+    private final zzw zzc;
+
+    public zzd(Executor executor, Continuation continuation, zzw zzwVar) {
+        this.zza = executor;
+        this.zzb = continuation;
+        this.zzc = zzwVar;
+    }
+
+    @Override // com.google.android.gms.tasks.zzq
+    public final void zzc() {
+        throw new UnsupportedOperationException();
+    }
+
+    @Override // com.google.android.gms.tasks.zzq
+    public final void zzd(Task task) {
+        this.zza.execute(new zzc(this, task));
+    }
+}

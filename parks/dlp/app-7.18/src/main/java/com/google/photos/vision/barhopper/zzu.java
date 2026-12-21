@@ -1,0 +1,14 @@
+package com.google.photos.vision.barhopper;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dlp-7.18\dex\classes4.dex */
+public final class zzu {
+    public static int zza(int i) {
+        if (i == 0) {
+            return 1;
+        }
+        if (i != 1) {
+            return i != 2 ? 0 : 3;
+        }
+        return 2;
+    }
+}

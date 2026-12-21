@@ -1,22 +1,22 @@
 # 🏰 Disneyland Paris - Complete App Specification & Official API Guide
 
-> **Latest analyzed version**: `7.17.2` (`versionCode 1017172292`, `minSdkVersion 29` / Android 10+, `targetSdkVersion 36`, App ID `fr.disneylandparis.android` — full diff from `7.16.0`)  
+> **Latest analyzed version**: `7.18` (`versionCode 1017180298`, `minSdkVersion 29` / Android 10+, `targetSdkVersion 36`, App ID `fr.disneylandparis.android` — diff from `7.17.2`)  
 > **Architecture type**: React Native + Expo SDK 53 (Hermes Bytecode v96) + Native Android SDKs (Kotlin / Java)  
 > **Target of this document**: Developers & AI agents who want to understand the complete internal architecture of the Disneyland Paris app and integrate its official APIs directly (WaitTimes, Schedules, GraphQL, DRS, OneID) in a robust way.
 
 ---
 
-## 0. What's new & diff `7.16.0` → `7.17.2`
+## 0. What's new & diff `7.17.2` → `7.18`
 
-| Category | Change observed in `v7.17.2` |
+> Static diff of the two decompiled exports (Java per package, Retrofit routes, hosts, manifest). Full machine-generated report: [`diffs/7.17.2_to_7.18.md`](./diffs/7.17.2_to_7.18.md). Previous diff (`7.16.0 → 7.17.2`) is preserved in the git history. No literal secret value is reproduced.
+
+| Category | Change observed in `v7.18` |
 | :--- | :--- |
-| **Build & SDK** | `version: 7.17.2` (`versionCode 1017172292`), **Split APKs** packaging, `minSdkVersion` raised to **29 (Android 10)**, `targetSdkVersion: 36`. |
-| **GraphQL `activities`** | Added the `medias { type media { url } }` field on the entities returned by `query activities`. |
-| **GraphQL `page`** | Added the `borderColor` field in `StandardGlobal.keyReasons`. |
-| **Passes & Reservations** | Added `AP_RESERVATIONS_QUERY_KEY` (*Disneyland Pass*); removed `getMagicPassSummaryQuery`, `FEATURE_TICKET_LINKING` and `RNPassKitHelper`. |
-| **Mapping** | `tilesConfig714.json` → `tilesConfig717.json` (+2,307 zoom-17 tiles); added `ORION_PREMIER_ACCESS_ICON`, `REFURBISHMENT_POI_ICON`, `PIN_TEARDROP_PATH_D`. |
-| **Security / Logs** | Added PII masking (`********`) on `/bookings/`, `/orders/`, `/pass/apple/`, `/pass/id/`, `/payment/`, `/reservations/`, `/ticket/`, `/unlink/`. Removed `/guest/profile/consent` and `OLCI_NOTIFICATIONS_CONSENT_SECTION`. |
-| **Tech stack** | Network migration to `ExpoNetwork` (replaces `RNCNetInfo` / `generate_204`), `ExpoLinearGradient`, Android Edge-to-Edge support (`IS_ANDROID_EDGE_TO_EDGE`), *Pull-to-refresh* banner on `virtualQueue`. |
+| **Build & SDK** | `version: 7.18` (`versionCode 1017180298`), `minSdkVersion 29`, `targetSdkVersion 36` (unchanged). Java files 31,577 → 30,305; obfuscated (R8) classes rotated as usual. The APKPure XAPK ships only the device-matched splits (`base` + `arm64_v8a` + `en` + `mdpi`). |
+| **Mobile Access (hotel room key)** | **Legacy NFC path removed**: dropped the `android.permission.NFC` & `android.permission.BIND_NFC_SERVICE` permissions and the HCE service `allegion.accessnfccredential.services.AlAPDUService`. Room keys are now **BLE-only** via the Allegion AccessSDK — `com/allegion/accesssdk/*` reworked and a new `com/allegion/accesshub/*` package added (BLE `PlatinumDevice`, managers/delegates, `ParsedJWT`/`JWTUtility`). New route **`POST app/api/AccessRights/{accessRightId}/SaveLinkData`** (+ `SaveLinkMAHWebRequest` / `SaveLinkMAHResponse`). See §2.5. |
+| **Analytics** | Added **Amplitude** (`com/amplitude/android`, `com/amplitude/core`, `com/amplitude/analytics`; new hosts `api.eu.amplitude.com`, `api2.amplitude.com`) and **Segment** (`com/segment/analytics`). Reduced **AppDynamics** (`com/appdynamics/eumagent`). Contentsquare churned. |
+| **Crypto** | BouncyCastle expanded (`asn1`, `oer`, `its`, `crypto`, `jcajce`) — V2X/ITS OER certificate handling consistent with secure BLE mobile-credential provisioning. |
+| **Churn** | Urban Airship (push / `automation` / `iam`), Disney OneID (`com/disney/id`), Expo / React Native refactor; `androidx/lifecycle` and `media3` classes dropped. |
 
 ---
 
