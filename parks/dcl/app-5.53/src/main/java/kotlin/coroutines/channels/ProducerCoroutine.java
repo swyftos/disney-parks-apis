@@ -1,0 +1,40 @@
+package kotlin.coroutines.channels;
+
+import kotlin.Metadata;
+import kotlin.Unit;
+import kotlin.coroutines.CoroutineContext;
+import okhttp3.HttpUrl;
+import org.jivesoftware.smackx.xdata.FormField;
+
+/* JADX INFO: compiled from: Produce.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes7.dex */
+@Metadata(d1 = {"\u00006\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0010\u0002\n\u0002\b\u0004\n\u0002\u0010\u0003\n\u0002\b\u0002\b\u0002\u0018\u0000*\u0004\b\u0000\u0010\u00012\b\u0012\u0004\u0012\u0002H\u00010\u00022\b\u0012\u0004\u0012\u0002H\u00010\u0003B\u001d\u0012\u0006\u0010\u0004\u001a\u00020\u0005\u0012\f\u0010\u0006\u001a\b\u0012\u0004\u0012\u00028\u00000\u0007¢\u0006\u0004\b\b\u0010\tJ\u0015\u0010\r\u001a\u00020\u000e2\u0006\u0010\u000f\u001a\u00020\u000eH\u0014¢\u0006\u0002\u0010\u0010J\u0018\u0010\u0011\u001a\u00020\u000e2\u0006\u0010\u0012\u001a\u00020\u00132\u0006\u0010\u0014\u001a\u00020\u000bH\u0014R\u0014\u0010\n\u001a\u00020\u000b8VX\u0096\u0004¢\u0006\u0006\u001a\u0004\b\n\u0010\f¨\u0006\u0015"}, d2 = {"Lkotlinx/coroutines/channels/ProducerCoroutine;", "E", "Lkotlinx/coroutines/channels/ChannelCoroutine;", "Lkotlinx/coroutines/channels/ProducerScope;", "parentContext", "Lkotlin/coroutines/CoroutineContext;", "channel", "Lkotlinx/coroutines/channels/Channel;", "<init>", "(Lkotlin/coroutines/CoroutineContext;Lkotlinx/coroutines/channels/Channel;)V", "isActive", HttpUrl.FRAGMENT_ENCODE_SET, "()Z", "onCompleted", HttpUrl.FRAGMENT_ENCODE_SET, FormField.Value.ELEMENT, "(Lkotlin/Unit;)V", "onCancelled", "cause", HttpUrl.FRAGMENT_ENCODE_SET, "handled", "kotlinx-coroutines-core"}, k = 1, mv = {2, 1, 0}, xi = 48)
+final class ProducerCoroutine<E> extends ChannelCoroutine<E> implements ProducerScope<E> {
+    @Override // kotlin.coroutines.channels.ProducerScope
+    public /* bridge */ /* synthetic */ SendChannel getChannel() {
+        return getChannel();
+    }
+
+    public ProducerCoroutine(CoroutineContext coroutineContext, Channel<E> channel) {
+        super(coroutineContext, channel, true, true);
+    }
+
+    @Override // kotlin.coroutines.AbstractCoroutine, kotlin.coroutines.JobSupport, kotlin.coroutines.Job
+    public boolean isActive() {
+        return super.isActive();
+    }
+
+    /* JADX INFO: Access modifiers changed from: protected */
+    @Override // kotlin.coroutines.AbstractCoroutine
+    public void onCompleted(Unit value) {
+        SendChannel.DefaultImpls.close$default(get_channel(), null, 1, null);
+    }
+
+    @Override // kotlin.coroutines.AbstractCoroutine
+    protected void onCancelled(Throwable cause, boolean handled) {
+        if (get_channel().close(cause) || handled) {
+            return;
+        }
+        kotlin.coroutines.CoroutineContext.handleCoroutineException(getContext(), cause);
+    }
+}

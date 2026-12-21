@@ -1,0 +1,208 @@
+{
+    "errors": [],
+    "appConfig": {
+        "showBanner": false,
+        "bannerReason": "Geo rule Banner is not enabled.",
+        "bannerReasonCode": 150,
+        "templateType": "CPRA",
+        "countryCode": "US",
+        "regionCode": "",
+        "shouldResetLocalState": false,
+        "lastReconsentDate": null,
+        "rejectAllButtonBehavior": "ObjectToLI"
+    },
+    "pcUIData": {
+        "general": {
+            "backgroundColor": "#FFFFFF",
+            "backgroundColorDark": "#FFFFFF",
+            "toggleActiveColor": "#0D830F",
+            "toggleActiveColorDark": "#0D830F",
+            "toggleInactiveColor": "#86898F",
+            "lineBreakColor": "#dedede",
+            "lineBreakColorDark": "#dedede",
+            "sdkListShow": false,
+            "sdkListManageServicesLabel": "Manage Services",
+            "toggleInactiveColorDark": "#86898F",
+            "sdkListLabel": "SDK List",
+            "sdkLevelOptOutShow": false,
+            "showOTLogo": false,
+            "regionAriaLabel": "Preference center",
+            "toggleOnAria": "On",
+            "toggleOffAria": "Off",
+            "listItemAriaLabel": "List Element",
+            "checkBoxEnabledAriaLabel": "Check box Checked",
+            "checkBoxDisabledAriaLabel": "Check box Unchecked",
+            "copyConfirmationAriaLabel": "Data Copied to Clipboard",
+            "onSwitchButton": "On Switch Button.",
+            "offSwitchButton": "Off Switch Button.",
+            "filterTitleLabel": "Filter List",
+            "listViewElementsHint": "<X> view has <Y> list elements.",
+            "useRTL": false,
+            "consentText": "Consent",
+            "legitInterestText": "Legitimate Interest",
+            "illustrationsTitleText": "Illustrations",
+            "allowAllConsentText": "Allow All Consent",
+            "filterAriaLabel": "Filter",
+            "linkRoleLabel": "Link",
+            "pcLinkScreenReaderAriaLabel": "",
+            "openNewViewAriaLabel": "Open in a new view",
+            "toggleHints": "Double tap to toggle settings.",
+            "customBackAriaLabel": "Back to <X>"
+        },
+        "summary": {
+            "title": {
+                "fontSize": "22",
+                "text": "Notice of Right to Opt Out of Sale/Sharing",
+                "textAlign": "left",
+                "textColor": "#252526",
+                "textColorDark": "#252526"
+            },
+            "description": {
+                "fontSize": "16",
+                "text": "Some US states provide residents (or, their <a href=\"https://privacyportal-de.onetrust.com/webform/64f077b5-2f93-429f-a005-c0206ec0738e/b65ffa0c-9019-4d84-b1a8-1965ba7c989f\" target=\"_blank\" class=\"link\" rel=\"nofollow noopener noreferrer\">authorized agents</a>) with the right to opt out of “targeted advertising,” “selling,” or “sharing” of personal information, as defined by applicable laws. <b>You can move the toggle to the left and click “Submit” to opt out of such activities occurring through this digital property.</b><br/><br/> If you are logged in, we may be able to associate your choice with your account and apply it to data sharing occurring through this digital property (across your browsers and devices) as well as other digital properties of The Walt Disney Family of Companies. You can confirm the status of your choice or opt out or in by clicking “Do Not Sell or Share My Personal Information” or “Your Privacy Choices” on each property. Please see below for more info on how to exercise your opt-out choice if you’re not logged in and for other data sharing off of this digital property.",
+                "textAlign": "left",
+                "textColor": "#252526",
+                "textColorDark": "#252526"
+            }
+        },
+        "buttons": {
+            "closeButton": {
+                "imgcolor": "#252526",
+                "imgcolorDark": "#696969",
+                "showText": false,
+                "closeBtnVoiceOverText": "Close preference center",
+                "interactionType": "PREFERENCE_CENTER_CLOSE"
+            },
+            "savePreferencesButton": {
+                "borderRadius": "20",
+                "color": "#252526",
+                "colorDark": "#252526",
+                "fontSize": "16",
+                "text": "Submit",
+                "textColor": "#FFFFFF",
+                "textColorDark": "#FFFFFF",
+                "positionBeforePurpose": 0,
+                "positionAfterPurpose": 3,
+                "interactionType": "PREFERENCE_CENTER_CONFIRM"
+            },
+            "backButton": {
+                "color": "#252526",
+                "colorDark": "#252526",
+                "backBtnVoiceOverText": "Back to preference center"
+            }
+        },
+        "links": {
+            "policyLink": {
+                "fontSize": "17",
+                "text": "",
+                "textAlign": "left",
+                "textColor": "#0040E5",
+                "textColorDark": "#0040E5",
+                "url": "",
+                "urlQRCode": "https://optanon.blob.core.windows.net/logos/8d284a2c-31ac-4530-91f9-e2fb6613e44b/019aeb35-d0da-7ed4-addf-ff1c337b4a7a/37ddff8e-e34e-42fc-9de9-2cf5fa870d1b/d0b846e8-3bbd-44d2-9df5-07d2f09ad83d.png",
+                "linkVoiceOverText": "Opens in a webview"
+            }
+        },
+        "purposeTree": {
+            "styling": {
+                "headerTitle": {
+                    "show": false,
+                    "text": "",
+                    "fontSize": "17",
+                    "textAlign": "left",
+                    "textColor": "#252526",
+                    "textColorDark": "#252526"
+                },
+                "itemTitle": {
+                    "fontSize": "17",
+                    "textAlign": "left",
+                    "textColor": "#696969",
+                    "textColorDark": "#696969"
+                },
+                "itemDescription": {
+                    "fontSize": "16",
+                    "textAlign": "left",
+                    "textColor": "#252526",
+                    "textColorDark": "#252526"
+                },
+                "itemDetailsLinks": {
+                    "position": "",
+                    "sdkListText": "SDK List",
+                    "fullLegalText": "",
+                    "descriptionDetails": "",
+                    "iabLegalTextUrl": "https://tcf.cookiepedia.co.uk"
+                }
+            },
+            "purposes": [
+                {
+                    "showSDKListLink": false,
+                    "parent": "",
+                    "alwaysShowCategory": false,
+                    "groupDescription": "If you are not logged in, your opt-out will be specific to this property and device or browser. For our other digital properties, to opt out, select “Do Not Sell or Share My Personal Information” or “Your Privacy Choices” on each. If you clear your tracking history or use another browser or device, you’ll need to opt out again.<br /><br />You can also submit this <a href=\"https://usprivacy.disney.com/dnssmpi\" target=\"_blank\" rel=\"nofollow noopener noreferrer\">opt-out form</a>, which may enable us to apply your opt-out more broadly, for example, to stop data sharing in connection with advertising intended to reach you on platforms not operated by Disney (e.g., social media platforms).<br /><br />If you are using a mobile web browser, you may enable online, where available, a universal tool that automatically communicates your opt-out, such as Global Privacy Control (“GPC”), which we’ll process as if you had opted out through the toggle on that browser.<br /><br />Please note your opt-out of Selling, Sharing, and Targeted Advertising using the toggle above is separate from, and in addition to, your Apple App Tracking choice. Your Apple App Tracking choice will be honored independently of any opt-out choice you make using the above toggle.<br /><br />Even if you opt out, you may continue to see advertising, including ads that may be based on personal information processed before you opted out. Please visit <a href=\"https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/your-us-state-privacy-rights/\" target=\"_blank\" class=\"link\" rel=\"nofollow noopener noreferrer\">Your US State Privacy Rights</a> for more information about your rights and how to exercise them.",
+                    "groupName": "Selling, Sharing, Targeted Advertising (Learn More)",
+                    "isIabPurpose": false,
+                    "firstPartyCookies": [],
+                    "purposeId": "",
+                    "groupId": "BG614",
+                    "type": "BRANCH",
+                    "descriptionLegal": "",
+                    "iabIllustrations": [],
+                    "children": [],
+                    "consentToggleStatus": 1,
+                    "consentStatus": 1
+                }
+            ]
+        },
+        "filter": {
+            "onColor": "#252526",
+            "onColorDark": "#252526",
+            "color": "#252526",
+            "colorDark": "#252526",
+            "filterVoiceOverTextsSDKs": "Filter",
+            "filterApplyText": "Apply",
+            "filterApplyVoiceOverText": "Apply",
+            "filterCloseText": "Cancel",
+            "filterClearText": "Clear Filters",
+            "filterSelectedAriaLabel": "Selected",
+            "filterUnSelectedAriaLabel": "Un-selected"
+        },
+        "logo": {
+            "url": "https://cdn.cookielaw.org/logos/8d284a2c-31ac-4530-91f9-e2fb6613e44b/0197a8c8-92ea-7a51-8f7a-5db6a57b3996/59005713-bd07-499d-b858-88d6e4fb8e11/TWDC_Logo_Sheet_No_Mickey_Outlines-02.png",
+            "logoVoiceOverText": "THE WALT DISNEY COMPANY"
+        },
+        "searchBar": {
+            "textColor": "#252526",
+            "textColorDark": "#252526",
+            "searchPlaceholderText": "Search…",
+            "searchNoResultsFoundText": "No Results Found",
+            "searchResultsTotalText": "Total",
+            "backgroundColorDark": "#FFFFFF",
+            "resultsFoundText": "Results found"
+        }
+    },
+    "storageKeys": {
+        "OT_GroupConsents": {
+            "BG614": 1,
+            "C0002": 1
+        },
+        "OT_SdkConsents": {
+            "019aa1e6-c7ec-76bb-8069-10a9cbb0467e": 1
+        },
+        "OT_Identifier": "bc7254d4-8b7e-43e7-97ec-98a487e5ec78"
+    },
+    "groupsHierarchy": {
+        "BG614": {
+            "children": [
+                {
+                    "C0002": {
+                        "sdks": [
+                            "019aa1e6-c7ec-76bb-8069-10a9cbb0467e"
+                        ]
+                    }
+                }
+            ],
+            "canToggleSubgroups": false
+        }
+    },
+    "otConsentString": "eyJsYXN0TGF1bmNoRGF0ZSI6MTc4MzcyMDg0NzE1Miwic2hvdWxkU2hvd0Jhbm5lciI6MCwiZHNJZCI6ImJjNzI1NGQ0LThiN2UtNDNlNy05N2VjLTk4YTQ4N2U1ZWM3OCIsImFwcElkIjoiNjQ4Njc2NGMtZjA0MC00ZDBmLWI4ZDQtMjA0ZjVhODRhZTgyIiwiY2RuIjoiY2RuLmNvb2tpZWxhdy5vcmciLCJpc0Fub255bW91cyI6MSwiZXhwaXJ5RGF0ZSI6bnVsbCwiY291bnRyeUNvZGUiOiJVUyIsInJlZ2lvbkNvZGUiOiIiLCJncm91cENvbnNlbnRzIjp7IkJHNjE0IjoxLCJDMDAwMiI6MX0sInNka0NvbnNlbnRzIjp7IjAxOWFhMWU2LWM3ZWMtNzZiYi04MDY5LTEwYTljYmIwNDY3ZSI6MX19"
+}

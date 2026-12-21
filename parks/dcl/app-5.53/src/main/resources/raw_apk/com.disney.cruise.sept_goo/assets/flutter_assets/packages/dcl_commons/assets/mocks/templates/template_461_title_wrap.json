@@ -1,0 +1,28 @@
+{
+    "code": "00000461",
+    "id": "small-card",
+    "componentKey": "super_wrap",
+    "fontTheme": "dark",
+    "title": "<p>Disney’s Castaway Cay and I like to wrap around the page and more</p>",
+    "accessibilityTitle": "Nassau, Bahamas",
+    "accessibilitySubTitle": "Ashore: 4:00 PM Aboard: 4:25 PM",
+    "action": {
+        "code": "00000414",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "link.category": "TBD"
+            },
+            "value": "TBD"
+        },
+        "type": "deeplink",
+        "value": "TBD"
+    },
+    "media": {
+        "code": "00000030",
+        "mediaType": "image",
+        "previewPath": "TBD",
+        "mediaPath": "assets/images/small_ship_example.png",
+        "accessibilityDescription": "TBD"
+    }
+}

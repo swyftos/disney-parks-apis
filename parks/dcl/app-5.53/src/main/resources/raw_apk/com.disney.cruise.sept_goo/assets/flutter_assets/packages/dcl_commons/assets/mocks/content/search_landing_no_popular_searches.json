@@ -1,0 +1,70 @@
+{
+    "module": [
+        {
+            "contentType": "appContainer",
+            "componentName": "recentSearches",
+            "templateId": "richText",
+            "richText": {
+                "text": "Recent Searches"
+            },
+            "componentKey": "recentSearches"
+        },
+        {
+            "contentType": "appContainer",
+            "componentName": "popularSearches",
+            "templateId": "richText",
+            "richText": {
+                "text": "Popular Searches"
+            },
+            "componentKey": "popularSearches"
+        },
+        {
+            "contentType": "appContainer",
+            "componentName": "searchActivitesOrVenues",
+            "templateId": "richText",
+            "richText": {
+                "text": "Search Activities or Venues"
+            },
+            "componentKey": "searchActivitesOrVenues"
+        },
+        {
+            "contentType": "appContainer",
+            "componentName": "closeFilledInCircleIcon",
+            "templateId": "inlineImage",
+            "componentKey": "closeFilledInCircle",
+            "theme": "default",
+            "image": {
+                "hexCharacter": "e300"
+            }
+        },
+        {
+            "contentType": "appContainer",
+            "componentName": "searchIcon",
+            "templateId": "inlineImage",
+            "componentKey": "search",
+            "theme": "default",
+            "image": {
+                "hexCharacter": "e310"
+            }
+        },
+        {
+            "contentType": "appContainer",
+            "componentName": "clockIcon",
+            "templateId": "inlineImage",
+            "componentKey": "clock",
+            "theme": "default",
+            "image": {
+                "hexCharacter": "e249"
+            }
+        }
+    ],
+    "displayRecentSearches": true,
+    "displaySuggestedSearches": true,
+    "recentSearchesDisplayLimit": 5,
+    "popularSearches": [],
+    "searchTypes": {
+        "search": "keyword",
+        "recentSearch": "keyword",
+        "suggestedSearch": "exact-term"
+    }
+}

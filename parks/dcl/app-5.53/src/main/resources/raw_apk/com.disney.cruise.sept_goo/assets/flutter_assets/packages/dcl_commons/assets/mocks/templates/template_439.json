@@ -1,0 +1,18 @@
+{
+    "code": "00000439",
+    "text": "See All",
+    "accessibilityText": "See All",
+    "action": {
+        "code": "00000414",
+        "type": "deeplink",
+        "value": "dcl://screens/content?content-id=mocks%2Fcontent%2Fdining",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "link.category": "Dining",
+                "assetid": "See All"
+            },
+            "value": "dining"
+        }
+    }
+}

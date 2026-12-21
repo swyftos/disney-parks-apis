@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+  
+  <head>
+    <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width">
+        <title>Hybrid Example</title>
+        <script src="wdpr-ra-javascript-native-bridge.js"></script>
+        <link href="bootstrap.min.css" rel="stylesheet">
+          </head>
+  <body>
+    <div class="container">
+      <div class="page-header">
+        <h1>Hybrid Example</h1>
+      </div>
+      <hr>
+      <div class="panel panel-primary">
+        <div class="panel-body">
+          <p>This demonstrates sending a success message</p>
+          <button id="readyHandlerBtn" type="button" class="btn btn-info">Success</button>
+          <hr>
+          <p>This demonstrates sending an error message</p>
+          <button id="errorHandlerBtn" type="button" class="btn btn-warning">Error</button>
+          <hr>
+          <div class="panel-body">
+            <div align="center">
+              <h5>Reservation Plugin</h5>
+            </div>
+            <br>
+            <div class="panel panel-default">
+              <label class="panel-body">Reservation ID:</label>
+              <label class="panel-body" id="reservationOutput"> </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    <script src="jquery.min.js"></script>
+    <script src="HybridExample.js"></script>
+  </body>
+</html>
+

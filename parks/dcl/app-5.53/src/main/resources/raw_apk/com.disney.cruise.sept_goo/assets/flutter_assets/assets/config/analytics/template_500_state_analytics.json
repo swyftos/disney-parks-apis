@@ -1,0 +1,9 @@
+{
+    "code": "00000415",
+    "data": {
+        "entity.type": "Dashboard",
+        "appstate": "In-Voyage"
+    },
+    "value": "content/contextualdashboard",
+    "type": "trackState"
+}

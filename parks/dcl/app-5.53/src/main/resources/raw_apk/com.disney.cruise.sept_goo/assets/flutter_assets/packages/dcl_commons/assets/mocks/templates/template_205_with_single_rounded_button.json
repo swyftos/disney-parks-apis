@@ -1,0 +1,22 @@
+{
+  "buttons": [
+    {
+      "theme": "white",
+      "label": "Register for Wi-Fi",
+      "accessibilityLabel": "Register for Wi-Fi",
+      "action": {
+        "analytics": {
+          "data": {},
+          "type": "trackAction",
+          "code": "00000415"
+        },
+        "type": "deeplink",
+        "value": "DCLwifi.com",
+        "code": "00000414"
+      },
+      "code": "00000203"
+    }
+  ],
+  "id": "roundedButtonArray",
+  "code": "00000205"
+}

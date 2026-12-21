@@ -1,0 +1,236 @@
+{
+    "code": "00000500",
+    "id": "someId",
+    "componentKey": "someIdKey",
+    "header": {
+        "code": "00000467",
+        "media": {
+            "code": "00000030",
+            "mediaType": "image",
+            "mediaPath": "assets/lotties/wish_lottie.json",
+            "accessibilityDescription": "FPO Media Accessibility Description Placeholder",
+            "alt": "Disney Dream in the water"
+        },
+        "action": {
+            "code": "00000414",
+            "type": "deeplink",
+            "value": "dcl://screens/content?content-id=article",
+            "analytics": {
+                "code": "00000415",
+                "data": {
+                    "link.category": "Dining",
+                    "assetid": "Remy"
+                },
+                "value": "remy"
+            }
+        },
+        "accessibilityDescription": "FPO Header Image Accessibility Description"
+    },
+    "sections": [
+        {
+            "code": "00000430",
+            "title": "My Plans!",
+            "accessibilityTitle": "My Plans"
+        },
+        {
+            "code": "00000203",
+            "theme": "twoThirdsWidthRoundedButtonDarkTheme",
+            "label": "View All Plans",
+            "accessibilityLabel": "View All Plans"
+        },
+        {
+            "code": "00000437",
+            "theme": "white",
+            "topPadding": 0,
+            "bottomPadding": 0,
+            "rightPadding": 16,
+            "leftPadding": 16
+        },
+        {
+            "code": "00000203",
+            "theme": "twoThirdsWidthRoundedButtonLightTheme",
+            "label": "View All Plans",
+            "accessibilityLabel": "Two Thirds Dark"
+        },
+        {
+            "code": "00000451",
+            "id": "largeCard",
+            "componentKey": "unchartedAdventureCard",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "",
+                "accessibilityDescription": "Image Content Description"
+            },
+            "title": "Play Disney Uncharted Adventure!",
+            "accessibilityTitle": "Your Adventure begins here!",
+            "bodyText": "Chart your path across the stars with Captain Minnie and Mickey.",
+            "accessibilityBodyText": "Chart your path across the stars as Captain Minnie...",
+            "action": {
+                "code": "00000414",
+                "analytics": {
+                    "code": "00000415",
+                    "type": "trackAction",
+                    "data": {
+                        "link.category": "homeScreen"
+                    },
+                    "value": ""
+                },
+                "type": "deeplink",
+                "value": "dcl://<>"
+            },
+            "secondaryCta": {
+                "code": "00000203",
+                "theme": "roundedButtonWhiteThemeSmall",
+                "label": "Learn More",
+                "accessibilityLabel": "Learn More",
+                "action": {
+                    "code": "00000414",
+                    "analytics": {
+                        "code": "00000415",
+                        "type": "trackAction",
+                        "data": {
+                            "link.category": "homeScreen"
+                        },
+                        "value": ""
+                    },
+                    "type": "deeplink",
+                    "value": "dcl://<>"
+                }
+            },
+            "primaryCta": {
+                "code": "00000203",
+                "theme": "defaultRoundedButtonDarkThemeSmall",
+                "label": "Play the Game",
+                "accessibilityLabel": "Play the Game",
+                "action": {
+                    "code": "00000414",
+                    "analytics": {
+                        "code": "00000415",
+                        "type": "trackAction",
+                        "data": {
+                            "link.category": "homeScreen"
+                        },
+                        "value": "track/musterDrill/getStarted"
+                    },
+                    "type": "deeplink",
+                    "value": "dcl://<>"
+                }
+            }
+        },
+        {
+            "code": "00000451",
+            "id": "largeCard",
+            "componentKey": "unchartedAdventureCard",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "",
+                "accessibilityDescription": "Image Content Description"
+            },
+            "title": "Play Disney Uncharted Adventure!",
+            "accessibilityTitle": "Your Adventure begins here!",
+            "bodyText": "Chart your path across the stars with Captain Minnie and Mickey.",
+            "accessibilityBodyText": "Chart your path across the stars as Captain Minnie...",
+            "action": {
+                "code": "00000414",
+                "analytics": {
+                    "code": "00000415",
+                    "type": "trackAction",
+                    "data": {
+                        "link.category": "homeScreen"
+                    },
+                    "value": ""
+                },
+                "type": "deeplink",
+                "value": "dcl://<>"
+            },
+            "primaryCta": {
+                "code": "00000203",
+                "theme": "defaultRoundedButtonDarkThemeSmall",
+                "label": "Play the Game",
+                "accessibilityLabel": "Play the Game",
+                "action": {
+                    "code": "00000414",
+                    "analytics": {
+                        "code": "00000415",
+                        "type": "trackAction",
+                        "data": {
+                            "link.category": "homeScreen"
+                        },
+                        "value": "track/musterDrill/getStarted"
+                    },
+                    "type": "deeplink",
+                    "value": "dcl://<>"
+                }
+            }
+        },
+        {
+            "code": "00000451",
+            "id": "largeCard",
+            "componentKey": "unchartedAdventureCard",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "",
+                "accessibilityDescription": "Image Content Description"
+            },
+            "title": "Play Disney Uncharted Adventure!",
+            "accessibilityTitle": "Your Adventure begins here!",
+            "bodyText": "Chart your path across the stars with Captain Minnie and Mickey.",
+            "accessibilityBodyText": "Chart your path across the stars as Captain Minnie...",
+            "action": {
+                "code": "00000414",
+                "analytics": {
+                    "code": "00000415",
+                    "type": "trackAction",
+                    "data": {
+                        "link.category": "homeScreen"
+                    },
+                    "value": ""
+                },
+                "type": "deeplink",
+                "value": "dcl://<>"
+            },
+            "primaryCta": {
+                "code": "00000203",
+                "theme": "roundedButtonWhiteThemeSmall",
+                "label": "Play the Game",
+                "accessibilityLabel": "Play the Game",
+                "action": {
+                    "code": "00000414",
+                    "analytics": {
+                        "code": "00000415",
+                        "type": "trackAction",
+                        "data": {
+                            "link.category": "homeScreen"
+                        },
+                        "value": "track/musterDrill/getStarted"
+                    },
+                    "type": "deeplink",
+                    "value": "dcl://<>"
+                }
+            }
+        },
+        {
+            "code": "00000203",
+            "theme": "twoThirdsWidthRoundedButtonDarkTheme",
+            "label": "View All Plans",
+            "accessibilityLabel": "View All Plans"
+        },
+        {
+            "code": "00000437",
+            "theme": "white",
+            "topPadding": 0,
+            "bottomPadding": 0,
+            "rightPadding": 16,
+            "leftPadding": 16
+        },
+        {
+            "code": "00000203",
+            "theme": "twoThirdsWidthRoundedButtonLightTheme",
+            "label": "View All Plans",
+            "accessibilityLabel": "Two Thirds Dark"
+        }
+    ]
+}

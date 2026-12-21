@@ -1,0 +1,27 @@
+package com.go.disney.disneycruise.onboard.content.data.repository;
+
+import com.go.disney.disneycruise.onboard.content.data.local.FutureCruiseLocalDataSource;
+import dagger.internal.Factory;
+import dagger.internal.Provider;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes5.dex */
+public final class HowDoesItWorkRepository_Factory implements Factory<HowDoesItWorkRepository> {
+    private final Provider<FutureCruiseLocalDataSource> futureCruiseLocalDataSourceProvider;
+
+    private HowDoesItWorkRepository_Factory(Provider<FutureCruiseLocalDataSource> futureCruiseLocalDataSourceProvider) {
+        this.futureCruiseLocalDataSourceProvider = futureCruiseLocalDataSourceProvider;
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public HowDoesItWorkRepository m1217get() {
+        return newInstance((FutureCruiseLocalDataSource) this.futureCruiseLocalDataSourceProvider.get());
+    }
+
+    public static HowDoesItWorkRepository_Factory create(Provider<FutureCruiseLocalDataSource> futureCruiseLocalDataSourceProvider) {
+        return new HowDoesItWorkRepository_Factory(futureCruiseLocalDataSourceProvider);
+    }
+
+    public static HowDoesItWorkRepository newInstance(FutureCruiseLocalDataSource futureCruiseLocalDataSource) {
+        return new HowDoesItWorkRepository(futureCruiseLocalDataSource);
+    }
+}

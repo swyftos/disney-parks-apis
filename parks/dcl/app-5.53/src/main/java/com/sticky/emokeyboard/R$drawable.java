@@ -1,0 +1,87 @@
+package com.sticky.emokeyboard;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes6.dex */
+public final class R$drawable {
+    public static int abc_ab_share_pack_mtrl_alpha = 2131230781;
+    public static int abc_btn_borderless_material = 2131230783;
+    public static int abc_btn_check_material = 2131230784;
+    public static int abc_btn_check_to_on_mtrl_000 = 2131230786;
+    public static int abc_btn_check_to_on_mtrl_015 = 2131230787;
+    public static int abc_btn_default_mtrl_shape = 2131230789;
+    public static int abc_btn_radio_material = 2131230790;
+    public static int abc_btn_radio_to_on_mtrl_000 = 2131230792;
+    public static int abc_btn_radio_to_on_mtrl_015 = 2131230793;
+    public static int abc_btn_switch_to_on_mtrl_00001 = 2131230794;
+    public static int abc_btn_switch_to_on_mtrl_00012 = 2131230795;
+    public static int abc_cab_background_internal_bg = 2131230796;
+    public static int abc_cab_background_top_material = 2131230797;
+    public static int abc_cab_background_top_mtrl_alpha = 2131230798;
+    public static int abc_edit_text_material = 2131230801;
+    public static int abc_ic_commit_search_api_mtrl_alpha = 2131230805;
+    public static int abc_ic_menu_copy_mtrl_am_alpha = 2131230807;
+    public static int abc_ic_menu_cut_mtrl_alpha = 2131230808;
+    public static int abc_ic_menu_paste_mtrl_am_alpha = 2131230810;
+    public static int abc_ic_menu_selectall_mtrl_alpha = 2131230811;
+    public static int abc_ic_menu_share_mtrl_alpha = 2131230812;
+    public static int abc_item_background_holo_dark = 2131230815;
+    public static int abc_item_background_holo_light = 2131230816;
+    public static int abc_list_divider_mtrl_alpha = 2131230818;
+    public static int abc_list_focused_holo = 2131230819;
+    public static int abc_list_longpressed_holo = 2131230820;
+    public static int abc_list_pressed_holo_dark = 2131230821;
+    public static int abc_list_pressed_holo_light = 2131230822;
+    public static int abc_list_selector_background_transition_holo_dark = 2131230823;
+    public static int abc_list_selector_background_transition_holo_light = 2131230824;
+    public static int abc_list_selector_disabled_holo_dark = 2131230825;
+    public static int abc_list_selector_disabled_holo_light = 2131230826;
+    public static int abc_list_selector_holo_dark = 2131230827;
+    public static int abc_list_selector_holo_light = 2131230828;
+    public static int abc_menu_hardkey_panel_mtrl_mult = 2131230829;
+    public static int abc_popup_background_mtrl_mult = 2131230830;
+    public static int abc_spinner_mtrl_am_alpha = 2131230842;
+    public static int abc_spinner_textfield_background_material = 2131230843;
+    public static int abc_switch_thumb_material = 2131230846;
+    public static int abc_switch_track_mtrl_alpha = 2131230847;
+    public static int abc_tab_indicator_material = 2131230848;
+    public static int abc_tab_indicator_mtrl_alpha = 2131230849;
+    public static int abc_textfield_activated_mtrl_alpha = 2131230854;
+    public static int abc_textfield_default_mtrl_alpha = 2131230855;
+    public static int abc_textfield_search_activated_mtrl_alpha = 2131230856;
+    public static int abc_textfield_search_default_mtrl_alpha = 2131230857;
+    public static int abc_textfield_search_material = 2131230858;
+    public static int delete_btn_selector = 2131231161;
+    public static int delete_button = 2131231162;
+    public static int delete_icon_tapped = 2131231163;
+    public static int disney_emoticons_selector = 2131231178;
+    public static int disney_soft_input_selector = 2131231181;
+    public static int emoticon_icon = 2131231218;
+    public static int emoticon_icon_tapped = 2131231219;
+    public static int enter_button = 2131231221;
+    public static int enter_button_tapped = 2131231222;
+    public static int ic_backspace = 2131231411;
+    public static int ic_blank = 2131231412;
+    public static int ic_disney = 2131231457;
+    public static int ic_emo = 2131231458;
+    public static int ic_mickey = 2131231539;
+    public static int ic_return = 2131231568;
+    public static int ic_soft_input = 2131231574;
+    public static int ic_sun = 2131231576;
+    public static int keyboard_icon = 2131231643;
+    public static int keyboard_icon_tapped = 2131231644;
+    public static int return_btn_selector = 2131231909;
+    public static int space_btn = 2131231993;
+    public static int space_btn_selector = 2131231994;
+    public static int space_btn_tap = 2131231995;
+    public static int welcome_1_captain_mickey = 2131232249;
+    public static int welcome_2_calendar = 2131232250;
+    public static int welcome_3_deck_plans = 2131232251;
+    public static int welcome_4_dcl_ship = 2131232252;
+    public static int welcome_5_checkbacksoon_donald = 2131232253;
+    public static int welcome_5_checkbacksoon_goofy = 2131232254;
+    public static int welcome_5_checkbacksoon_mickey = 2131232255;
+    public static int welcome_5_checkbacksoon_minnie = 2131232256;
+    public static int welcome_5_checkbacksoon_pluto = 2131232257;
+
+    private R$drawable() {
+    }
+}

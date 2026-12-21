@@ -3,12 +3,12 @@
 Unofficial analysis of the **DCL Navigator** Android app.
 
 - **Package ID**: `com.disney.cruise.sept_goo`
-- **Analyzed version**: `5.51.0` (`versionCode 141000`, `minSdkVersion 30`, `targetSdkVersion 35`)
-- **Latest tracked version**: `5.52.0` (`versionCode 142000`) — bumped to **Android 14** (`minSdk 34`, `targetSdk 36`); no route or host changed. See the [5.51.0 → 5.52.0 diff](diffs/5.51.0_to_5.52.0.md).
+- **Analyzed version**: `5.53.0` (`versionCode 143000`, `minSdkVersion 34` / Android 14, `targetSdkVersion 36`) — decompiled export in [`app-5.53/`](./app-5.53/)
+- **Baseline export**: `5.51.0` (`versionCode 141000`) in [`app/`](./app/). Diffs: [5.51.0 → 5.52.0](diffs/5.51.0_to_5.52.0.md) (Android‑14-only bump) and [5.51.0 → 5.53.0](diffs/5.51.0_to_5.53.0.md).
 - **Architecture**: multi-runtime — native Kotlin (Retrofit2/OkHttp3) + Flutter (`dcl_commons`) + Unity AR ("Quest Engine"); Room + XMPP/Openfire chat (the Couchbase Lite library is bundled but inert, see [`DCL_APP_INTERNALS.md`](./DCL_APP_INTERNALS.md) §1.4).
 - **Google Play**: https://play.google.com/store/search?q=Disney%20Cruise%20Line%20Navigator&c=apps
 - **APKPure**: https://apkpure.com/search?q=Disney+Cruise+Line+Navigator
-- **Status**: 📄 **Full static analysis** — complete decompiled export in [`app/`](./app/), DLP-level internals in [`DCL_APP_INTERNALS.md`](./DCL_APP_INTERNALS.md), API spec (`26` Retrofit interfaces / `~91` endpoints) in [`DCL_API_SPEC.md`](./DCL_API_SPEC.md) and contracts in [`openapi.yaml`](./openapi.yaml). ⚠️ **No live calls**: nothing was verified against Disney servers (see [`DCL_API_SPEC.md`](./DCL_API_SPEC.md) §0 and §9).
+- **Status**: 📄 **Full static analysis** — decompiled exports in [`app-5.53/`](./app-5.53/) (latest) and [`app/`](./app/) (5.51.0 baseline), DLP-level internals in [`DCL_APP_INTERNALS.md`](./DCL_APP_INTERNALS.md), API spec in [`DCL_API_SPEC.md`](./DCL_API_SPEC.md) and contracts in [`openapi.yaml`](./openapi.yaml). ⚠️ **No live calls**: nothing was verified against Disney servers (see [`DCL_API_SPEC.md`](./DCL_API_SPEC.md) §0 and §9). **New in 5.53.0**: PhotoPass downloads (`PhotoPassDownloadsHostActivity`, `photos.disneycruise.com`), onboard ship DPI host `ship.dpi.dcl.wdpr.disney.com`, OneID login hosts cited directly, OneTrust consent data bundled — see the [5.51.0 → 5.53.0 diff](diffs/5.51.0_to_5.53.0.md).
 
 ## Documents
 
@@ -23,7 +23,8 @@ Unofficial analysis of the **DCL Navigator** Android app.
 
 - **🔩 Authentication**: `https://registerdisney.go.com/jgc/v8/client/`, `https://cdn.registerdisney.go.com`, `https://log.go.com/` (OneID JGC v8) · `https://authorization.go.com` (Vendomatic/LightBox `/token`)
 - **🔩 Portal & Check-in**: `https://disneycruise.disney.go.com`, `https://onlinecheckin.disneycruise.disney.go.com` (OLCI, hybrid)
-- **🔩 Onboard / media**: `https://latest.guestdclm.dcl.wdpr.disney.com/dclm-product-spa/…`, `https://mxms.dcl.disney.go.com/html/mobile`, `https://cdn1.parksmedia.wdprapps.disney.com`
+- **🔩 Onboard / media**: `https://latest.guestdclm.dcl.wdpr.disney.com/dclm-product-spa/…`, `https://mxms.dcl.disney.go.com/html/mobile`, `https://cdn1.parksmedia.wdprapps.disney.com`, `https://ship.dpi.dcl.wdpr.disney.com` *(onboard DPI, new in 5.53.0)*
+- **🔩 PhotoPass**: `https://photos.disneycruise.com` *(new in 5.53.0 — `PhotoPassDownloadsHostActivity`)*
 - **🔩 Chatbot (Cloud Run)**: `https://dclchat-wh-316068959745.us-east1.run.app/ccai/jwt`
 - **🧩 Hybrid WebView**: `https://api.dcl.disney.go.com/products/port-adventures` (excursions, Flutter deeplink — not a native REST endpoint; `https://api.dcl.disney.go.com/cove` noted during initial reconnaissance is **not** a native REST client in the code, see spec §7.3 and §7.11)
 - **Reservations & profile** (initial reconnaissance, not found hard-coded in the Retrofit interfaces): `https://dcl-ressvc.wdprapps.disney.com/`, `https://dclmreservation.wdprapps.disney.com/dclm-reservation-svc/...`, `https://api.wdpro.disney.go.com/profile-service`

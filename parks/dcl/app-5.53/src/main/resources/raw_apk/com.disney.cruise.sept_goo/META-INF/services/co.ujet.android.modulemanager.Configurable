@@ -1,0 +1,5 @@
+co.ujet.android.configurator.UjetConfigurator
+co.ujet.android.twilio_chat.TwilioChatConfigurator
+co.ujet.android.ui.UIConfigurator
+co.ujet.android.commons.api.CommonsConfigurator
+co.ujet.android.twilio_call.TwilioCallConfigurator

@@ -1,0 +1,10 @@
+{
+  "selectedEnvironment":"production",
+  "log":{
+    "level":2
+  },
+  "serviceTimeout":30,
+  "sampleParameter": "ok",
+  "softLaunchEnabled": true,
+  "displayPropertyBoundsEnabled": true
+}

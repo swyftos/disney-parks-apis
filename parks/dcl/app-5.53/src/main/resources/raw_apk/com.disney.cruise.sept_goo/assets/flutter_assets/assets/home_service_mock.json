@@ -1,0 +1,395 @@
+{
+    "code": "00000044",
+    "header": {
+      "code": "00000210",
+      "media": {
+        "code": "00000030",
+        "mediaType": "image",
+        "mediaPath": "assets/images/DisneyDream_960.png",
+        "title": "Disney Dream in the water",
+        "accessibilityDescription": "FPO Media Accessibility Description Placeholder",
+        "alt": "Disney Dream in the water"
+      },
+      "title": "FPO Header Image Title",
+      "subtitle": "FPO Header Image Subtitle",
+      "accessibilityDescription": "FPO Header Image Accessibility Description"
+    },
+    "navigationButton": {
+      "code": "00000434",
+      "title": "Browse Ships",
+      "accessibilityTitle": "Browse Ships",
+      "navItems": {
+        "code": "00000038",
+        "title": "Browse Ship Venues",
+        "sections": [
+          {
+            "code": "00000302",
+            "title": "Dining",
+            "icon": "dclmdx",
+            "accessibilityLabel": "Dining",
+            "action": {
+              "code": "00000414",
+              "analytics": {
+                "code": "00000415",
+                "data": {
+                  "link.category": "CategorySelection",
+                  "assetid": "Dining"
+                },
+                "value": "Dining",
+                "type": "trackAction"
+              },
+              "type": "deeplink",
+              "value": "dcl://explore/content/dining"
+            }
+          },
+          {
+            "code": "00000302",
+            "title": "Entertainment",
+            "icon": "dclmdx",
+            "accessibilityLabel": "Entertainment",
+            "action": {
+              "code": "00000414",
+              "analytics": {
+                "code": "00000415",
+                "data": {
+                  "link.category": "CategorySelection",
+                  "assetid": "Entertainment"
+                },
+                "value": "Entertainment",
+                "type": "trackAction"
+              },
+              "type": "deeplink",
+              "value": "dcl://explore/content/entertainmment"
+            }
+          },
+          {
+            "code": "00000302",
+            "title": "Pools & Recreation",
+            "icon": "dclmdx",
+            "accessibilityLabel": "Pools & Recreation",
+            "action": {
+              "code": "00000414",
+              "analytics": {
+                "code": "00000415",
+                "data": {
+                  "link.category": "CategorySelection",
+                  "assetid": "Pools & Recreation"
+                },
+                "value": "PoolsRecreation",
+                "type": "trackAction"
+              },
+              "type": "deeplink",
+              "value": "dcl://explore/content/pools-recreation"
+            }
+          },
+          {
+            "code": "00000302",
+            "title": "Youth Clubs",
+            "icon": "dclmdx",
+            "accessibilityLabel": "Youth Clubs",
+            "action": {
+              "code": "00000414",
+              "analytics": {
+                "code": "00000415",
+                "data": {
+                  "link.category": "CategorySelection",
+                  "assetid": "Youth Clubs"
+                },
+                "value": "YouthClubs",
+                "type": "trackAction"
+              },
+              "type": "deeplink",
+              "value": "dcl://explore/content/youth-clubs"
+            }
+          },
+          {
+            "code": "00000302",
+            "title": "Adult Exclusives",
+            "icon": "dclmdx",
+            "accessibilityLabel": "Adult Exclusives",
+            "action": {
+              "code": "00000414",
+              "analytics": {
+                "code": "00000415",
+                "data": {
+                  "link.category": "CategorySelection",
+                  "assetid": "Adult Exclusives"
+                },
+                "value": "AdultExclusives",
+                "type": "trackAction"
+              },
+              "type": "deeplink",
+              "value": "dcl://explore/content/adult-exclusives"
+            }
+          },
+          {
+            "code": "00000302",
+            "title": "Spa & Fitness",
+            "icon": "dclmdx",
+            "accessibilityLabel": "Spa & Fitness",
+            "action": {
+              "code": "00000414",
+              "analytics": {
+                "code": "00000415",
+                "data": {
+                  "link.category": "CategorySelection",
+                  "assetid": "Spa & Fitness"
+                },
+                "value": "SpaFitness",
+                "type": "trackAction"
+              },
+              "type": "deeplink",
+              "value": "dcl://explore/content/spa-fitness"
+            }
+          },
+          {
+            "code": "00000302",
+            "title": "Ship Facts",
+            "icon": "dclmdx",
+            "accessibilityLabel": "Ship Facts",
+            "action": {
+              "code": "00000414",
+              "analytics": {
+                "code": "00000415",
+                "data": {
+                  "link.category": "CategorySelection",
+                  "assetid": "Ship Facts"
+                },
+                "value": "ShipFacts",
+                "type": "trackAction"
+              },
+              "type": "deeplink",
+              "value": "dcl://explore/content/ship-facts"
+            }
+          }
+        ],
+        "stateAnalytics": {
+          "code": "00000415",
+          "data": {
+            "entity.type": "CategorySelection"
+          },
+          "value": "athome/explore/categoryselection",
+          "type": "trackState"
+        },
+        "dismissAnalytics": {
+          "code": "00000415",
+          "data": {
+            "link.category": "CategorySelection"
+          },
+          "value": "Dismiss",
+          "type": "trackAction"
+        }
+      },
+      "action": {
+        "code": "00000414",
+        "analytics": {
+          "code": "00000415",
+          "data": {
+            "link.category": "Explore",
+            "assetid": "Browse Ship"
+          },
+          "value": "BrowseShip",
+          "type": "trackAction"
+        },
+        "type": "localAction",
+        "value": ""
+      }
+    },
+    "sections": [
+      {
+        "code": "00000429",
+        "title": {
+          "code": "00000430",
+          "title": "Dining",
+          "accessibilityTitle": "Dining"
+        },
+        "linkText": "See All",
+        "accessibilityLinkText": "See All",
+        "action": {
+          "code": "00000414",
+          "analytics": {
+            "code": "00000415",
+            "data": {
+              "link.category": "Explore",
+              "assetid": "See All"
+            },
+            "value": "SeeAll_Dining",
+            "type": "trackAction"
+          },
+          "type": "watcher-category",
+          "value": "dcl://explore/content/dining"
+        }
+      },
+      {
+        "code": "00000437"
+      },
+      {
+        "code": "00000429",
+        "title": {
+          "code": "00000430",
+          "title": "Entertainment",
+          "accessibilityTitle": "Entertainment"
+        },
+        "linkText": "See All",
+        "accessibilityLinkText": "See All",
+        "action": {
+          "code": "00000414",
+          "analytics": {
+            "code": "00000415",
+            "data": {
+              "link.category": "Explore",
+              "assetid": "See All"
+            },
+            "value": "SeeAll_Entertainment",
+            "type": "trackAction"
+          },
+          "type": "watcher-category",
+          "value": "dcl://explore/content/entertainment"
+        }
+      },
+      {
+        "code": "00000437"
+      },
+      {
+        "code": "00000429",
+        "title": {
+          "code": "00000430",
+          "title": "Youth Clubs",
+          "accessibilityTitle": "Youth Clubs"
+        },
+        "linkText": "See All",
+        "accessibilityLinkText": "See All",
+        "action": {
+          "code": "00000414",
+          "analytics": {
+            "code": "00000415",
+            "data": {
+              "link.category": "Explore",
+              "assetid": "See All"
+            },
+            "value": "SeeAll_YouthClubs",
+            "type": "trackAction"
+          },
+          "type": "watcher-category",
+          "value": "dcl://explore/content/youth-clubs"
+        }
+      },
+      {
+        "code": "00000437"
+      },
+      {
+        "code": "00000429",
+        "title": {
+          "code": "00000430",
+          "title": "Pools & Recreation",
+          "accessibilityTitle": "Pools & Recreation"
+        },
+        "linkText": "See All",
+        "accessibilityLinkText": "See All",
+        "action": {
+          "code": "00000414",
+          "analytics": {
+            "code": "00000415",
+            "data": {
+              "link.category": "Explore",
+              "assetid": "See All"
+            },
+            "value": "SeeAll_PoolsRecreation",
+            "type": "trackAction"
+          },
+          "type": "watcher-category",
+          "value": "dcl://explore/content/pools-and-recreation"
+        }
+      },
+      {
+        "code": "00000437"
+      },
+      {
+        "code": "00000429",
+        "title": {
+          "code": "00000430",
+          "title": "Adult Exclusives",
+          "accessibilityTitle": "Adult Exclusives"
+        },
+        "linkText": "See All",
+        "accessibilityLinkText": "See All",
+        "action": {
+          "code": "00000414",
+          "analytics": {
+            "code": "00000415",
+            "data": {
+              "link.category": "Explore",
+              "assetid": "See All"
+            },
+            "value": "SeeAll_AdultExclusives",
+            "type": "trackAction"
+          },
+          "type": "watcher-category",
+          "value": "dcl://explore/content/adult-exclusives"
+        }
+      },
+      {
+        "code": "00000437"
+      },
+      {
+        "code": "00000429",
+        "title": {
+          "code": "00000430",
+          "title": "Ship Facts",
+          "accessibilityTitle": "Ship Facts"
+        },
+        "linkText": "See All",
+        "accessibilityLinkText": "See All",
+        "action": {
+          "code": "00000414",
+          "analytics": {
+            "code": "00000415",
+            "data": {
+              "link.category": "Explore",
+              "assetid": "See All"
+            },
+            "value": "SeeAll_ShipFacts",
+            "type": "trackAction"
+          },
+          "type": "watcher-category",
+          "value": "dcl://explore/content/ship-facts"
+        }
+      },
+      {
+        "code": "00000437"
+      },
+      {
+        "code": "00000429",
+        "title": {
+          "code": "00000430",
+          "title": "Spa & Fitness",
+          "accessibilityTitle": "Spa & Fitness"
+        },
+        "linkText": "See All",
+        "accessibilityLinkText": "See All",
+        "action": {
+          "code": "00000414",
+          "analytics": {
+            "code": "00000415",
+            "data": {
+              "link.category": "Explore",
+              "assetid": "See All"
+            },
+            "value": "SeeAll_SpaFitness",
+            "type": "trackAction"
+          },
+          "type": "watcher-category",
+          "value": "dcl://explore/content/spa-and-fitness"
+        }
+      }
+    ],
+    "stateAnalytics": {
+      "code": "00000415",
+      "data": {
+        "entity.type": "Explore"
+      },
+      "value": "athome/explore",
+      "type": "trackState"
+    },
+    "dismissAnalytics": null
+  }

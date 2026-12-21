@@ -1,0 +1,82 @@
+package androidx.core;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes.dex */
+public final class R$id {
+    public static int accessibility_action_clickable_span = 2131361858;
+    public static int accessibility_custom_action_0 = 2131361860;
+    public static int accessibility_custom_action_1 = 2131361861;
+    public static int accessibility_custom_action_10 = 2131361862;
+    public static int accessibility_custom_action_11 = 2131361863;
+    public static int accessibility_custom_action_12 = 2131361864;
+    public static int accessibility_custom_action_13 = 2131361865;
+    public static int accessibility_custom_action_14 = 2131361866;
+    public static int accessibility_custom_action_15 = 2131361867;
+    public static int accessibility_custom_action_16 = 2131361868;
+    public static int accessibility_custom_action_17 = 2131361869;
+    public static int accessibility_custom_action_18 = 2131361870;
+    public static int accessibility_custom_action_19 = 2131361871;
+    public static int accessibility_custom_action_2 = 2131361872;
+    public static int accessibility_custom_action_20 = 2131361873;
+    public static int accessibility_custom_action_21 = 2131361874;
+    public static int accessibility_custom_action_22 = 2131361875;
+    public static int accessibility_custom_action_23 = 2131361876;
+    public static int accessibility_custom_action_24 = 2131361877;
+    public static int accessibility_custom_action_25 = 2131361878;
+    public static int accessibility_custom_action_26 = 2131361879;
+    public static int accessibility_custom_action_27 = 2131361880;
+    public static int accessibility_custom_action_28 = 2131361881;
+    public static int accessibility_custom_action_29 = 2131361882;
+    public static int accessibility_custom_action_3 = 2131361883;
+    public static int accessibility_custom_action_30 = 2131361884;
+    public static int accessibility_custom_action_31 = 2131361885;
+    public static int accessibility_custom_action_4 = 2131361886;
+    public static int accessibility_custom_action_5 = 2131361887;
+    public static int accessibility_custom_action_6 = 2131361888;
+    public static int accessibility_custom_action_7 = 2131361889;
+    public static int accessibility_custom_action_8 = 2131361890;
+    public static int accessibility_custom_action_9 = 2131361891;
+    public static int action_container = 2131361919;
+    public static int action_divider = 2131361921;
+    public static int action_image = 2131361923;
+    public static int action_text = 2131361935;
+    public static int actions = 2131361939;
+    public static int async = 2131362193;
+    public static int blocking = 2131362306;
+    public static int chronometer = 2131362671;
+    public static int dialog_button = 2131363185;
+    public static int edit_text_id = 2131363335;
+    public static int forever = 2131363585;
+    public static int hide_ime_id = 2131363752;
+    public static int icon = 2131363817;
+    public static int icon_group = 2131363828;
+    public static int info = 2131363896;
+    public static int italic = 2131363925;
+    public static int line1 = 2131364048;
+    public static int line3 = 2131364049;
+    public static int normal = 2131364458;
+    public static int notification_background = 2131364469;
+    public static int notification_main_column = 2131364473;
+    public static int notification_main_column_container = 2131364474;
+    public static int right_icon = 2131365002;
+    public static int right_side = 2131365003;
+    public static int tag_accessibility_actions = 2131365458;
+    public static int tag_accessibility_clickable_spans = 2131365459;
+    public static int tag_accessibility_heading = 2131365460;
+    public static int tag_accessibility_pane_title = 2131365461;
+    public static int tag_on_apply_window_listener = 2131365462;
+    public static int tag_on_receive_content_listener = 2131365463;
+    public static int tag_on_receive_content_mime_types = 2131365464;
+    public static int tag_screen_reader_focusable = 2131365465;
+    public static int tag_state_description = 2131365466;
+    public static int tag_transition_group = 2131365467;
+    public static int tag_unhandled_key_event_manager = 2131365468;
+    public static int tag_unhandled_key_listeners = 2131365469;
+    public static int tag_window_insets_animation_callback = 2131365470;
+    public static int text = 2131365484;
+    public static int text2 = 2131365485;
+    public static int time = 2131365543;
+    public static int title = 2131365558;
+
+    private R$id() {
+    }
+}

@@ -1,0 +1,86 @@
+Signature-Version: 1.0
+Created-By: 1.0 (Android)
+SHA1-Digest-Manifest: 0K8HB+SzoM5/2Md9zwXuneDjicw=
+X-Android-APK-Signed: 2, 3
+
+Name: AndroidManifest.xml
+SHA1-Digest: npz44Hjn4DnIaxcEPlQznofCbXI=
+
+Name: lib/arm64-v8a/libBlinkCard.so
+SHA1-Digest: HxLWYJgMa2PcmzOlwD0oa7geiec=
+
+Name: lib/arm64-v8a/libLiteCore.so
+SHA1-Digest: 62H5yxh10ZVoae8pODmqut4pNeY=
+
+Name: lib/arm64-v8a/libLiteCoreJNI.so
+SHA1-Digest: +D8+ZY6Yo26CgAU8C8a3PzUt2ok=
+
+Name: lib/arm64-v8a/libUnityARCore.so
+SHA1-Digest: jNLKx8RibbC4i9rr2kTPrHJFYb8=
+
+Name: lib/arm64-v8a/lib_burst_generated.so
+SHA1-Digest: HkalD6IJn1GgoXzqCyZO3WVOk3c=
+
+Name: lib/arm64-v8a/libakamaibmp.so
+SHA1-Digest: WWCqYWpESQ5+uinMaBU7na+2GuM=
+
+Name: lib/arm64-v8a/libandroidx.graphics.path.so
+SHA1-Digest: qdPELWZ8G0EiUHhBZOMomwUjY54=
+
+Name: lib/arm64-v8a/libapp.so
+SHA1-Digest: XktroQI6OZejQ0vVPBqYMFy2gcc=
+
+Name: lib/arm64-v8a/libarcore_sdk_c.so
+SHA1-Digest: MEuu1JJoT11xkvItx2ivIQ8vUKU=
+
+Name: lib/arm64-v8a/libarcore_sdk_jni.so
+SHA1-Digest: hhb9pIissTp/oTgEgegSF3bv9q8=
+
+Name: lib/arm64-v8a/libarpresto_api.so
+SHA1-Digest: sEfUeOGUJvAsWBW8z2+gB+pFFsU=
+
+Name: lib/arm64-v8a/libcardioDecider.so
+SHA1-Digest: T1pWyR1yuEwvhZMyj3Z3qm0Mxys=
+
+Name: lib/arm64-v8a/libcardioRecognizer.so
+SHA1-Digest: 6bJP+z8FJ1fzo3523pN7XdiTZGw=
+
+Name: lib/arm64-v8a/libcardioRecognizer_tegra2.so
+SHA1-Digest: 7KcPE7hu01HYFAlD7zjSKSg6jDI=
+
+Name: lib/arm64-v8a/libflutter.so
+SHA1-Digest: 44phELhXhhgM9obJ7L/p1Q70YI8=
+
+Name: lib/arm64-v8a/libil2cpp.so
+SHA1-Digest: LLv925ixDSSQ5b7S2KtAdCWMsN8=
+
+Name: lib/arm64-v8a/libmain.so
+SHA1-Digest: A0zlM1l1uwqSvu1+iI/e7VCb+kk=
+
+Name: lib/arm64-v8a/libopencv_core.so
+SHA1-Digest: vrpwYCOVqnUOHDtofCBkSlHAOMg=
+
+Name: lib/arm64-v8a/libopencv_imgproc.so
+SHA1-Digest: myrEbmDAFHE2Mc5jtV5A+L/L6FU=
+
+Name: lib/arm64-v8a/libsqlcipher.so
+SHA1-Digest: t/hfgjfkaeqsfTazGDtMOW12QMw=
+
+Name: lib/arm64-v8a/libtdm-5.4-73-jni.so
+SHA1-Digest: razaf2EwtWvrtiKuMTvVP8fY/a0=
+
+Name: lib/arm64-v8a/libtensorflowlite_jni.so
+SHA1-Digest: FZUfzGDJv5F9ebg5Q94Rg2MmqDA=
+
+Name: lib/arm64-v8a/libtwilio-convo-native.so
+SHA1-Digest: NGU63WukqlNa4R9p2NLNw6pATy4=
+
+Name: lib/arm64-v8a/libtwilio_voice_android_so.so
+SHA1-Digest: tA05LtnjwHtrowXRvx0SsHUhnbM=
+
+Name: lib/arm64-v8a/libunity.so
+SHA1-Digest: GgoyQzsdgqHZUEl0Vil6MrImiQc=
+
+Name: stamp-cert-sha256
+SHA1-Digest: Bs40BvDZ1xrbgQrPTD2x5w/NfHQ=
+

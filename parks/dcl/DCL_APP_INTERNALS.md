@@ -5,10 +5,12 @@
 > background tasks / notifications, dynamic headers & interceptors, DTO schemas of the protected
 > APIs, business rules, negative responses `401/403/429/503`, reference client).
 >
-> **Source:** code **actually decompiled** (jadx) from the APK `com.disney.cruise.sept_goo` v5.51.0,
-> **27,158** `.java` files. File paths are given **relative** to the repository's future tree
-> (`./app/src/main/java/…`); in the working artifact they live under
-> `out/sources/…` (mapping `out/sources/<X>` → `./app/src/main/java/<X>`).
+> **Source:** code **actually decompiled** (jadx) from the APK `com.disney.cruise.sept_goo`. This document was
+> written against the v5.51.0 baseline (**27,158** `.java` files, in [`app/`](./app/)); the latest export is
+> **v5.53.0** (28,643 `.java`, in [`app-5.53/`](./app-5.53/), minSdk 34 / Android 14). Changes in 5.53.0 (PhotoPass
+> downloads, onboard ship DPI host, OneID login hosts, OneTrust consent data) are summarized in
+> [`DCL_API_SPEC.md`](./DCL_API_SPEC.md) header and [`diffs/5.51.0_to_5.53.0.md`](./diffs/5.51.0_to_5.53.0.md).
+> File paths are given **relative** to the repository tree (`./app/src/main/java/…`).
 >
 > **Provenance:** 🧵 decompiled code · 📦 config (Dagger/DI, GTM, Vendomatic) · 🧾 resources/manifest · 🔍 inferred.
 > **Secrets:** any key (NewRelic `*NRAL`, `AIza…`, tokens) is noted `REDACTED_*`, never its value.

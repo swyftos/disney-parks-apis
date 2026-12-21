@@ -1,0 +1,19 @@
+package apptentive.com.android.feedback.model;
+
+import java.lang.annotation.ElementType;
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.lang.annotation.Target;
+import kotlin.Metadata;
+import kotlin.annotation.AnnotationRetention;
+import kotlin.annotation.AnnotationTarget;
+
+/* JADX INFO: compiled from: SensitiveDataKey.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes2.dex */
+@Target({ElementType.FIELD})
+@Metadata(d1 = {"\u0000\n\n\u0002\u0018\u0002\n\u0002\u0010\u001b\n\u0000\b\u0081\u0002\u0018\u00002\u00020\u0001B\u0000¨\u0006\u0002"}, d2 = {"Lapptentive/com/android/feedback/model/SensitiveDataKey;", "", "apptentive-feedback_release"}, k = 1, mv = {1, 7, 1}, xi = 48)
+@kotlin.annotation.Target(allowedTargets = {AnnotationTarget.FIELD})
+@Retention(RetentionPolicy.RUNTIME)
+@kotlin.annotation.Retention(AnnotationRetention.RUNTIME)
+public @interface SensitiveDataKey {
+}

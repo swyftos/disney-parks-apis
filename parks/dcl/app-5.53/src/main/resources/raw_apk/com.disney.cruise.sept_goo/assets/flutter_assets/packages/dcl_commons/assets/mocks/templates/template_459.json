@@ -1,0 +1,29 @@
+{
+    "code": "00000459",
+    "id": "some-id",
+    "componentKey": "some-key",
+    "title": "Drink of the Day",
+    "description": "Short description for featured content cards should not exceed 90 characters.",
+    "accessibilityTitle": "Drink of the Day",
+    "accessibilityDescription": "Short description for featured content cards should not exceed 90 characters.",
+    "media": {
+        "code": "00000030",
+        "mediaType": "image",
+        "mediaPath": "TBD",
+        "accessibilityDescription": "Explore our venue"
+    },
+    "action": {
+        "code": "00000414",
+        "type": "deeplink",
+        "value": "TBD",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "link.category": "TBD",
+                "assetid": "TBD"
+            },
+            "value": "TBD",
+            "type": "TBD"
+        }
+    }
+}

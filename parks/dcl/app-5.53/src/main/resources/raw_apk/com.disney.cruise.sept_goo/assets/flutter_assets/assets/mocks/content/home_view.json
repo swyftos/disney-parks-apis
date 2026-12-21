@@ -1,0 +1,809 @@
+{
+    "code": "00000044",
+    "header": {
+        "code": "00000210",
+        "media": {
+            "code": "00000030",
+            "mediaType": "image",
+            "mediaPath": "assets/images/DisneyDream_960.png",
+            "accessibilityDescription": "This is accessibility text for the header"
+        },
+        "title": "Title of the Page",
+        "subtitle": "Subtitle of the Page",
+        "accessibilityDescription": "String"
+    },
+    "navigationButton": {
+        "code": "00000434",
+        "title": "Browse Ship",
+        "action": {
+            "code": "00000414",
+            "analytics": {
+                "code": "00000415",
+                "data": {
+                    "link.category": "Navigation Button",
+                    "assetid": "Browse Ship"
+                },
+                "value": "navigationButton"
+            },
+            "type": "localAction",
+            "value": ""
+        },
+        "navItems": {
+            "title": "Browse Ship Venues",
+            "theme": "blueGradient",
+            "sections": [
+                {
+                    "code": "00000300",
+                    "columns": 1,
+                    "items": [
+                        {
+                            "code": "00000302",
+                            "title": "Dining",
+                            "icon": "57597",
+                            "action": {
+                                "code": "00000414",
+                                "analytics": {
+                                    "code": "00000415",
+                                    "data": {
+                                        "link.category": "Dining",
+                                        "assetid": "Dining"
+                                    },
+                                    "value": "dining"
+                                },
+                                "type": "deeplink",
+                                "value": "dcl://explore/content/dining"
+                            },
+                            "accessibilityLabel": "Dining",
+                            "theme": "white"
+                        },
+                        {
+                            "code": "00000437",
+                            "theme": "white",
+                            "topPadding": 0,
+                            "bottomPadding": 0,
+                            "rightPadding": 16,
+                            "leftPadding": 16
+                        },
+                        {
+                            "code": "00000302",
+                            "title": "Entertainment",
+                            "icon": "57597",
+                            "action": {
+                                "code": "00000414",
+                                "analytics": {
+                                    "code": "00000415",
+                                    "data": {
+                                        "link.category": "Entertainment",
+                                        "assetid": "Entertainment"
+                                    },
+                                    "value": "entertainment"
+                                },
+                                "type": "deeplink",
+                                "value": "dcl://explore/content/entertainment"
+                            },
+                            "accessibilityLabel": "Entertainment",
+                            "theme": "white"
+                        },
+                        {
+                            "code": "00000437",
+                            "theme": "white",
+                            "topPadding": 0,
+                            "bottomPadding": 0,
+                            "rightPadding": 16,
+                            "leftPadding": 16
+                        },
+                        {
+                            "code": "00000302",
+                            "title": "Pools & Recreation",
+                            "icon": "57597",
+                            "action": {
+                                "code": "00000414",
+                                "analytics": {
+                                    "code": "00000415",
+                                    "data": {
+                                        "link.category": "Pools & Recreation",
+                                        "assetid": "Pools & Recreation"
+                                    },
+                                    "value": "pools"
+                                },
+                                "type": "deeplink",
+                                "value": "dcl://explore/content/pools"
+                            },
+                            "accessibilityLabel": "Pools & Recreation",
+                            "theme": "white"
+                        },
+                        {
+                            "code": "00000437",
+                            "theme": "white",
+                            "topPadding": 0,
+                            "bottomPadding": 0,
+                            "rightPadding": 16,
+                            "leftPadding": 16
+                        },
+                        {
+                            "code": "00000302",
+                            "title": "Youth Clubs",
+                            "icon": "57597",
+                            "action": {
+                                "code": "00000414",
+                                "analytics": {
+                                    "code": "00000415",
+                                    "data": {
+                                        "link.category": "Youth Clubs",
+                                        "assetid": "Youth Clubs"
+                                    },
+                                    "value": "dining"
+                                },
+                                "type": "deeplink",
+                                "value": "dcl://explore/content/youthclubs"
+                            },
+                            "accessibilityLabel": "Youth Clubs",
+                            "theme": "white"
+                        },
+                        {
+                            "code": "00000437",
+                            "theme": "white",
+                            "topPadding": 0,
+                            "bottomPadding": 0,
+                            "rightPadding": 16,
+                            "leftPadding": 16
+                        },
+                        {
+                            "code": "00000302",
+                            "title": "Spa & Fitness",
+                            "icon": "57597",
+                            "action": {
+                                "code": "00000414",
+                                "analytics": {
+                                    "code": "00000415",
+                                    "data": {
+                                        "link.category": "Spa & Fitness",
+                                        "assetid": "Spa & Fitness"
+                                    },
+                                    "value": "spa"
+                                },
+                                "type": "deeplink",
+                                "value": "dcl://explore/content/spa"
+                            },
+                            "accessibilityLabel": "Spa & Fitness",
+                            "theme": "white"
+                        },
+                        {
+                            "code": "00000437",
+                            "theme": "white",
+                            "topPadding": 0,
+                            "bottomPadding": 0,
+                            "rightPadding": 16,
+                            "leftPadding": 16
+                        },
+                        {
+                            "code": "00000302",
+                            "title": "Nightclubs & Lounges",
+                            "icon": "57597",
+                            "action": {
+                                "code": "00000414",
+                                "analytics": {
+                                    "code": "00000415",
+                                    "data": {
+                                        "link.category": "Nightclubs & Lounges",
+                                        "assetid": "Nightclubs & Lounges"
+                                    },
+                                    "value": "nightclubs"
+                                },
+                                "type": "deeplink",
+                                "value": "dcl://explore/content/nightclubs"
+                            },
+                            "accessibilityLabel": "Nightclubs & Lounges",
+                            "theme": "white"
+                        },
+                        {
+                            "code": "00000437",
+                            "theme": "white",
+                            "topPadding": 0,
+                            "bottomPadding": 0,
+                            "rightPadding": 16,
+                            "leftPadding": 16
+                        }
+                    ],
+                    "horizontalPadding": 16
+                }
+            ],
+            "code": "00000045",
+            "stateAnalytics": {
+                "code": "00000415",
+                "data": {
+                    "entity.type": "Explore"
+                },
+                "value": "athome/explore",
+                "type": "trackState"
+            },
+            "dismissAnalytics": {
+                "code": "00000415",
+                "data": {
+                    "link.category": "Explore"
+                },
+                "type": "trackAction",
+                "value": "Dismiss"
+            }
+        }
+    },
+    "sections": [
+        {
+            "code": "00000429",
+            "title": "Dining",
+            "accessibilityTitle": "Dining",
+            "link": {
+                "code": "00000439",
+                "text": "See All",
+                "accessibilityText": "See All",
+                "action": {
+                    "code": "00000414",
+                    "type": "watcher-article",
+                    "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/restaurant-article.json",
+                    "analytics": {
+                        "code": "00000415",
+                        "data": {
+                            "link.category": "Dining",
+                            "assetid": "See All"
+                        },
+                        "value": "nightclubs"
+                    }
+                }
+            }
+        },
+        {
+            "code": "00000428",
+            "categoryLabel": "LOREM IPSUM",
+            "title": "A Feast Fit for Royalty",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "https://www.polkadotsandpixiedust.com/wp-content/uploads/2017/05/AOA-5.jpg",
+                "previewPath": "https://www.polkadotsandpixiedust.com/wp-content/uploads/2017/05/AOA-5.jpg",
+                "accessibilityDescription": "Watch Safety Video about muster drill"
+            },
+            "action": {
+                "code": "00000414",
+                "type": "watcher-article",
+                "value": "venue",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "Venue",
+                        "assetid": "Nightclubs & Lounges"
+                    },
+                    "value": "nightclubs"
+                }
+            }
+        },
+        {
+            "code": "00000427",
+            "title": "Explore Featured Venues",
+            "carouselCards": [
+                {
+                    "title": "Palo",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "previewPath": "https://static.wikia.nocookie.net/disney/images/e/eb/Encanto_teaser_poster.jpeg/revision/latest?cb=20210708044409",
+                        "mediaPath": "https://static.wikia.nocookie.net/disney/images/e/eb/Encanto_teaser_poster.jpeg/revision/latest?cb=20210708044409",
+                        "accessibilityDescription": "Explore our venue"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "type": "watcher-article",
+                        "value": "mocks/content/palo",
+                        "analytics": {
+                            "code": "00000415",
+                            "data": {
+                                "link.category": "Dining",
+                                "assetid": "Palo"
+                            },
+                            "value": "palo"
+                        }
+                    }
+                },
+                {
+                    "title": "Animator's Palate",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "previewPath": "https://www.disneyfoodblog.com/wp-content/uploads/2021/02/Pixar-Disney-Luca-Poster-scaled.jpg",
+                        "mediaPath": "https://www.disneyfoodblog.com/wp-content/uploads/2021/02/Pixar-Disney-Luca-Poster-scaled.jpg",
+                        "accessibilityDescription": "Explore our venue"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "type": "watcher-article",
+                        "value": "mocks/content/animators-palate",
+                        "analytics": {
+                            "code": "00000415",
+                            "data": {
+                                "link.category": "Explore",
+                                "assetid": "Animator's Palate"
+                            },
+                            "value": ""
+                        }
+                    }
+                },
+                {
+                    "title": "Remy",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "previewPath": "https://lumiere-a.akamaihd.net/v1/images/p_mulan_20529_83d3893a.jpeg?region=0%2C0%2C513%2C810",
+                        "mediaPath": "https://lumiere-a.akamaihd.net/v1/images/p_mulan_20529_83d3893a.jpeg?region=0%2C0%2C513%2C810",
+                        "accessibilityDescription": "Explore our venue"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "type": "watcher-article",
+                        "value": "mocks/content/remy",
+                        "analytics": {
+                            "code": "00000415",
+                            "data": {
+                                "link.category": "Explore",
+                                "assetid": "Remy"
+                            },
+                            "value": "remy"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "code": "00000429",
+            "categoryLabel": "Entertainment",
+            "linkText": "See All",
+            "action": {
+                "code": "00000414",
+                "type": "watcher-article",
+                "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/entertainment-article.json",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "Explore",
+                        "assetid": "See All"
+                    },
+                    "value": "entertainment"
+                }
+            }
+        },
+        {
+            "code": "00000428",
+            "categoryLabel": "ENTERTAINMENT TYPE",
+            "title": "Behind The Scenes of Tangled The Musical",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+                "previewPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+                "accessibilityDescription": "Watch Safety Video about muster drill"
+            },
+            "action": {
+                "code": "00000414",
+                "type": "watcher-article",
+                "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/entertainment-article.json",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "Explore",
+                        "assetid": "Tangled"
+                    },
+                    "value": "entertainment"
+                }
+            }
+        },
+        {
+            "code": "00000429",
+            "categoryLabel": "Youth Clubs",
+            "linkText": "See All",
+            "action": {
+                "code": "00000414",
+                "type": "watcher-article",
+                "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/entertainment-article.json",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "Explore",
+                        "assetid": "Youth Clubs"
+                    },
+                    "value": "clubs"
+                }
+            }
+        },
+        {
+            "code": "00000428",
+            "categoryLabel": "LOREM IPSUM",
+            "title": "Immerse Yourself In Wild Imagination",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+                "previewPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+                "accessibilityDescription": "Watch Safety Video about muster drill"
+            },
+            "action": {
+                "code": "00000414",
+                "type": "watcher-article",
+                "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/entertainment-article.json",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "Explore",
+                        "assetid": "Youth Clubs"
+                    },
+                    "value": "clubs"
+                }
+            }
+        },
+        {
+            "code": "00000427",
+            "title": "Related Articles",
+            "carouselCards": [
+                {
+                    "title": "Lumieres: eque porro quisquam est qui",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "previewPath": "https://lumiere-a.akamaihd.net/v1/images/p_rayaandthelastdragon_21294_83346778.jpeg",
+                        "mediaPath": "https://lumiere-a.akamaihd.net/v1/images/p_rayaandthelastdragon_21294_83346778.jpeg",
+                        "accessibilityDescription": "Explore our venue"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "type": "watcher-article",
+                        "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/restaurant-article.json",
+                        "analytics": {
+                            "code": "00000415",
+                            "data": {
+                                "link.category": "Explore",
+                                "assetid": "Youth Clubs"
+                            },
+                            "value": "clubs"
+                        }
+                    }
+                },
+                {
+                    "title": "Palo",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "previewPath": "https://static.wikia.nocookie.net/disney/images/e/eb/Encanto_teaser_poster.jpeg/revision/latest?cb=20210708044409",
+                        "mediaPath": "https://static.wikia.nocookie.net/disney/images/e/eb/Encanto_teaser_poster.jpeg/revision/latest?cb=20210708044409",
+                        "accessibilityDescription": "Explore our venue"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "type": "watcher-article",
+                        "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/restaurant-article.json",
+                        "analytics": {
+                            "code": "00000415",
+                            "data": {
+                                "link.category": "Explore",
+                                "assetid": "Palo"
+                            },
+                            "value": "palo"
+                        }
+                    }
+                },
+                {
+                    "title": "Animator's Palate",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "previewPath": "https://www.disneyfoodblog.com/wp-content/uploads/2021/02/Pixar-Disney-Luca-Poster-scaled.jpg",
+                        "mediaPath": "https://www.disneyfoodblog.com/wp-content/uploads/2021/02/Pixar-Disney-Luca-Poster-scaled.jpg",
+                        "accessibilityDescription": "Explore our venue"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "type": "watcher-article",
+                        "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/restaurant-article.json",
+                        "analytics": {
+                            "code": "00000415",
+                            "data": {
+                                "link.category": "Explore",
+                                "assetid": "Animator's Palate"
+                            },
+                            "value": "animatorspalate"
+                        }
+                    }
+                },
+                {
+                    "title": "Animator's Palate",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "previewPath": "https://lumiere-a.akamaihd.net/v1/images/p_mulan_20529_83d3893a.jpeg?region=0%2C0%2C513%2C810",
+                        "mediaPath": "https://lumiere-a.akamaihd.net/v1/images/p_mulan_20529_83d3893a.jpeg?region=0%2C0%2C513%2C810",
+                        "accessibilityDescription": "Explore our venue"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "type": "watcher-article",
+                        "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/restaurant-article.json",
+                        "analytics": {
+                            "code": "00000415",
+                            "data": {
+                                "link.category": "Explore",
+                                "assetid": "Animator's Palate"
+                            },
+                            "value": "animatorspalate"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "code": "00000429",
+            "categoryLabel": "Pools & Recreation",
+            "linkText": "See All",
+            "action": {
+                "code": "00000414",
+                "type": "watcher-article",
+                "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/entertainment-article.json",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "Explore",
+                        "assetid": "Pools & Recreation"
+                    },
+                    "value": "pools"
+                }
+            }
+        },
+        {
+            "code": "00000428",
+            "categoryLabel": "LOREM IPSUM",
+            "title": "A Closer Look at the AquaDucnk Slide on the Disney Magic",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "https://www.polkadotsandpixiedust.com/wp-content/uploads/2017/05/AOA-5.jpg",
+                "previewPath": "https://www.polkadotsandpixiedust.com/wp-content/uploads/2017/05/AOA-5.jpg",
+                "accessibilityDescription": "Watch Safety Video about muster drill"
+            },
+            "action": {
+                "code": "00000414",
+                "type": "watcher-article",
+                "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/restaurant-article.json",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "Explore",
+                        "assetid": "Pools & Recreation"
+                    },
+                    "value": "pools"
+                }
+            }
+        },
+        {
+            "code": "00000429",
+            "categoryLabel": "Adult Exclusives",
+            "linkText": "See All",
+            "action": {
+                "code": "00000414",
+                "type": "watcher-article",
+                "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/entertainment-article.json",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "Explore",
+                        "assetid": "See All"
+                    },
+                    "value": "adult"
+                }
+            }
+        },
+        {
+            "code": "00000428",
+            "categoryLabel": "LOREM IPSUM",
+            "title": "4 Dining Indulgences",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+                "previewPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+                "accessibilityDescription": "Watch Safety Video about muster drill"
+            },
+            "action": {
+                "code": "00000414",
+                "type": "watcher-article",
+                "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/restaurant-article.json",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "Dining",
+                        "assetid": "4 Dining Indulgences"
+                    },
+                    "value": "dining"
+                }
+            }
+        },
+        {
+            "code": "00000427",
+            "title": "Learn More about our Venues",
+            "carouselCards": [
+                {
+                    "title": "Palo",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "previewPath": "https://static.wikia.nocookie.net/disney/images/e/eb/Encanto_teaser_poster.jpeg/revision/latest?cb=20210708044409",
+                        "mediaPath": "https://static.wikia.nocookie.net/disney/images/e/eb/Encanto_teaser_poster.jpeg/revision/latest?cb=20210708044409",
+                        "accessibilityDescription": "Explore our venue"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "type": "watcher-article",
+                        "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/restaurant-article.json",
+                        "analytics": {
+                            "code": "00000415",
+                            "data": {
+                                "link.category": "Dining",
+                                "assetid": "Palo"
+                            },
+                            "value": "palo"
+                        }
+                    }
+                },
+                {
+                    "title": "Lumieres",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "previewPath": "https://lumiere-a.akamaihd.net/v1/images/p_rayaandthelastdragon_21294_83346778.jpeg",
+                        "mediaPath": "https://lumiere-a.akamaihd.net/v1/images/p_rayaandthelastdragon_21294_83346778.jpeg",
+                        "accessibilityDescription": "Explore our venue"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "type": "watcher-article",
+                        "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/restaurant-article.json",
+                        "analytics": {
+                            "code": "00000415",
+                            "data": {
+                                "link.category": "Dining",
+                                "assetid": "Lumieres"
+                            },
+                            "value": "lumieres"
+                        }
+                    }
+                },
+                {
+                    "title": "Animator's Palate",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "previewPath": "https://www.disneyfoodblog.com/wp-content/uploads/2021/02/Pixar-Disney-Luca-Poster-scaled.jpg",
+                        "mediaPath": "https://www.disneyfoodblog.com/wp-content/uploads/2021/02/Pixar-Disney-Luca-Poster-scaled.jpg",
+                        "accessibilityDescription": "Explore our venue"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "type": "watcher-article",
+                        "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/restaurant-article.json",
+                        "analytics": {
+                            "code": "00000415",
+                            "data": {
+                                "link.category": "Dining",
+                                "assetid": "Animator's Palate"
+                            },
+                            "value": "animatorspalate"
+                        }
+                    }
+                },
+                {
+                    "title": "Animator's Palate",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "previewPath": "https://lumiere-a.akamaihd.net/v1/images/p_mulan_20529_83d3893a.jpeg?region=0%2C0%2C513%2C810",
+                        "mediaPath": "https://lumiere-a.akamaihd.net/v1/images/p_mulan_20529_83d3893a.jpeg?region=0%2C0%2C513%2C810",
+                        "accessibilityDescription": "Explore our venue"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "type": "watcher-article",
+                        "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/restaurant-article.json",
+                        "analytics": {
+                            "code": "00000415",
+                            "data": {
+                                "link.category": "Dining",
+                                "assetid": "Animator's Palate"
+                            },
+                            "value": "animatorspalate"
+                        }
+                    }
+                }
+            ]
+        },
+        {
+            "code": "00000429",
+            "categoryLabel": "About the Disney Magic",
+            "linkText": "See All",
+            "action": {
+                "code": "00000414",
+                "type": "watcher-article",
+                "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/entertainment-article.json",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "Explore",
+                        "assetid": "See All"
+                    },
+                    "value": "about"
+                }
+            }
+        },
+        {
+            "code": "00000428",
+            "categoryLabel": "DISNEY MAGIC FACTS",
+            "title": "Restoring the Coral Reefs",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+                "previewPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+                "accessibilityDescription": "Watch Safety Video about muster drill"
+            },
+            "action": {
+                "code": "00000414",
+                "type": "watcher-article",
+                "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/restaurant-article.json",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "Explore",
+                        "assetid": "Restoring the Coral Reefs"
+                    },
+                    "value": "about"
+                }
+            }
+        },
+        {
+            "code": "00000429",
+            "categoryLabel": "Spa & Fitness",
+            "linkText": "See All",
+            "action": {
+                "code": "00000414",
+                "type": "watcher-article",
+                "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/entertainment-article.json",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "Explore",
+                        "assetid": "Spa & Fitness"
+                    },
+                    "value": "spa"
+                }
+            }
+        },
+        {
+            "code": "00000428",
+            "categoryLabel": "SPA",
+            "title": "Find Your Place to Relax",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+                "previewPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+                "accessibilityDescription": "Watch Safety Video about muster drill"
+            },
+            "action": {
+                "code": "00000414",
+                "type": "watcher-article",
+                "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/restaurant-article.json",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "Spa",
+                        "assetid": "Find Your Place to Relax"
+                    },
+                    "value": "spa"
+                }
+            }
+        }
+    ]
+}

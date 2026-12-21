@@ -1,0 +1,8 @@
+{
+    "id": "secondary-title",
+    "componentKey": "forYouHeader",
+    "code": "00000430",
+    "title": "For You",
+    "accessibilityTitle": "For You",
+    "theme": "heavy"
+}

@@ -1,0 +1,16 @@
+package com.microblink.blinkcard.secured;
+
+/* JADX INFO: compiled from: line */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes6.dex */
+public final class IIllIllIII implements Runnable {
+    public final /* synthetic */ com.microblink.blinkcard.view.surface.lIlIIIIlIl llIIlIlIIl;
+
+    public IIllIllIII(com.microblink.blinkcard.view.surface.lIlIIIIlIl liliiiilil) {
+        this.llIIlIlIIl = liliiiilil;
+    }
+
+    @Override // java.lang.Runnable
+    public final void run() {
+        this.llIIlIlIIl.llIIlIlIIl();
+    }
+}

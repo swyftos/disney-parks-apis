@@ -1,0 +1,34 @@
+{
+    "code": "00000425",
+    "media": {
+        "code": "00000030",
+        "mediaType": "image",
+        "mediaPath": "",
+        "previewPath": "",
+        "accesibilityDescription": "Explore our venue"
+    },
+    "label": "Launch 360 Experience",
+    "accessibilityLabel": "Launch 360 Experience",
+    "action": {
+        "code": "00000414",
+        "analytics": {
+            "code": "00000415",
+            "type": "trackAction",
+            "value": "360View",
+            "data": {
+                "page.variant": "360"
+            }
+        },
+        "type": "deeplink",
+        "value": "dcl://athome/hybridflow?url=https://disneycruise.disney.go.com/why-cruise-disney/360-pano/kids-entertainment/oceaneer-club-fantasy-panoramic/0277-oceaneer-front-fantasy/"
+    },
+    "exitAnalytics": {
+        "code": "00000415",
+        "type": "trackAction",
+        "data": {
+            "link.category": "Article",
+            "page.variant": "360"
+        },
+        "value": "Exit360View"
+    }
+}

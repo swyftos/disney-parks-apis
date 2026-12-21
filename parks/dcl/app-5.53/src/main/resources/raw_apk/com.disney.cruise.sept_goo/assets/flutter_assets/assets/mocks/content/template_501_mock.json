@@ -1,0 +1,387 @@
+{
+	"code": "00000501",
+	"id": "basePageWithTallHeader",
+	"componentKey": "basePageWithTallHeader",
+	"header": {
+		"id": "tallHeader",
+		"componentKey": "tallHeader",
+		"code": "00000467",
+		"accessibilityDescription": "String",
+		"media": {
+			"code": "00000030",
+			"mediaType": "lottie",
+			"mediaPath": "https://latest.guestdclm.dcl.wdpr.disney.com/dclm-navigator-assembly-svc/media/image?mediaPath=disney-cruise-line/app/menu/DCL_Dine_LearnMore-Header-3x.json",
+			"accessibilityDescription": "A video of muster drill"
+		}
+	},
+	"sections": [
+		{
+			"id": "title-body-cta",
+			"componentKey": "no-res-header",
+			"code": "00000441",
+			"title": "Already Booked?",
+			"accessibilityTitle": "Already Booked?",
+			"body": "Add it now to make payments, check in online and review and edit your cruise.",
+			"accessibilityBody": "Add it now to make payments, check in online and review and edit your cruise.",
+			"cta": {
+				"code": "00000203",
+				"theme": "defaultRoundedButtonDarkTheme",
+				"label": "Add Reservation",
+				"accessibilityLabel": "Add Reservation",
+				"action": {
+					"code": "00000414",
+					"analytics": {
+						"code": "00000415",
+						"data": {
+							"link.category": "bookables"
+						},
+						"value": "track/hybrid/bookables"
+					},
+					"type": "deeplink",
+					"value": "dcl://any/onboardhybridflow?url=https://api.dcl.disney.go.com/products/port-adventures"
+				}
+			},
+			"theme": "no-border"
+		},
+		{
+			"id": "separator",
+			"componentKey": "separator",
+			"code": "00000437",
+			"theme": "default"
+		},
+		{
+			"id": "secondary-title",
+			"componentKey": "forYouHeader",
+			"code": "00000430",
+			"title": "For You",
+			"accessibilityTitle": "For You",
+			"theme": "heavy"
+		},
+		{
+			"id": "smallCard",
+			"componentKey": "castawayClubCard",
+			"code": "00000461",
+			"fontTheme": "destinations_light_text",
+			"title": "Castaway Club",
+			"subTitle": "Unlock Castaway Benefits",
+			"accessibilityTitle": "Castaway Club",
+			"accessibilitySubTitle": "Unlock Castaway Benefits",
+			"backgroundMedia": {
+				"code": "00000030",
+				"mediaType": "image",
+				"mediaPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-bg1-1x.png?2024-04-19T16:58:54+00:00",
+				"accessibilityDescription": "TBD",
+				"previewPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-bg1-1x.png?2024-04-19T16:58:54+00:00"
+			},
+			"media": {
+				"code": "00000030",
+				"mediaType": "image",
+				"mediaPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-dayatsea-3x.png?2024-04-19T17:39:54+00:00",
+				"accessibilityDescription": "TBD",
+				"previewPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-dayatsea-3x.png?2024-04-19T17:39:54+00:00"
+			},
+			"action": {
+				"code": "00000414",
+				"analytics": {
+					"code": "00000415",
+					"data": {
+						"link.category": "TBD"
+					},
+					"value": "TBD"
+				},
+				"type": "deeplink",
+				"value": "TBD"
+			}
+		},
+		{
+			"id": "largeCard",
+			"componentKey": "specialOffersCard",
+			"code": "00000451",
+			"title": "Disney Cruise Special Offers",
+			"accessibilityTitle": "Disney Cruise Special Offers",
+			"bodyText": "Explore and save with special offers to embark on an unforgettable Disney cruise vacation!",
+			"accessibilityBodyText": "Explore and save with special offers to embark on an unforgettable Disney cruise vacation!",
+			"media": {
+				"code": "00000030",
+				"mediaType": "image",
+				"mediaPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-next-cruise-10percentoff-750x321.png?2024-04-26T20:22:43+00:00",
+				"accessibilityDescription": "Image Content Description",
+				"previewPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-next-cruise-10percentoff-750x321.png?2024-04-26T20:22:43+00:00"
+			},
+			"action": {
+				"code": "00000414",
+				"analytics": {
+					"code": "00000415",
+					"data": {
+						"link.category": "homeScreen"
+					},
+					"value": "",
+					"type": "trackAction"
+				},
+				"type": "deeplink",
+				"value": "dcl://<>"
+			},
+			"primaryCta": {
+				"code": "00000203",
+				"theme": "defaultRoundedButtonDarkTheme",
+				"label": "Book Now",
+				"accessibilityLabel": "Book Now",
+				"action": {
+					"code": "00000414",
+					"type": "deeplink",
+					"value": "dcl://more/future_cruise"
+				}
+			},
+			"secondaryCta": {
+				"code": "00000203",
+				"theme": "defaultRoundedButtonLightTheme",
+				"label": "Learn More",
+				"accessibilityLabel": "Learn More",
+				"action": {
+					"code": "00000414",
+					"type": "deeplink",
+					"value": "dcl://more/future_cruise"
+				}
+			}
+		},
+		{
+			"id": "smallCard",
+			"componentKey": "planningAssistanceCard",
+			"code": "00000461",
+			"fontTheme": "destinations_light_text",
+			"title": "Planning Assistance",
+			"subTitle": "Let our specialists help you plan your next cruise!",
+			"accessibilityTitle": "Planning Assistance",
+			"accessibilitySubTitle": "Let our specialists help you plan your next cruise!",
+			"backgroundMedia": {
+				"code": "00000030",
+				"mediaType": "image",
+				"mediaPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-bg1-1x.png?2024-04-19T16:58:54+00:00",
+				"accessibilityDescription": "TBD",
+				"previewPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-bg1-1x.png?2024-04-19T16:58:54+00:00"
+			},
+			"media": {
+				"code": "00000030",
+				"mediaType": "image",
+				"mediaPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-dayatsea-3x.png?2024-04-19T17:39:54+00:00",
+				"accessibilityDescription": "TBD",
+				"previewPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-dayatsea-3x.png?2024-04-19T17:39:54+00:00"
+			},
+			"action": {
+				"code": "00000414",
+				"analytics": {
+					"code": "00000415",
+					"data": {
+						"link.category": "TBD"
+					},
+					"value": "TBD"
+				},
+				"type": "deeplink",
+				"value": "TBD"
+			}
+		},
+		{
+			"id": "separator",
+			"componentKey": "separator",
+			"code": "00000437",
+			"theme": "default"
+		},
+		{
+			"id": "secondary-title",
+			"componentKey": "magicalDestinationsHeader",
+			"code": "00000430",
+			"title": "Magical Destinations",
+			"accessibilityTitle": "Magical Destinations"
+		},
+		{
+			"code": "00000427",
+			"carouselCards": [
+				{
+					"code": "00000450",
+					"title": "Adult Dining",
+					"accessibilityTitle": "Adult Dining",
+					"media": {
+						"code": "00000030",
+						"mediaType": "image",
+						"mediaPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/adult-dining-3x.png",
+						"title": "Adult Dining"
+					},
+					"action": {
+						"code": "00000414",
+						"analytics": {
+							"code": "00000415",
+							"data": {
+								"link.category": "Explore",
+								"assetid": "Adult Dining"
+							},
+							"value": "Carousel",
+							"type": "trackAction"
+						},
+						"type": "deeplink"
+					},
+					"presentationAnalytics": {
+						"code": "00000415",
+						"data": {
+							"link.category": "Explore",
+							"assetid": "Adult Dining"
+						},
+						"value": "Carousel_1",
+						"type": "trackAction"
+					}
+				},
+				{
+					"code": "00000450",
+					"title": "Nursery",
+					"accessibilityTitle": "Nursery",
+					"media": {
+						"code": "00000030",
+						"mediaType": "image",
+						"mediaPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/nursery-3x.png",
+						"title": "Nursery"
+					},
+					"action": {
+						"code": "00000414",
+						"analytics": {
+							"code": "00000415",
+							"data": {
+								"link.category": "Explore",
+								"assetid": "Nursery"
+							},
+							"value": "Carousel",
+							"type": "trackAction"
+						},
+						"type": "deeplink"
+					},
+					"presentationAnalytics": {
+						"code": "00000415",
+						"data": {
+							"link.category": "Explore",
+							"assetid": "Nursery"
+						},
+						"value": "Carousel_2",
+						"type": "trackAction"
+					}
+				},
+				{
+					"code": "00000450",
+					"title": "Onboard Fun",
+					"accessibilityTitle": "Onboard Fun",
+					"media": {
+						"code": "00000030",
+						"mediaType": "image",
+						"mediaPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/onboard-fun-3x.png",
+						"title": "Onboard Fun"
+					},
+					"action": {
+						"code": "00000414",
+						"analytics": {
+							"code": "00000415",
+							"data": {
+								"link.category": "Explore",
+								"assetid": "Onboard Fun"
+							},
+							"value": "Carousel",
+							"type": "trackAction"
+						},
+						"type": "deeplink"
+					},
+					"presentationAnalytics": {
+						"code": "00000415",
+						"data": {
+							"link.category": "Explore",
+							"assetid": "Onboard Fun"
+						},
+						"value": "Carousel_3",
+						"type": "trackAction"
+					}
+				},
+				{
+					"code": "00000450",
+					"title": "Port Adventures",
+					"accessibilityTitle": "Port Adventures",
+					"media": {
+						"code": "00000030",
+						"mediaType": "image",
+						"mediaPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/port-adventures-3x.png",
+						"title": "Port Adventures"
+					},
+					"action": {
+						"code": "00000414",
+						"analytics": {
+							"code": "00000415",
+							"data": {
+								"link.category": "Explore",
+								"assetid": "Port Adventures"
+							},
+							"value": "Carousel",
+							"type": "trackAction"
+						},
+						"type": "deeplink"
+					},
+					"presentationAnalytics": {
+						"code": "00000415",
+						"data": {
+							"link.category": "Explore",
+							"assetid": "Port Adventures"
+						},
+						"value": "Carousel_4",
+						"type": "trackAction"
+					}
+				},
+				{
+					"code": "00000450",
+					"title": "Spa Fitness",
+					"accessibilityTitle": "Spa Fitness",
+					"media": {
+						"code": "00000030",
+						"mediaType": "image",
+						"mediaPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/spa-fitness-3x.png",
+						"title": "Spa Fitness"
+					},
+					"action": {
+						"code": "00000414",
+						"analytics": {
+							"code": "00000415",
+							"data": {
+								"link.category": "Explore",
+								"assetid": "Spa Fitness"
+							},
+							"value": "Carousel",
+							"type": "trackAction"
+						},
+						"type": "deeplink"
+					},
+					"presentationAnalytics": {
+						"code": "00000415",
+						"data": {
+							"link.category": "Explore",
+							"assetid": "Spa Fitness"
+						},
+						"value": "Carousel_5",
+						"type": "trackAction"
+					}
+				}
+			]
+		},
+		{
+			"id": "roundedButton",
+			"componentKey": "findACruiseButton",
+			"code": "00000203",
+			"theme": "twoThirdsWidthRoundedButtonDarkTheme",
+			"label": "Find a Cruise",
+			"accessibilityLabel": "Find a Cruise",
+			"action": {
+				"code": "00000414",
+				"analytics": {
+					"code": "00000415",
+					"data": {
+						"link.category": "homeScreen"
+					},
+					"value": "track/musterDrill/getStarted"
+				},
+				"type": "deeplink",
+				"value": "dcl://musterDrill/landing"
+			}
+		}
+	]
+}

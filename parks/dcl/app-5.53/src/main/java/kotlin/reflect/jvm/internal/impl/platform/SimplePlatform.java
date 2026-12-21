@@ -1,0 +1,24 @@
+package kotlin.reflect.jvm.internal.impl.platform;
+
+/* JADX INFO: compiled from: TargetPlatform.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes7.dex */
+public abstract class SimplePlatform {
+    private final String platformName;
+    private final TargetPlatformVersion targetPlatformVersion;
+
+    public String toString() {
+        String targetName = getTargetName();
+        if (targetName.length() <= 0) {
+            return this.platformName;
+        }
+        return this.platformName + " (" + targetName + ')';
+    }
+
+    public String getTargetName() {
+        return getTargetPlatformVersion().getDescription();
+    }
+
+    public TargetPlatformVersion getTargetPlatformVersion() {
+        return this.targetPlatformVersion;
+    }
+}

@@ -1,0 +1,53 @@
+package androidx.media3.extractor.ts;
+
+import androidx.media3.common.Format;
+import androidx.media3.common.util.Assertions;
+import androidx.media3.common.util.ParsableByteArray;
+import androidx.media3.common.util.TimestampAdjuster;
+import androidx.media3.common.util.Util;
+import androidx.media3.extractor.ExtractorOutput;
+import androidx.media3.extractor.TrackOutput;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes.dex */
+public final class PassthroughSectionPayloadReader implements SectionPayloadReader {
+    private Format format;
+    private TrackOutput output;
+    private TimestampAdjuster timestampAdjuster;
+
+    public PassthroughSectionPayloadReader(String str) {
+        this.format = new Format.Builder().setSampleMimeType(str).build();
+    }
+
+    @Override // androidx.media3.extractor.ts.SectionPayloadReader
+    public void init(TimestampAdjuster timestampAdjuster, ExtractorOutput extractorOutput, TsPayloadReader.TrackIdGenerator trackIdGenerator) {
+        this.timestampAdjuster = timestampAdjuster;
+        trackIdGenerator.generateNewId();
+        TrackOutput trackOutputTrack = extractorOutput.track(trackIdGenerator.getTrackId(), 5);
+        this.output = trackOutputTrack;
+        trackOutputTrack.format(this.format);
+    }
+
+    @Override // androidx.media3.extractor.ts.SectionPayloadReader
+    public void consume(ParsableByteArray parsableByteArray) {
+        assertInitialized();
+        long lastAdjustedTimestampUs = this.timestampAdjuster.getLastAdjustedTimestampUs();
+        long timestampOffsetUs = this.timestampAdjuster.getTimestampOffsetUs();
+        if (lastAdjustedTimestampUs == -9223372036854775807L || timestampOffsetUs == -9223372036854775807L) {
+            return;
+        }
+        Format format = this.format;
+        if (timestampOffsetUs != format.subsampleOffsetUs) {
+            Format formatBuild = format.buildUpon().setSubsampleOffsetUs(timestampOffsetUs).build();
+            this.format = formatBuild;
+            this.output.format(formatBuild);
+        }
+        int iBytesLeft = parsableByteArray.bytesLeft();
+        this.output.sampleData(parsableByteArray, iBytesLeft);
+        this.output.sampleMetadata(lastAdjustedTimestampUs, 1, iBytesLeft, 0, null);
+    }
+
+    private void assertInitialized() {
+        Assertions.checkStateNotNull(this.timestampAdjuster);
+        Util.castNonNull(this.output);
+    }
+}

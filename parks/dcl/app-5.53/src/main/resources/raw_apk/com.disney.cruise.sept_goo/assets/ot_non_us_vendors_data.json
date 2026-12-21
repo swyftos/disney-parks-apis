@@ -1,0 +1,168 @@
+{
+    "errors": [],
+    "warnings": [],
+    "appConfig": {
+        "showBanner": true,
+        "bannerReason": "Geo rule Banner is enabled and is first launch.",
+        "bannerReasonCode": 101,
+        "templateType": "GDPR",
+        "countryCode": "FR",
+        "regionCode": "",
+        "shouldResetLocalState": false,
+        "lastReconsentDate": null,
+        "rejectAllButtonBehavior": "ObjectToLI"
+    },
+    "vendorListUIData": {
+        "general": {
+            "backgroundColor": "#FFFFFF",
+            "backgroundColorDark": "#2F2F2F",
+            "toggleActiveColor": "#3860BE",
+            "toggleActiveColorDark": "#3860BE",
+            "toggleInactiveColor": "#8C8C8C",
+            "toggleInactiveColorDark": "#FFFFFF",
+            "lineBreakColor": "#dedede",
+            "lineBreakColorDark": "#767676",
+            "titleTextColor": "#151617",
+            "titleTextColorDark": "#FFFFFF",
+            "disclosureTintColor": "#151617",
+            "disclosureTintColorDark": "#FFFFFF",
+            "pageHeaderTitle": "Vendors List",
+            "iabVendorsTitle": "IAB Vendors",
+            "googleVendorsTitle": "Google Vendors",
+            "allowAllConsentText": "Allow All Consent",
+            "filter": {
+                "colorDark": "#FFFFFF",
+                "color": "#151617",
+                "onColor": "#0066cc",
+                "onColorDark": "#FFFFFF"
+            },
+            "searchBar": {
+                "backgroundColorDark": "#5D5D5D",
+                "searchNoResultsFoundText": "No Results Found",
+                "searchPlaceholderText": "Search vendors",
+                "searchResultsTotalText": "Total",
+                "textColor": "#151617",
+                "textColorDark": "#FFFFFF",
+                "resultsFoundText": "Results found"
+            },
+            "segmentControl": {
+                "foreGroundColor": "#151617",
+                "foreGroundColorDark": "#FFFFFF",
+                "selectedForeGroundColor": "#FFFFFF",
+                "selectedForeGroundColorDark": "#2F2F2F",
+                "tintColor": "#0066cc",
+                "tintColorDark": "#FFFFFF",
+                "font": "17",
+                "selectedFont": "17"
+            },
+            "buttons": {
+                "backButton": {
+                    "color": "#151617",
+                    "colorDark": "#FFFFFF",
+                    "backBtnVoiceOverText": "Back to preference center"
+                },
+                "filterCloseButton": {
+                    "text": "Cancel",
+                    "titleFontSize": "17",
+                    "titleTextColor": "#151617",
+                    "titleTextColorDark": "#FFFFFF"
+                },
+                "filterApplyButton": {
+                    "borderRadius": "4",
+                    "color": "#0066cc",
+                    "colorDark": "#FFFFFF",
+                    "fontSize": "17",
+                    "text": "Apply",
+                    "textColor": "#FFFFFF",
+                    "textColorDark": "#2F2F2F"
+                },
+                "savePreferencesButton": {
+                    "borderRadius": "4",
+                    "color": "#0066cc",
+                    "colorDark": "#FFFFFF",
+                    "fontSize": "17",
+                    "text": "Confirm My Choices",
+                    "textColor": "#FFFFFF",
+                    "textColorDark": "#2F2F2F",
+                    "interactionType": "VENDOR_LIST_CONFIRM"
+                },
+                "acceptAll": {
+                    "textColorDark": "#FFFFFF",
+                    "colorDark": "#3860BE",
+                    "borderRadius": "4",
+                    "color": "#0066cc",
+                    "positionAfterPurpose": 1,
+                    "fontSize": "17",
+                    "text": "Accept All",
+                    "positionBeforePurpose": 0,
+                    "textColor": "#FFFFFF",
+                    "interactionType": "VENDOR_LIST_ALLOW_ALL"
+                },
+                "rejectAll": {
+                    "textColorDark": "#FFFFFF",
+                    "colorDark": "#3860BE",
+                    "borderRadius": "4",
+                    "color": "#0066cc",
+                    "positionAfterPurpose": 2,
+                    "fontSize": "17",
+                    "text": "Reject All",
+                    "positionBeforePurpose": 0,
+                    "textColor": "#FFFFFF",
+                    "interactionType": "VENDOR_LIST_REJECT_ALL"
+                }
+            },
+            "useRTL": false
+        },
+        "vendorDetailsUIData": {
+            "backButtonColor": "#151617",
+            "backButtonColorDark": "#FFFFFF",
+            "vendorsPolicyText": "View Privacy Policy",
+            "legIntClaimPolicyText": "View Legitimate Interest Claim",
+            "consentToggleText": "Consent",
+            "legitInterestToggleText": "Legitimate Interest",
+            "consentPurposes": "Consent Purposes",
+            "features": "Features",
+            "specialFeatures": "Special Features",
+            "specialPurposes": "Special Purposes",
+            "legitimateInterestPurposesText": "Legitimate Interest Purposes",
+            "lifespan": "Lifespan",
+            "lifespanDay": "Day",
+            "lifespanDays": "Days",
+            "lifespanMonth": "Month",
+            "lifespanMonths": "Months",
+            "disclosureTitle": "Device Storage Disclosure",
+            "nonCookieUsageText": "This vendor utilizes other methods of storage or accessing information in addition to cookies.",
+            "storageIdentifierText": "Identifier",
+            "storageIdentifierType": "Type",
+            "storagePurposes": "Purposes",
+            "storageDomain": "Domain",
+            "dataDeclarationText": "Data Declaration",
+            "dataRetentionText": "Data Retention",
+            "dataStdRetentionText": "Standard Retention",
+            "domainsUsed": "Domains Used",
+            "domainUse": "Use",
+            "sdkListText": "Cookie List",
+            "title": {
+                "fontSize": "20",
+                "show": true,
+                "textAlign": "left",
+                "textColor": "#151617",
+                "textColorDark": "#FFFFFF"
+            },
+            "description": {
+                "show": true,
+                "fontSize": "15",
+                "textAlign": "left",
+                "textColor": "#151617",
+                "textColorDark": "#FFFFFF"
+            },
+            "link": {
+                "fontSize": "17",
+                "textAlign": "left",
+                "textColor": "#3860BE",
+                "textColorDark": "#3860BE"
+            }
+        }
+    },
+    "otConsentString": "eyJsYXN0TGF1bmNoRGF0ZSI6MTc5MDYzNTYyMTE5Niwic2hvdWxkU2hvd0Jhbm5lciI6MSwiZHNJZCI6ImQ0MmQ2ZTQ2LWQ0ODEtNGYxNS04N2M3LTFjMmVhNDNkZjAwOCIsImFwcElkIjoiOTk0ZjE5MTItMzdlMC00OGU4LThiMDgtMTcxMGZjNmY2ZDdiIiwiY2RuIjoiY2RuLmNvb2tpZWxhdy5vcmciLCJpc0Fub255bW91cyI6MSwiZXhwaXJ5RGF0ZSI6bnVsbCwiY291bnRyeUNvZGUiOiJGUiIsInJlZ2lvbkNvZGUiOiIifQ=="
+}

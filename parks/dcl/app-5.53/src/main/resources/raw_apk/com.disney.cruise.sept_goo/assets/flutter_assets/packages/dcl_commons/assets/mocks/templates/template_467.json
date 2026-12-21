@@ -1,0 +1,26 @@
+{
+    "code": "00000467",
+    "id": "someId",
+    "componentKey": "someIdKey",
+    "media": {
+        "code": "00000030",
+        "mediaType": "image",
+        "mediaPath": "",
+        "accessibilityDescription": "FPO Media Accessibility Description Placeholder",
+        "alt": "Disney Dream in the water"
+    },
+    "action": {
+        "code": "00000414",
+        "type": "deeplink",
+        "value": "dcl://screens/content?content-id=article",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "link.category": "Dining",
+                "assetid": "Remy"
+            },
+            "value": "remy"
+        }
+    },
+    "accessibilityDescription": "Some text here"
+}

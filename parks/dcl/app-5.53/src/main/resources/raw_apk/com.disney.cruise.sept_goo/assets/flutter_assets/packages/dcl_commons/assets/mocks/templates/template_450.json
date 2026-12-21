@@ -1,0 +1,35 @@
+{
+    "code": "00000450",
+    "accessibilityTitle": "Palo",
+    "title": "Palo",
+    "media": {
+        "code": "00000030",
+        "mediaType": "image",
+        "previewPath": "assets/images/temp/Temp_Dining_Caursel2-3_sm_1.jpg",
+        "mediaPath": "assets/images/temp/Temp_Dining_Caursel2-3_sm_1.jpg",
+        "accessibilityDescription": "Explore our venue"
+    },
+    "presentationAnalytics": {
+        "code": "00000415",
+        "data": {
+            "link.category": "Explore",
+            "assetid": "Palo"
+        },
+        "value": "athome/explore/palo",
+        "type": "trackAction"
+    },
+    "action": {
+        "code": "00000414",
+        "type": "watcher-article",
+        "value": "mocks/content/palo",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "link.category": "Explore",
+                "assetid": "Palo"
+            },
+            "value": "athome/explore/palo",
+            "type": "trackAction"
+        }
+    }
+}

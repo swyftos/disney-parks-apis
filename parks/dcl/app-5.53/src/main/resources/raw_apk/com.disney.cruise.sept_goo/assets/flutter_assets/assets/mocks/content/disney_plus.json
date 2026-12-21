@@ -1,0 +1,188 @@
+{
+    "code": "00000042",
+    "header": {
+        "code": "00000210",
+        "media": {
+            "code": "00000030",
+            "mediaType": "image",
+            "mediaPath": "assets/images/DisneyDream_960.png",
+            "title": "Disney Dream in the water",
+            "accessibilityDescription": "FPO Media Accessibility Description Placeholder",
+            "alt": "Disney Dream in the water"
+        },
+        "title": "FPO Header Image Title",
+        "subtitle": "FPO Header Image Subtitle",
+        "accessibilityDescription": "FPO Header Image Accessibility Description"
+    },
+    "theme": "greyBackground",
+    "sections": [
+        {
+            "code": "00000423",
+            "categoryTag": "Disney+",
+            "accessibilityCategoryTag": "Disney+",
+            "title": "Disney+",
+            "accessibilityTitle": "Disney+",
+            "subtitle": ""
+        },
+        {
+            "code": "00000435",
+            "previewContent": {
+                "code": "00000431",
+                "text": "<h1>Start Your Walt Disney World Adventure with Disney+</h1><p>Immerse yourself in the classic stories and thrilling tales that inspired the creation of the parks.</p>"
+            },
+            "accessibilitypreviewContent": "",
+            "fullContent": {
+                "code": "00000038",
+                "sections": [
+                    {
+                        "code": "00000431",
+                        "text": "<h1>Exquisite Italian Cuisine</h1><p>Named after the signature long poles used by gondoliers in Venice, Palo serves an adult-exclusive restaurant serving Italian fare in an intimate setting amid stunning seaside views.</p><p>Fine Italian cookery begins with artfully prepared antipasti, soft potato gnocchi piennolo in tomato sauce with kale, fritto di calamari e gamba marinara or sip on a steaming stew of seafood favorites scented with basil and garlic. Continue with a plate of classic pasta such as penne arrabbiata.</p><p>For your main course, be transported to the heart of Italy as you pamper your palate with freshly prepared specialties that include butternut agnolotti, seared sea scallops on celery root puree – or entice your taste buds with a house favorite: piquant dover sole (fileted table side), garnished with nut brown butter garnished with chopped capers.</p><p>At Palo, incomparable Italian dining and impeccable service sure to exceed your expectations are always on the menu.</p><p>True to form, there’s an abundance of fine European wines and Italian-American-inspired cocktails like the Bellini and the Italian surfer—and cappuccino, espresso, lattes and café mochas.</p><p>For a sweet ending, discover a culinary confection of freshly made desserts including homemade tiramisù, panna cotta or our house favorite: chocolate soufflé with vanilla bean and chocolate sauce.</p><h1>Wine Pairing with Dinner</h1><p>Enhance your dining experience for an additional fee with a collection of wines strategically paired with delectable Italian dishes from the Palo menu. \"Esperienza del Vino\" features a selection of 5 recommended Palo dishes—including dessert—matched with the perfect Italian wines.</p><h1>Brunch at Palo</h1><p>Palo also brings its flair for fine Italian cuisine to a brunch service that features a selection of hearty favorites. Brunch is offered on all ships on most sea days. Check the Disney Cruise Line Navigator app for dates and times of Palo brunch while on board.</p><p>Menu items and pricing subject to change and may be subject to VAT in certain regions, where applicable.</p>"
+                    }
+                ]
+            },
+            "accessibilityfullContent": "",
+            "expandLabel": "Read More",
+            "collapseLabel": "View Less",
+            "action": {
+                "code": "00000414",
+                "type": "TBD",
+                "value": "TDB"
+            }
+        },
+        {
+            "code": "00000437"
+        },
+        {
+            "code": "00000438",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "previewPath": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1600/900/75/dam/wdpro-assets/gallery/dining/magic-kingdom/be-our-guest-restaurant/be-our-guest-restaurant-gallery04.jpg?1607469534026",
+                "mediaPath": "https://cdn1.parksmedia.wdprapps.disney.com/resize/mwImage/1/1600/900/75/dam/wdpro-assets/gallery/dining/magic-kingdom/be-our-guest-restaurant/be-our-guest-restaurant-gallery04.jpg?1607469534026",
+                "accessibilityDescription": "Explore our venue"
+            }
+        },
+        {
+            "code": "00000435",
+            "previewContent": {
+                "code": "00000431",
+                "text": "<h1>Be Our Guest</h1><p>Before you step inside the Beast's Enchanted Castle for an unforgettable meal, dive into the story of Beauty and the Best on Disney+</p>"
+            },
+            "accessibilitypreviewContent": "",
+            "fullContent": {
+                "code": "00000038",
+                "sections": [
+                    {
+                        "code": "00000431",
+                        "text": "<h1>Exquisite Italian Cuisine</h1><p>Named after the signature long poles used by gondoliers in Venice, Palo serves an adult-exclusive restaurant serving Italian fare in an intimate setting amid stunning seaside views.</p><p>Fine Italian cookery begins with artfully prepared antipasti, soft potato gnocchi piennolo in tomato sauce with kale, fritto di calamari e gamba marinara or sip on a steaming stew of seafood favorites scented with basil and garlic. Continue with a plate of classic pasta such as penne arrabbiata.</p><p>For your main course, be transported to the heart of Italy as you pamper your palate with freshly prepared specialties that include butternut agnolotti, seared sea scallops on celery root puree – or entice your taste buds with a house favorite: piquant dover sole (fileted table side), garnished with nut brown butter garnished with chopped capers.</p><p>At Palo, incomparable Italian dining and impeccable service sure to exceed your expectations are always on the menu.</p><p>True to form, there’s an abundance of fine European wines and Italian-American-inspired cocktails like the Bellini and the Italian surfer—and cappuccino, espresso, lattes and café mochas.</p><p>For a sweet ending, discover a culinary confection of freshly made desserts including homemade tiramisù, panna cotta or our house favorite: chocolate soufflé with vanilla bean and chocolate sauce.</p><h1>Wine Pairing with Dinner</h1><p>Enhance your dining experience for an additional fee with a collection of wines strategically paired with delectable Italian dishes from the Palo menu. \"Esperienza del Vino\" features a selection of 5 recommended Palo dishes—including dessert—matched with the perfect Italian wines.</p><h1>Brunch at Palo</h1><p>Palo also brings its flair for fine Italian cuisine to a brunch service that features a selection of hearty favorites. Brunch is offered on all ships on most sea days. Check the Disney Cruise Line Navigator app for dates and times of Palo brunch while on board.</p><p>Menu items and pricing subject to change and may be subject to VAT in certain regions, where applicable.</p>"
+                    }
+                ]
+            },
+            "accessibilityfullContent": "",
+            "expandLabel": "Read More",
+            "collapseLabel": "View Less",
+            "action": {
+                "code": "00000414",
+                "type": "TBD",
+                "value": "TDB"
+            }
+        },
+        {
+            "code": "00000438",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "previewPath": "https://media1.popsugar-assets.com/files/thumbor/Wm4YjewWwU5f6XhlgGX22sBZxfc/fit-in/728xorig/filters:format_auto-!!-:strip_icc-!!-/2019/02/28/910/n/1922441/6308c7725c7849a128d446.62098816_/i/Star-Wars-Galaxy-Edge-Facts.jpg",
+                "mediaPath": "https://media1.popsugar-assets.com/files/thumbor/Wm4YjewWwU5f6XhlgGX22sBZxfc/fit-in/728xorig/filters:format_auto-!!-:strip_icc-!!-/2019/02/28/910/n/1922441/6308c7725c7849a128d446.62098816_/i/Star-Wars-Galaxy-Edge-Facts.jpg",
+                "accessibilityDescription": "Explore our venue"
+            }
+        },
+        {
+            "code": "00000435",
+            "previewContent": {
+                "code": "00000431",
+                "text": "<h1>Star Wars Galaxy's Edge</h1><p>Watch the Star Wars Stories that brought this land to life.</p>"
+            },
+            "accessibilitypreviewContent": "",
+            "fullContent": {
+                "code": "00000038",
+                "sections": [
+                    {
+                        "code": "00000431",
+                        "text": "<h1>Exquisite Italian Cuisine</h1><p>Named after the signature long poles used by gondoliers in Venice, Palo serves an adult-exclusive restaurant serving Italian fare in an intimate setting amid stunning seaside views.</p><p>Fine Italian cookery begins with artfully prepared antipasti, soft potato gnocchi piennolo in tomato sauce with kale, fritto di calamari e gamba marinara or sip on a steaming stew of seafood favorites scented with basil and garlic. Continue with a plate of classic pasta such as penne arrabbiata.</p><p>For your main course, be transported to the heart of Italy as you pamper your palate with freshly prepared specialties that include butternut agnolotti, seared sea scallops on celery root puree – or entice your taste buds with a house favorite: piquant dover sole (fileted table side), garnished with nut brown butter garnished with chopped capers.</p><p>At Palo, incomparable Italian dining and impeccable service sure to exceed your expectations are always on the menu.</p><p>True to form, there’s an abundance of fine European wines and Italian-American-inspired cocktails like the Bellini and the Italian surfer—and cappuccino, espresso, lattes and café mochas.</p><p>For a sweet ending, discover a culinary confection of freshly made desserts including homemade tiramisù, panna cotta or our house favorite: chocolate soufflé with vanilla bean and chocolate sauce.</p><h1>Wine Pairing with Dinner</h1><p>Enhance your dining experience for an additional fee with a collection of wines strategically paired with delectable Italian dishes from the Palo menu. \"Esperienza del Vino\" features a selection of 5 recommended Palo dishes—including dessert—matched with the perfect Italian wines.</p><h1>Brunch at Palo</h1><p>Palo also brings its flair for fine Italian cuisine to a brunch service that features a selection of hearty favorites. Brunch is offered on all ships on most sea days. Check the Disney Cruise Line Navigator app for dates and times of Palo brunch while on board.</p><p>Menu items and pricing subject to change and may be subject to VAT in certain regions, where applicable.</p>"
+                    }
+                ]
+            },
+            "accessibilityfullContent": "",
+            "expandLabel": "Read More",
+            "collapseLabel": "View Less",
+            "action": {
+                "code": "00000414",
+                "type": "TBD",
+                "value": "TDB"
+            }
+        },
+        {
+            "code": "00000437"
+        },
+        {
+            "code": "00000427",
+            "title": "Related Videos",
+            "carouselCards": [
+                {
+                    "title": "Encanto",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "previewPath": "https://static.wikia.nocookie.net/disney/images/e/eb/Encanto_teaser_poster.jpeg/revision/latest?cb=20210708044409",
+                        "mediaPath": "https://static.wikia.nocookie.net/disney/images/e/eb/Encanto_teaser_poster.jpeg/revision/latest?cb=20210708044409",
+                        "accessibilityDescription": "Explore our venue"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "type": "watcher-article",
+                        "value": "mocks/content/palo"
+                    }
+                },
+                {
+                    "title": "Luca",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "previewPath": "https://www.disneyfoodblog.com/wp-content/uploads/2021/02/Pixar-Disney-Luca-Poster-scaled.jpg",
+                        "mediaPath": "https://www.disneyfoodblog.com/wp-content/uploads/2021/02/Pixar-Disney-Luca-Poster-scaled.jpg",
+                        "accessibilityDescription": "Explore our venue"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "type": "watcher-article",
+                        "value": "mocks/content/animators-palate"
+                    }
+                },
+                {
+                    "title": "Mulan",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "previewPath": "https://lumiere-a.akamaihd.net/v1/images/p_mulan_20529_83d3893a.jpeg?region=0%2C0%2C513%2C810",
+                        "mediaPath": "https://lumiere-a.akamaihd.net/v1/images/p_mulan_20529_83d3893a.jpeg?region=0%2C0%2C513%2C810",
+                        "accessibilityDescription": "Explore our venue"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "type": "watcher-article",
+                        "value": "mocks/content/remy"
+                    }
+                }
+            ]
+        }
+    ],
+    "dismissAnalytics": {
+        "code": "00000415",
+        "data": {
+          "link.category": "Article"
+        },
+        "type": "trackAction",
+        "value": "Dismiss"
+      }
+}

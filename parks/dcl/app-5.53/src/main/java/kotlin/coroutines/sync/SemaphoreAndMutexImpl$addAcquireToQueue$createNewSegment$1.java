@@ -1,0 +1,24 @@
+package kotlin.coroutines.sync;
+
+import kotlin.Metadata;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.FunctionReferenceImpl;
+
+/* JADX INFO: compiled from: Semaphore.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes7.dex */
+@Metadata(k = 3, mv = {2, 1, 0}, xi = 48)
+/* synthetic */ class SemaphoreAndMutexImpl$addAcquireToQueue$createNewSegment$1 extends FunctionReferenceImpl implements Function2<Long, SemaphoreSegment, SemaphoreSegment> {
+    public static final SemaphoreAndMutexImpl$addAcquireToQueue$createNewSegment$1 INSTANCE = new SemaphoreAndMutexImpl$addAcquireToQueue$createNewSegment$1();
+
+    SemaphoreAndMutexImpl$addAcquireToQueue$createNewSegment$1() {
+        super(2, SemaphoreKt.class, "createSegment", "createSegment(JLkotlinx/coroutines/sync/SemaphoreSegment;)Lkotlinx/coroutines/sync/SemaphoreSegment;", 1);
+    }
+
+    public /* bridge */ /* synthetic */ Object invoke(Object obj, Object obj2) {
+        return invoke(((Number) obj).longValue(), (SemaphoreSegment) obj2);
+    }
+
+    public final SemaphoreSegment invoke(long j, SemaphoreSegment semaphoreSegment) {
+        return SemaphoreKt.createSegment(j, semaphoreSegment);
+    }
+}

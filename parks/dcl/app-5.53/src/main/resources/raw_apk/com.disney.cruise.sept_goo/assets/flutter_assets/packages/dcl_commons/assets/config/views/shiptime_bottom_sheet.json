@@ -1,0 +1,10 @@
+{
+    "title": "On Ship Time",
+    "subTitle": "Due to time zone changes, the time kept on the ship can differ from the time on your device. Please note that all onboard activities and schedules follow ship time.",
+    "action": {
+        "code": "00000203",
+        "theme": "white",
+        "label": "Close",
+        "accessibilityLabel": "Close"
+    }
+}

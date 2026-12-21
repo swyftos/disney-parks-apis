@@ -1,0 +1,27 @@
+package com.go.disney.disneycruise.chat.data.repository;
+
+import com.go.disney.disneycruise.chat.data.repository.Sources.VirtualGuestServicesLocalDataSource;
+import dagger.internal.Factory;
+import dagger.internal.Provider;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes5.dex */
+public final class VirtualEntryChatRepositoryImpl_Factory implements Factory<VirtualEntryChatRepositoryImpl> {
+    private final Provider<VirtualGuestServicesLocalDataSource> localDataSourceProvider;
+
+    private VirtualEntryChatRepositoryImpl_Factory(Provider<VirtualGuestServicesLocalDataSource> localDataSourceProvider) {
+        this.localDataSourceProvider = localDataSourceProvider;
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public VirtualEntryChatRepositoryImpl m672get() {
+        return newInstance((VirtualGuestServicesLocalDataSource) this.localDataSourceProvider.get());
+    }
+
+    public static VirtualEntryChatRepositoryImpl_Factory create(Provider<VirtualGuestServicesLocalDataSource> localDataSourceProvider) {
+        return new VirtualEntryChatRepositoryImpl_Factory(localDataSourceProvider);
+    }
+
+    public static VirtualEntryChatRepositoryImpl newInstance(VirtualGuestServicesLocalDataSource localDataSource) {
+        return new VirtualEntryChatRepositoryImpl(localDataSource);
+    }
+}

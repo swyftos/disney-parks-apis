@@ -1,9 +1,11 @@
-# 🚢 Disney Cruise Line Navigator — Complete API Specification (`v5.51.0`)
+# 🚢 Disney Cruise Line Navigator — Complete API Specification (`v5.53.0`)
 
 > **Package ID:** `com.disney.cruise.sept_goo`
-> **Analyzed version:** `5.51.0` (`versionCode 141000`, `minSdkVersion 30` / Android 11+, `targetSdkVersion 35`)
+> **Analyzed version:** `5.53.0` (`versionCode 143000`, `minSdkVersion 34` / Android 14, `targetSdkVersion 36`). The intervening `5.52.0` was an Android-14-only bump (no route/host change). Baseline export `5.51.0` kept in [`app/`](./app/).
 > **Architecture:** **Multi-runtime** app — native Android (Kotlin + Retrofit2/OkHttp3) **+ Flutter** (`dcl_commons` module, template-driven UI) **+ Unity** (*Quest Engine* AR engine). Real-time chat = **Room + XMPP/Openfire** (the Couchbase Lite library is bundled but **inert** — see [`DCL_APP_INTERNALS.md`](./DCL_APP_INTERNALS.md) §1.4).
-> **Artifact:** base APK extracted from the APKPure `.xapk` — `28,660` `.java` files decompiled with `jadx 1.5.6` + `771` assets inspected.
+> **Artifact:** base APK extracted from the APKPure `.xapk` — `28,643` `.java` files (5.53.0) decompiled with `jadx 1.5.6`. Baseline 5.51.0: `28,660`.
+>
+> **New in 5.53.0** (static diff [`diffs/5.51.0_to_5.53.0.md`](./diffs/5.51.0_to_5.53.0.md)): **PhotoPass downloads** — new activity `disney.cruise.disneycruise.activities.photopass.PhotoPassDownloadsHostActivity` and host `photos.disneycruise.com`; new onboard **ship DPI** host `ship.dpi.dcl.wdpr.disney.com`; OneID login hosts (`login.disney.com`, `login-qa.disney.com`) now cited directly in code; OneTrust consent data bundled (`ot_*.json` assets). Retrofit surface near-identical (+`GET log`, −`POST token`).
 
 ---
 
@@ -418,8 +420,8 @@ To turn this static spec into a verified contract (like DLP):
 | Key | Value | Source |
 | :--- | :--- | :--- |
 | `applicationId` | `com.disney.cruise.sept_goo` | manifest |
-| `versionName` / `versionCode` | `5.51.0` / `141000` | `manifest.json` (xapk) |
-| `minSdk` / `targetSdk` | `30` / `35` | `manifest.json` (xapk) |
+| `versionName` / `versionCode` | `5.53.0` / `143000` | `manifest.json` (xapk) |
+| `minSdk` / `targetSdk` | `34` / `36` | `manifest.json` (xapk) |
 | OneID Guest Controller (PROD) | `registerdisney.go.com/jgc/v8/client/` | `EnvironmentConfiguration.java` 🔩 |
 | Vendomatic client_id (PROD) | `TPR-DCL-NAVIGATOR-LBSDK.AND-PROD` | `ConfigValueConstants.java` 🔩 |
 | Vendomatic client_id (STAGE) | `TPR-DCL-NAVIGATOR-LBSDK.AND-STAGE` | same 🔩 |
@@ -441,4 +443,4 @@ To turn this static spec into a verified contract (like DLP):
 
 ---
 
-> 📎 **Provenance:** `jadx 1.5.6` decompilation of the base APK `com.disney.cruise.sept_goo` (v5.51.0, `versionCode 141000`), cross-analysis of the code (`28,660` `.java`) and the assets (`771`). No network call made — **static** spec. Update to `✅` as captures are made (see §9).
+> 📎 **Provenance:** `jadx 1.5.6` decompilation of the base APK `com.disney.cruise.sept_goo` (v5.53.0, `versionCode 143000`; baseline v5.51.0, `versionCode 141000`), cross-analysis of the code (`28,643` `.java` in 5.53.0) and the assets. No network call made — **static** spec. Update to `✅` as captures are made (see §9).

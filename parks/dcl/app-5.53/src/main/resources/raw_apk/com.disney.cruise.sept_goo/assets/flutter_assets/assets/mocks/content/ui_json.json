@@ -1,0 +1,25 @@
+{
+  "generic": {
+    "code": "00000038",
+    "sections": [
+      {
+        "code": "00000210",
+        "media": {
+          "mediaType": "Image",
+          "mediaPath": "assets/freddog2.png",
+          "accessibilityDescription": "Dine Learn More.",
+          "code": "00000030"
+        }
+      },
+      {
+        "code": "00000300",
+        "items": [
+          {
+            "code": "0000017",
+            "description": "'''Disney Cruise Line Onboard Booking Offer Terms and Conditions'''\n\nThe Disney Cruise Line Onboard Booking Offer allows guests to reserve a future Disney cruise or make a Placeholder Reservation for a future Disney cruise and enjoy 10% savings off prevailing rates as quoted on disneycruise.com, plus enjoy a reduced deposit on sailings 7-nights and longer.  The offer is valid for up to 2 staterooms on one sail date per household onboard regardless of the number of adults in the household. This offer is valid for Categories 4–11 only. The cruise must commence within 24 months after the future cruise reservation or Placeholder Reservation was booked or the reservation will automatically cancel.\n• A Placeholder Reservation is an open-ended reservation that allows guests to select their future sail date at a later time.  A $250 deposit must be paid while on board and is fully refundable if the reservation is cancelled.  Once a sail date is selected, standard cancellation fees apply.\n• 10% savings applies only to sailings that commence within 24 months after the future cruise reservation or Placeholder Reservation is booked onboard.\n• Gift Cards can be used for deposits, but must be presented to a Crew Member at the Disney Vacation Planning Desk onboard to process payment.\n• Block-out dates apply; please inquire when booking or contact Disney Cruise Line or your travel agent for specific block-out dates. Reservations for future cruises that fall on block-out dates are not eligible for the 10% savings offer.\n• The offer cannot be combined with Florida Resident Rates, U.S. Military Rates or with any other special offer or discount. Not valid on VGT, OGT, or IGT Categories with Restrictions or 2-night sailings."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "disneycruise",
+  "entryPoints": [
+    {
+      "id": "menu_list",
+      "startUrl": "https://api.dcl.disney.go.com/cove"
+    },
+    {
+      "id": "order_history",
+      "startUrl": "https://api.dcl.disney.go.com/cove/order-history"
+    }
+  ],
+  "plugins": []
+}

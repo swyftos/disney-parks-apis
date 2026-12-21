@@ -1,0 +1,26 @@
+package com.cyberfend.cyfsecurity;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes3.dex */
+public enum CYFIntegrityChecker$IntegrityCheckState {
+    INITIALIZATION_BACKGROUND_THREAD,
+    INITIALIZATION_INVALID_URL,
+    INITIALIZATION_FAILED,
+    INITIALIZATION_NO_NETWORK,
+    INITIALIZATION_VALIDATED,
+    CONFIG_FAILED,
+    CONFIG_VALIDATED,
+    EVENT_LISTENER_VALIDATED,
+    DEVICE_MOTION_VALIDATED,
+    DEVICE_ORIENTATION_VALIDATED,
+    SENSOR_DATA_VALIDATED,
+    EVENT_LISTENER_FAILED,
+    DEVICE_MOTION_FAILED,
+    CCA_FAILED,
+    DEVICE_ORIENTATION_FAILED,
+    SENSOR_DATA_FAILED,
+    JS_FETCH_FAILED,
+    JS_FETCH_SUCCESS;
+
+    public static int WLW = 8612;
+    public static int blI = 4169;
+}

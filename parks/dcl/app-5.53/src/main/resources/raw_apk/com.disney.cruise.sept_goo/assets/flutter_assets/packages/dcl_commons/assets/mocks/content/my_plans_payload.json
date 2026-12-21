@@ -1,0 +1,79 @@
+{
+    "cards": [
+        {
+            "ctas": [
+                {
+                    "accessibilityLabel": "View Details",
+                    "id": "getStartedButton",
+                    "label": "View Details",
+                    "theme": "white",
+                    "type": "deeplink",
+                    "value": "dcl://foo"
+                }
+            ],
+            "facets": [
+                {
+                    "label": "Venue:",
+                    "text": "Deck 11 Stage"
+                },
+                {
+                    "label": "Location:",
+                    "text": "Deck 11, Midship"
+                },
+                {
+                    "label": "Date:",
+                    "text": "Today - Tuesday, September 17"
+                },
+                {
+                    "label": "Duration:",
+                    "text": "1 hr"
+                }
+            ],
+            "headerText": "Fun for all Ages",
+            "headerTextStyle": "",
+            "id": "333087;type=activity",
+            "liked": true,
+            "scheduleId": "609852b8-eebe-3fd2-a110-0aa175e90fa1",
+            "timeMarkerText": "PM",
+            "timeText": "7:00",
+            "titleText": "Fireworks Celebration"
+        },
+        {
+            "ctas": [
+                {
+                    "accessibilityLabel": "View Menu",
+                    "id": "getStartedButton",
+                    "label": "View Menu",
+                    "theme": "white",
+                    "type": "deeplink",
+                    "value": "dcl://foo"
+                }
+            ],
+            "facets": [
+                {
+                    "label": "Venue:",
+                    "text": "Animator's Palate"
+                },
+                {
+                    "label": "Location:",
+                    "text": "Deck 3, Aft"
+                },
+                {
+                    "label": "Seating:",
+                    "text": "Table 90"
+                },
+                {
+                    "label": "Attire:",
+                    "text": "Dress Up"
+                }
+            ],
+            "headerText": "Dinner",
+            "headerTextStyle": "",
+            "id": "",
+            "scheduleId": "5b177750-9230-3eac-a685-a714663586ed",
+            "timeMarkerText": "PM",
+            "timeText": "8:00",
+            "titleText": "Dinner at Animators Palate"
+        }
+    ]
+}

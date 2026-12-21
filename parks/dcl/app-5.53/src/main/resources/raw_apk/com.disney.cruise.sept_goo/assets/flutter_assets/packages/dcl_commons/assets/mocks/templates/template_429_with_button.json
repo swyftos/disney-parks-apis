@@ -1,0 +1,37 @@
+{
+    "code": "00000429",
+    "title": "Explore Featured Venues",
+    "accessibilityTitle": "Explore Featured Venues",
+    "action": {
+        "code": "00000414",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "link.category": "Explore",
+                "assetid": "See All"
+            },
+            "value": "SeeAll_Dining",
+            "type": "trackAction"
+        },
+        "type": "watcher-category",
+        "value": "dcl://explore/content/dining"
+    },
+    "link": {
+        "code": "00000439",
+        "text": "See All",
+        "accessibilityText": "See All",
+        "action": {
+            "code": "00000414",
+            "type": "deeplink",
+            "value": "",
+            "analytics": {
+                "code": "00000415",
+                "data": {
+                    "link.category": "Dining",
+                    "assetid": "See All"
+                },
+                "value": "dining"
+            }
+        }
+    }
+}

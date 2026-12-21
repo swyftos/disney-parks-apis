@@ -1,0 +1,30 @@
+package org.jivesoftware.smackx.message_retraction.provider;
+
+import java.io.IOException;
+import java.util.Date;
+import okhttp3.HttpUrl;
+import org.jivesoftware.smack.packet.XmlEnvironment;
+import org.jivesoftware.smack.parsing.SmackParsingException;
+import org.jivesoftware.smack.provider.ExtensionElementProvider;
+import org.jivesoftware.smack.util.ParserUtils;
+import org.jivesoftware.smack.xml.XmlPullParser;
+import org.jivesoftware.smack.xml.XmlPullParserException;
+import org.jivesoftware.smackx.message_retraction.element.RetractedElement;
+import org.jivesoftware.smackx.sid.element.OriginIdElement;
+import org.jivesoftware.smackx.sid.provider.OriginIdProvider;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes7.dex */
+public class RetractedElementProvider extends ExtensionElementProvider<RetractedElement> {
+    /* JADX WARN: Multi-variable type inference failed */
+    @Override // org.jivesoftware.smack.provider.Provider
+    public RetractedElement parse(XmlPullParser xmlPullParser, int i, XmlEnvironment xmlEnvironment) throws XmlPullParserException, IOException, SmackParsingException {
+        Date dateFromXep82String = ParserUtils.getDateFromXep82String(xmlPullParser.getAttributeValue(HttpUrl.FRAGMENT_ENCODE_SET, "stamp"));
+        OriginIdElement originIdElement = null;
+        while (originIdElement == null) {
+            if (xmlPullParser.nextTag() == XmlPullParser.TagEvent.START_ELEMENT && OriginIdElement.ELEMENT.equals(xmlPullParser.getName()) && "urn:xmpp:sid:0".equals(xmlPullParser.getNamespace())) {
+                originIdElement = (OriginIdElement) OriginIdProvider.INSTANCE.parse(xmlPullParser);
+            }
+        }
+        return new RetractedElement(dateFromXep82String, originIdElement);
+    }
+}

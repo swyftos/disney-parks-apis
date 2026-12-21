@@ -1,0 +1,1233 @@
+{
+    "code":"00000044",
+    "header":{
+       "code":"00000210",
+       "media":{
+          "code":"00000030",
+          "mediaType":"image",
+          "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/DisneyWonder_960.png?2022-01-27T19:09:03+00:00",
+          "alt":"A graphic design featuring a Disney cruise ship, a globe, a silhouette of Donald Duck and the words Disney Wonder"
+       }
+    },
+    "navigationButton":{
+       "code":"00000434",
+       "title":"Explore Things to Do",
+       "accessibilityTitle":"Explore Things to Do",
+       "navItems":{
+          "code":"00000045",
+          "title":"Things to Do",
+          "accessibilityTitle":"Things to Do",
+          "theme":"default",
+          "sections":[
+             {
+                "code":"00000300",
+                "columns":1,
+                "items":[
+                   {
+                      "code":"00000302",
+                      "title":"Dining",
+                      "accessibilityLabel":"Dining",
+                      "icon":"e180",
+                      "theme":"white",
+                      "action":{
+                         "code":"00000414",
+                         "analytics":{
+                            "code":"00000415",
+                            "data":{
+                               "link.category":"CategorySelection"
+                            },
+                            "value":"Dining",
+                            "type":"trackAction"
+                         },
+                         "type":"deeplink",
+                         "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fdining%2Fdining"
+                      }
+                   },
+                   {
+                      "code":"00000437",
+                      "theme":"white"
+                   },
+                   {
+                      "code":"00000302",
+                      "title":"Entertainment",
+                      "accessibilityLabel":"Entertainment",
+                      "icon":"e08e",
+                      "theme":"white",
+                      "action":{
+                         "code":"00000414",
+                         "analytics":{
+                            "code":"00000415",
+                            "data":{
+                               "link.category":"CategorySelection"
+                            },
+                            "value":"Entertainment",
+                            "type":"trackAction"
+                         },
+                         "type":"deeplink",
+                         "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fentertainment%2Fentertainment"
+                      }
+                   },
+                   {
+                      "code":"00000437",
+                      "theme":"white"
+                   },
+                   {
+                      "code":"00000302",
+                      "title":"Pools & Recreation",
+                      "accessibilityLabel":"Pools & Recreation",
+                      "icon":"e1c3",
+                      "theme":"white",
+                      "action":{
+                         "code":"00000414",
+                         "analytics":{
+                            "code":"00000415",
+                            "data":{
+                               "link.category":"CategorySelection"
+                            },
+                            "value":"PoolsRecreation",
+                            "type":"trackAction"
+                         },
+                         "type":"deeplink",
+                         "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fpools-and-recreation%2Fpools-and-recreation"
+                      }
+                   },
+                   {
+                      "code":"00000437",
+                      "theme":"white"
+                   },
+                   {
+                      "code":"00000302",
+                      "title":"Youth Clubs",
+                      "accessibilityLabel":"Youth Clubs",
+                      "icon":"e093",
+                      "theme":"white",
+                      "action":{
+                         "code":"00000414",
+                         "analytics":{
+                            "code":"00000415",
+                            "data":{
+                               "link.category":"CategorySelection"
+                            },
+                            "value":"YouthClubs",
+                            "type":"trackAction"
+                         },
+                         "type":"deeplink",
+                         "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fyouth-clubs%2Fyouth-clubs"
+                      }
+                   },
+                   {
+                      "code":"00000437",
+                      "theme":"white"
+                   },
+                   {
+                      "code":"00000302",
+                      "title":"Spa, Salon & Fitness",
+                      "accessibilityLabel":"Spa, Salon & Fitness",
+                      "icon":"e146",
+                      "theme":"white",
+                      "action":{
+                         "code":"00000414",
+                         "analytics":{
+                            "code":"00000415",
+                            "data":{
+                               "link.category":"CategorySelection"
+                            },
+                            "value":"SpaSalonFitness",
+                            "type":"trackAction"
+                         },
+                         "type":"deeplink",
+                         "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fspa-salon-and-fitness%2Fspa-salon-and-fitness"
+                      }
+                   },
+                   {
+                      "code":"00000437",
+                      "theme":"white"
+                   },
+                   {
+                      "code":"00000302",
+                      "title":"Nightclubs & Lounges",
+                      "accessibilityLabel":"Nightclubs & Lounges",
+                      "icon":"e18d",
+                      "theme":"white",
+                      "action":{
+                         "code":"00000414",
+                         "analytics":{
+                            "code":"00000415",
+                            "data":{
+                               "link.category":"CategorySelection"
+                            },
+                            "value":"NightclubsLounges",
+                            "type":"trackAction"
+                         },
+                         "type":"deeplink",
+                         "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fnightclubs-and-lounges%2Fnightclubs-and-lounges"
+                      }
+                   },
+                   {
+                      "code":"00000437",
+                      "theme":"white"
+                   }
+                ],
+                "horizontalPadding":16
+             }
+          ],
+          "stateAnalytics":{
+             "code":"00000415",
+             "data":{
+                "entity.type":"CategorySelection"
+             },
+             "value":"athome/explore/categoryselection",
+             "type":"trackState"
+          },
+          "dismissAnalytics":{
+             "code":"00000415",
+             "data":{
+                "link.category":"CategorySelection"
+             },
+             "value":"Dismiss",
+             "type":"trackAction"
+          }
+       },
+       "action":{
+          "code":"00000414",
+          "analytics":{
+             "code":"00000415",
+             "data":{
+                "link.category":"Explore"
+             },
+             "value":"BrowseShip",
+             "type":"trackAction"
+          },
+          "type":"localAction",
+          "value":""
+       }
+    },
+    "sections":[
+       {
+          "code":"00000429",
+          "title":"Dining",
+          "accessibilityTitle":"Dining",
+          "link":{
+             "code":"00000439",
+             "text":"See All",
+             "accessibilityText":"See All",
+             "action":{
+                "code":"00000414",
+                "analytics":{
+                   "code":"00000415",
+                   "data":{
+                      "link.category":"Explore"
+                   },
+                   "value":"SeeAll_Dining",
+                   "type":"trackAction"
+                },
+                "type":"deeplink",
+                "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fdining%2Fdining"
+             }
+          }
+       },
+       {
+          "code":"00000428",
+          "type":"large",
+          "title":"Treat Your Sweet Tooth on the Disney Wonder",
+          "accessibilityTitle":"Treat Your Sweet Tooth on the Disney Wonder",
+          "media":{
+             "code":"00000030",
+             "mediaType":"image",
+             "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/dining/vanellopes-sweets-treats/1215ZV_1300CR-2x3.jpg?2022-03-23T05:06:23+00:00",
+             "title":"A father selects a dessert",
+             "accessibilityDescription":"A father selects a dessert"
+          },
+          "action":{
+             "code":"00000414",
+             "analytics":{
+                "code":"00000415",
+                "data":{
+                   "assetid":"Treat Your Sweet Tooth on the Disney Wonder",
+                   "link.category":"Explore"
+                },
+                "value":"FeatureCard",
+                "type":"trackAction"
+             },
+             "type":"deeplink",
+             "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fdining%2Farticles%2Ftreat-your-sweet-tooth-on-the-disney-wonder"
+          }
+       },
+       {
+          "id":"secondary-title",
+          "componentKey":"secondary-title_module_explore-featured-venues",
+          "code":"00000430",
+          "title":"Explore Featured Venues",
+          "accessibilityTitle":"Explore Featured Venues"
+       },
+       {
+          "code":"00000427",
+          "carouselCards":[
+             {
+                "code":"00000450",
+                "title":"Tiana’s Place",
+                "accessibilityTitle":"Tiana’s Place",
+                "media":{
+                   "code":"00000030",
+                   "mediaType":"image",
+                   "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/dining/tianas-place/1104ZU_0923AS-2x3-sm.jpg?2022-03-23T05:05:39+00:00",
+                   "title":"Tiana’s Place",
+                   "accessibilityDescription":"Tiana greets a family of 4 as they approach the entrance to 'Tiana's' restaurant"
+                },
+                "action":{
+                   "code":"00000414",
+                   "analytics":{
+                      "code":"00000415",
+                      "data":{
+                         "assetid":"Tiana’s Place",
+                         "link.category":"Explore"
+                      },
+                      "value":"Carousel",
+                      "type":"trackAction"
+                   },
+                   "type":"deeplink",
+                   "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fdining%2Fvenue%2Ftianas-place"
+                },
+                "presentationAnalytics":{
+                   "code":"00000415",
+                   "data":{
+                      "assetid":"Tiana’s Place",
+                      "link.category":"Explore"
+                   },
+                   "value":"Carousel_1",
+                   "type":"trackAction"
+                }
+             },
+             {
+                "code":"00000450",
+                "title":"Royal Court Royal Tea",
+                "accessibilityTitle":"Royal Court Royal Tea",
+                "media":{
+                   "code":"00000030",
+                   "mediaType":"image",
+                   "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/dining/royal-court/06012023_6232MW_xak-2x3-sm.jpg?2024-10-04T16:46:22+00:00",
+                   "title":"Royal Court Royal Tea"
+                },
+                "action":{
+                   "code":"00000414",
+                   "analytics":{
+                      "code":"00000415",
+                      "data":{
+                         "assetid":"Royal Court Royal Tea",
+                         "link.category":"Explore"
+                      },
+                      "value":"Carousel",
+                      "type":"trackAction"
+                   },
+                   "type":"deeplink",
+                   "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fdining%2Fvenue%2Froyal-court-royal-tea"
+                },
+                "presentationAnalytics":{
+                   "code":"00000415",
+                   "data":{
+                      "assetid":"Royal Court Royal Tea",
+                      "link.category":"Explore"
+                   },
+                   "value":"Carousel_2",
+                   "type":"trackAction"
+                }
+             },
+             {
+                "code":"00000450",
+                "title":"Animator's Palate",
+                "accessibilityTitle":"Animator's Palate",
+                "media":{
+                   "code":"00000030",
+                   "mediaType":"image",
+                   "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/dining/animators-palate/1608797339_1227BZ_0476PM-2x3-sm.jpg?2022-03-23T05:05:20+00:00",
+                   "title":"Animator's Palate",
+                   "accessibilityDescription":"A family sits at a table"
+                },
+                "action":{
+                   "code":"00000414",
+                   "analytics":{
+                      "code":"00000415",
+                      "data":{
+                         "assetid":"Animator's Palate",
+                         "link.category":"Explore"
+                      },
+                      "value":"Carousel",
+                      "type":"trackAction"
+                   },
+                   "type":"deeplink",
+                   "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fdining%2Fvenue%2Fanimators-palate"
+                },
+                "presentationAnalytics":{
+                   "code":"00000415",
+                   "data":{
+                      "assetid":"Animator's Palate",
+                      "link.category":"Explore"
+                   },
+                   "value":"Carousel_3",
+                   "type":"trackAction"
+                }
+             },
+             {
+                "code":"00000450",
+                "title":"Palo",
+                "accessibilityTitle":"Palo",
+                "media":{
+                   "code":"00000030",
+                   "mediaType":"image",
+                   "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/dining/palo/1537191610_0108ZZ_0198PM-2x3-sm.jpg?2022-03-23T05:05:24+00:00",
+                   "title":"Palo",
+                   "accessibilityDescription":"A woman seated at a dinner table"
+                },
+                "action":{
+                   "code":"00000414",
+                   "analytics":{
+                      "code":"00000415",
+                      "data":{
+                         "assetid":"Palo",
+                         "link.category":"Explore"
+                      },
+                      "value":"Carousel",
+                      "type":"trackAction"
+                   },
+                   "type":"deeplink",
+                   "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fdining%2Fvenue%2Fpalo"
+                },
+                "presentationAnalytics":{
+                   "code":"00000415",
+                   "data":{
+                      "assetid":"Palo",
+                      "link.category":"Explore"
+                   },
+                   "value":"Carousel_4",
+                   "type":"trackAction"
+                }
+             },
+             {
+                "code":"00000450",
+                "title":"Triton’s",
+                "accessibilityTitle":"Triton’s",
+                "media":{
+                   "code":"00000030",
+                   "mediaType":"image",
+                   "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/dining/tritons/260562602_1024ZZ_0804MS-2x3-sm.jpg?2022-03-23T05:05:20+00:00",
+                   "title":"Triton’s",
+                   "accessibilityDescription":"A Cast Member serves a meal to a girl seated with her family"
+                },
+                "action":{
+                   "code":"00000414",
+                   "analytics":{
+                      "code":"00000415",
+                      "data":{
+                         "assetid":"Triton’s",
+                         "link.category":"Explore"
+                      },
+                      "value":"Carousel",
+                      "type":"trackAction"
+                   },
+                   "type":"deeplink",
+                   "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fdining%2Fvenue%2Ftritons"
+                },
+                "presentationAnalytics":{
+                   "code":"00000415",
+                   "data":{
+                      "assetid":"Triton’s",
+                      "link.category":"Explore"
+                   },
+                   "value":"Carousel_5",
+                   "type":"trackAction"
+                }
+             }
+          ]
+       },
+       {
+          "id":"divider",
+          "componentKey":"divider-component_module_explore-dashboard-wonder",
+          "code":"00000437",
+          "theme":"dark-grey"
+       },
+       {
+          "code":"00000429",
+          "title":"Entertainment",
+          "accessibilityTitle":"Entertainment",
+          "link":{
+             "code":"00000439",
+             "text":"See All",
+             "accessibilityText":"See All",
+             "action":{
+                "code":"00000414",
+                "analytics":{
+                   "code":"00000415",
+                   "data":{
+                      "link.category":"Explore"
+                   },
+                   "value":"SeeAll_Entertainment",
+                   "type":"trackAction"
+                },
+                "type":"deeplink",
+                "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fentertainment%2Fentertainment"
+             }
+          }
+       },
+       {
+          "code":"00000428",
+          "type":"medium",
+          "title":"Prepping for Pirate Night",
+          "accessibilityTitle":"Prepping for Pirate Night",
+          "media":{
+             "code":"00000030",
+             "mediaType":"image",
+             "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/entertainment/pirate-deck-party/FImnbbvgcvfdrwe34-1x1.jpg?2022-03-23T06:18:32+00:00",
+             "title":"A young boy dressed as a pirate",
+             "accessibilityDescription":"A young boy dressed as a pirate"
+          },
+          "action":{
+             "code":"00000414",
+             "analytics":{
+                "code":"00000415",
+                "data":{
+                   "assetid":"Prepping for Pirate Night",
+                   "link.category":"Explore"
+                },
+                "value":"FeatureCard",
+                "type":"trackAction"
+             },
+             "type":"deeplink",
+             "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fentertainment%2Farticles%2Fprepping-for-pirate-night"
+          }
+       },
+       {
+          "id":"divider",
+          "componentKey":"divider-component_module_explore-dashboard-wonder",
+          "code":"00000437",
+          "theme":"dark-grey"
+       },
+       {
+          "code":"00000429",
+          "title":"Youth Clubs",
+          "accessibilityTitle":"Youth Clubs",
+          "link":{
+             "code":"00000439",
+             "text":"See All",
+             "accessibilityText":"See All",
+             "action":{
+                "code":"00000414",
+                "analytics":{
+                   "code":"00000415",
+                   "data":{
+                      "link.category":"Explore"
+                   },
+                   "value":"SeeAll_YouthClubs",
+                   "type":"trackAction"
+                },
+                "type":"deeplink",
+                "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fyouth-clubs%2Fyouth-clubs"
+             }
+          }
+       },
+       {
+          "code":"00000428",
+          "type":"medium",
+          "title":"Immersive Activities for Kids of All Ages",
+          "accessibilityTitle":"Immersive Activities for Kids of All Ages",
+          "media":{
+             "code":"00000030",
+             "mediaType":"image",
+             "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/youth-clubs/edge/edge-896539371_0102ZZ_0318PM-1x1.jpg?2022-03-23T04:59:59+00:00",
+             "title":"A group of kids dancing on an illuminated dance floor",
+             "accessibilityDescription":"A group of kids dancing on an illuminated dance floor"
+          },
+          "action":{
+             "code":"00000414",
+             "analytics":{
+                "code":"00000415",
+                "data":{
+                   "assetid":"Immersive Activities for Kids of All Ages",
+                   "link.category":"Explore"
+                },
+                "value":"FeatureCard",
+                "type":"trackAction"
+             },
+             "type":"deeplink",
+             "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fyouth-clubs%2Farticles%2Fimmersive-activities-for-kids-of-all-ages"
+          }
+       },
+       {
+          "id":"secondary-title",
+          "componentKey":"secondary-title_module_explore-featured-venues",
+          "code":"00000430",
+          "title":"Explore Featured Venues",
+          "accessibilityTitle":"Explore Featured Venues"
+       },
+       {
+          "code":"00000427",
+          "carouselCards":[
+             {
+                "code":"00000450",
+                "title":"Disney's Oceaneer Club",
+                "accessibilityTitle":"Disney's Oceaneer Club",
+                "media":{
+                   "code":"00000030",
+                   "mediaType":"image",
+                   "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/youth-clubs/oceaneers-lab/183914063_1228BZ_0707PM-2x3-sm.jpg?2022-03-23T04:59:55+00:00",
+                   "title":"Disney's Oceaneer Club",
+                   "accessibilityDescription":"A young girl in a Snow White costume"
+                },
+                "action":{
+                   "code":"00000414",
+                   "analytics":{
+                      "code":"00000415",
+                      "data":{
+                         "assetid":"Disney's Oceaneer Club",
+                         "link.category":"Explore"
+                      },
+                      "value":"Carousel",
+                      "type":"trackAction"
+                   },
+                   "type":"deeplink",
+                   "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fyouth-clubs%2Fvenue%2Fdisneys-oceaneer-club"
+                },
+                "presentationAnalytics":{
+                   "code":"00000415",
+                   "data":{
+                      "assetid":"Disney's Oceaneer Club",
+                      "link.category":"Explore"
+                   },
+                   "value":"Carousel_1",
+                   "type":"trackAction"
+                }
+             },
+             {
+                "code":"00000450",
+                "title":"Disney's Oceaneer Lab",
+                "accessibilityTitle":"Disney's Oceaneer Lab",
+                "media":{
+                   "code":"00000030",
+                   "mediaType":"image",
+                   "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/youth-clubs/oceaneer-club/861311939_1229BZ_0772PM-2x3-sm.jpg?2022-03-23T05:00:02+00:00",
+                   "title":"Disney's Oceaneer Lab",
+                   "accessibilityDescription":"A young girl plays a game on a video floor"
+                },
+                "action":{
+                   "code":"00000414",
+                   "analytics":{
+                      "code":"00000415",
+                      "data":{
+                         "assetid":"Disney's Oceaneer Lab",
+                         "link.category":"Explore"
+                      },
+                      "value":"Carousel",
+                      "type":"trackAction"
+                   },
+                   "type":"deeplink",
+                   "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fyouth-clubs%2Fvenue%2Fdisneys-oceaneer-lab"
+                },
+                "presentationAnalytics":{
+                   "code":"00000415",
+                   "data":{
+                      "assetid":"Disney's Oceaneer Lab",
+                      "link.category":"Explore"
+                   },
+                   "value":"Carousel_2",
+                   "type":"trackAction"
+                }
+             },
+             {
+                "code":"00000450",
+                "title":"Edge",
+                "accessibilityTitle":"Edge",
+                "media":{
+                   "code":"00000030",
+                   "mediaType":"image",
+                   "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/youth-clubs/edge/edge-896539371_0102ZZ_0318PM-2x3-sm.jpg?2022-03-23T04:59:59+00:00",
+                   "title":"Edge",
+                   "accessibilityDescription":"A group of kids dancing on an illuminated dance floor"
+                },
+                "action":{
+                   "code":"00000414",
+                   "analytics":{
+                      "code":"00000415",
+                      "data":{
+                         "assetid":"Edge",
+                         "link.category":"Explore"
+                      },
+                      "value":"Carousel",
+                      "type":"trackAction"
+                   },
+                   "type":"deeplink",
+                   "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fyouth-clubs%2Fvenue%2Fedge"
+                },
+                "presentationAnalytics":{
+                   "code":"00000415",
+                   "data":{
+                      "assetid":"Edge",
+                      "link.category":"Explore"
+                   },
+                   "value":"Carousel_3",
+                   "type":"trackAction"
+                }
+             },
+             {
+                "code":"00000450",
+                "title":"Vibe",
+                "accessibilityTitle":"Vibe",
+                "media":{
+                   "code":"00000030",
+                   "mediaType":"image",
+                   "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/youth-clubs/vibe/vibe-949320578_0112ZZ_0167MS-2x3-sm.jpg?2022-03-23T04:59:58+00:00",
+                   "title":"Vibe",
+                   "accessibilityDescription":"An exterior ship deck play area featuring chaise lounges, chairs and a checkerboard floor"
+                },
+                "action":{
+                   "code":"00000414",
+                   "analytics":{
+                      "code":"00000415",
+                      "data":{
+                         "assetid":"Vibe",
+                         "link.category":"Explore"
+                      },
+                      "value":"Carousel",
+                      "type":"trackAction"
+                   },
+                   "type":"deeplink",
+                   "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fyouth-clubs%2Fvenue%2Fvibe"
+                },
+                "presentationAnalytics":{
+                   "code":"00000415",
+                   "data":{
+                      "assetid":"Vibe",
+                      "link.category":"Explore"
+                   },
+                   "value":"Carousel_4",
+                   "type":"trackAction"
+                }
+             },
+             {
+                "code":"00000450",
+                "title":"\"it's a small world\" nursery!",
+                "accessibilityTitle":"\"it's a small world\" nursery!",
+                "media":{
+                   "code":"00000030",
+                   "mediaType":"image",
+                   "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/youth-clubs/its-a-small-world/small-world-972317_0110ZZ_0690KP-2x3-sm.jpg?2022-03-23T05:00:03+00:00",
+                   "title":"\"it's a small world\" nursery!",
+                   "accessibilityDescription":"A Cast Member plays with young Guests"
+                },
+                "action":{
+                   "code":"00000414",
+                   "analytics":{
+                      "code":"00000415",
+                      "data":{
+                         "assetid":"\"it's a small world\" nursery!",
+                         "link.category":"Explore"
+                      },
+                      "value":"Carousel",
+                      "type":"trackAction"
+                   },
+                   "type":"deeplink",
+                   "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fyouth-clubs%2Fvenue%2Fits-a-small-world-nursery"
+                },
+                "presentationAnalytics":{
+                   "code":"00000415",
+                   "data":{
+                      "assetid":"\"it's a small world\" nursery!",
+                      "link.category":"Explore"
+                   },
+                   "value":"Carousel_5",
+                   "type":"trackAction"
+                }
+             }
+          ]
+       },
+       {
+          "id":"divider",
+          "componentKey":"divider-component_module_explore-dashboard-wonder",
+          "code":"00000437",
+          "theme":"dark-grey"
+       },
+       {
+          "code":"00000429",
+          "title":"Pools & Recreation",
+          "accessibilityTitle":"Pools & Recreation",
+          "link":{
+             "code":"00000439",
+             "text":"See All",
+             "accessibilityText":"See All",
+             "action":{
+                "code":"00000414",
+                "analytics":{
+                   "code":"00000415",
+                   "data":{
+                      "link.category":"Explore"
+                   },
+                   "value":"SeeAll_PoolsRecreation",
+                   "type":"trackAction"
+                },
+                "type":"deeplink",
+                "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fpools-and-recreation%2Fpools-and-recreation"
+             }
+          }
+       },
+       {
+          "code":"00000428",
+          "type":"large",
+          "title":"Making Mischievous at AquaLab",
+          "accessibilityTitle":"Making Mischievous at AquaLab",
+          "media":{
+             "code":"00000030",
+             "mediaType":"image",
+             "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/resize/mwImage/1/1000/1000/75/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/pools/aqualab/337957571_0314ZY_1510MS-2x3.jpg?2022-03-23T04:47:48+00:00",
+             "title":"Kids play in the water near a hanging boat labeled 'Ducky Dinghy' as several adults watch ",
+             "accessibilityDescription":"Kids play in the water near a hanging boat labeled 'Ducky Dinghy' as several adults watch "
+          },
+          "action":{
+             "code":"00000414",
+             "analytics":{
+                "code":"00000415",
+                "data":{
+                   "assetid":"Making Mischievous at AquaLab",
+                   "link.category":"Explore"
+                },
+                "value":"FeatureCard",
+                "type":"trackAction"
+             },
+             "type":"deeplink",
+             "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fpools-and-recreation%2Farticles%2Fmaking-mischievous-at-aqualab"
+          }
+       },
+       {
+          "id":"divider",
+          "componentKey":"divider-component_module_explore-dashboard-wonder",
+          "code":"00000437",
+          "theme":"dark-grey"
+       },
+       {
+          "code":"00000429",
+          "title":"Spa, Salon & Fitness",
+          "accessibilityTitle":"Spa, Salon & Fitness",
+          "link":{
+             "code":"00000439",
+             "text":"See All",
+             "accessibilityText":"See All",
+             "action":{
+                "code":"00000414",
+                "analytics":{
+                   "code":"00000415",
+                   "data":{
+                      "link.category":"Explore"
+                   },
+                   "value":"SeeAll_SpaSalonFitness",
+                   "type":"trackAction"
+                },
+                "type":"deeplink",
+                "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fspa-salon-and-fitness%2Fspa-salon-and-fitness"
+             }
+          }
+       },
+       {
+          "code":"00000428",
+          "type":"medium",
+          "title":"Unwind in a Rainforest at Senses Spa & Salon",
+          "accessibilityTitle":"Unwind in a Rainforest at Senses Spa & Salon",
+          "media":{
+             "code":"00000030",
+             "mediaType":"image",
+             "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/salons-and-spas/rainforest-spa/1427128804_1226BZ_0042MS-1x1.jpg?2022-03-23T04:59:48+00:00",
+             "title":"A sign on a wall near double glass doors reads 'rainForest'",
+             "accessibilityDescription":"A sign on a wall near double glass doors reads 'rainForest'"
+          },
+          "action":{
+             "code":"00000414",
+             "analytics":{
+                "code":"00000415",
+                "data":{
+                   "assetid":"Unwind in a Rainforest at Senses Spa & Salon",
+                   "link.category":"Explore"
+                },
+                "value":"FeatureCard",
+                "type":"trackAction"
+             },
+             "type":"deeplink",
+             "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fspa-salon-and-fitness%2Farticles%2Funwind-in-a-rainforest-at-senses-spa-and-salon"
+          }
+       },
+       {
+          "id":"secondary-title",
+          "componentKey":"secondary-title_module_explore-featured-venues",
+          "code":"00000430",
+          "title":"Explore Featured Venues",
+          "accessibilityTitle":"Explore Featured Venues"
+       },
+       {
+          "code":"00000427",
+          "carouselCards":[
+             {
+                "code":"00000450",
+                "title":"Senses Spa & Salon",
+                "accessibilityTitle":"Senses Spa & Salon",
+                "media":{
+                   "code":"00000030",
+                   "mediaType":"image",
+                   "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/salons-and-spas/senses/1465660344_1226BZ_0144MS-2x3-sm.jpg?2022-03-23T04:59:47+00:00",
+                   "title":"Senses Spa & Salon",
+                   "accessibilityDescription":"Two massage tables in a treatment room with an expansive ocean view and doors opening onto a patio"
+                },
+                "action":{
+                   "code":"00000414",
+                   "analytics":{
+                      "code":"00000415",
+                      "data":{
+                         "assetid":"Senses Spa & Salon",
+                         "link.category":"Explore"
+                      },
+                      "value":"Carousel",
+                      "type":"trackAction"
+                   },
+                   "type":"deeplink",
+                   "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fspa-salon-and-fitness%2Fvenue%2Fsenses-spa-and-salon"
+                },
+                "presentationAnalytics":{
+                   "code":"00000415",
+                   "data":{
+                      "assetid":"Senses Spa & Salon",
+                      "link.category":"Explore"
+                   },
+                   "value":"Carousel_1",
+                   "type":"trackAction"
+                }
+             },
+             {
+                "code":"00000450",
+                "title":"Fitness Center",
+                "accessibilityTitle":"Fitness Center",
+                "media":{
+                   "code":"00000030",
+                   "mediaType":"image",
+                   "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/fitness-center/56749973_1226BZ_0185MS-2x3-sm.jpg?2022-03-23T06:13:02+00:00",
+                   "title":"Fitness Center",
+                   "accessibilityDescription":"A treadmill by a plate glass window overlooking the ocean"
+                },
+                "action":{
+                   "code":"00000414",
+                   "analytics":{
+                      "code":"00000415",
+                      "data":{
+                         "assetid":"Fitness Center",
+                         "link.category":"Explore"
+                      },
+                      "value":"Carousel",
+                      "type":"trackAction"
+                   },
+                   "type":"deeplink",
+                   "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fspa-salon-and-fitness%2Fvenue%2Ffitness-center"
+                },
+                "presentationAnalytics":{
+                   "code":"00000415",
+                   "data":{
+                      "assetid":"Fitness Center",
+                      "link.category":"Explore"
+                   },
+                   "value":"Carousel_2",
+                   "type":"trackAction"
+                }
+             }
+          ]
+       },
+       {
+          "id":"divider",
+          "componentKey":"divider-component_module_explore-dashboard-wonder",
+          "code":"00000437",
+          "theme":"dark-grey"
+       },
+       {
+          "code":"00000429",
+          "title":"Ship Facts",
+          "accessibilityTitle":"Ship Facts"
+       },
+       {
+          "code":"00000428",
+          "type":"medium",
+          "title":"Learn About Your Ship – Disney Wonder",
+          "accessibilityTitle":"Learn About Your Ship – Disney Wonder",
+          "media":{
+             "code":"00000030",
+             "mediaType":"image",
+             "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/ships/1106ZU_2291TA-1x1.jpg?2022-03-23T05:16:22+00:00",
+             "title":"A Disney cruise ship at sea",
+             "accessibilityDescription":"A Disney cruise ship at sea"
+          },
+          "action":{
+             "code":"00000414",
+             "analytics":{
+                "code":"00000415",
+                "data":{
+                   "assetid":"Learn About Your Ship – Disney Wonder",
+                   "link.category":"Explore"
+                },
+                "value":"FeatureCard",
+                "type":"trackAction"
+             },
+             "type":"deeplink",
+             "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fship-facts%2Farticles%2Flearn-about-your-ship-disney-wonder"
+          }
+       },
+       {
+          "id":"divider",
+          "componentKey":"divider-component_module_explore-dashboard-wonder",
+          "code":"00000437",
+          "theme":"dark-grey"
+       },
+       {
+          "code":"00000429",
+          "title":"Nightclubs & Lounges",
+          "accessibilityTitle":"Nightclubs & Lounges",
+          "link":{
+             "code":"00000439",
+             "text":"See All",
+             "accessibilityText":"See All",
+             "action":{
+                "code":"00000414",
+                "analytics":{
+                   "code":"00000415",
+                   "data":{
+                      "link.category":"Explore"
+                   },
+                   "value":"SeeAll_NightclubsLounges",
+                   "type":"trackAction"
+                },
+                "type":"deeplink",
+                "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fnightclubs-and-lounges%2Fnightclubs-and-lounges"
+             }
+          }
+       },
+       {
+          "code":"00000428",
+          "type":"medium",
+          "title":"Mixology Class",
+          "accessibilityTitle":"Mixology Class",
+          "media":{
+             "code":"00000030",
+             "mediaType":"image",
+             "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/nightclub-lounges/district-lounge/818785240_0409ZZ_0809MS-1x1.jpg?2022-03-23T03:57:51+00:00",
+             "title":"A bartender pours a drink into a glass from a cocktail shaker",
+             "accessibilityDescription":"A bartender pours a drink into a glass from a cocktail shaker"
+          },
+          "action":{
+             "code":"00000414",
+             "analytics":{
+                "code":"00000415",
+                "data":{
+                   "assetid":"Mixology Class",
+                   "link.category":"Explore"
+                },
+                "value":"FeatureCard",
+                "type":"trackAction"
+             },
+             "type":"deeplink",
+             "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fnightclubs-and-lounges%2Farticles%2Fmixology-class"
+          }
+       },
+       {
+          "id":"secondary-title",
+          "componentKey":"secondary-title_module_explore-featured-venues",
+          "code":"00000430",
+          "title":"Explore Featured Venues",
+          "accessibilityTitle":"Explore Featured Venues"
+       },
+       {
+          "code":"00000427",
+          "carouselCards":[
+             {
+                "code":"00000450",
+                "title":"French Quarter Lounge",
+                "accessibilityTitle":"French Quarter Lounge",
+                "media":{
+                   "code":"00000030",
+                   "mediaType":"image",
+                   "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/dining/tianas-place/tianas-place-french-quarter-table-16x9-2x3-sm.jpg?2022-03-23T05:05:38+00:00",
+                   "title":"French Quarter Lounge",
+                   "accessibilityDescription":"A table and chairs"
+                },
+                "action":{
+                   "code":"00000414",
+                   "analytics":{
+                      "code":"00000415",
+                      "data":{
+                         "assetid":"French Quarter Lounge",
+                         "link.category":"Explore"
+                      },
+                      "value":"Carousel",
+                      "type":"trackAction"
+                   },
+                   "type":"deeplink",
+                   "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fnightclubs-and-lounges%2Fvenue%2Ffrench-quarter-lounge"
+                },
+                "presentationAnalytics":{
+                   "code":"00000415",
+                   "data":{
+                      "assetid":"French Quarter Lounge",
+                      "link.category":"Explore"
+                   },
+                   "value":"Carousel_1",
+                   "type":"trackAction"
+                }
+             },
+             {
+                "code":"00000450",
+                "title":"Crown & Fin Pub",
+                "accessibilityTitle":"Crown & Fin Pub",
+                "media":{
+                   "code":"00000030",
+                   "mediaType":"image",
+                   "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/nightclub-lounges/crown-fin-pub/1104ZU_1782AS-2x3-sm.jpg?2022-03-23T03:57:50+00:00",
+                   "title":"Crown & Fin Pub",
+                   "accessibilityDescription":"A couple holding mugs of beer"
+                },
+                "action":{
+                   "code":"00000414",
+                   "analytics":{
+                      "code":"00000415",
+                      "data":{
+                         "assetid":"Crown & Fin Pub",
+                         "link.category":"Explore"
+                      },
+                      "value":"Carousel",
+                      "type":"trackAction"
+                   },
+                   "type":"deeplink",
+                   "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fnightclubs-and-lounges%2Fvenue%2Fcrown-and-fin-pub"
+                },
+                "presentationAnalytics":{
+                   "code":"00000415",
+                   "data":{
+                      "assetid":"Crown & Fin Pub",
+                      "link.category":"Explore"
+                   },
+                   "value":"Carousel_2",
+                   "type":"trackAction"
+                }
+             },
+             {
+                "code":"00000450",
+                "title":"Cove Café",
+                "accessibilityTitle":"Cove Café",
+                "media":{
+                   "code":"00000030",
+                   "mediaType":"image",
+                   "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/dining/cove-cafe/0628ZV_0836CR1-2x3-sm.jpg?2022-03-23T05:05:19+00:00",
+                   "title":"Cove Café",
+                   "accessibilityDescription":"A man at a café table"
+                },
+                "action":{
+                   "code":"00000414",
+                   "analytics":{
+                      "code":"00000415",
+                      "data":{
+                         "assetid":"Cove Café",
+                         "link.category":"Explore"
+                      },
+                      "value":"Carousel",
+                      "type":"trackAction"
+                   },
+                   "type":"deeplink",
+                   "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fnightclubs-and-lounges%2Fvenue%2Fcove-cafe"
+                },
+                "presentationAnalytics":{
+                   "code":"00000415",
+                   "data":{
+                      "assetid":"Cove Café",
+                      "link.category":"Explore"
+                   },
+                   "value":"Carousel_3",
+                   "type":"trackAction"
+                }
+             },
+             {
+                "code":"00000450",
+                "title":"Cadillac Lounge",
+                "accessibilityTitle":"Cadillac Lounge",
+                "media":{
+                   "code":"00000030",
+                   "mediaType":"image",
+                   "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/nightclub-lounges/cadillac-lounge/dcl-wonder-cadillac-lounge-09_1-2x3-sm.jpg?2022-08-04T21:03:33+00:00",
+                   "title":"Cadillac Lounge",
+                   "accessibilityDescription":"Cadillac Lounge"
+                },
+                "action":{
+                   "code":"00000414",
+                   "analytics":{
+                      "code":"00000415",
+                      "data":{
+                         "assetid":"Cadillac Lounge",
+                         "link.category":"Explore"
+                      },
+                      "value":"Carousel",
+                      "type":"trackAction"
+                   },
+                   "type":"deeplink",
+                   "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fnightclubs-and-lounges%2Fvenue%2Fcadillac-lounge"
+                },
+                "presentationAnalytics":{
+                   "code":"00000415",
+                   "data":{
+                      "assetid":"Cadillac Lounge",
+                      "link.category":"Explore"
+                   },
+                   "value":"Carousel_4",
+                   "type":"trackAction"
+                }
+             },
+             {
+                "code":"00000450",
+                "title":"Azure",
+                "accessibilityTitle":"Azure",
+                "media":{
+                   "code":"00000030",
+                   "mediaType":"image",
+                   "mediaPath":"https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/nightclub-lounges/azure/1104ZU_2059AS-2x3-sm.jpg?2022-03-23T03:59:10+00:00",
+                   "title":"Azure",
+                   "accessibilityDescription":"A group of adults dancing on a dance floor in a club"
+                },
+                "action":{
+                   "code":"00000414",
+                   "analytics":{
+                      "code":"00000415",
+                      "data":{
+                         "assetid":"Azure",
+                         "link.category":"Explore"
+                      },
+                      "value":"Carousel",
+                      "type":"trackAction"
+                   },
+                   "type":"deeplink",
+                   "value":"dcl://screens/content?content-id=at-home-app%2Fwonder%2Fnightclubs-and-lounges%2Fvenue%2Fazure"
+                },
+                "presentationAnalytics":{
+                   "code":"00000415",
+                   "data":{
+                      "assetid":"Azure",
+                      "link.category":"Explore"
+                   },
+                   "value":"Carousel_5",
+                   "type":"trackAction"
+                }
+             }
+          ]
+       }
+    ],
+    "stateAnalytics":{
+       "code":"00000415",
+       "data":{
+          "entity.type":"Explore"
+       },
+       "value":"athome/explore",
+       "type":"trackState"
+    },
+    "dismissAnalytics": {
+        "code": "00000415",
+        "data": {
+            "link.category": "Article"
+        },
+        "type": "trackAction",
+        "value": "Dismiss"
+    }
+ }
