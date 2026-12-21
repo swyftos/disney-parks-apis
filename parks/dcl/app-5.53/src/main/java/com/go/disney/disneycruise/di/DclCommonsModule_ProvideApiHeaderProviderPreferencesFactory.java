@@ -1,0 +1,31 @@
+package com.go.disney.disneycruise.di;
+
+import android.app.Application;
+import android.content.SharedPreferences;
+import dagger.internal.Factory;
+import dagger.internal.Preconditions;
+import dagger.internal.Provider;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes5.dex */
+public final class DclCommonsModule_ProvideApiHeaderProviderPreferencesFactory implements Factory<SharedPreferences> {
+    private final Provider<Application> applicationProvider;
+    private final DclCommonsModule module;
+
+    private DclCommonsModule_ProvideApiHeaderProviderPreferencesFactory(DclCommonsModule dclCommonsModule, Provider<Application> provider) {
+        this.module = dclCommonsModule;
+        this.applicationProvider = provider;
+    }
+
+    /* JADX INFO: renamed from: get, reason: merged with bridge method [inline-methods] */
+    public SharedPreferences m1058get() {
+        return provideApiHeaderProviderPreferences(this.module, (Application) this.applicationProvider.get());
+    }
+
+    public static DclCommonsModule_ProvideApiHeaderProviderPreferencesFactory create(DclCommonsModule dclCommonsModule, Provider<Application> provider) {
+        return new DclCommonsModule_ProvideApiHeaderProviderPreferencesFactory(dclCommonsModule, provider);
+    }
+
+    public static SharedPreferences provideApiHeaderProviderPreferences(DclCommonsModule dclCommonsModule, Application application) {
+        return (SharedPreferences) Preconditions.checkNotNullFromProvides(dclCommonsModule.provideApiHeaderProviderPreferences(application));
+    }
+}

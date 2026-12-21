@@ -1,0 +1,22 @@
+{
+    "items": [
+        {
+            "title": "Some Tile 1",
+            "description": "Some type of description 1",
+            "imagePath": "TBD",
+            "actionPath": "TBD"
+        },
+        {
+            "title": "Some Tile 2",
+            "description": "Some type of description 2 that has a really long description that makes things go on and on I hope this is super cool",
+            "imagePath": "TBD",
+            "actionPath": "TBD"
+        },
+        {
+            "title": "Some Tile 3",
+            "description": "Some type of description 3",
+            "imagePath": "TBD",
+            "actionPath": "TBD"
+        }
+    ]
+}

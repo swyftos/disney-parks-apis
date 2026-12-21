@@ -1,0 +1,17 @@
+{
+  "prod:": {
+    "links": {
+      "self": {
+        "href": "https://api.wdpro.disney.go.com/global-pool-override-B/lists-service/configurations/MODEL_DCLM_Navigator_Error/DCLM_Navigator_Error_Strings"
+      }
+    },
+    "name": "DCLM_Navigator_Error_Strings",
+    "ttl": 27,
+    "values": {
+      "addReservation50xError": "We are unable to retrieve reservation information at this time. Please try again or call (800) 951-3532. Guests under age 18 must have parent or guardian permission to call.",
+      "addReservation40xError": "We cannot locate your reservation. Please try again, or call (800) 951-3532 or 0800 171 2317 (UK). Guests under age 18 must have parent or guardian permission to call.",
+      "addRerservationConfirmationFieldInlineError": "Enter a valid Reservation number.",
+      "addRerservationLastNameFieldInlineError": "Enter a valid last name."
+    }
+  }
+}

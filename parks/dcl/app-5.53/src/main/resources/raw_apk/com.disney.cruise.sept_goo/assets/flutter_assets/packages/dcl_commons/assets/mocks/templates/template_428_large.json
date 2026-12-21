@@ -1,0 +1,20 @@
+{
+    "code": "00000428",
+    "categoryLabel": "LOREM IPSUM",
+    "accessibilityCategoryLabel": "Immerse Yourself in Wild Imagination",
+    "title": "Immerse Yourself in Wild Imagination",
+    "accessibilityTitle": "Immerse Yourself in Wild Imagination",
+    "media": {
+        "code": "00000030",
+        "mediaType": "image",
+        "mediaPath": "assets/images/placeholder_1-1.png",
+        "previewPath": "assets/images/placeholder_1-1.png",
+        "accessibilityDescription": "Watch Safety Video about muster drill"
+    },
+    "action": {
+        "code": "00000414",
+        "type": "deeplink",
+        "value": "dcl://screens/content?content-id=article"
+    },
+    "type": "large"
+}

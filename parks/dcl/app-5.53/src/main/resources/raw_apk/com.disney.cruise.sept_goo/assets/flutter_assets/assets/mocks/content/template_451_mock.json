@@ -1,0 +1,66 @@
+{
+    "code": "00000451",
+    "id": "largeCard",
+    "componentKey": "unchartedAdventureCard",
+    "media": {
+        "code": "00000030",
+        "mediaType": "image",
+        "mediaPath": "assets/images/large_card_mock_image.png",
+        "accessibilityDescription": "Image Content Description"
+    },
+    "title": "Play Disney Uncharted Adventure!",
+    "accessibilityTitle": "Your Adventure begins here!",
+    "bodyText": "Chart your path across the stars with Captain Minnie and Mickey.",
+    "accessibilityBodyText": "Chart your path across the stars as Captain Minnie...",
+    "action": {
+        "code": "00000414",
+        "analytics": {
+            "code": "00000415",
+            "type": "trackAction",
+            "data": {
+                "link.category": "homeScreen"
+            },
+            "value": ""
+        },
+        "type": "deeplink",
+        "value": "dcl://<>"
+    },
+    "secondaryCta": {
+        "code": "00000203",
+        "theme": "defaultRoundedButtonLightTheme",
+        "label": "Learn More",
+        "accessibilityLabel": "Learn More",
+        "action": {
+            "code": "00000414",
+            "analytics": {
+                "code": "00000415",
+                "type": "trackAction",
+                "data": {
+                    "link.category": "homeScreen"
+                },
+                "value": ""
+            },
+            "type": "deeplink",
+            "value": "dcl://<>"
+        }
+    },
+    "primaryCta": {
+        "code": "00000203",
+        "theme": "defaultRoundedButtonDarkTheme",
+        "label": "Play the Game",
+        "accessibilityLabel": "Play the Game",
+        "action": {
+            "code": "00000414",
+            "analytics": {
+                "code": "00000415",
+                "type": "trackAction",
+                "data": {
+                    "link.category": "homeScreen"
+                },
+                "value": "track/musterDrill/getStarted"
+            },
+            "type": "deeplink",
+            "value": "dcl://<>"
+        }
+    }
+}

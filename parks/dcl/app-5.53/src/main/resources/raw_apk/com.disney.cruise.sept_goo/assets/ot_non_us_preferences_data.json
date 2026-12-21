@@ -1,0 +1,2766 @@
+{
+    "errors": [],
+    "warnings": [],
+    "appConfig": {
+        "showBanner": true,
+        "bannerReason": "Geo rule Banner is enabled and is first launch.",
+        "bannerReasonCode": 101,
+        "templateType": "GDPR",
+        "countryCode": "FR",
+        "regionCode": "",
+        "shouldResetLocalState": false,
+        "lastReconsentDate": null,
+        "rejectAllButtonBehavior": "ObjectToLI"
+    },
+    "pcUIData": {
+        "general": {
+            "sdkListShow": false,
+            "toggleActiveColor": "#3860BE",
+            "backgroundColorDark": "#2F2F2F",
+            "toggleInactiveColor": "#8C8C8C",
+            "copyConfirmationAriaLabel": "Data Copied to Clipboard",
+            "filterTitleLabel": "Filter List",
+            "sdkListManageServicesLabel": "Manage Services",
+            "toggleActiveColorDark": "#3860BE",
+            "sdkLevelOptOutShow": false,
+            "checkBoxEnabledAriaLabel": "Check box Checked",
+            "listViewElementsHint": "<X> view has <Y> list elements.",
+            "sdkListLabel": "SDK List",
+            "onSwitchButton": "On Switch Button.",
+            "backgroundColor": "#FFFFFF",
+            "lineBreakColorDark": "#767676",
+            "toggleOffAria": "Off",
+            "checkBoxDisabledAriaLabel": "Check box Unchecked",
+            "showOTLogo": false,
+            "lineBreakColor": "#dedede",
+            "regionAriaLabel": "Preference center",
+            "toggleOnAria": "On",
+            "toggleInactiveColorDark": "#FFFFFF",
+            "offSwitchButton": "Off Switch Button.",
+            "listItemAriaLabel": "List Element",
+            "useRTL": false,
+            "consentText": "Consent",
+            "legitInterestText": "Legitimate Interest",
+            "illustrationsTitleText": "Illustrations",
+            "allowAllConsentText": "Allow All Consent",
+            "filterAriaLabel": "Filter",
+            "linkRoleLabel": "Link",
+            "pcLinkScreenReaderAriaLabel": "More information about your privacy",
+            "openNewViewAriaLabel": "Open in a new view",
+            "toggleHints": "Double tap to toggle settings.",
+            "customBackAriaLabel": "Back to <X>"
+        },
+        "summary": {
+            "title": {
+                "textColorDark": "#FFFFFF",
+                "textAlign": "left",
+                "fontSize": "20",
+                "text": "Privacy Preference Center",
+                "textColor": "#151617"
+            },
+            "description": {
+                "textColorDark": "#FFFFFF",
+                "textAlign": "left",
+                "fontSize": "15",
+                "text": "Because we respect your right to privacy, you can choose not to allow some types of cookies or SDKs. Click on the different category headings to find out more and to change our default settings. Please be aware, blocking some types of cookies or SDKs may adversely impact your experience and the services we are able to offer. Using this tool will set a cookie on your device to remember your preferences. To find out more, please visit our Cookie Policy.",
+                "textColor": "#151617"
+            }
+        },
+        "buttons": {
+            "closeButton": {
+                "imgcolor": "#151617",
+                "imgcolorDark": "#FFFFFF",
+                "showText": false,
+                "closeBtnVoiceOverText": "Close preference center",
+                "interactionType": "PREFERENCE_CENTER_CLOSE"
+            },
+            "acceptAll": {
+                "textColorDark": "#FFFFFF",
+                "colorDark": "#3860BE",
+                "borderRadius": "4",
+                "color": "#0066cc",
+                "positionAfterPurpose": 1,
+                "fontSize": "17",
+                "text": "Accept All",
+                "positionBeforePurpose": 0,
+                "textColor": "#FFFFFF",
+                "interactionType": "PREFERENCE_CENTER_ALLOW_ALL"
+            },
+            "rejectAll": {
+                "textColorDark": "#FFFFFF",
+                "colorDark": "#3860BE",
+                "borderRadius": "4",
+                "color": "#0066cc",
+                "positionAfterPurpose": 2,
+                "fontSize": "17",
+                "text": "Reject All",
+                "positionBeforePurpose": 0,
+                "textColor": "#FFFFFF",
+                "interactionType": "PREFERENCE_CENTER_REJECT_ALL"
+            },
+            "savePreferencesButton": {
+                "textColorDark": "#2F2F2F",
+                "colorDark": "#FFFFFF",
+                "borderRadius": "4",
+                "color": "#0066cc",
+                "positionAfterPurpose": 3,
+                "fontSize": "17",
+                "text": "Confirm My Choices",
+                "positionBeforePurpose": 0,
+                "textColor": "#FFFFFF",
+                "interactionType": "PREFERENCE_CENTER_CONFIRM"
+            },
+            "backButton": {
+                "color": "#151617",
+                "colorDark": "#FFFFFF",
+                "backBtnVoiceOverText": "Back to preference center"
+            }
+        },
+        "links": {
+            "policyLink": {
+                "textColorDark": "#3860BE",
+                "urlQRCode": "https://optanon.blob.core.windows.net/logos/8d284a2c-31ac-4530-91f9-e2fb6613e44b/01a0c5cf-4eb5-77b1-b80c-5e514226f677/d272273d-3707-4ac2-afad-5e65bbc34e00/4cb4b3de-18d2-490c-8f23-b0565d3e09a2.png",
+                "textAlign": "left",
+                "fontSize": "17",
+                "text": "Cookie Policy",
+                "textColor": "#3860BE",
+                "url": "https://privacy.thewaltdisneycompany.com/en/current-privacy-policy/cookies-policy/",
+                "linkVoiceOverText": "Opens in a webview"
+            }
+        },
+        "purposeTree": {
+            "styling": {
+                "headerTitle": {
+                    "show": true,
+                    "text": " Manage Consent Preferences",
+                    "fontSize": "17",
+                    "textAlign": "left",
+                    "textColor": "#151617",
+                    "textColorDark": "#FFFFFF"
+                },
+                "alwaysActiveLabel": {
+                    "text": "Always Active",
+                    "color": "#3860BE",
+                    "colorDark": "#3860BE",
+                    "fontSize": "16"
+                },
+                "itemTitle": {
+                    "fontSize": "16",
+                    "textAlign": "left",
+                    "textColor": "#696969",
+                    "textColorDark": "#FFFFFF"
+                },
+                "itemDescription": {
+                    "fontSize": "15",
+                    "textAlign": "left",
+                    "textColor": "#151617",
+                    "textColorDark": "#FFFFFF"
+                },
+                "itemDetailsLinks": {
+                    "fullLegalText": "",
+                    "sdkListText": "SDK List",
+                    "position": "",
+                    "descriptionDetails": "",
+                    "iabLegalTextUrl": "https://tcf.cookiepedia.co.uk"
+                }
+            },
+            "purposes": [
+                {
+                    "groupName": "Essential",
+                    "parent": "",
+                    "groupDescription": "These technologies are necessary for our apps to function and cannot be switched off in our systems. They are usually only set in response to actions made by you which amount to a request for services, such as setting your privacy preferences, logging in or filling in forms. You can set your device to block or alert you about these technologies, but some parts of the site will not then work. These tools do not store any personally identifiable information.",
+                    "descriptionLegal": "",
+                    "showSDKListLink": false,
+                    "isIabPurpose": false,
+                    "groupId": "C0001",
+                    "alwaysShowCategory": false,
+                    "type": "COOKIE",
+                    "purposeId": "5153C7F3-3B1C-4E73-B890-D42507C3F7E1",
+                    "iabIllustrations": [],
+                    "firstPartyCookies": [
+                        {
+                            "name": "Android Operating System Package",
+                            "description": "Android OS provides a number of services that are essential for the smooth operation of any Android application.",
+                            "sdkId": "019caf23-8148-7505-b873-9955f78637a9",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Chromium.org Library",
+                            "description": "Chromium is an open-source browser project that aims to build a safer, faster, and more stable way for all users to experience the web.",
+                            "sdkId": "019caf23-7a89-7436-9352-a1e29df059cb",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Google Crypto SDK",
+                            "description": "",
+                            "sdkId": "6f013574-cf81-4974-84c4-7b622eaf6978",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Annotation API",
+                            "description": "Expose metadata that helps tools and other developers understand your app's code.",
+                            "sdkId": "019caf23-8a99-7c6a-bc51-afb68801ceb6",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Window API",
+                            "description": "Abstract base class for a top-level window look and behavior policy. An instance of this class should be used as the top-level view added to the window manager. It provides standard UI policies such as a background, title area, default key processing, etc.",
+                            "sdkId": "019caf23-8323-7dfb-b8be-fcf07856745d",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Dagger",
+                            "description": "A fast dependency injector for Android and Java.",
+                            "sdkId": "b4dadf0e-d504-469f-89a9-83f3ae70a5c2",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Google Android SDK",
+                            "description": "",
+                            "sdkId": "f319bf60-229e-4fd8-b56a-3b3f4ac95a76",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Squareup Okhttp Internal SDK",
+                            "description": "",
+                            "sdkId": "019aa1e6-9ab9-7526-a63d-d23aae7ad85c",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Biometric API",
+                            "description": "Authenticate with biometrics or device credentials, and perform cryptographic operations.",
+                            "sdkId": "019caf23-8ce9-71dc-abe8-e955a51587d8",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Data Transport API",
+                            "description": "provides a unified framework for handling data transfer between components within an app or between apps on the same device.",
+                            "sdkId": "019caf23-7c70-74d7-a589-3554c5d5bf23",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Work API",
+                            "description": "The WorkManager API makes it easy to schedule deferrable, asynchronous tasks that must be run reliably. These APIs let you create a task and hand it off to WorkManager to run when the work constraints are met.",
+                            "sdkId": "019caf23-9e5d-7fe2-a0b3-e444d83cbec8",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Coordinatorlayout API",
+                            "description": "Position top-level application widgets, such as AppBarLayout and FloatingActionButton.",
+                            "sdkId": "019caf23-9190-79d0-8ad6-10ce1c9b793f",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Uri API",
+                            "description": "Immutable URI reference. A URI reference includes a URI and a fragment, the component of the URI following a '#'. Builds and parses URI references which conform to RFC 2396.",
+                            "sdkId": "019caf23-7f79-7eff-9503-45ed154a22bc",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Flutter Embedding SDK",
+                            "description": "",
+                            "sdkId": "019aa1e7-2886-75a6-b5de-66d757b85fb4",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Bluetooth",
+                            "description": "Provides public APIs for the Bluetooth Profiles.",
+                            "sdkId": "019caf23-79f1-75ec-b9ef-9a2ad8ef41e7",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Apache Commons Library",
+                            "description": "Weex is a framework for building Mobile cross-platform high performance UI. Weex enables developers to use Web-like syntax to build iOS, Android and Web UI with a single codebase.",
+                            "sdkId": "019caf23-a04d-7916-91e5-817e8d44646e",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Kotlinx Coroutines - Intrinsics",
+                            "description": "Provides low-level primitives for advanced coroutine control, generally for library and framework authors.",
+                            "sdkId": "019caf23-bec1-7488-8574-63c1ae5575ea",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Junit Runner Notification SDK",
+                            "description": "Unit Test Tool",
+                            "sdkId": "07806520-067f-427f-820d-3fdfde0fbfd2",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Media3 API",
+                            "description": "Support libraries for media use cases.",
+                            "sdkId": "019caf23-98b9-7e31-bc7f-3cd29bbb83b1",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Vectordrawable API",
+                            "description": "Render vector graphics.",
+                            "sdkId": "019caf23-9db7-7b64-a744-76800e7da7e5",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Package Management API",
+                            "description": "For accessing information about an Android package (an .apk), including information about its activities, permissions, services, signatures, and providers.",
+                            "sdkId": "019caf23-7b39-7b6c-b162-9c7b8d0d7a87",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Preference API",
+                            "description": "Build interactive settings screens without needing to interact with device storage or manage the UI.",
+                            "sdkId": "019caf23-9a58-72d3-93a6-8634aa3cf05b",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android ICU Text Library",
+                            "description": "Provides access to the International Components for Unicode (ICU) text processing functions. This means it offers a comprehensive set of tools for handling text in apps, particularly dealing with various languages, scripts, and cultural conventions.",
+                            "sdkId": "019caf23-7db3-7880-a23a-fac2c6b028a2",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Legacy API",
+                            "description": "This artifact and its classes are deprecated. Starting with Android 8, background check restrictions make this class no longer useful.",
+                            "sdkId": "019caf23-965d-710f-9bd0-f50b57e1804b",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Jose4j Json Internal SDK",
+                            "description": "",
+                            "sdkId": "019aa1e7-f3d2-76d4-a701-fe05adb4bc85",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Core API",
+                            "description": "Target the latest platform features and APIs while also supporting older devices.",
+                            "sdkId": "019caf23-91c0-7587-a86d-ddb506d1fc2c",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Recycleview API",
+                            "description": "Display large sets of data in your UI while minimizing memory usage.",
+                            "sdkId": "019caf23-9bcd-7ca1-9bf4-5b9b87483400",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Room API",
+                            "description": "The Room persistence library provides an abstraction layer over SQLite to allow for more robust database access while harnessing the full power of SQLite.",
+                            "sdkId": "019caf23-9c49-7425-ac09-7636e3bf3a8a",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Kotlinx Coroutines - Sync",
+                            "description": "Provides building blocks for synchronizing coroutines in Android apps.",
+                            "sdkId": "019caf23-bffc-73a9-bbdd-e81181ed2656",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Savedstate API",
+                            "description": "Write pluggable components that save the UI state when a process dies, and restore it when the process restarts.",
+                            "sdkId": "019caf23-9c64-750a-9253-d79612dca623",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Webkit API",
+                            "description": "Provides a set of utility classes and functions in Android, related to internationalization and Unicode.",
+                            "sdkId": "019caf23-88f9-7abf-8b7b-8dd8b0130b24",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Kotlinx Coroutines - Selects",
+                            "description": "Offers tools to handle multiple coroutines concurrently, awaiting events or results from various sources.",
+                            "sdkId": "019caf23-bf28-796d-a896-3fd86508feb4",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Compose Material API",
+                            "description": "Build Jetpack Compose UIs with ready to use Material Design Components. This is the higher level entry point of Compose, designed to provide components that match those described at www.material.io.",
+                            "sdkId": "019caf23-8f32-70a2-a427-5a4e01843b81",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Appboy Models Push SDK",
+                            "description": "",
+                            "sdkId": "01962614-100e-781c-9758-8ab5d2bf04a5",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Google Firebase SDK",
+                            "description": "",
+                            "sdkId": "1cb54a39-38c1-4d93-876c-b60213b9d54d",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Junit Internal SDK",
+                            "description": "Unit Test Tool",
+                            "sdkId": "9c614c1e-031a-4870-8849-1fc2842019b9",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Media API",
+                            "description": "The Media APIs are used to play and, in some cases, record media files.",
+                            "sdkId": "019caf23-7e59-7023-b89a-d89c3805800a",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "OkHttp",
+                            "description": "An HTTP client for Android, Kotlin, and Java.",
+                            "sdkId": "eb5854ba-f08d-4aca-a111-da933ddeafeb",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Cyberfend Bot Manager SDK",
+                            "description": "Developer of a bot and automation detection software created to detect account take-over, payment fraud and stolen credentials.",
+                            "sdkId": "019caf23-a478-729d-8f65-4ff9a14928fd",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Apache Commons Codec Library",
+                            "description": "The Apache Commons Codec package contains simple encoder and decoders for various formats such as Base64 and Hexadecimal. In addition to these widely used encoders and decoders, the codec package also maintains a collection of phonetic encoding utilities It also includes phonetic encoders, such as Metaphone and DoubleMetaphone.",
+                            "sdkId": "019caf23-9ea6-7b73-b9eb-626a9cb429eb",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Text API",
+                            "description": "Provides classes used to render or track text and text spans on the screen.",
+                            "sdkId": "019caf23-8700-7dff-b8cd-5de1aeb74615",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Fragment API",
+                            "description": "Segment your app into multiple, independent screens that are hosted within an Activity.",
+                            "sdkId": "019caf23-956a-7fec-943c-d9251135de3e",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Swiperefreshlayout API",
+                            "description": "Implement the swipe-to-refresh UI pattern.",
+                            "sdkId": "019caf23-9d0e-71ea-956c-f4cc0c6d32f1",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Webkit API",
+                            "description": "Work with modern WebView APIs on Android 5 and above.",
+                            "sdkId": "019caf23-9e2b-7f47-b265-792362f74c95",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Localbroadcastmanager API",
+                            "description": "This artifact and its classes are deprecated. Use LiveData or reactive streams instead.",
+                            "sdkId": "019caf23-9794-7953-b614-d98c2276b8d8",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Compose Material3 API",
+                            "description": "Build Jetpack Compose UIs with ready to use Material Design Components. This is the higher level entry point of Compose, designed to provide components that match those described at www.material.io.",
+                            "sdkId": "019caf23-8fad-7738-aa83-f84ea137e16c",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Provider API",
+                            "description": "Provides convenience classes to access the content providers supplied by Android.",
+                            "sdkId": "019caf23-83c5-7584-b79d-1f34988c3299",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Gson Stream Android Sdk",
+                            "description": "",
+                            "sdkId": "9eca6d66-6a30-4596-9ee3-e83f7d012086",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Location API",
+                            "description": "Contains the framework API classes that define Android location-based and related services.",
+                            "sdkId": "019caf23-7e18-726a-9d3c-a96750183cab",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Okio",
+                            "description": "Manages communication between websockets in OkHttp3",
+                            "sdkId": "d5e67b55-c7c4-4eff-bc75-5b4ab903f210",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Flutter Plugin SDK",
+                            "description": "",
+                            "sdkId": "019aa1e8-0e3e-7b26-8103-62014ecb5697",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Hardware API",
+                            "description": "Provides support for hardware features, such as the camera and other sensors.",
+                            "sdkId": "019caf23-7d4e-77c6-8467-3dc4a9bed546",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Play Services Measurement SDK API",
+                            "description": "Play services measurement sdk api",
+                            "sdkId": "019635c7-9fc7-74ce-b997-cbbfa63d42c5",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Dalvik System Delegate Last Class Loader",
+                            "description": "A ClassLoader implementation that implements a delegate last lookup policy.",
+                            "sdkId": "019caf23-a55d-7efc-8817-caa5f726726a",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Firebase Analytics Android Sdk",
+                            "description": "",
+                            "sdkId": "01987b75-fe9a-730f-9b3d-61ae71c1282e",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Hamcrest Internal SDK",
+                            "description": "",
+                            "sdkId": "01966410-4aed-7797-8863-2c7fd1dc1363",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Kotlinx Coroutines - Android",
+                            "description": "Provides dispatchers and extensions tailored for Android development, making coroutines easier to use with Android components.",
+                            "sdkId": "019caf23-bd0b-7050-a464-be4448dd0ee1",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Google Ads SDK",
+                            "description": "",
+                            "sdkId": "8276054b-5e76-4858-ba76-62ad462bc74b",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android NFC API",
+                            "description": "Provides access to Near Field Communication (NFC) functionality, allowing applications to read NDEF message in NFC tags. A 'tag' may actually be another device that appears as a tag.",
+                            "sdkId": "019caf23-8049-7f89-85ff-0c97199012be",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Loader API",
+                            "description": "Load data for your UI that survives configuration changes.",
+                            "sdkId": "019caf23-9725-7288-b108-37eba820ea49",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Gson Reflect Android Sdk",
+                            "description": "",
+                            "sdkId": "019635c4-5bb4-70f4-bb3a-ec47dde2b87f",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Compose UI API",
+                            "description": "Fundamental components of compose UI needed to interact with the device, including layout, drawing, and input.",
+                            "sdkId": "019caf23-9081-776f-a622-0ccf0b1c9d67",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Retrofit",
+                            "description": "Type-safe HTTP client for Android and Java by Square, Inc.",
+                            "sdkId": "318acb51-e734-4e8e-b638-6b324e0d1c4f",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Dagger Android",
+                            "description": "Seamlessly integrates Dagger dependency injection into Android framework components.",
+                            "sdkId": "019caf23-a490-7b0e-bd18-30c702f68fcd",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Dalvik System DexClass Loader Class",
+                            "description": "A class loader that loads classes from .jar and .apk files containing a classes.dex entry.",
+                            "sdkId": "019ee159-0e46-7a10-aad4-2ec254c962a3",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Gson Annotations Android Sdk",
+                            "description": "",
+                            "sdkId": "019635c3-d066-7414-9c3b-5d81ce596b84",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Versionedparcelable API",
+                            "description": "Provides a stable and compact binary serialization format that can be passed across processes or persisted safely.",
+                            "sdkId": "019caf23-9dd8-7399-ba56-e5b8ddef0814",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Compose Foundation API",
+                            "description": "Write Jetpack Compose applications with ready to use building blocks and extend foundation to build your own design system pieces.",
+                            "sdkId": "019caf23-8ecd-7861-9ce1-a1b54303e85c",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android View API",
+                            "description": "Provides classes that expose basic user interface classes that handle screen layout and interaction with the user.",
+                            "sdkId": "019caf23-8889-72f0-9ac8-e51ffea99b8c",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Startup API",
+                            "description": "Implement a straightforward, performant way to initialize components at app startup.",
+                            "sdkId": "019caf23-9cdb-77fa-abd2-98cc52e9d6b7",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Jsoup Internal SDK",
+                            "description": "",
+                            "sdkId": "019aa1e7-62de-76e4-a5ce-9d5705f3853c",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Concurrent API",
+                            "description": "Move tasks off the main thread with coroutines and take advantage of ListenableFuture.",
+                            "sdkId": "019caf23-910a-78b9-b73c-37f58722fa34",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Appboy Services SDK",
+                            "description": "",
+                            "sdkId": "01962614-3351-77ca-b949-e50950c689ec",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Kotlinx Coroutines - Flow",
+                            "description": "Streamlines asynchronous data streams for Android apps, simplifying complex data handling and UI updates.",
+                            "sdkId": "019caf23-bdd6-7a31-ba27-56d70d2dd7f9",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Volley",
+                            "description": "Volley is an HTTP library that makes networking for Android apps easier and faster.",
+                            "sdkId": "019635cf-5be2-7043-a510-eab2a6241201",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Google Auth API",
+                            "description": "Entry point for Google Auth APIs through GoogleApiClient.",
+                            "sdkId": "019caf23-ad2c-7c46-a494-8e1369c9de82",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Tracing API",
+                            "description": "Write trace events to the system trace buffer.",
+                            "sdkId": "019caf23-9d44-7bc8-935d-707ceff6d5e5",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Google J2objc SDK",
+                            "description": "",
+                            "sdkId": "01962614-1a2a-7143-804b-8326a2a67820",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Google Auto SDK",
+                            "description": "",
+                            "sdkId": "01962614-7349-71dd-b3e9-ef527b1796c8",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Glide Android Sdk",
+                            "description": "",
+                            "sdkId": "452424bc-282c-4750-848d-8a538b9da354",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android WiFiManager",
+                            "description": "This class provides the primary API for managing all aspects of Wi-Fi connectivity. WifiManager.AddNetworkResult, Provides the results of a call to WifiManager.",
+                            "sdkId": "019caf23-7fd4-73f9-9818-8e1aa5ad1403",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Flutter App SDK",
+                            "description": "",
+                            "sdkId": "019aa1e6-e75b-751c-8184-d168433982a9",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Support Library",
+                            "description": "Helps developers write more maintainable, performant, and reactive code for your Android apps.",
+                            "sdkId": "019caf23-863e-7d58-b113-6e60c6e421d6",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Conscrypt Library",
+                            "description": "Conscrypt implements parts of the Java Cryptography Extension (JCE) and Java Secure Socket Extension (JSSE) using BoringSSL.",
+                            "sdkId": "019caf23-a3b8-7716-8ec3-754eacbb154f",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Java Security PublicKey Interface",
+                            "description": "A public key. This interface contains no methods or constants. It merely serves to group (and provide type safety for) all public key interfaces.",
+                            "sdkId": "019caf23-ca87-7745-b2f8-e871ee77a2a4",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Transition API",
+                            "description": "A Transition holds information about animations that will be run on its targets during a scene change.",
+                            "sdkId": "019caf23-879c-7a26-b4f2-dd2b853ba11b",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Disney Wdpro Friendsservices SDK",
+                            "description": "",
+                            "sdkId": "019aa1e7-477a-7bb1-b3a8-e49c39f1e755",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Firebase Core Android Sdk",
+                            "description": "",
+                            "sdkId": "019aa1e7-e28e-7e6d-a844-55f5c85b8e72",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Adobe Core",
+                            "description": "The Mobile Core represents the core Adobe Experience Platform SDK that is required for every app implementation.",
+                            "sdkId": "01962614-0916-7215-8c4a-412232e2fce8",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Dalvik System Path Class Loader",
+                            "description": "Provides a simple ClassLoader implementation that operates on a list of files and directories in the local file system, but does not attempt to load classes from the network.",
+                            "sdkId": "019caf23-a62d-79ab-a559-ebb25138c3e8",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Sqlite API",
+                            "description": "The androidx.sqlite library contains abstract interfaces along with basic implementations which can be used to build your own libraries that access SQLite.",
+                            "sdkId": "019caf23-9ca0-7c64-be86-687920318148",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Arch Core API",
+                            "description": "Helper for other arch dependencies, including JUnit test rules that can be used with LiveData.",
+                            "sdkId": "019caf23-8b88-7106-ba5a-6d4b6b569679",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Cursoradapter API",
+                            "description": "Expose Cursor data to a ListView widget.",
+                            "sdkId": "019caf23-9200-779d-9739-719613b2cdc8",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Google Common SDK",
+                            "description": "",
+                            "sdkId": "08c3eecf-b385-4685-ae98-652d99cbe1a5",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Security API",
+                            "description": "Provides access to a few facilities of the Android security subsystems.",
+                            "sdkId": "019caf23-84e0-7529-b0cd-215f45c71251",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Jose4j Base64url Internal SDK",
+                            "description": "",
+                            "sdkId": "019aa1e6-c635-74e1-8475-a5db361a7e83",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Disney Wdpro Facility_services SDK",
+                            "description": "",
+                            "sdkId": "019aa1e6-bfc5-7db7-8397-84184bae8b14",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Environment API",
+                            "description": "Android Environment provides access to environment variables.",
+                            "sdkId": "019caf23-7ce3-784e-860c-c06828457575",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Compose Animation API",
+                            "description": "Build animations in their Jetpack Compose applications to enrich the user experience.",
+                            "sdkId": "019caf23-8e42-73e1-8902-1c0da254838f",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Apache HTTP Components Library",
+                            "description": "HTTPClient provides an efficient, up-to-date, and feature-rich package implementing the client side of the most recent HTTP standards and recommendations.",
+                            "sdkId": "019caf23-a0d7-7d88-9e1c-57211ed37254",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Browser API",
+                            "description": "Display webpages in the user's default browser.",
+                            "sdkId": "019caf23-8d49-727e-9333-442c31c178aa",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Flutter View SDK",
+                            "description": "",
+                            "sdkId": "019aa1e7-0e0a-7116-acfd-dbbdac7fd72f",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AdMob Android Sdk",
+                            "description": "Mobile advertising network that catering to the market’s needs and customizing campaigns accordingly.",
+                            "sdkId": "13e98143-7567-4d58-8b72-c390b5f69bee",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Disney Wdpro Payments SDK",
+                            "description": "",
+                            "sdkId": "019aa1e7-8a55-74b8-8771-fa528cef5b51",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Interpolator API",
+                            "description": "Use animation interpolators on older platforms.",
+                            "sdkId": "019caf23-95ec-78f8-88e8-f28e2c0fe9cf",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Window API",
+                            "description": "The Jetpack WindowManager library enables application developers to support new device form factors and multi-window environments. The library provides a common API surface for API versions 14 and later.",
+                            "sdkId": "019caf23-9e45-7866-8761-e1ad4a9e2211",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Couchbase Lite Internal SDK",
+                            "description": "",
+                            "sdkId": "019aa1e7-43a3-7210-ae79-5a57e271e353",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Kotlinx Coroutines - Tasks",
+                            "description": "Integration with Google Play Services Tasks API.",
+                            "sdkId": "019caf23-c05a-7f5e-a473-8f616187e8b6",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Transition API",
+                            "description": "Animate motion in the UI with starting and ending layouts.",
+                            "sdkId": "019caf23-9d8f-75a9-ae1f-d90b285bbc44",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Javax Security Auth Package",
+                            "description": "This package provides a framework for authentication and authorization. The framework allows authentication to be performed in pluggable fashion.",
+                            "sdkId": "019caf23-b6f0-76a8-8a36-9f79203b07a9",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Appboy Push SDK",
+                            "description": "",
+                            "sdkId": "01962614-2da4-749b-98bd-516d7b1a1b7c",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android App API",
+                            "description": "Contains high-level classes encapsulating the overall Android application model.",
+                            "sdkId": "019caf23-7979-7e51-bddd-3fdb63f99777",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX ProfileInstaller API",
+                            "description": "Enables libraries to prepopulate ahead of time compilation traces to be read by ART.",
+                            "sdkId": "019caf23-9b5d-70c6-8c35-f640e22c0589",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Activity API",
+                            "description": "Access composable APIs built on top of Activity.",
+                            "sdkId": "019caf23-8a20-727b-bc11-a4bfb0a34183",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Google Firebase Internal SDK",
+                            "description": "",
+                            "sdkId": "019635c0-a77b-7515-8478-4629cf6398d6",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Kotlinx Coroutines - Channels",
+                            "description": "Provides lightweight channels for structured and efficient communication between coroutines in Android apps.",
+                            "sdkId": "019caf23-bd5e-7d1f-a119-0f252ac39b31",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Google Protobuf SDK",
+                            "description": "Google Protocol Buffers (protobuf) library defines a common set of data types and serialization formats.",
+                            "sdkId": "2e3cb633-ecc2-43c1-abbb-4b73f015ced9",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Gson Android Sdk",
+                            "description": "",
+                            "sdkId": "2e436732-2602-42ff-bba0-44994ea5ee5c",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android TrafficStats API",
+                            "description": "Class that provides network traffic statistics. These statistics include bytes transmitted and received and network packets transmitted and received, over all interfaces, over the mobile interface, and on a per-UID basis.",
+                            "sdkId": "019caf23-7f4a-794c-b191-c1ded8a6c46c",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Apache Commons IO Library",
+                            "description": "The Apache Commons IO library contains utility classes, stream implementations, file filters, file comparators, endian transformation classes, and much more.",
+                            "sdkId": "019caf23-9f05-7ff2-a1c8-d82ff277d962",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Firebase Analytics Impl Android Sdk",
+                            "description": "",
+                            "sdkId": "01987b75-f6d8-7cdd-ad15-9a5bfd56eb07",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Google Accompanist SDK",
+                            "description": "",
+                            "sdkId": "01962614-1ef5-71c2-bd80-8e04cc8e03a8",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Bouncy Castle Crypto Library",
+                            "description": "The Bouncy Castle Crypto library is a Java implementation of cryptographic algorithms.",
+                            "sdkId": "019caf23-a1f7-77a7-93e0-14c6431456e8",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android NetworkInfo API",
+                            "description": "This one of a number of classes that help with network access, beyond the normal java.net.* APIs.",
+                            "sdkId": "019caf23-7eea-7086-9375-9c6ac2f0da77",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android OpenGL API",
+                            "description": "Provides access to Near Field Communication (NFC) functionality, allowing applications to read NDEF message in NFC tags. A 'tag' may actually be another device that appears as a tag.",
+                            "sdkId": "019caf23-80b9-723c-80e6-2e91f3072a0e",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Constraintlayout API",
+                            "description": "Position and size widgets in a flexible way with relative positioning.",
+                            "sdkId": "019caf23-9133-70a2-ae39-dd35452c8bab",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Fasterxml Jackson SDK",
+                            "description": "",
+                            "sdkId": "01962614-280b-7798-989b-a5c18ccb1a30",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Emoji API",
+                            "description": "Display emoji in current and older devices.",
+                            "sdkId": "019caf23-93fc-73fc-b110-6b33df332935",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Kotlinx Coroutines -  SLF4J",
+                            "description": "Integrates SLF4J's MDC (Mapped Diagnostic Context) with coroutines for enhanced logging in Android apps.",
+                            "sdkId": "019ee159-14a5-79ef-b7b2-133c8341e938",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android ICU Util Library",
+                            "description": "Provides a set of utility classes and functions related to internationalization and Unicode.",
+                            "sdkId": "019caf23-7de9-739f-b827-583f1180387c",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Connectivity Manager",
+                            "description": "Class that helps with network access, beyond the normal java.net.* APIs.",
+                            "sdkId": "019caf23-7ebd-7ed7-bf06-ef415b419ebd",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Resource Management API",
+                            "description": "For retrieving resource data associated with an application, such as strings, drawables, media, and device configuration details.",
+                            "sdkId": "019caf23-7b9b-7110-ba9d-55135a7ddfe6",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Util API",
+                            "description": "Provides common utility methods such as date/time manipulation, base64 encoders and decoders, string and number conversion methods, and XML utilities.",
+                            "sdkId": "019caf23-8812-7120-ab84-26164e16c60e",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Google Errorprone SDK",
+                            "description": "",
+                            "sdkId": "019635bc-02eb-7bd3-aadf-c63040100940",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Emoji2 API",
+                            "description": "Display emoji in current and older devices.",
+                            "sdkId": "019caf23-9471-7203-9ebe-47ab36f93ca8",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Cardview API",
+                            "description": "Implement the Material Design card pattern with round corners and drop shadows.",
+                            "sdkId": "019caf23-8d7c-7696-bfd2-505b5d5a3b7a",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Aspectj Lang Internal SDK",
+                            "description": "",
+                            "sdkId": "019aa1e7-0608-7132-ad26-f8ed0a07b753",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Aspectj Runtime Internal SDK",
+                            "description": "",
+                            "sdkId": "019aa1e6-f3bb-7a66-bb45-33e964c05295",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Play Services Measurement SDK",
+                            "description": "Play services measurement sdk",
+                            "sdkId": "019635c7-1df8-7c9c-af84-29fbae201ec2",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Reactivex Internal SDK",
+                            "description": "",
+                            "sdkId": "01962614-4e71-7523-b78f-07c8dca4fab5",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Person API",
+                            "description": "Provides an immutable reference to an entity that appears repeatedly on different surfaces of the platform. For example, this could represent the sender of a message.",
+                            "sdkId": "019caf23-81d5-7193-bc38-24e9cd1843c4",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Telephony API",
+                            "description": "Provides APIs for monitoring the basic phone information, such as the network type and connection state, plus utilities for manipulating phone number strings.",
+                            "sdkId": "019caf23-86ae-71b8-ad8c-d028a9fbef39",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Aspectj Internal SDK",
+                            "description": "",
+                            "sdkId": "019aa1e8-4e9d-73b5-b05e-cdc8eceaf0f7",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Database API",
+                            "description": "Contains classes to explore data returned through a content provider.",
+                            "sdkId": "019caf23-7bfc-7c76-9317-97c21dae5492",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Widget API",
+                            "description": "The widget package contains (mostly visual) UI elements to use on your Application screen. You can also design your own.",
+                            "sdkId": "019caf23-8985-7f72-9cd7-936e8b62f17d",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Eifinterface API",
+                            "description": "Read and write image file EXIF tags.",
+                            "sdkId": "019caf23-94f6-7dca-b916-61a4b36a4770",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Google Thirdparty SDK",
+                            "description": "",
+                            "sdkId": "01962614-190b-716d-a177-c47a9e85c93a",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Viewpager2 API",
+                            "description": "Display Views or Fragments in a swipeable format.",
+                            "sdkId": "019caf23-9e0f-73c4-aaff-a86968b18081",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Dynamicanimation API",
+                            "description": "Create smooth animations with a physics-based animation API.",
+                            "sdkId": "019caf23-9383-7231-bda2-a640eae047fe",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Compose Runtime API",
+                            "description": "Fundamental building blocks of Compose's programming model and state management, and core runtime for the Compose Compiler Plugin to target.",
+                            "sdkId": "019caf23-9025-7860-b48a-3d85c32e528c",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Firebase Messaging Android Sdk",
+                            "description": "",
+                            "sdkId": "0d5f990c-b879-4101-b038-bfa67847d526",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Media API",
+                            "description": "Share media contents and controls with other apps. Superseded by media2.",
+                            "sdkId": "019caf23-9828-772d-bd3f-9c80e49e3554",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Firebase IID Android Sdk",
+                            "description": "",
+                            "sdkId": "2c4e49b3-2c05-4d9a-989e-dd7ccf2bd871",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Support v4 Media API",
+                            "description": "Stay organized with collections Save and categorize content based on your preferences.",
+                            "sdkId": "019caf23-85bf-7e28-b71a-0f37ed550b64",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Collection API",
+                            "description": "Reduce the memory impact of existing and new collections that are small.",
+                            "sdkId": "019caf23-8dd9-7ea2-b817-0d1b45e52213",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Customview API",
+                            "description": "Implement custom views.",
+                            "sdkId": "019caf23-9264-714b-8c52-c552a938770a",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Flutter Util SDK",
+                            "description": "",
+                            "sdkId": "019aa1e6-ee90-7ee4-9b08-e094c709f414",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Android Content Sharing IntentFilter API",
+                            "description": "Content Sharing Intent and IntentFilter is used for delivering structured messages between different application components—allowing components to initiate other components and return results.",
+                            "sdkId": "019caf23-7ae0-788c-a725-9ba4f9566b60",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "AndroidX Appcompat API",
+                            "description": "Allows access to new APIs on older API versions of the platform (many using Material Design).",
+                            "sdkId": "019caf23-8b06-7ef3-bd93-a27460199c8d",
+                            "toggleStatus": 2
+                        },
+                        {
+                            "name": "Couchbase Lite Mobile Database Framework",
+                            "description": "Provides classes and methods for working with documents, databases, and queries on various platforms like Android, iOS, and JavaScript. This repository is deprecated as of Couchbase Lite v2.8.",
+                            "sdkId": "019ee159-0dd8-7aa6-b810-6d5580395f13",
+                            "toggleStatus": 2
+                        }
+                    ],
+                    "children": [],
+                    "consentToggleStatus": 2,
+                    "consentStatus": 1
+                },
+                {
+                    "groupName": "Performance & Analytics",
+                    "parent": "",
+                    "groupDescription": "These SDKs allow us to count visits and traffic sources so we can measure and improve the performance of our app. They help us to know which features are the most and least popular and see how visitors use our app. All information these SDKs collect is aggregated and therefore anonymous. If you do not allow these SDKs we will not know when you have used our app, and will not be able to monitor its performance.",
+                    "descriptionLegal": "",
+                    "showSDKListLink": false,
+                    "isIabPurpose": false,
+                    "groupId": "C0002",
+                    "alwaysShowCategory": false,
+                    "type": "COOKIE",
+                    "purposeId": "D82C2C85-DF51-4DB2-AD3B-6BCD8A73B81D",
+                    "iabIllustrations": [],
+                    "firstPartyCookies": [
+                        {
+                            "name": "Google Analytics API",
+                            "description": "Contains classes that configure Firebase Analytics core service.",
+                            "sdkId": "019ee159-0f5b-7b1e-855c-b088e5280d73",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Google i18n Library",
+                            "description": "Google's library powers Android and more. Optimized for smart phones, Android's framework has included the Java version since 4.0.",
+                            "sdkId": "019caf23-af3b-7d85-8162-10bb05965b70",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Placeholder_C0002",
+                            "description": " ",
+                            "sdkId": "019002de-9a8d-7626-824a-ffb30836c08d",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Google Play Tag Manager",
+                            "description": "Use Google Tag Manager to implement and manage measurement tags and pixels in your mobile applications, without having to rebuild and resubmit application binaries to app marketplaces.",
+                            "sdkId": "019ee159-0fbc-7326-bdda-34bb55f35934",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Google Play Measurement API",
+                            "description": "Contains classes that configure Firebase Analytics core service.",
+                            "sdkId": "019caf23-adef-7742-b659-d34d68fd5c2f",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Android Animation API",
+                            "description": "These classes provide functionality for the property animation system, which allows you to animate object properties of any type. int, float, and hexadecimal color values are supported by default.",
+                            "sdkId": "019caf23-78f0-7a9b-98fc-9dd85db3da56",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Adobe Experience Platform (AEP) Analytics SDK",
+                            "description": "Analytics-driven app marketing toolkit for user acquisition, engagement and retention. Includes push notifications, in-app messaging, intelligent location monitoring, geo fencing, app acquisition tracking and deep-linking.",
+                            "sdkId": "019caf23-7396-77fc-ba27-1904d7bd9b34",
+                            "toggleStatus": 0
+                        }
+                    ],
+                    "children": [],
+                    "consentToggleStatus": 0,
+                    "consentStatus": 0
+                },
+                {
+                    "groupName": "Functional",
+                    "parent": "",
+                    "groupDescription": "These SDKs enable the app to provide enhanced functionality and personalization. They may be set by us or by third party providers whose services we have added to our app. If you do not allow these SDKs then some or all of these services may not function properly.",
+                    "descriptionLegal": "",
+                    "showSDKListLink": false,
+                    "isIabPurpose": false,
+                    "groupId": "C0003",
+                    "alwaysShowCategory": false,
+                    "type": "COOKIE",
+                    "purposeId": "9D9DFFE3-3C38-452A-9EB6-567CA26C18EF",
+                    "iabIllustrations": [],
+                    "firstPartyCookies": [
+                        {
+                            "name": "Google Zxing SDK",
+                            "description": "",
+                            "sdkId": "019aa1e6-b74e-7a7c-ae12-1fc3a5fec5b0",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlinx Serialization - Modules",
+                            "description": "Manages serialization configuration and plugin registration for Android builds.",
+                            "sdkId": "019caf23-c2ca-7ba5-9daf-f37c89bc4d6f",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "ExoPlayer Core",
+                            "description": "ExoPlayer core  library",
+                            "sdkId": "01962614-a87b-784f-8f9a-1ab526c3e27a",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "JSON-Java Library",
+                            "description": "The JSON-Java package is a reference implementation that demonstrates how to parse JSON documents into Java objects and how to generate new JSON documents from the Java classes.",
+                            "sdkId": "019caf23-b3ee-77cb-a18b-464d25935280",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - Concurrent",
+                            "description": "Utility functions for concurrent programming.",
+                            "sdkId": "019caf23-b5ef-71e0-84cf-f59b9b601ad5",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Javax Net Package",
+                            "description": "This interface is implemented by any class which wants to receive notifications about the completion of an SSL protocol handshake on a given SSL connection.",
+                            "sdkId": "019caf23-d08d-7d87-933b-dc93499d53df",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Simple Logging Facade for Java (SLF4J)",
+                            "description": "The Simple Logging Facade for Java (SLF4J) serves as a simple facade or abstraction for various logging frameworks (e.g. java.util.logging, logback, log4j) allowing the end user to plug in the desired logging framework at deployment time.",
+                            "sdkId": "019caf23-dcae-7f31-b3fe-47f6d51d2e45",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Net Proxy",
+                            "description": "This class represents a proxy setting, typically a type (http, socks) and a socket address. A Proxy is an immutable object.",
+                            "sdkId": "019caf23-ca5b-7928-b148-f167779cb981",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Net HttpCookie",
+                            "description": "An HttpCookie object represents an http cookie, which carries state information between server and user agent.",
+                            "sdkId": "019caf23-c5ad-78ba-a79a-8a6b5f0d52a4",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Text Library",
+                            "description": "Provides classes and interfaces for handling text, dates, numbers, and messages in a manner independent of natural languages.",
+                            "sdkId": "019caf23-cc6e-7089-910d-8a0efdfe1f69",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "FasterXML Jackson Core API",
+                            "description": "Core part of Jackson that defines Streaming API as well as basic shared abstractions.",
+                            "sdkId": "019caf23-a909-7cc5-ac16-abe6206f7e6f",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Google Flatbuffers SDK",
+                            "description": "",
+                            "sdkId": "019aa1e7-0b51-709f-9d9b-fb53200c1618",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "OpenJSSE Library",
+                            "description": "A JSSE provider that supports TLS 1.3 on Java SE 8.",
+                            "sdkId": "019caf23-c4af-7968-aee8-2dfb7a402df1",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlinx Serialization - Descriptors",
+                            "description": "Provides classes for inspecting the structure of serializable classes at runtime, ensuring data compatibility in Android builds.",
+                            "sdkId": "019caf23-c1a3-7026-8813-6a09ac56a1db",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - JVM",
+                            "description": "kotlin.jvm is a toolchain for running Kotlin code on the Java Virtual Machine (JVM).",
+                            "sdkId": "019caf23-b8ab-7d31-bd69-78f079bbbaa1",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "New Relic SDK",
+                            "description": "New Relic's mobile monitoring capabilities help you gain deeper visibility into how to analyze your Android and iOS application performance and troubleshoot crashes.",
+                            "sdkId": "019caf23-c3b2-7c2b-a5d0-cab863ae1656",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Google Vr SDK",
+                            "description": "",
+                            "sdkId": "019aa1e7-9d78-7321-9c3e-c90119b427cf",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Jivesoftware Smackx Push_notifications SDK",
+                            "description": "",
+                            "sdkId": "019aa1e7-aa6e-7a14-8b70-a3d74b6321d9",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "XMLPULL V1 API - XmlPullParser",
+                            "description": "XML Pull Parser is an interface that defines parsing functionality provided in XMLPULL V1 API (visit this website to learn more about API and its implementations).",
+                            "sdkId": "019caf23-deeb-7180-a287-52278d09ec07",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "FasterXML Jackson Annotation API",
+                            "description": "Public core annotations, most of which are used to configure how Data Mapping/Binding works.",
+                            "sdkId": "019caf23-a87a-70e0-b586-3b723ea3beb3",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - Contracts",
+                            "description": "Experimental DSL (Domain Specific Language) for declaring custom function contracts.",
+                            "sdkId": "019caf23-b650-728f-a8fb-91df32934c21",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Time Zone Library",
+                            "description": "Support for time-zones and their rules.",
+                            "sdkId": "019ee159-1805-7aeb-9442-75e69f332a6c",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - Text",
+                            "description": "Functions for working with text and regular expressions.",
+                            "sdkId": "019caf23-bc40-7d6f-8099-55b89439e751",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Javax Inject Package",
+                            "description": "Specifies a means for obtaining objects in such a way as to maximize reusability, testability and maintainability compared to traditional approaches such as constructors, factories, and service locators (e.g., JNDI).",
+                            "sdkId": "019caf23-cf3c-701b-96a0-586d47b469f2",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Sticky Emokeyboard SDK",
+                            "description": "",
+                            "sdkId": "019aa1e6-eb31-7539-9216-c6cbf731c900",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Javax Crypto Package",
+                            "description": "Provides the classes and interfaces for cryptographic operations.",
+                            "sdkId": "019caf23-cedc-7f60-bd99-99bd7730f4cd",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - Pair",
+                            "description": "Represents a generic pair of two values. There is no meaning attached to values in this class, it can be used for any purpose.",
+                            "sdkId": "019caf23-b974-7c1a-9606-8fa437b8297f",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "ReactiveX library",
+                            "description": "ReactiveX, also known as Reactive Extensions or RX, is a library for composing asynchronous and event-based programs by using observable sequences.",
+                            "sdkId": "019caf23-b325-7cd5-9ae4-19085926c313",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - Properties",
+                            "description": "Standard implementations of delegates for delegated properties and helper functions for implementing custom delegates.",
+                            "sdkId": "019caf23-b9dd-7c69-b754-a181ccb535b2",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlinx Serialization - JSON",
+                            "description": "Kotlinx.serialization.json streamlines JSON serialization and deserialization within Android apps.",
+                            "sdkId": "019caf23-c272-7ead-8fd0-2386af4092fc",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - Math",
+                            "description": "Mathematical functions and constants.",
+                            "sdkId": "019caf23-b908-73b9-8f10-9fcd6439f066",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Javax Security Auth x500 Package",
+                            "description": "This package contains the classes that should be used to store X500 Principal and X500 Private Credentials in a Subject.",
+                            "sdkId": "019caf23-d0f1-7418-b02c-b95015d50ef1",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Time Temporal Library",
+                            "description": "Access to date and time using fields and units, and date time adjusters.",
+                            "sdkId": "019caf23-cd71-7001-b84d-43f06959b625",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Google Play Location API",
+                            "description": "Google Play services location APIs facilitate adding location awareness to your app with automated location tracking, wrong-side-of-the-street detection, geofencing, and activity recognition.",
+                            "sdkId": "019caf23-ad84-7b7f-a8f7-83e26c81faef",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Card.io SDK",
+                            "description": "card.io provides fast, easy credit card scanning in mobile apps.",
+                            "sdkId": "019ee159-0d95-7611-adcb-704ad5588652",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Android Accounts API",
+                            "description": "Provides access to a centralized registry of the user's online accounts.",
+                            "sdkId": "019caf23-77df-7578-900c-62b18a76267f",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - IO",
+                            "description": "IO API that provides a variety of functions for reading and writing text, binary data, and network streams.",
+                            "sdkId": "019caf23-b7c5-7ff9-a58b-0e6e05d16907",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "FMOD Studio Plug-in SDK",
+                            "description": "Made for games - FMOD is the solution for adaptive audio.",
+                            "sdkId": "019ee159-0f12-7123-9c19-a9b2daab4a20",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Document Object Model (DOM) API",
+                            "description": "Provides the interfaces for the Document Object Model (DOM) which is a component API of the Java API for XML Processing.",
+                            "sdkId": "019caf23-d211-70ba-858c-fc7c6eb2f543",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Javax Security Auth Callback Package",
+                            "description": "Provides the classes necessary for services to interact with applications in order to retrieve information (authentication data including usernames or passwords, for example) or to display information (error and warning messages, for example).",
+                            "sdkId": "019ee159-18fa-7018-9cd3-ef0ca389e81c",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Time Format Library",
+                            "description": "Provides classes to print and parse dates and times.",
+                            "sdkId": "019caf23-ccfe-7425-beb1-1fc71305e490",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Google A SDK",
+                            "description": "",
+                            "sdkId": "019aa1e7-a102-7996-b92a-2c592aee9438",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - Comparisons",
+                            "description": "Helper functions for creating Comparator instances.",
+                            "sdkId": "019caf23-b581-7c23-b3fd-24c1107780be",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "XML Sax Library",
+                            "description": "This package provides the core SAX APIs.",
+                            "sdkId": "019caf23-d262-752a-b7ec-55069b61fd4e",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - Sequences",
+                            "description": "Sequence type that represents lazily evaluated collections. Top-level functions for instantiating sequences and extension functions for sequences.",
+                            "sdkId": "019caf23-bb79-775d-b855-8dcd271bd8d6",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "XMLPULL V1 API - XmlSerializer",
+                            "description": "Define an interface to serialization of XML Infoset. This interface abstracts away if serialized XML is XML 1.0 compatible text or other formats of XML 1.0 serializations (such as binary XML for example with WBXML).",
+                            "sdkId": "019caf23-df5f-789b-bbf2-9f00dc6193bc",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Jivesoftware Smackx Iqprivate SDK",
+                            "description": "",
+                            "sdkId": "019aa1e8-1197-73bd-ab5d-69b4da3da695",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Reactive Streams Library",
+                            "description": "Defines an open standard for asynchronous, non-blocking streams of data. It provides a set of interfaces and principles for efficient data flow manipulation.",
+                            "sdkId": "019caf23-d345-71d5-91f9-7ba1da6016b0",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Square OkHttp Library",
+                            "description": "OkHttp perseveres when the network is troublesome: it will silently recover from common connection problems.",
+                            "sdkId": "019caf23-dcf6-77c9-b585-6d05c5bf7efe",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Akamai Bot Manager Premier SDK",
+                            "description": "Stop the most dangerous, evasive bots before they erode customer trust.",
+                            "sdkId": "019caf23-76c0-759b-b0c5-2d2f1918c438",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Android CardSDK",
+                            "description": "This is card.io's sdk for android.",
+                            "sdkId": "019aa1e7-4a70-7574-9d17-c8f7875b1abe",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlinx Serialization - Builtins",
+                            "description": "Serializers for standard Kotlin types, like Int, String, List, etc. in Android builds.",
+                            "sdkId": "019caf23-c13f-7796-a7ee-7e5a5fc90cbc",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - Random",
+                            "description": "Provides the default generator of pseudo-random values, the repeatable generator, and a base class for other RNG implementations.",
+                            "sdkId": "019caf23-ba44-7698-83e8-9ab834a485f2",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Time Chrono Library",
+                            "description": "Generic API for calendar systems other than the default ISO.",
+                            "sdkId": "019caf23-cc9e-78d2-96e4-79230dac5715",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java IO Interface",
+                            "description": "The DataInput interface provides for reading bytes from a binary stream and reconstructing from them data in any of the Java primitive types.",
+                            "sdkId": "019caf23-c799-7bae-9801-3063570cb8a3",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Net URI",
+                            "description": "This class provides methods for creating URI instances from its components or by parsing the string form of those components, for accessing and retrieving different components of a URI instance.",
+                            "sdkId": "019caf23-ceb9-78f0-8a64-27e2f92ff98c",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - Enums",
+                            "description": "Enums are a way to define a set of predefined constants, which are used to represent a fixed set of values.",
+                            "sdkId": "019caf23-b710-7d53-bede-35189a4e6500",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Net HttpURLConnection",
+                            "description": "HttpURLConnection class is an abstract class directly extending from URLConnection class. It includes all the functionality of its parent class with additional HTTP-specific features.",
+                            "sdkId": "019caf23-c637-71b4-a8d5-211a41ba5e30",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "JNIBridge Library",
+                            "description": "Facilitates communication between Java code and native code (usually C/C++) using the Java Native Interface (JNI). It provides convenient tools for creating bridges between the two worlds, simplifying complex JNI tasks.",
+                            "sdkId": "019ee159-0d53-7154-935a-34987a480a24",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "OneTrust SDK",
+                            "description": "The #1 Most Widely Used Platform to Operationalize Privacy, Security & Data Governance.",
+                            "sdkId": "019caf23-c42c-75d5-850b-20a1ce7f0fe4",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Unity Xr SDK",
+                            "description": "",
+                            "sdkId": "019aa1e7-458f-7d7f-80a0-eb64561b8ccf",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "TensorFlow Lite for Android",
+                            "description": "Run machine learning models on Android and edge devices, enabling on-device AI for apps.",
+                            "sdkId": "019ee159-1105-7bba-bacc-b02537f54aa1",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - JVM Optionals",
+                            "description": "Convenience extension functions for java.util.Optional to simplify Kotlin-Java interop.",
+                            "sdkId": "019caf23-b864-7b0a-ba7e-c87fab9d3c56",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Checker Framework",
+                            "description": "Type system extension for Java that can be used to detect and prevent errors in Java programs.",
+                            "sdkId": "019caf23-a277-7947-a5e5-e55d626aa7dc",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Threatmetrix TrustDefender SDK",
+                            "description": "",
+                            "sdkId": "019aa1e8-368c-7629-ad3c-747e98f4db2d",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java 8 Unsafe Class Library",
+                            "description": "Designed to warn developers of its very nature immediately, not only in its name but also by the package in which it lives.",
+                            "sdkId": "019caf23-d1c3-7570-ab45-4b03af7b6f04",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java SQL Library",
+                            "description": "Provides the API for accessing and processing data stored in a data source (usually a relational database) using the Java programming language.",
+                            "sdkId": "019caf23-cc29-7654-aba8-8aaca0ed652c",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Reflection API",
+                            "description": "Reflection is a set of language and library features that allows you to introspect the structure of your program at runtime.",
+                            "sdkId": "019caf23-bb10-7cb9-9f81-47c37669d538",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Time Library",
+                            "description": "The main API for dates, times, instants, and durations.",
+                            "sdkId": "019caf23-cdef-7f26-bda4-788e835996cc",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Apptentive SDK",
+                            "description": "Measure shifts in customer emotion and gather actionable feedback across your mobile customer journey.",
+                            "sdkId": "019caf23-a1a1-799c-9c7c-35ab7bd9bc1e",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - Coroutines Intrinsics",
+                            "description": "Low-level building blocks for libraries that provide coroutine-based APIs.",
+                            "sdkId": "019caf23-b695-7c98-bfc6-9b9163429426",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Google Ar SDK",
+                            "description": "",
+                            "sdkId": "019aa1e6-ecee-7859-8a58-c6a695efc4b5",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Security MessageDigest Interface",
+                            "description": "This MessageDigest class provides applications the functionality of a message digest algorithm, such as SHA-1 or SHA-256.",
+                            "sdkId": "019caf23-c928-75b7-aef1-f9bbe02d15e7",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "ExoPlayer DASH",
+                            "description": "Provides support for Dynamic Adaptive Streaming over HTTP (DASH) content",
+                            "sdkId": "c127e09b-1eed-4e5a-ae3f-617cdd3b9866",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Braze Models Push SDK",
+                            "description": "",
+                            "sdkId": "760b7d2d-0eba-46bd-9783-0b1f16dfba70",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Net Network Interface",
+                            "description": "This class represents a Network Interface made up of a name, and a list of IP addresses assigned to this interface.",
+                            "sdkId": "019caf23-c9a8-7959-a1a3-b0d83b3e50e3",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlinx Serialization - Encoding",
+                            "description": "Provides core classes and interfaces for configuring and controlling data serialization in Kotlin Android projects.",
+                            "sdkId": "019caf23-c214-7769-93f4-c653f5759f57",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Gson Reflect SDK",
+                            "description": "Gson is a Java library that can be used to convert Java Objects into their JSON representation.",
+                            "sdkId": "019caf23-b11a-720c-af0b-15f1b1ef82a9",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Net Password Authentication",
+                            "description": "PasswordAuthentication class is provided by package java.net for implementing networking applications, and it is used in those cases when it is required to hold the data that will be used by the Authenticator. It holds the username and password.",
+                            "sdkId": "019caf23-cae1-7ded-9fdb-b162484807ea",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Material Components for Android SDK",
+                            "description": "Android library that provides a comprehensive set of components, including buttons, text fields, dialogs, and layouts, that can be used to create beautiful and engaging user interfaces.",
+                            "sdkId": "019caf23-af8e-7c58-82e0-6b1217e8700f",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "AndroidX Lifecycle API",
+                            "description": "Lifecycle-aware components perform actions in response to a change in the lifecycle status of another component, such as activities and fragments. These components help you produce better-organized, and often lighter-weight code, that is easier to maintain.",
+                            "sdkId": "019caf23-96ca-7568-a3cb-01692d810231",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java NIO Library",
+                            "description": "The java.nio package defines the buffer classes, which are used throughout the NIO APIs.",
+                            "sdkId": "019caf23-c8c0-7918-98e1-b496cca968b5",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Net Socket",
+                            "description": "This class implements client sockets (also called just 'sockets'). A socket is an endpoint for communication between two machines.",
+                            "sdkId": "019caf23-cbaa-71f6-8464-3387e0af4dc0",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Security Principal Interface",
+                            "description": "This interface represents the abstract notion of a principal, which can be used to represent any entity, such as an individual, a corporation, and a login id.",
+                            "sdkId": "019caf23-ca16-7f59-86f1-712860eb68f6",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Security Framework",
+                            "description": "Provides the classes and interfaces for the security framework.",
+                            "sdkId": "019caf23-cb3f-7c60-aa9e-64fff3a11bec",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Android Sliding Up Panel SDK",
+                            "description": "This library (acquired by Dropbox) provides a simple way to add a draggable sliding up panel (popularized by Google Music and Google Maps) to your Android application.",
+                            "sdkId": "019caf23-a728-714b-a6c6-ca2c969a854c",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "ExoPlayer SmoothStreaming",
+                            "description": "Provides support for Smooth Streaming content.",
+                            "sdkId": "5393f137-318e-4181-9a39-223ccae5b597",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Language Library",
+                            "description": "Provides classes that are fundamental to the design of the Java programming language.",
+                            "sdkId": "019caf23-c853-7cee-a12e-948e7a84fc90",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Gson Annotations SDK",
+                            "description": "Gson is a Java library that can be used to convert Java Objects into their JSON representation.",
+                            "sdkId": "019caf23-b0c2-7237-9e38-a0b52061ddf0",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Security Certificate Library",
+                            "description": "Provides classes and interfaces for parsing and managing certificates, certificate revocation lists (CRLs), and certification paths. It contains support for X.509 v3 certificates and X.509 v2 CRLs.",
+                            "sdkId": "019caf23-c52e-7253-b553-17a4fcd72ffd",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Threatmetrix TrustDefender Internal SDK",
+                            "description": "",
+                            "sdkId": "019aa1e7-39f3-7107-a5ac-ee1f17551b35",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Javax XML Library",
+                            "description": "Provides the classes for processing XML documents with a SAX (Simple API for XML) parser or a DOM (Document Object Model) Document builder.",
+                            "sdkId": "019caf23-d166-7cb6-b041-7ce793e0c9b4",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "ExoPlayer HLS",
+                            "description": "Provides support for HTTP Live Streaming (HLS) content.",
+                            "sdkId": "132e5e74-caf8-45b5-bc55-956c32e50af1",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Zxing Android Sdk",
+                            "description": "",
+                            "sdkId": "019aa1e6-d536-7fd3-a87d-27b5351386f3",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "FasterXML Jackson Databind API",
+                            "description": "Basic data binding (mapping) functionality that allows for reading JSON content into Java Objects (POJOs) and JSON Trees (JsonNode), as well as writing Java Objects and trees as JSON.",
+                            "sdkId": "019caf23-a982-7f23-8c3a-842aae55bf1e",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Squareup Picasso SDK",
+                            "description": "A powerful image downloading and caching library for Android",
+                            "sdkId": "019caf23-ddc5-7113-bd8d-45225cd186f6",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Flutter SDK",
+                            "description": "Flutter is Google's UI toolkit for building beautiful, natively compiled applications for mobile, web, desktop, and embedded devices from a single codebase.",
+                            "sdkId": "019ee159-0ef3-73ea-b472-bc2b67f32294",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - JS",
+                            "description": "Functions and other APIs specific to the JavaScript platform.",
+                            "sdkId": "019caf23-b82f-7b67-99fc-b64f697a0b6e",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Javax MicroEdition Khronos Opengles Library",
+                            "description": "Provides a standard OpenGL interface.",
+                            "sdkId": "019caf23-d01f-7573-8506-db5e0f290d5e",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Util Package",
+                            "description": "Contains the collections framework, legacy collection classes, event model, date and time facilities, internationalization, and miscellaneous utility classes (a string tokenizer, a random-number generator, and a bit array).",
+                            "sdkId": "019caf23-ce64-73c5-bad0-1b7b0570e7c5",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Net InetSocketAddress",
+                            "description": "The java.net.InetSocketAddress class provides methods to get the IP address of any hostname.",
+                            "sdkId": "019caf23-c745-71e2-9c6e-7291123e215a",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "AndroidX Compose API",
+                            "description": "Define your UI programmatically with composable functions that describe its shape and data dependencies.",
+                            "sdkId": "019caf23-90e6-7635-bf00-19dd890f6bdd",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "AndroidX Navigation API",
+                            "description": "Navigation is a framework for navigating between 'destinations' within an Android application that provides a consistent API whether destinations are implemented as Fragments, Activities, or other components.",
+                            "sdkId": "019caf23-992f-75a9-a099-6482f92e10fe",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - Collections",
+                            "description": "Collection types (sometimes called data structures) let you store multiple values, typically of the same data type, in an organized way.",
+                            "sdkId": "019caf23-b50a-7cc7-9bd5-f1a4d202d5fb",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Security KeyFactory Interface",
+                            "description": "Key factories are used to convert keys (opaque cryptographic keys of type Key) into key specifications (transparent representations of the underlying key material), and vice versa.",
+                            "sdkId": "019caf23-c7e3-7e99-8d1e-cfe492b977b2",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Javax MicroEdition Khronos Library",
+                            "description": "A package containing the Khronos EGL interfaces.",
+                            "sdkId": "019caf23-cfb2-7b25-a138-7853bce8460d",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - Ranges",
+                            "description": "Ranges, Progressions and related top-level and extension functions.",
+                            "sdkId": "019caf23-baa5-772f-acd1-4ec8bd049508",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Security KeyStore Interface",
+                            "description": "This class represents a storage facility for cryptographic keys and certificates.",
+                            "sdkId": "019caf23-c814-7e98-9f6e-08068f063771",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - Streams",
+                            "description": "Utility functions for working with Java 8 streams.",
+                            "sdkId": "019caf23-bbe6-7291-ab6c-ebff7f89ee34",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - Experimental",
+                            "description": "Experimental APIs, subject to change in future versions of Kotlin.",
+                            "sdkId": "019caf23-b760-7938-9161-68ff27f4c4ed",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Java Net InetAddress",
+                            "description": "The java.net.InetAddress class provides methods to get the IP address of any hostname.",
+                            "sdkId": "019caf23-c6dc-7bba-a534-638a9a50fc2e",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Kotlin Standard Library - Annotation",
+                            "description": "Library support for the Kotlin annotation facility.",
+                            "sdkId": "019caf23-b475-7b54-8de1-5e26b02d7b2b",
+                            "toggleStatus": 0
+                        }
+                    ],
+                    "children": [],
+                    "consentToggleStatus": 0,
+                    "consentStatus": 0
+                },
+                {
+                    "groupName": "Targeting & Advertising",
+                    "parent": "",
+                    "groupDescription": "These SDKs may be set through our app by our advertising partners. They may be used by those companies to build a profile of your interests and show you relevant adverts on other apps, as well as to measure the effectiveness of our advertising campaigns. They do not store directly personal information, but are based on uniquely identifying your device and internet connection, or are associated with your login-based information. If you do not allow these SDKs, you will experience less targeted advertising.",
+                    "descriptionLegal": "",
+                    "showSDKListLink": false,
+                    "isIabPurpose": false,
+                    "groupId": "C0004",
+                    "alwaysShowCategory": false,
+                    "type": "COOKIE",
+                    "purposeId": "06D6E70E-4F0C-44BB-B180-B69EAE273778",
+                    "iabIllustrations": [],
+                    "firstPartyCookies": [
+                        {
+                            "name": "Adobe Experience Platform (AEP) Profile SDK",
+                            "description": "You can use the Profile extension to store attributes about your user on the client.",
+                            "sdkId": "019ee159-03ad-7e81-9d44-e574852cc7c7",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Adobe Experience Platform (AEP) Audience SDK",
+                            "description": "Analytics-driven app marketing toolkit for user acquisition, engagement and retention. Includes push notifications, in-app messaging, intelligent location monitoring, geo fencing, app acquisition tracking and deep-linking.",
+                            "sdkId": "019ee159-0385-7c23-aaa9-367d897d08c7",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Adobe Experience Platform (AEP) Campaign SDK",
+                            "description": "Analytics-driven app marketing toolkit for user acquisition, engagement and retention. Includes push notifications, in-app messaging, intelligent location monitoring, geo fencing, app acquisition tracking and deep-linking.",
+                            "sdkId": "019ee159-03d3-7276-97b2-10add3a5ab64",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Placeholder_C0004",
+                            "description": " ",
+                            "sdkId": "019002df-b1ec-7044-a9c8-cdb4ee31c6a1",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Adobe Experience Platform (AEP) Mobile Core SDK",
+                            "description": "Mobile Core is mandatory for all Adobe Experience Platform app implementations. Mobile Core contains a common set of functionality and frameworks, including Experience Cloud Identity services, data event hub, Rules Engine, reusable networking, and disk access routines.",
+                            "sdkId": "019caf23-7535-7806-be57-91065f2f8f95",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Adobe Experience Platform (AEP) Target SDK",
+                            "description": "Adobe Target helps test, personalize, and optimize mobile app experiences based on user behavior and mobile context.",
+                            "sdkId": "019caf23-7614-76f5-9005-8616785ae80d",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Braze SDK",
+                            "description": "Customer Engagement Platform. Power customer-centric interactions between consumers and brands in real-time.",
+                            "sdkId": "019ee159-0d80-75db-af2e-427c0be4074a",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "Adobe Experience Platform (AEP) Assurance SDK",
+                            "description": "Analytics-driven app marketing toolkit for user acquisition, engagement and retention. Includes push notifications, in-app messaging, intelligent location monitoring, geo fencing, app acquisition tracking and deep-linking.",
+                            "sdkId": "019ee159-02ec-7ab9-aba6-2f7c5ef56e9a",
+                            "toggleStatus": 0
+                        },
+                        {
+                            "name": "InMobi SDK",
+                            "description": "We help brands understand, identify, engage and acquire consumers.",
+                            "sdkId": "019caf23-b250-708b-9e2b-e9ad8498a7cd",
+                            "toggleStatus": 0
+                        }
+                    ],
+                    "children": [],
+                    "consentToggleStatus": 0,
+                    "consentStatus": 0
+                }
+            ]
+        },
+        "filter": {
+            "colorDark": "#FFFFFF",
+            "color": "#151617",
+            "onColor": "#0066cc",
+            "onColorDark": "#FFFFFF",
+            "filterVoiceOverTextsSDKs": "Filter",
+            "filterApplyText": "Apply",
+            "filterApplyVoiceOverText": "Apply",
+            "filterCloseText": "Cancel",
+            "filterClearText": "Clear Filters",
+            "filterSelectedAriaLabel": "Selected",
+            "filterUnSelectedAriaLabel": "Un-selected"
+        },
+        "searchBar": {
+            "textColorDark": "#FFFFFF",
+            "searchNoResultsFoundText": "No Results Found",
+            "searchResultsTotalText": "Total",
+            "textColor": "#151617",
+            "searchPlaceholderText": "Search…",
+            "backgroundColorDark": "#5D5D5D",
+            "resultsFoundText": "Results found"
+        }
+    },
+    "storageKeys": {
+        "OT_GroupConsents": {
+            "C0001": 1,
+            "C0002": 0,
+            "C0003": 0,
+            "C0004": 0
+        },
+        "OT_SdkConsents": {
+            "019caf23-8148-7505-b873-9955f78637a9": 1,
+            "019caf23-7a89-7436-9352-a1e29df059cb": 1,
+            "6f013574-cf81-4974-84c4-7b622eaf6978": 1,
+            "019caf23-8a99-7c6a-bc51-afb68801ceb6": 1,
+            "019caf23-8323-7dfb-b8be-fcf07856745d": 1,
+            "b4dadf0e-d504-469f-89a9-83f3ae70a5c2": 1,
+            "f319bf60-229e-4fd8-b56a-3b3f4ac95a76": 1,
+            "019aa1e6-9ab9-7526-a63d-d23aae7ad85c": 1,
+            "019caf23-8ce9-71dc-abe8-e955a51587d8": 1,
+            "019caf23-7c70-74d7-a589-3554c5d5bf23": 1,
+            "019caf23-9e5d-7fe2-a0b3-e444d83cbec8": 1,
+            "019caf23-9190-79d0-8ad6-10ce1c9b793f": 1,
+            "019caf23-7f79-7eff-9503-45ed154a22bc": 1,
+            "019aa1e7-2886-75a6-b5de-66d757b85fb4": 1,
+            "019caf23-79f1-75ec-b9ef-9a2ad8ef41e7": 1,
+            "019caf23-a04d-7916-91e5-817e8d44646e": 1,
+            "019caf23-bec1-7488-8574-63c1ae5575ea": 1,
+            "07806520-067f-427f-820d-3fdfde0fbfd2": 1,
+            "019caf23-98b9-7e31-bc7f-3cd29bbb83b1": 1,
+            "019caf23-9db7-7b64-a744-76800e7da7e5": 1,
+            "019caf23-7b39-7b6c-b162-9c7b8d0d7a87": 1,
+            "019caf23-9a58-72d3-93a6-8634aa3cf05b": 1,
+            "019caf23-7db3-7880-a23a-fac2c6b028a2": 1,
+            "019caf23-965d-710f-9bd0-f50b57e1804b": 1,
+            "019aa1e7-f3d2-76d4-a701-fe05adb4bc85": 1,
+            "019caf23-91c0-7587-a86d-ddb506d1fc2c": 1,
+            "019caf23-9bcd-7ca1-9bf4-5b9b87483400": 1,
+            "019caf23-9c49-7425-ac09-7636e3bf3a8a": 1,
+            "019caf23-bffc-73a9-bbdd-e81181ed2656": 1,
+            "019caf23-9c64-750a-9253-d79612dca623": 1,
+            "019caf23-88f9-7abf-8b7b-8dd8b0130b24": 1,
+            "019caf23-bf28-796d-a896-3fd86508feb4": 1,
+            "019caf23-8f32-70a2-a427-5a4e01843b81": 1,
+            "01962614-100e-781c-9758-8ab5d2bf04a5": 1,
+            "1cb54a39-38c1-4d93-876c-b60213b9d54d": 1,
+            "9c614c1e-031a-4870-8849-1fc2842019b9": 1,
+            "019caf23-7e59-7023-b89a-d89c3805800a": 1,
+            "eb5854ba-f08d-4aca-a111-da933ddeafeb": 1,
+            "019caf23-a478-729d-8f65-4ff9a14928fd": 1,
+            "019caf23-9ea6-7b73-b9eb-626a9cb429eb": 1,
+            "019caf23-8700-7dff-b8cd-5de1aeb74615": 1,
+            "019caf23-956a-7fec-943c-d9251135de3e": 1,
+            "019caf23-9d0e-71ea-956c-f4cc0c6d32f1": 1,
+            "019caf23-9e2b-7f47-b265-792362f74c95": 1,
+            "019caf23-9794-7953-b614-d98c2276b8d8": 1,
+            "019caf23-8fad-7738-aa83-f84ea137e16c": 1,
+            "019caf23-83c5-7584-b79d-1f34988c3299": 1,
+            "9eca6d66-6a30-4596-9ee3-e83f7d012086": 1,
+            "019caf23-7e18-726a-9d3c-a96750183cab": 1,
+            "d5e67b55-c7c4-4eff-bc75-5b4ab903f210": 1,
+            "019aa1e8-0e3e-7b26-8103-62014ecb5697": 1,
+            "019caf23-7d4e-77c6-8467-3dc4a9bed546": 1,
+            "019635c7-9fc7-74ce-b997-cbbfa63d42c5": 1,
+            "019caf23-a55d-7efc-8817-caa5f726726a": 1,
+            "01987b75-fe9a-730f-9b3d-61ae71c1282e": 1,
+            "01966410-4aed-7797-8863-2c7fd1dc1363": 1,
+            "019caf23-bd0b-7050-a464-be4448dd0ee1": 1,
+            "8276054b-5e76-4858-ba76-62ad462bc74b": 1,
+            "019caf23-8049-7f89-85ff-0c97199012be": 1,
+            "019caf23-9725-7288-b108-37eba820ea49": 1,
+            "019635c4-5bb4-70f4-bb3a-ec47dde2b87f": 1,
+            "019caf23-9081-776f-a622-0ccf0b1c9d67": 1,
+            "318acb51-e734-4e8e-b638-6b324e0d1c4f": 1,
+            "019caf23-a490-7b0e-bd18-30c702f68fcd": 1,
+            "019ee159-0e46-7a10-aad4-2ec254c962a3": 1,
+            "019635c3-d066-7414-9c3b-5d81ce596b84": 1,
+            "019caf23-9dd8-7399-ba56-e5b8ddef0814": 1,
+            "019caf23-8ecd-7861-9ce1-a1b54303e85c": 1,
+            "019caf23-8889-72f0-9ac8-e51ffea99b8c": 1,
+            "019caf23-9cdb-77fa-abd2-98cc52e9d6b7": 1,
+            "019aa1e7-62de-76e4-a5ce-9d5705f3853c": 1,
+            "019caf23-910a-78b9-b73c-37f58722fa34": 1,
+            "01962614-3351-77ca-b949-e50950c689ec": 1,
+            "019caf23-bdd6-7a31-ba27-56d70d2dd7f9": 1,
+            "019635cf-5be2-7043-a510-eab2a6241201": 1,
+            "019caf23-ad2c-7c46-a494-8e1369c9de82": 1,
+            "019caf23-9d44-7bc8-935d-707ceff6d5e5": 1,
+            "01962614-1a2a-7143-804b-8326a2a67820": 1,
+            "01962614-7349-71dd-b3e9-ef527b1796c8": 1,
+            "452424bc-282c-4750-848d-8a538b9da354": 1,
+            "019caf23-7fd4-73f9-9818-8e1aa5ad1403": 1,
+            "019aa1e6-e75b-751c-8184-d168433982a9": 1,
+            "019caf23-863e-7d58-b113-6e60c6e421d6": 1,
+            "019caf23-a3b8-7716-8ec3-754eacbb154f": 1,
+            "019caf23-ca87-7745-b2f8-e871ee77a2a4": 1,
+            "019caf23-879c-7a26-b4f2-dd2b853ba11b": 1,
+            "019aa1e7-477a-7bb1-b3a8-e49c39f1e755": 1,
+            "019aa1e7-e28e-7e6d-a844-55f5c85b8e72": 1,
+            "01962614-0916-7215-8c4a-412232e2fce8": 1,
+            "019caf23-a62d-79ab-a559-ebb25138c3e8": 1,
+            "019caf23-9ca0-7c64-be86-687920318148": 1,
+            "019caf23-8b88-7106-ba5a-6d4b6b569679": 1,
+            "019caf23-9200-779d-9739-719613b2cdc8": 1,
+            "08c3eecf-b385-4685-ae98-652d99cbe1a5": 1,
+            "019caf23-84e0-7529-b0cd-215f45c71251": 1,
+            "019aa1e6-c635-74e1-8475-a5db361a7e83": 1,
+            "019aa1e6-bfc5-7db7-8397-84184bae8b14": 1,
+            "019caf23-7ce3-784e-860c-c06828457575": 1,
+            "019caf23-8e42-73e1-8902-1c0da254838f": 1,
+            "019caf23-a0d7-7d88-9e1c-57211ed37254": 1,
+            "019caf23-8d49-727e-9333-442c31c178aa": 1,
+            "019aa1e7-0e0a-7116-acfd-dbbdac7fd72f": 1,
+            "13e98143-7567-4d58-8b72-c390b5f69bee": 1,
+            "019aa1e7-8a55-74b8-8771-fa528cef5b51": 1,
+            "019caf23-95ec-78f8-88e8-f28e2c0fe9cf": 1,
+            "019caf23-9e45-7866-8761-e1ad4a9e2211": 1,
+            "019aa1e7-43a3-7210-ae79-5a57e271e353": 1,
+            "019caf23-c05a-7f5e-a473-8f616187e8b6": 1,
+            "019caf23-9d8f-75a9-ae1f-d90b285bbc44": 1,
+            "019caf23-b6f0-76a8-8a36-9f79203b07a9": 1,
+            "01962614-2da4-749b-98bd-516d7b1a1b7c": 1,
+            "019caf23-7979-7e51-bddd-3fdb63f99777": 1,
+            "019caf23-9b5d-70c6-8c35-f640e22c0589": 1,
+            "019caf23-8a20-727b-bc11-a4bfb0a34183": 1,
+            "019635c0-a77b-7515-8478-4629cf6398d6": 1,
+            "019caf23-bd5e-7d1f-a119-0f252ac39b31": 1,
+            "2e3cb633-ecc2-43c1-abbb-4b73f015ced9": 1,
+            "2e436732-2602-42ff-bba0-44994ea5ee5c": 1,
+            "019caf23-7f4a-794c-b191-c1ded8a6c46c": 1,
+            "019caf23-9f05-7ff2-a1c8-d82ff277d962": 1,
+            "01987b75-f6d8-7cdd-ad15-9a5bfd56eb07": 1,
+            "01962614-1ef5-71c2-bd80-8e04cc8e03a8": 1,
+            "019caf23-a1f7-77a7-93e0-14c6431456e8": 1,
+            "019caf23-7eea-7086-9375-9c6ac2f0da77": 1,
+            "019caf23-80b9-723c-80e6-2e91f3072a0e": 1,
+            "019caf23-9133-70a2-ae39-dd35452c8bab": 1,
+            "01962614-280b-7798-989b-a5c18ccb1a30": 1,
+            "019caf23-93fc-73fc-b110-6b33df332935": 1,
+            "019ee159-14a5-79ef-b7b2-133c8341e938": 1,
+            "019caf23-7de9-739f-b827-583f1180387c": 1,
+            "019caf23-7ebd-7ed7-bf06-ef415b419ebd": 1,
+            "019caf23-7b9b-7110-ba9d-55135a7ddfe6": 1,
+            "019caf23-8812-7120-ab84-26164e16c60e": 1,
+            "019635bc-02eb-7bd3-aadf-c63040100940": 1,
+            "019caf23-9471-7203-9ebe-47ab36f93ca8": 1,
+            "019caf23-8d7c-7696-bfd2-505b5d5a3b7a": 1,
+            "019aa1e7-0608-7132-ad26-f8ed0a07b753": 1,
+            "019aa1e6-f3bb-7a66-bb45-33e964c05295": 1,
+            "019635c7-1df8-7c9c-af84-29fbae201ec2": 1,
+            "01962614-4e71-7523-b78f-07c8dca4fab5": 1,
+            "019caf23-81d5-7193-bc38-24e9cd1843c4": 1,
+            "019caf23-86ae-71b8-ad8c-d028a9fbef39": 1,
+            "019aa1e8-4e9d-73b5-b05e-cdc8eceaf0f7": 1,
+            "019caf23-7bfc-7c76-9317-97c21dae5492": 1,
+            "019caf23-8985-7f72-9cd7-936e8b62f17d": 1,
+            "019caf23-94f6-7dca-b916-61a4b36a4770": 1,
+            "01962614-190b-716d-a177-c47a9e85c93a": 1,
+            "019caf23-9e0f-73c4-aaff-a86968b18081": 1,
+            "019caf23-9383-7231-bda2-a640eae047fe": 1,
+            "019caf23-9025-7860-b48a-3d85c32e528c": 1,
+            "0d5f990c-b879-4101-b038-bfa67847d526": 1,
+            "019caf23-9828-772d-bd3f-9c80e49e3554": 1,
+            "2c4e49b3-2c05-4d9a-989e-dd7ccf2bd871": 1,
+            "019caf23-85bf-7e28-b71a-0f37ed550b64": 1,
+            "019caf23-8dd9-7ea2-b817-0d1b45e52213": 1,
+            "019caf23-9264-714b-8c52-c552a938770a": 1,
+            "019aa1e6-ee90-7ee4-9b08-e094c709f414": 1,
+            "019caf23-7ae0-788c-a725-9ba4f9566b60": 1,
+            "019caf23-8b06-7ef3-bd93-a27460199c8d": 1,
+            "019ee159-0dd8-7aa6-b810-6d5580395f13": 1,
+            "019ee159-0f5b-7b1e-855c-b088e5280d73": 0,
+            "019caf23-af3b-7d85-8162-10bb05965b70": 0,
+            "019002de-9a8d-7626-824a-ffb30836c08d": 0,
+            "019ee159-0fbc-7326-bdda-34bb55f35934": 0,
+            "019caf23-adef-7742-b659-d34d68fd5c2f": 0,
+            "019caf23-78f0-7a9b-98fc-9dd85db3da56": 0,
+            "019caf23-7396-77fc-ba27-1904d7bd9b34": 0,
+            "019aa1e6-b74e-7a7c-ae12-1fc3a5fec5b0": 0,
+            "019caf23-c2ca-7ba5-9daf-f37c89bc4d6f": 0,
+            "01962614-a87b-784f-8f9a-1ab526c3e27a": 0,
+            "019caf23-b3ee-77cb-a18b-464d25935280": 0,
+            "019caf23-b5ef-71e0-84cf-f59b9b601ad5": 0,
+            "019caf23-d08d-7d87-933b-dc93499d53df": 0,
+            "019caf23-dcae-7f31-b3fe-47f6d51d2e45": 0,
+            "019caf23-ca5b-7928-b148-f167779cb981": 0,
+            "019caf23-c5ad-78ba-a79a-8a6b5f0d52a4": 0,
+            "019caf23-cc6e-7089-910d-8a0efdfe1f69": 0,
+            "019caf23-a909-7cc5-ac16-abe6206f7e6f": 0,
+            "019aa1e7-0b51-709f-9d9b-fb53200c1618": 0,
+            "019caf23-c4af-7968-aee8-2dfb7a402df1": 0,
+            "019caf23-c1a3-7026-8813-6a09ac56a1db": 0,
+            "019caf23-b8ab-7d31-bd69-78f079bbbaa1": 0,
+            "019caf23-c3b2-7c2b-a5d0-cab863ae1656": 0,
+            "019aa1e7-9d78-7321-9c3e-c90119b427cf": 0,
+            "019aa1e7-aa6e-7a14-8b70-a3d74b6321d9": 0,
+            "019caf23-deeb-7180-a287-52278d09ec07": 0,
+            "019caf23-a87a-70e0-b586-3b723ea3beb3": 0,
+            "019caf23-b650-728f-a8fb-91df32934c21": 0,
+            "019ee159-1805-7aeb-9442-75e69f332a6c": 0,
+            "019caf23-bc40-7d6f-8099-55b89439e751": 0,
+            "019caf23-cf3c-701b-96a0-586d47b469f2": 0,
+            "019aa1e6-eb31-7539-9216-c6cbf731c900": 0,
+            "019caf23-cedc-7f60-bd99-99bd7730f4cd": 0,
+            "019caf23-b974-7c1a-9606-8fa437b8297f": 0,
+            "019caf23-b325-7cd5-9ae4-19085926c313": 0,
+            "019caf23-b9dd-7c69-b754-a181ccb535b2": 0,
+            "019caf23-c272-7ead-8fd0-2386af4092fc": 0,
+            "019caf23-b908-73b9-8f10-9fcd6439f066": 0,
+            "019caf23-d0f1-7418-b02c-b95015d50ef1": 0,
+            "019caf23-cd71-7001-b84d-43f06959b625": 0,
+            "019caf23-ad84-7b7f-a8f7-83e26c81faef": 0,
+            "019ee159-0d95-7611-adcb-704ad5588652": 0,
+            "019caf23-77df-7578-900c-62b18a76267f": 0,
+            "019caf23-b7c5-7ff9-a58b-0e6e05d16907": 0,
+            "019ee159-0f12-7123-9c19-a9b2daab4a20": 0,
+            "019caf23-d211-70ba-858c-fc7c6eb2f543": 0,
+            "019ee159-18fa-7018-9cd3-ef0ca389e81c": 0,
+            "019caf23-ccfe-7425-beb1-1fc71305e490": 0,
+            "019aa1e7-a102-7996-b92a-2c592aee9438": 0,
+            "019caf23-b581-7c23-b3fd-24c1107780be": 0,
+            "019caf23-d262-752a-b7ec-55069b61fd4e": 0,
+            "019caf23-bb79-775d-b855-8dcd271bd8d6": 0,
+            "019caf23-df5f-789b-bbf2-9f00dc6193bc": 0,
+            "019aa1e8-1197-73bd-ab5d-69b4da3da695": 0,
+            "019caf23-d345-71d5-91f9-7ba1da6016b0": 0,
+            "019caf23-dcf6-77c9-b585-6d05c5bf7efe": 0,
+            "019caf23-76c0-759b-b0c5-2d2f1918c438": 0,
+            "019aa1e7-4a70-7574-9d17-c8f7875b1abe": 0,
+            "019caf23-c13f-7796-a7ee-7e5a5fc90cbc": 0,
+            "019caf23-ba44-7698-83e8-9ab834a485f2": 0,
+            "019caf23-cc9e-78d2-96e4-79230dac5715": 0,
+            "019caf23-c799-7bae-9801-3063570cb8a3": 0,
+            "019caf23-ceb9-78f0-8a64-27e2f92ff98c": 0,
+            "019caf23-b710-7d53-bede-35189a4e6500": 0,
+            "019caf23-c637-71b4-a8d5-211a41ba5e30": 0,
+            "019ee159-0d53-7154-935a-34987a480a24": 0,
+            "019caf23-c42c-75d5-850b-20a1ce7f0fe4": 0,
+            "019aa1e7-458f-7d7f-80a0-eb64561b8ccf": 0,
+            "019ee159-1105-7bba-bacc-b02537f54aa1": 0,
+            "019caf23-b864-7b0a-ba7e-c87fab9d3c56": 0,
+            "019caf23-a277-7947-a5e5-e55d626aa7dc": 0,
+            "019aa1e8-368c-7629-ad3c-747e98f4db2d": 0,
+            "019caf23-d1c3-7570-ab45-4b03af7b6f04": 0,
+            "019caf23-cc29-7654-aba8-8aaca0ed652c": 0,
+            "019caf23-bb10-7cb9-9f81-47c37669d538": 0,
+            "019caf23-cdef-7f26-bda4-788e835996cc": 0,
+            "019caf23-a1a1-799c-9c7c-35ab7bd9bc1e": 0,
+            "019caf23-b695-7c98-bfc6-9b9163429426": 0,
+            "019aa1e6-ecee-7859-8a58-c6a695efc4b5": 0,
+            "019caf23-c928-75b7-aef1-f9bbe02d15e7": 0,
+            "c127e09b-1eed-4e5a-ae3f-617cdd3b9866": 0,
+            "760b7d2d-0eba-46bd-9783-0b1f16dfba70": 0,
+            "019caf23-c9a8-7959-a1a3-b0d83b3e50e3": 0,
+            "019caf23-c214-7769-93f4-c653f5759f57": 0,
+            "019caf23-b11a-720c-af0b-15f1b1ef82a9": 0,
+            "019caf23-cae1-7ded-9fdb-b162484807ea": 0,
+            "019caf23-af8e-7c58-82e0-6b1217e8700f": 0,
+            "019caf23-96ca-7568-a3cb-01692d810231": 0,
+            "019caf23-c8c0-7918-98e1-b496cca968b5": 0,
+            "019caf23-cbaa-71f6-8464-3387e0af4dc0": 0,
+            "019caf23-ca16-7f59-86f1-712860eb68f6": 0,
+            "019caf23-cb3f-7c60-aa9e-64fff3a11bec": 0,
+            "019caf23-a728-714b-a6c6-ca2c969a854c": 0,
+            "5393f137-318e-4181-9a39-223ccae5b597": 0,
+            "019caf23-c853-7cee-a12e-948e7a84fc90": 0,
+            "019caf23-b0c2-7237-9e38-a0b52061ddf0": 0,
+            "019caf23-c52e-7253-b553-17a4fcd72ffd": 0,
+            "019aa1e7-39f3-7107-a5ac-ee1f17551b35": 0,
+            "019caf23-d166-7cb6-b041-7ce793e0c9b4": 0,
+            "132e5e74-caf8-45b5-bc55-956c32e50af1": 0,
+            "019aa1e6-d536-7fd3-a87d-27b5351386f3": 0,
+            "019caf23-a982-7f23-8c3a-842aae55bf1e": 0,
+            "019caf23-ddc5-7113-bd8d-45225cd186f6": 0,
+            "019ee159-0ef3-73ea-b472-bc2b67f32294": 0,
+            "019caf23-b82f-7b67-99fc-b64f697a0b6e": 0,
+            "019caf23-d01f-7573-8506-db5e0f290d5e": 0,
+            "019caf23-ce64-73c5-bad0-1b7b0570e7c5": 0,
+            "019caf23-c745-71e2-9c6e-7291123e215a": 0,
+            "019caf23-90e6-7635-bf00-19dd890f6bdd": 0,
+            "019caf23-992f-75a9-a099-6482f92e10fe": 0,
+            "019caf23-b50a-7cc7-9bd5-f1a4d202d5fb": 0,
+            "019caf23-c7e3-7e99-8d1e-cfe492b977b2": 0,
+            "019caf23-cfb2-7b25-a138-7853bce8460d": 0,
+            "019caf23-baa5-772f-acd1-4ec8bd049508": 0,
+            "019caf23-c814-7e98-9f6e-08068f063771": 0,
+            "019caf23-bbe6-7291-ab6c-ebff7f89ee34": 0,
+            "019caf23-b760-7938-9161-68ff27f4c4ed": 0,
+            "019caf23-c6dc-7bba-a534-638a9a50fc2e": 0,
+            "019caf23-b475-7b54-8de1-5e26b02d7b2b": 0,
+            "019ee159-03ad-7e81-9d44-e574852cc7c7": 0,
+            "019ee159-0385-7c23-aaa9-367d897d08c7": 0,
+            "019ee159-03d3-7276-97b2-10add3a5ab64": 0,
+            "019002df-b1ec-7044-a9c8-cdb4ee31c6a1": 0,
+            "019caf23-7535-7806-be57-91065f2f8f95": 0,
+            "019caf23-7614-76f5-9005-8616785ae80d": 0,
+            "019ee159-0d80-75db-af2e-427c0be4074a": 0,
+            "019ee159-02ec-7ab9-aba6-2f7c5ef56e9a": 0,
+            "019caf23-b250-708b-9e2b-e9ad8498a7cd": 0
+        },
+        "OT_Identifier": "b941db85-e85f-4650-9cc8-fb121f8e86d0",
+        "OT_AlwaysActiveIds": {
+            "groups": [
+                "C0001"
+            ],
+            "sdks": [
+                "019caf23-8148-7505-b873-9955f78637a9",
+                "019caf23-7a89-7436-9352-a1e29df059cb",
+                "6f013574-cf81-4974-84c4-7b622eaf6978",
+                "019caf23-8a99-7c6a-bc51-afb68801ceb6",
+                "019caf23-8323-7dfb-b8be-fcf07856745d",
+                "b4dadf0e-d504-469f-89a9-83f3ae70a5c2",
+                "f319bf60-229e-4fd8-b56a-3b3f4ac95a76",
+                "019aa1e6-9ab9-7526-a63d-d23aae7ad85c",
+                "019caf23-8ce9-71dc-abe8-e955a51587d8",
+                "019caf23-7c70-74d7-a589-3554c5d5bf23",
+                "019caf23-9e5d-7fe2-a0b3-e444d83cbec8",
+                "019caf23-9190-79d0-8ad6-10ce1c9b793f",
+                "019caf23-7f79-7eff-9503-45ed154a22bc",
+                "019aa1e7-2886-75a6-b5de-66d757b85fb4",
+                "019caf23-79f1-75ec-b9ef-9a2ad8ef41e7",
+                "019caf23-a04d-7916-91e5-817e8d44646e",
+                "019caf23-bec1-7488-8574-63c1ae5575ea",
+                "07806520-067f-427f-820d-3fdfde0fbfd2",
+                "019caf23-98b9-7e31-bc7f-3cd29bbb83b1",
+                "019caf23-9db7-7b64-a744-76800e7da7e5",
+                "019caf23-7b39-7b6c-b162-9c7b8d0d7a87",
+                "019caf23-9a58-72d3-93a6-8634aa3cf05b",
+                "019caf23-7db3-7880-a23a-fac2c6b028a2",
+                "019caf23-965d-710f-9bd0-f50b57e1804b",
+                "019aa1e7-f3d2-76d4-a701-fe05adb4bc85",
+                "019caf23-91c0-7587-a86d-ddb506d1fc2c",
+                "019caf23-9bcd-7ca1-9bf4-5b9b87483400",
+                "019caf23-9c49-7425-ac09-7636e3bf3a8a",
+                "019caf23-bffc-73a9-bbdd-e81181ed2656",
+                "019caf23-9c64-750a-9253-d79612dca623",
+                "019caf23-88f9-7abf-8b7b-8dd8b0130b24",
+                "019caf23-bf28-796d-a896-3fd86508feb4",
+                "019caf23-8f32-70a2-a427-5a4e01843b81",
+                "01962614-100e-781c-9758-8ab5d2bf04a5",
+                "1cb54a39-38c1-4d93-876c-b60213b9d54d",
+                "9c614c1e-031a-4870-8849-1fc2842019b9",
+                "019caf23-7e59-7023-b89a-d89c3805800a",
+                "eb5854ba-f08d-4aca-a111-da933ddeafeb",
+                "019caf23-a478-729d-8f65-4ff9a14928fd",
+                "019caf23-9ea6-7b73-b9eb-626a9cb429eb",
+                "019caf23-8700-7dff-b8cd-5de1aeb74615",
+                "019caf23-956a-7fec-943c-d9251135de3e",
+                "019caf23-9d0e-71ea-956c-f4cc0c6d32f1",
+                "019caf23-9e2b-7f47-b265-792362f74c95",
+                "019caf23-9794-7953-b614-d98c2276b8d8",
+                "019caf23-8fad-7738-aa83-f84ea137e16c",
+                "019caf23-83c5-7584-b79d-1f34988c3299",
+                "9eca6d66-6a30-4596-9ee3-e83f7d012086",
+                "019caf23-7e18-726a-9d3c-a96750183cab",
+                "d5e67b55-c7c4-4eff-bc75-5b4ab903f210",
+                "019aa1e8-0e3e-7b26-8103-62014ecb5697",
+                "019caf23-7d4e-77c6-8467-3dc4a9bed546",
+                "019635c7-9fc7-74ce-b997-cbbfa63d42c5",
+                "019caf23-a55d-7efc-8817-caa5f726726a",
+                "01987b75-fe9a-730f-9b3d-61ae71c1282e",
+                "01966410-4aed-7797-8863-2c7fd1dc1363",
+                "019caf23-bd0b-7050-a464-be4448dd0ee1",
+                "8276054b-5e76-4858-ba76-62ad462bc74b",
+                "019caf23-8049-7f89-85ff-0c97199012be",
+                "019caf23-9725-7288-b108-37eba820ea49",
+                "019635c4-5bb4-70f4-bb3a-ec47dde2b87f",
+                "019caf23-9081-776f-a622-0ccf0b1c9d67",
+                "318acb51-e734-4e8e-b638-6b324e0d1c4f",
+                "019caf23-a490-7b0e-bd18-30c702f68fcd",
+                "019ee159-0e46-7a10-aad4-2ec254c962a3",
+                "019635c3-d066-7414-9c3b-5d81ce596b84",
+                "019caf23-9dd8-7399-ba56-e5b8ddef0814",
+                "019caf23-8ecd-7861-9ce1-a1b54303e85c",
+                "019caf23-8889-72f0-9ac8-e51ffea99b8c",
+                "019caf23-9cdb-77fa-abd2-98cc52e9d6b7",
+                "019aa1e7-62de-76e4-a5ce-9d5705f3853c",
+                "019caf23-910a-78b9-b73c-37f58722fa34",
+                "01962614-3351-77ca-b949-e50950c689ec",
+                "019caf23-bdd6-7a31-ba27-56d70d2dd7f9",
+                "019635cf-5be2-7043-a510-eab2a6241201",
+                "019caf23-ad2c-7c46-a494-8e1369c9de82",
+                "019caf23-9d44-7bc8-935d-707ceff6d5e5",
+                "01962614-1a2a-7143-804b-8326a2a67820",
+                "01962614-7349-71dd-b3e9-ef527b1796c8",
+                "452424bc-282c-4750-848d-8a538b9da354",
+                "019caf23-7fd4-73f9-9818-8e1aa5ad1403",
+                "019aa1e6-e75b-751c-8184-d168433982a9",
+                "019caf23-863e-7d58-b113-6e60c6e421d6",
+                "019caf23-a3b8-7716-8ec3-754eacbb154f",
+                "019caf23-ca87-7745-b2f8-e871ee77a2a4",
+                "019caf23-879c-7a26-b4f2-dd2b853ba11b",
+                "019aa1e7-477a-7bb1-b3a8-e49c39f1e755",
+                "019aa1e7-e28e-7e6d-a844-55f5c85b8e72",
+                "01962614-0916-7215-8c4a-412232e2fce8",
+                "019caf23-a62d-79ab-a559-ebb25138c3e8",
+                "019caf23-9ca0-7c64-be86-687920318148",
+                "019caf23-8b88-7106-ba5a-6d4b6b569679",
+                "019caf23-9200-779d-9739-719613b2cdc8",
+                "08c3eecf-b385-4685-ae98-652d99cbe1a5",
+                "019caf23-84e0-7529-b0cd-215f45c71251",
+                "019aa1e6-c635-74e1-8475-a5db361a7e83",
+                "019aa1e6-bfc5-7db7-8397-84184bae8b14",
+                "019caf23-7ce3-784e-860c-c06828457575",
+                "019caf23-8e42-73e1-8902-1c0da254838f",
+                "019caf23-a0d7-7d88-9e1c-57211ed37254",
+                "019caf23-8d49-727e-9333-442c31c178aa",
+                "019aa1e7-0e0a-7116-acfd-dbbdac7fd72f",
+                "13e98143-7567-4d58-8b72-c390b5f69bee",
+                "019aa1e7-8a55-74b8-8771-fa528cef5b51",
+                "019caf23-95ec-78f8-88e8-f28e2c0fe9cf",
+                "019caf23-9e45-7866-8761-e1ad4a9e2211",
+                "019aa1e7-43a3-7210-ae79-5a57e271e353",
+                "019caf23-c05a-7f5e-a473-8f616187e8b6",
+                "019caf23-9d8f-75a9-ae1f-d90b285bbc44",
+                "019caf23-b6f0-76a8-8a36-9f79203b07a9",
+                "01962614-2da4-749b-98bd-516d7b1a1b7c",
+                "019caf23-7979-7e51-bddd-3fdb63f99777",
+                "019caf23-9b5d-70c6-8c35-f640e22c0589",
+                "019caf23-8a20-727b-bc11-a4bfb0a34183",
+                "019635c0-a77b-7515-8478-4629cf6398d6",
+                "019caf23-bd5e-7d1f-a119-0f252ac39b31",
+                "2e3cb633-ecc2-43c1-abbb-4b73f015ced9",
+                "2e436732-2602-42ff-bba0-44994ea5ee5c",
+                "019caf23-7f4a-794c-b191-c1ded8a6c46c",
+                "019caf23-9f05-7ff2-a1c8-d82ff277d962",
+                "01987b75-f6d8-7cdd-ad15-9a5bfd56eb07",
+                "01962614-1ef5-71c2-bd80-8e04cc8e03a8",
+                "019caf23-a1f7-77a7-93e0-14c6431456e8",
+                "019caf23-7eea-7086-9375-9c6ac2f0da77",
+                "019caf23-80b9-723c-80e6-2e91f3072a0e",
+                "019caf23-9133-70a2-ae39-dd35452c8bab",
+                "01962614-280b-7798-989b-a5c18ccb1a30",
+                "019caf23-93fc-73fc-b110-6b33df332935",
+                "019ee159-14a5-79ef-b7b2-133c8341e938",
+                "019caf23-7de9-739f-b827-583f1180387c",
+                "019caf23-7ebd-7ed7-bf06-ef415b419ebd",
+                "019caf23-7b9b-7110-ba9d-55135a7ddfe6",
+                "019caf23-8812-7120-ab84-26164e16c60e",
+                "019635bc-02eb-7bd3-aadf-c63040100940",
+                "019caf23-9471-7203-9ebe-47ab36f93ca8",
+                "019caf23-8d7c-7696-bfd2-505b5d5a3b7a",
+                "019aa1e7-0608-7132-ad26-f8ed0a07b753",
+                "019aa1e6-f3bb-7a66-bb45-33e964c05295",
+                "019635c7-1df8-7c9c-af84-29fbae201ec2",
+                "01962614-4e71-7523-b78f-07c8dca4fab5",
+                "019caf23-81d5-7193-bc38-24e9cd1843c4",
+                "019caf23-86ae-71b8-ad8c-d028a9fbef39",
+                "019aa1e8-4e9d-73b5-b05e-cdc8eceaf0f7",
+                "019caf23-7bfc-7c76-9317-97c21dae5492",
+                "019caf23-8985-7f72-9cd7-936e8b62f17d",
+                "019caf23-94f6-7dca-b916-61a4b36a4770",
+                "01962614-190b-716d-a177-c47a9e85c93a",
+                "019caf23-9e0f-73c4-aaff-a86968b18081",
+                "019caf23-9383-7231-bda2-a640eae047fe",
+                "019caf23-9025-7860-b48a-3d85c32e528c",
+                "0d5f990c-b879-4101-b038-bfa67847d526",
+                "019caf23-9828-772d-bd3f-9c80e49e3554",
+                "2c4e49b3-2c05-4d9a-989e-dd7ccf2bd871",
+                "019caf23-85bf-7e28-b71a-0f37ed550b64",
+                "019caf23-8dd9-7ea2-b817-0d1b45e52213",
+                "019caf23-9264-714b-8c52-c552a938770a",
+                "019aa1e6-ee90-7ee4-9b08-e094c709f414",
+                "019caf23-7ae0-788c-a725-9ba4f9566b60",
+                "019caf23-8b06-7ef3-bd93-a27460199c8d",
+                "019ee159-0dd8-7aa6-b810-6d5580395f13"
+            ]
+        }
+    },
+    "groupsHierarchy": {
+        "C0001": {
+            "sdks": [
+                "019caf23-8148-7505-b873-9955f78637a9",
+                "019caf23-7a89-7436-9352-a1e29df059cb",
+                "6f013574-cf81-4974-84c4-7b622eaf6978",
+                "019caf23-8a99-7c6a-bc51-afb68801ceb6",
+                "019caf23-8323-7dfb-b8be-fcf07856745d",
+                "b4dadf0e-d504-469f-89a9-83f3ae70a5c2",
+                "f319bf60-229e-4fd8-b56a-3b3f4ac95a76",
+                "019aa1e6-9ab9-7526-a63d-d23aae7ad85c",
+                "019caf23-8ce9-71dc-abe8-e955a51587d8",
+                "019caf23-7c70-74d7-a589-3554c5d5bf23",
+                "019caf23-9e5d-7fe2-a0b3-e444d83cbec8",
+                "019caf23-9190-79d0-8ad6-10ce1c9b793f",
+                "019caf23-7f79-7eff-9503-45ed154a22bc",
+                "019aa1e7-2886-75a6-b5de-66d757b85fb4",
+                "019caf23-79f1-75ec-b9ef-9a2ad8ef41e7",
+                "019caf23-a04d-7916-91e5-817e8d44646e",
+                "019caf23-bec1-7488-8574-63c1ae5575ea",
+                "07806520-067f-427f-820d-3fdfde0fbfd2",
+                "019caf23-98b9-7e31-bc7f-3cd29bbb83b1",
+                "019caf23-9db7-7b64-a744-76800e7da7e5",
+                "019caf23-7b39-7b6c-b162-9c7b8d0d7a87",
+                "019caf23-9a58-72d3-93a6-8634aa3cf05b",
+                "019caf23-7db3-7880-a23a-fac2c6b028a2",
+                "019caf23-965d-710f-9bd0-f50b57e1804b",
+                "019aa1e7-f3d2-76d4-a701-fe05adb4bc85",
+                "019caf23-91c0-7587-a86d-ddb506d1fc2c",
+                "019caf23-9bcd-7ca1-9bf4-5b9b87483400",
+                "019caf23-9c49-7425-ac09-7636e3bf3a8a",
+                "019caf23-bffc-73a9-bbdd-e81181ed2656",
+                "019caf23-9c64-750a-9253-d79612dca623",
+                "019caf23-88f9-7abf-8b7b-8dd8b0130b24",
+                "019caf23-bf28-796d-a896-3fd86508feb4",
+                "019caf23-8f32-70a2-a427-5a4e01843b81",
+                "01962614-100e-781c-9758-8ab5d2bf04a5",
+                "1cb54a39-38c1-4d93-876c-b60213b9d54d",
+                "9c614c1e-031a-4870-8849-1fc2842019b9",
+                "019caf23-7e59-7023-b89a-d89c3805800a",
+                "eb5854ba-f08d-4aca-a111-da933ddeafeb",
+                "019caf23-a478-729d-8f65-4ff9a14928fd",
+                "019caf23-9ea6-7b73-b9eb-626a9cb429eb",
+                "019caf23-8700-7dff-b8cd-5de1aeb74615",
+                "019caf23-956a-7fec-943c-d9251135de3e",
+                "019caf23-9d0e-71ea-956c-f4cc0c6d32f1",
+                "019caf23-9e2b-7f47-b265-792362f74c95",
+                "019caf23-9794-7953-b614-d98c2276b8d8",
+                "019caf23-8fad-7738-aa83-f84ea137e16c",
+                "019caf23-83c5-7584-b79d-1f34988c3299",
+                "9eca6d66-6a30-4596-9ee3-e83f7d012086",
+                "019caf23-7e18-726a-9d3c-a96750183cab",
+                "d5e67b55-c7c4-4eff-bc75-5b4ab903f210",
+                "019aa1e8-0e3e-7b26-8103-62014ecb5697",
+                "019caf23-7d4e-77c6-8467-3dc4a9bed546",
+                "019635c7-9fc7-74ce-b997-cbbfa63d42c5",
+                "019caf23-a55d-7efc-8817-caa5f726726a",
+                "01987b75-fe9a-730f-9b3d-61ae71c1282e",
+                "01966410-4aed-7797-8863-2c7fd1dc1363",
+                "019caf23-bd0b-7050-a464-be4448dd0ee1",
+                "8276054b-5e76-4858-ba76-62ad462bc74b",
+                "019caf23-8049-7f89-85ff-0c97199012be",
+                "019caf23-9725-7288-b108-37eba820ea49",
+                "019635c4-5bb4-70f4-bb3a-ec47dde2b87f",
+                "019caf23-9081-776f-a622-0ccf0b1c9d67",
+                "318acb51-e734-4e8e-b638-6b324e0d1c4f",
+                "019caf23-a490-7b0e-bd18-30c702f68fcd",
+                "019ee159-0e46-7a10-aad4-2ec254c962a3",
+                "019635c3-d066-7414-9c3b-5d81ce596b84",
+                "019caf23-9dd8-7399-ba56-e5b8ddef0814",
+                "019caf23-8ecd-7861-9ce1-a1b54303e85c",
+                "019caf23-8889-72f0-9ac8-e51ffea99b8c",
+                "019caf23-9cdb-77fa-abd2-98cc52e9d6b7",
+                "019aa1e7-62de-76e4-a5ce-9d5705f3853c",
+                "019caf23-910a-78b9-b73c-37f58722fa34",
+                "01962614-3351-77ca-b949-e50950c689ec",
+                "019caf23-bdd6-7a31-ba27-56d70d2dd7f9",
+                "019635cf-5be2-7043-a510-eab2a6241201",
+                "019caf23-ad2c-7c46-a494-8e1369c9de82",
+                "019caf23-9d44-7bc8-935d-707ceff6d5e5",
+                "01962614-1a2a-7143-804b-8326a2a67820",
+                "01962614-7349-71dd-b3e9-ef527b1796c8",
+                "452424bc-282c-4750-848d-8a538b9da354",
+                "019caf23-7fd4-73f9-9818-8e1aa5ad1403",
+                "019aa1e6-e75b-751c-8184-d168433982a9",
+                "019caf23-863e-7d58-b113-6e60c6e421d6",
+                "019caf23-a3b8-7716-8ec3-754eacbb154f",
+                "019caf23-ca87-7745-b2f8-e871ee77a2a4",
+                "019caf23-879c-7a26-b4f2-dd2b853ba11b",
+                "019aa1e7-477a-7bb1-b3a8-e49c39f1e755",
+                "019aa1e7-e28e-7e6d-a844-55f5c85b8e72",
+                "01962614-0916-7215-8c4a-412232e2fce8",
+                "019caf23-a62d-79ab-a559-ebb25138c3e8",
+                "019caf23-9ca0-7c64-be86-687920318148",
+                "019caf23-8b88-7106-ba5a-6d4b6b569679",
+                "019caf23-9200-779d-9739-719613b2cdc8",
+                "08c3eecf-b385-4685-ae98-652d99cbe1a5",
+                "019caf23-84e0-7529-b0cd-215f45c71251",
+                "019aa1e6-c635-74e1-8475-a5db361a7e83",
+                "019aa1e6-bfc5-7db7-8397-84184bae8b14",
+                "019caf23-7ce3-784e-860c-c06828457575",
+                "019caf23-8e42-73e1-8902-1c0da254838f",
+                "019caf23-a0d7-7d88-9e1c-57211ed37254",
+                "019caf23-8d49-727e-9333-442c31c178aa",
+                "019aa1e7-0e0a-7116-acfd-dbbdac7fd72f",
+                "13e98143-7567-4d58-8b72-c390b5f69bee",
+                "019aa1e7-8a55-74b8-8771-fa528cef5b51",
+                "019caf23-95ec-78f8-88e8-f28e2c0fe9cf",
+                "019caf23-9e45-7866-8761-e1ad4a9e2211",
+                "019aa1e7-43a3-7210-ae79-5a57e271e353",
+                "019caf23-c05a-7f5e-a473-8f616187e8b6",
+                "019caf23-9d8f-75a9-ae1f-d90b285bbc44",
+                "019caf23-b6f0-76a8-8a36-9f79203b07a9",
+                "01962614-2da4-749b-98bd-516d7b1a1b7c",
+                "019caf23-7979-7e51-bddd-3fdb63f99777",
+                "019caf23-9b5d-70c6-8c35-f640e22c0589",
+                "019caf23-8a20-727b-bc11-a4bfb0a34183",
+                "019635c0-a77b-7515-8478-4629cf6398d6",
+                "019caf23-bd5e-7d1f-a119-0f252ac39b31",
+                "2e3cb633-ecc2-43c1-abbb-4b73f015ced9",
+                "2e436732-2602-42ff-bba0-44994ea5ee5c",
+                "019caf23-7f4a-794c-b191-c1ded8a6c46c",
+                "019caf23-9f05-7ff2-a1c8-d82ff277d962",
+                "01987b75-f6d8-7cdd-ad15-9a5bfd56eb07",
+                "01962614-1ef5-71c2-bd80-8e04cc8e03a8",
+                "019caf23-a1f7-77a7-93e0-14c6431456e8",
+                "019caf23-7eea-7086-9375-9c6ac2f0da77",
+                "019caf23-80b9-723c-80e6-2e91f3072a0e",
+                "019caf23-9133-70a2-ae39-dd35452c8bab",
+                "01962614-280b-7798-989b-a5c18ccb1a30",
+                "019caf23-93fc-73fc-b110-6b33df332935",
+                "019ee159-14a5-79ef-b7b2-133c8341e938",
+                "019caf23-7de9-739f-b827-583f1180387c",
+                "019caf23-7ebd-7ed7-bf06-ef415b419ebd",
+                "019caf23-7b9b-7110-ba9d-55135a7ddfe6",
+                "019caf23-8812-7120-ab84-26164e16c60e",
+                "019635bc-02eb-7bd3-aadf-c63040100940",
+                "019caf23-9471-7203-9ebe-47ab36f93ca8",
+                "019caf23-8d7c-7696-bfd2-505b5d5a3b7a",
+                "019aa1e7-0608-7132-ad26-f8ed0a07b753",
+                "019aa1e6-f3bb-7a66-bb45-33e964c05295",
+                "019635c7-1df8-7c9c-af84-29fbae201ec2",
+                "01962614-4e71-7523-b78f-07c8dca4fab5",
+                "019caf23-81d5-7193-bc38-24e9cd1843c4",
+                "019caf23-86ae-71b8-ad8c-d028a9fbef39",
+                "019aa1e8-4e9d-73b5-b05e-cdc8eceaf0f7",
+                "019caf23-7bfc-7c76-9317-97c21dae5492",
+                "019caf23-8985-7f72-9cd7-936e8b62f17d",
+                "019caf23-94f6-7dca-b916-61a4b36a4770",
+                "01962614-190b-716d-a177-c47a9e85c93a",
+                "019caf23-9e0f-73c4-aaff-a86968b18081",
+                "019caf23-9383-7231-bda2-a640eae047fe",
+                "019caf23-9025-7860-b48a-3d85c32e528c",
+                "0d5f990c-b879-4101-b038-bfa67847d526",
+                "019caf23-9828-772d-bd3f-9c80e49e3554",
+                "2c4e49b3-2c05-4d9a-989e-dd7ccf2bd871",
+                "019caf23-85bf-7e28-b71a-0f37ed550b64",
+                "019caf23-8dd9-7ea2-b817-0d1b45e52213",
+                "019caf23-9264-714b-8c52-c552a938770a",
+                "019aa1e6-ee90-7ee4-9b08-e094c709f414",
+                "019caf23-7ae0-788c-a725-9ba4f9566b60",
+                "019caf23-8b06-7ef3-bd93-a27460199c8d",
+                "019ee159-0dd8-7aa6-b810-6d5580395f13"
+            ]
+        },
+        "C0002": {
+            "sdks": [
+                "019ee159-0f5b-7b1e-855c-b088e5280d73",
+                "019caf23-af3b-7d85-8162-10bb05965b70",
+                "019002de-9a8d-7626-824a-ffb30836c08d",
+                "019ee159-0fbc-7326-bdda-34bb55f35934",
+                "019caf23-adef-7742-b659-d34d68fd5c2f",
+                "019caf23-78f0-7a9b-98fc-9dd85db3da56",
+                "019caf23-7396-77fc-ba27-1904d7bd9b34"
+            ]
+        },
+        "C0003": {
+            "sdks": [
+                "019aa1e6-b74e-7a7c-ae12-1fc3a5fec5b0",
+                "019caf23-c2ca-7ba5-9daf-f37c89bc4d6f",
+                "01962614-a87b-784f-8f9a-1ab526c3e27a",
+                "019caf23-b3ee-77cb-a18b-464d25935280",
+                "019caf23-b5ef-71e0-84cf-f59b9b601ad5",
+                "019caf23-d08d-7d87-933b-dc93499d53df",
+                "019caf23-dcae-7f31-b3fe-47f6d51d2e45",
+                "019caf23-ca5b-7928-b148-f167779cb981",
+                "019caf23-c5ad-78ba-a79a-8a6b5f0d52a4",
+                "019caf23-cc6e-7089-910d-8a0efdfe1f69",
+                "019caf23-a909-7cc5-ac16-abe6206f7e6f",
+                "019aa1e7-0b51-709f-9d9b-fb53200c1618",
+                "019caf23-c4af-7968-aee8-2dfb7a402df1",
+                "019caf23-c1a3-7026-8813-6a09ac56a1db",
+                "019caf23-b8ab-7d31-bd69-78f079bbbaa1",
+                "019caf23-c3b2-7c2b-a5d0-cab863ae1656",
+                "019aa1e7-9d78-7321-9c3e-c90119b427cf",
+                "019aa1e7-aa6e-7a14-8b70-a3d74b6321d9",
+                "019caf23-deeb-7180-a287-52278d09ec07",
+                "019caf23-a87a-70e0-b586-3b723ea3beb3",
+                "019caf23-b650-728f-a8fb-91df32934c21",
+                "019ee159-1805-7aeb-9442-75e69f332a6c",
+                "019caf23-bc40-7d6f-8099-55b89439e751",
+                "019caf23-cf3c-701b-96a0-586d47b469f2",
+                "019aa1e6-eb31-7539-9216-c6cbf731c900",
+                "019caf23-cedc-7f60-bd99-99bd7730f4cd",
+                "019caf23-b974-7c1a-9606-8fa437b8297f",
+                "019caf23-b325-7cd5-9ae4-19085926c313",
+                "019caf23-b9dd-7c69-b754-a181ccb535b2",
+                "019caf23-c272-7ead-8fd0-2386af4092fc",
+                "019caf23-b908-73b9-8f10-9fcd6439f066",
+                "019caf23-d0f1-7418-b02c-b95015d50ef1",
+                "019caf23-cd71-7001-b84d-43f06959b625",
+                "019caf23-ad84-7b7f-a8f7-83e26c81faef",
+                "019ee159-0d95-7611-adcb-704ad5588652",
+                "019caf23-77df-7578-900c-62b18a76267f",
+                "019caf23-b7c5-7ff9-a58b-0e6e05d16907",
+                "019ee159-0f12-7123-9c19-a9b2daab4a20",
+                "019caf23-d211-70ba-858c-fc7c6eb2f543",
+                "019ee159-18fa-7018-9cd3-ef0ca389e81c",
+                "019caf23-ccfe-7425-beb1-1fc71305e490",
+                "019aa1e7-a102-7996-b92a-2c592aee9438",
+                "019caf23-b581-7c23-b3fd-24c1107780be",
+                "019caf23-d262-752a-b7ec-55069b61fd4e",
+                "019caf23-bb79-775d-b855-8dcd271bd8d6",
+                "019caf23-df5f-789b-bbf2-9f00dc6193bc",
+                "019aa1e8-1197-73bd-ab5d-69b4da3da695",
+                "019caf23-d345-71d5-91f9-7ba1da6016b0",
+                "019caf23-dcf6-77c9-b585-6d05c5bf7efe",
+                "019caf23-76c0-759b-b0c5-2d2f1918c438",
+                "019aa1e7-4a70-7574-9d17-c8f7875b1abe",
+                "019caf23-c13f-7796-a7ee-7e5a5fc90cbc",
+                "019caf23-ba44-7698-83e8-9ab834a485f2",
+                "019caf23-cc9e-78d2-96e4-79230dac5715",
+                "019caf23-c799-7bae-9801-3063570cb8a3",
+                "019caf23-ceb9-78f0-8a64-27e2f92ff98c",
+                "019caf23-b710-7d53-bede-35189a4e6500",
+                "019caf23-c637-71b4-a8d5-211a41ba5e30",
+                "019ee159-0d53-7154-935a-34987a480a24",
+                "019caf23-c42c-75d5-850b-20a1ce7f0fe4",
+                "019aa1e7-458f-7d7f-80a0-eb64561b8ccf",
+                "019ee159-1105-7bba-bacc-b02537f54aa1",
+                "019caf23-b864-7b0a-ba7e-c87fab9d3c56",
+                "019caf23-a277-7947-a5e5-e55d626aa7dc",
+                "019aa1e8-368c-7629-ad3c-747e98f4db2d",
+                "019caf23-d1c3-7570-ab45-4b03af7b6f04",
+                "019caf23-cc29-7654-aba8-8aaca0ed652c",
+                "019caf23-bb10-7cb9-9f81-47c37669d538",
+                "019caf23-cdef-7f26-bda4-788e835996cc",
+                "019caf23-a1a1-799c-9c7c-35ab7bd9bc1e",
+                "019caf23-b695-7c98-bfc6-9b9163429426",
+                "019aa1e6-ecee-7859-8a58-c6a695efc4b5",
+                "019caf23-c928-75b7-aef1-f9bbe02d15e7",
+                "c127e09b-1eed-4e5a-ae3f-617cdd3b9866",
+                "760b7d2d-0eba-46bd-9783-0b1f16dfba70",
+                "019caf23-c9a8-7959-a1a3-b0d83b3e50e3",
+                "019caf23-c214-7769-93f4-c653f5759f57",
+                "019caf23-b11a-720c-af0b-15f1b1ef82a9",
+                "019caf23-cae1-7ded-9fdb-b162484807ea",
+                "019caf23-af8e-7c58-82e0-6b1217e8700f",
+                "019caf23-96ca-7568-a3cb-01692d810231",
+                "019caf23-c8c0-7918-98e1-b496cca968b5",
+                "019caf23-cbaa-71f6-8464-3387e0af4dc0",
+                "019caf23-ca16-7f59-86f1-712860eb68f6",
+                "019caf23-cb3f-7c60-aa9e-64fff3a11bec",
+                "019caf23-a728-714b-a6c6-ca2c969a854c",
+                "5393f137-318e-4181-9a39-223ccae5b597",
+                "019caf23-c853-7cee-a12e-948e7a84fc90",
+                "019caf23-b0c2-7237-9e38-a0b52061ddf0",
+                "019caf23-c52e-7253-b553-17a4fcd72ffd",
+                "019aa1e7-39f3-7107-a5ac-ee1f17551b35",
+                "019caf23-d166-7cb6-b041-7ce793e0c9b4",
+                "132e5e74-caf8-45b5-bc55-956c32e50af1",
+                "019aa1e6-d536-7fd3-a87d-27b5351386f3",
+                "019caf23-a982-7f23-8c3a-842aae55bf1e",
+                "019caf23-ddc5-7113-bd8d-45225cd186f6",
+                "019ee159-0ef3-73ea-b472-bc2b67f32294",
+                "019caf23-b82f-7b67-99fc-b64f697a0b6e",
+                "019caf23-d01f-7573-8506-db5e0f290d5e",
+                "019caf23-ce64-73c5-bad0-1b7b0570e7c5",
+                "019caf23-c745-71e2-9c6e-7291123e215a",
+                "019caf23-90e6-7635-bf00-19dd890f6bdd",
+                "019caf23-992f-75a9-a099-6482f92e10fe",
+                "019caf23-b50a-7cc7-9bd5-f1a4d202d5fb",
+                "019caf23-c7e3-7e99-8d1e-cfe492b977b2",
+                "019caf23-cfb2-7b25-a138-7853bce8460d",
+                "019caf23-baa5-772f-acd1-4ec8bd049508",
+                "019caf23-c814-7e98-9f6e-08068f063771",
+                "019caf23-bbe6-7291-ab6c-ebff7f89ee34",
+                "019caf23-b760-7938-9161-68ff27f4c4ed",
+                "019caf23-c6dc-7bba-a534-638a9a50fc2e",
+                "019caf23-b475-7b54-8de1-5e26b02d7b2b"
+            ]
+        },
+        "C0004": {
+            "sdks": [
+                "019ee159-03ad-7e81-9d44-e574852cc7c7",
+                "019ee159-0385-7c23-aaa9-367d897d08c7",
+                "019ee159-03d3-7276-97b2-10add3a5ab64",
+                "019002df-b1ec-7044-a9c8-cdb4ee31c6a1",
+                "019caf23-7535-7806-be57-91065f2f8f95",
+                "019caf23-7614-76f5-9005-8616785ae80d",
+                "019ee159-0d80-75db-af2e-427c0be4074a",
+                "019ee159-02ec-7ab9-aba6-2f7c5ef56e9a",
+                "019caf23-b250-708b-9e2b-e9ad8498a7cd"
+            ]
+        }
+    },
+    "otConsentString": "eyJsYXN0TGF1bmNoRGF0ZSI6MTc5MDYzNTQ3Mjk3OCwic2hvdWxkU2hvd0Jhbm5lciI6MSwiZHNJZCI6ImI5NDFkYjg1LWU4NWYtNDY1MC05Y2M4LWZiMTIxZjhlODZkMCIsImFwcElkIjoiOTk0ZjE5MTItMzdlMC00OGU4LThiMDgtMTcxMGZjNmY2ZDdiIiwiY2RuIjoiY2RuLmNvb2tpZWxhdy5vcmciLCJpc0Fub255bW91cyI6MSwiZXhwaXJ5RGF0ZSI6bnVsbCwiY291bnRyeUNvZGUiOiJGUiIsInJlZ2lvbkNvZGUiOiIiLCJncm91cENvbnNlbnRzIjp7IkMwMDAxIjoxLCJDMDAwMiI6MCwiQzAwMDMiOjAsIkMwMDA0IjowfSwic2RrQ29uc2VudHMiOnsiMDE5Y2FmMjMtODE0OC03NTA1LWI4NzMtOTk1NWY3ODYzN2E5IjoxLCIwMTljYWYyMy03YTg5LTc0MzYtOTM1Mi1hMWUyOWRmMDU5Y2IiOjEsIjZmMDEzNTc0LWNmODEtNDk3NC04NGM0LTdiNjIyZWFmNjk3OCI6MSwiMDE5Y2FmMjMtOGE5OS03YzZhLWJjNTEtYWZiNjg4MDFjZWI2IjoxLCIwMTljYWYyMy04MzIzLTdkZmItYjhiZS1mY2YwNzg1Njc0NWQiOjEsImI0ZGFkZjBlLWQ1MDQtNDY5Zi04OWE5LTgzZjNhZTcwYTVjMiI6MSwiZjMxOWJmNjAtMjI5ZS00ZmQ4LWI1NmEtM2IzZjRhYzk1YTc2IjoxLCIwMTlhYTFlNi05YWI5LTc1MjYtYTYzZC1kMjNhYWU3YWQ4NWMiOjEsIjAxOWNhZjIzLThjZTktNzFkYy1hYmU4LWU5NTVhNTE1ODdkOCI6MSwiMDE5Y2FmMjMtN2M3MC03NGQ3LWE1ODktMzU1NGM1ZDViZjIzIjoxLCIwMTljYWYyMy05ZTVkLTdmZTItYTBiMy1lNDQ0ZDgzY2JlYzgiOjEsIjAxOWNhZjIzLTkxOTAtNzlkMC04YWQ2LTEwY2UxYzliNzkzZiI6MSwiMDE5Y2FmMjMtN2Y3OS03ZWZmLTk1MDMtNDVlZDE1NGEyMmJjIjoxLCIwMTlhYTFlNy0yODg2LTc1YTYtYjVkZS02NmQ3NTdiODVmYjQiOjEsIjAxOWNhZjIzLTc5ZjEtNzVlYy1iOWVmLTlhMmFkOGVmNDFlNyI6MSwiMDE5Y2FmMjMtYTA0ZC03OTE2LTkxZTUtODE3ZThkNDQ2NDZlIjoxLCIwMTljYWYyMy1iZWMxLTc0ODgtODU3NC02M2MxYWU1NTc1ZWEiOjEsIjA3ODA2NTIwLTA2N2YtNDI3Zi04MjBkLTNmZGZkZTBmYmZkMiI6MSwiMDE5Y2FmMjMtOThiOS03ZTMxLWJjN2YtM2NkMjliYmI4M2IxIjoxLCIwMTljYWYyMy05ZGI3LTdiNjQtYTc0NC03NjgwMGU3ZGE3ZTUiOjEsIjAxOWNhZjIzLTdiMzktN2I2Yy1iMTYyLTljN2I4ZDBkN2E4NyI6MSwiMDE5Y2FmMjMtOWE1OC03MmQzLTkzYTYtODYzNGFhM2NmMDViIjoxLCIwMTljYWYyMy03ZGIzLTc4ODAtYTIzYS1mYWMyYzZiMDI4YTIiOjEsIjAxOWNhZjIzLTk2NWQtNzEwZi05YmQwLWY1MGI1N2UxODA0YiI6MSwiMDE5YWExZTctZjNkMi03NmQ0LWE3MDEtZmUwNWFkYjRiYzg1IjoxLCIwMTljYWYyMy05MWMwLTc1ODctYTg2ZC1kZGI1MDZkMWZjMmMiOjEsIjAxOWNhZjIzLTliY2QtN2NhMS05YmY0LTViOWI4NzQ4MzQwMCI6MSwiMDE5Y2FmMjMtOWM0OS03NDI1LWFjMDktNzYzNmUzYmYzYThhIjoxLCIwMTljYWYyMy1iZmZjLTczYTktYmJkZC1lODExODFlZDI2NTYiOjEsIjAxOWNhZjIzLTljNjQtNzUwYS05MjUzLWQ3OTYxMmRjYTYyMyI6MSwiMDE5Y2FmMjMtODhmOS03YWJmLThiN2ItOGRkOGIwMTMwYjI0IjoxLCIwMTljYWYyMy1iZjI4LTc5NmQtYTg5Ni0zZmQ4NjUwOGZlYjQiOjEsIjAxOWNhZjIzLThmMzItNzBhMi1hNDI3LTVhNGUwMTg0M2I4MSI6MSwiMDE5NjI2MTQtMTAwZS03ODFjLTk3NTgtOGFiNWQyYmYwNGE1IjoxLCIxY2I1NGEzOS0zOGMxLTRkOTMtODc2Yy1iNjAyMTNiOWQ1NGQiOjEsIjljNjE0YzFlLTAzMWEtNDg3MC04ODQ5LTFmYzI4NDIwMTliOSI6MSwiMDE5Y2FmMjMtN2U1OS03MDIzLWI4OWEtZDg5YzM4MDU4MDBhIjoxLCJlYjU4NTRiYS1mMDhkLTRhY2EtYTExMS1kYTkzM2RkZWFmZWIiOjEsIjAxOWNhZjIzLWE0NzgtNzI5ZC04ZjY1LTRmZjlhMTQ5MjhmZCI6MSwiMDE5Y2FmMjMtOWVhNi03YjczLWI5ZWItNjI2YTljYjQyOWViIjoxLCIwMTljYWYyMy04NzAwLTdkZmYtYjhjZC01ZGUxYWViNzQ2MTUiOjEsIjAxOWNhZjIzLTk1NmEtN2ZlYy05NDNjLWQ5MjUxMTM1ZGUzZSI6MSwiMDE5Y2FmMjMtOWQwZS03MWVhLTk1NmMtZjRjYzBjNmQzMmYxIjoxLCIwMTljYWYyMy05ZTJiLTdmNDctYjI2NS03OTIzNjJmNzRjOTUiOjEsIjAxOWNhZjIzLTk3OTQtNzk1My1iNjE0LWQ5OGMyMjc2YjhkOCI6MSwiMDE5Y2FmMjMtOGZhZC03NzM4LWFhODMtZjg0ZWExMzdlMTZjIjoxLCIwMTljYWYyMy04M2M1LTc1ODQtYjc5ZC0xZjM0OTg4YzMyOTkiOjEsIjllY2E2ZDY2LTZhMzAtNDU5Ni05ZWUzLWU4M2Y3ZDAxMjA4NiI6MSwiMDE5Y2FmMjMtN2UxOC03MjZhLTlkM2MtYTk2NzUwMTgzY2FiIjoxLCJkNWU2N2I1NS1jN2M0LTRlZmYtYmM3NS01YjRhYjkwM2YyMTAiOjEsIjAxOWFhMWU4LTBlM2UtN2IyNi04MTAzLTYyMDE0ZWNiNTY5NyI6MSwiMDE5Y2FmMjMtN2Q0ZS03N2M2LTg0NjctM2RjNGE5YmVkNTQ2IjoxLCIwMTk2MzVjNy05ZmM3LTc0Y2UtYjk5Ny1jYmJmYTYzZDQyYzUiOjEsIjAxOWNhZjIzLWE1NWQtN2VmYy04ODE3LWNhYTVmNzI2NzI2YSI6MSwiMDE5ODdiNzUtZmU5YS03MzBmLTliM2QtNjFhZTcxYzEyODJlIjoxLCIwMTk2NjQxMC00YWVkLTc3OTctODg2My0yYzdmZDFkYzEzNjMiOjEsIjAxOWNhZjIzLWJkMGItNzA1MC1hNDY0LWJlNDQ0OGRkMGVlMSI6MSwiODI3NjA1NGItNWU3Ni00ODU4LWJhNzYtNjJhZDQ2MmJjNzRiIjoxLCIwMTljYWYyMy04MDQ5LTdmODktODVmZi0wYzk3MTk5MDEyYmUiOjEsIjAxOWNhZjIzLTk3MjUtNzI4OC1iMTA4LTM3ZWJhODIwZWE0OSI6MSwiMDE5NjM1YzQtNWJiNC03MGY0LWJiM2EtZWM0N2RkZTJiODdmIjoxLCIwMTljYWYyMy05MDgxLTc3NmYtYTYyMi0wY2NmMGIxYzlkNjciOjEsIjMxOGFjYjUxLWU3MzQtNGU4ZS1iNjM4LTZiMzI0ZTBkMWM0ZiI6MSwiMDE5Y2FmMjMtYTQ5MC03YjBlLWJkMTgtMzBjNzAyZjY4ZmNkIjoxLCIwMTllZTE1OS0wZTQ2LTdhMTAtYWFkNC0yZWMyNTRjOTYyYTMiOjEsIjAxOTYzNWMzLWQwNjYtNzQxNC05YzNiLTVkODFjZTU5NmI4NCI6MSwiMDE5Y2FmMjMtOWRkOC03Mzk5LWJhNTYtZTViOGRkZWYwODE0IjoxLCIwMTljYWYyMy04ZWNkLTc4NjEtOWNlMS1hMWI1NDMwM2U4NWMiOjEsIjAxOWNhZjIzLTg4ODktNzJmMC05YWM4LWU1MWZmZWE5OWI4YyI6MSwiMDE5Y2FmMjMtOWNkYi03N2ZhLWFiZDItOThjYzUyZTlkNmI3IjoxLCIwMTlhYTFlNy02MmRlLTc2ZTQtYTVjZS05ZDU3MDVmMzg1M2MiOjEsIjAxOWNhZjIzLTkxMGEtNzhiOS1iNzNjLTM3ZjU4NzIyZmEzNCI6MSwiMDE5NjI2MTQtMzM1MS03N2NhLWI5NDktZTUwOTUwYzY4OWVjIjoxLCIwMTljYWYyMy1iZGQ2LTdhMzEtYmEyNy01NmQ3MGQyZGQ3ZjkiOjEsIjAxOTYzNWNmLTViZTItNzA0My1hNTEwLWVhYjJhNjI0MTIwMSI6MSwiMDE5Y2FmMjMtYWQyYy03YzQ2LWE0OTQtOGUxMzY5YzlkZTgyIjoxLCIwMTljYWYyMy05ZDQ0LTdiYzgtOTM1ZC03MDdjZWZmNmQ1ZTUiOjEsIjAxOTYyNjE0LTFhMmEtNzE0My04MDRiLTgzMjZhMmE2NzgyMCI6MSwiMDE5NjI2MTQtNzM0OS03MWRkLWIzZTktZWY1MjdiMTc5NmM4IjoxLCI0NTI0MjRiYy0yODJjLTQ3NTAtODQ4ZC04YTUzOGI5ZGEzNTQiOjEsIjAxOWNhZjIzLTdmZDQtNzNmOS05ODE4LThlMWFhNWFkMTQwMyI6MSwiMDE5YWExZTYtZTc1Yi03NTFjLTgxODQtZDE2ODQzMzk4MmE5IjoxLCIwMTljYWYyMy04NjNlLTdkNTgtYjExMy02ZTYwYzZlNDIxZDYiOjEsIjAxOWNhZjIzLWEzYjgtNzcxNi04ZWMzLTc1NGVhY2JiMTU0ZiI6MSwiMDE5Y2FmMjMtY2E4Ny03NzQ1LWIyZjgtZTg3MWVlNzdhMmE0IjoxLCIwMTljYWYyMy04NzljLTdhMjYtYjRmMi1kZDJiODUzYmExMWIiOjEsIjAxOWFhMWU3LTQ3N2EtN2JiMS1iM2E4LWU0OWMzOWYxZTc1NSI6MSwiMDE5YWExZTctZTI4ZS03ZTZkLWE4NDQtNTVmNWM4NWI4ZTcyIjoxLCIwMTk2MjYxNC0wOTE2LTcyMTUtOGM0YS00MTIyMzJlMmZjZTgiOjEsIjAxOWNhZjIzLWE2MmQtNzlhYi1hNTU5LWViYjI1MTM4YzNlOCI6MSwiMDE5Y2FmMjMtOWNhMC03YzY0LWJlODYtNjg3OTIwMzE4MTQ4IjoxLCIwMTljYWYyMy04Yjg4LTcxMDYtYmE1YS02ZDRiNmI1Njk2NzkiOjEsIjAxOWNhZjIzLTkyMDAtNzc5ZC05NzM5LTcxOTYxM2IyY2RjOCI6MSwiMDhjM2VlY2YtYjM4NS00Njg1LWFlOTgtNjUyZDk5Y2JlMWE1IjoxLCIwMTljYWYyMy04NGUwLTc1MjktYjBjZC0yMTVmNDVjNzEyNTEiOjEsIjAxOWFhMWU2LWM2MzUtNzRlMS04NDc1LWE1ZGIzNjFhN2U4MyI6MSwiMDE5YWExZTYtYmZjNS03ZGI3LTgzOTctODQxODRiYWU4YjE0IjoxLCIwMTljYWYyMy03Y2UzLTc4NGUtODYwYy1jMDY4Mjg0NTc1NzUiOjEsIjAxOWNhZjIzLThlNDItNzNlMS04OTAyLTFjMGRhMjU0ODM4ZiI6MSwiMDE5Y2FmMjMtYTBkNy03ZDg4LTllMWMtNTcyMTFlZDM3MjU0IjoxLCIwMTljYWYyMy04ZDQ5LTcyN2UtOTMzMy00NDJjMzFjMTc4YWEiOjEsIjAxOWFhMWU3LTBlMGEtNzExNi1hY2ZkLWRiYmRhYzdmZDcyZiI6MSwiMTNlOTgxNDMtNzU2Ny00ZDU4LThiNzItYzM5MGI1ZjY5YmVlIjoxLCIwMTlhYTFlNy04YTU1LTc0YjgtODc3MS1mYTUyOGNlZjViNTEiOjEsIjAxOWNhZjIzLTk1ZWMtNzhmOC04OGU4LWYyOGUyYzBmZTljZiI6MSwiMDE5Y2FmMjMtOWU0NS03ODY2LTg3NjEtZTFhZDRhOWUyMjExIjoxLCIwMTlhYTFlNy00M2EzLTcyMTAtYWU3OS01YTU3ZTI3MWUzNTMiOjEsIjAxOWNhZjIzLWMwNWEtN2Y1ZS1hNDczLThmNjE2MTg3ZThiNiI6MSwiMDE5Y2FmMjMtOWQ4Zi03NWE5LWFlMWYtZDkwYjI4NWJiYzQ0IjoxLCIwMTljYWYyMy1iNmYwLTc2YTgtOGEzNi05Zjc5MjAzYjA3YTkiOjEsIjAxOTYyNjE0LTJkYTQtNzQ5Yi05OGJkLTUxNmQ3YjFhMWI3YyI6MSwiMDE5Y2FmMjMtNzk3OS03ZTUxLWJkZGQtM2ZkYjYzZjk5Nzc3IjoxLCIwMTljYWYyMy05YjVkLTcwYzYtOGMzNS1mNjQwZTIyYzA1ODkiOjEsIjAxOWNhZjIzLThhMjAtNzI3Yi1iYzExLWE0YmZiMGEzNDE4MyI6MSwiMDE5NjM1YzAtYTc3Yi03NTE1LTg0NzgtNDYyOWNmNjM5OGQ2IjoxLCIwMTljYWYyMy1iZDVlLTdkMWYtYTExOS0wZjI1MmFjMzliMzEiOjEsIjJlM2NiNjMzLWVjYzItNDNjMS1hYmJiLTRiNzNmMDE1Y2VkOSI6MSwiMmU0MzY3MzItMjYwMi00MmZmLWJiYTAtNDQ5OTRlYTVlZTVjIjoxLCIwMTljYWYyMy03ZjRhLTc5NGMtYjE5MS1jMWRlZDhhNmM0NmMiOjEsIjAxOWNhZjIzLTlmMDUtN2ZmMi1hMWM4LWQ4MmZmMjc3ZDk2MiI6MSwiMDE5ODdiNzUtZjZkOC03Y2RkLWFkMTUtOWE1YmZkNTZlYjA3IjoxLCIwMTk2MjYxNC0xZWY1LTcxYzItYmQ4MC04ZTA0Y2M4ZTAzYTgiOjEsIjAxOWNhZjIzLWExZjctNzdhNy05M2UwLTE0YzY0MzE0NTZlOCI6MSwiMDE5Y2FmMjMtN2VlYS03MDg2LTkzNzUtOWM2YWMyZjBkYTc3IjoxLCIwMTljYWYyMy04MGI5LTcyM2MtODBlNi0yZTkxZjMwNzJhMGUiOjEsIjAxOWNhZjIzLTkxMzMtNzBhMi1hZTM5LWRkMzU0NTJjOGJhYiI6MSwiMDE5NjI2MTQtMjgwYi03Nzk4LTk4OWItYTVjMThjY2IxYTMwIjoxLCIwMTljYWYyMy05M2ZjLTczZmMtYjExMC02YjMzZGYzMzI5MzUiOjEsIjAxOWVlMTU5LTE0YTUtNzllZi1iN2IyLTEzM2M4MzQxZTkzOCI6MSwiMDE5Y2FmMjMtN2RlOS03MzlmLWI4MjctNTgzZjExODAzODdjIjoxLCIwMTljYWYyMy03ZWJkLTdlZDctYmYwNi1lZjQxNWI0MTllYmQiOjEsIjAxOWNhZjIzLTdiOWItNzExMC1iYTlkLTU1MTM1YTdkZGZlNiI6MSwiMDE5Y2FmMjMtODgxMi03MTIwLWFiODQtMjYxNjRlMTZjNjBlIjoxLCIwMTk2MzViYy0wMmViLTdiZDMtYWFkZi1jNjMwNDAxMDA5NDAiOjEsIjAxOWNhZjIzLTk0NzEtNzIwMy05ZWJlLTQ3YWIzNmY5M2NhOCI6MSwiMDE5Y2FmMjMtOGQ3Yy03Njk2LWJmZDItNTA1YjVkNWEzYjdhIjoxLCIwMTlhYTFlNy0wNjA4LTcxMzItYWQyNi1mOGVkMGEwN2I3NTMiOjEsIjAxOWFhMWU2LWYzYmItN2E2Ni1iYjQ1LTMzZTk2NGMwNTI5NSI6MSwiMDE5NjM1YzctMWRmOC03YzljLWFmODQtMjlmYmFlMjAxZWMyIjoxLCIwMTk2MjYxNC00ZTcxLTc1MjMtYjc4Zi0wN2M4ZGNhNGZhYjUiOjEsIjAxOWNhZjIzLTgxZDUtNzE5My1iYzM4LTI0ZTljZDE4NDNjNCI6MSwiMDE5Y2FmMjMtODZhZS03MWI4LWFkOGMtZDAyOGE5ZmJlZjM5IjoxLCIwMTlhYTFlOC00ZTlkLTczYjUtYjA1ZS1jZGM4ZWNlYWYwZjciOjEsIjAxOWNhZjIzLTdiZmMtN2M3Ni05MzE3LTk3YzIxZGFlNTQ5MiI6MSwiMDE5Y2FmMjMtODk4NS03ZjcyLTljZDctOTM2ZThiNjJmMTdkIjoxLCIwMTljYWYyMy05NGY2LTdkY2EtYjkxNi02MWE0YjM2YTQ3NzAiOjEsIjAxOTYyNjE0LTE5MGItNzE2ZC1hMTc3LWM0N2E5ZTg1YzkzYSI6MSwiMDE5Y2FmMjMtOWUwZi03M2M0LWFhZmYtYTg2OTY4YjE4MDgxIjoxLCIwMTljYWYyMy05MzgzLTcyMzEtYmRhMi1hNjQwZWFlMDQ3ZmUiOjEsIjAxOWNhZjIzLTkwMjUtNzg2MC1iNDhhLTNkODVjMzJlNTI4YyI6MSwiMGQ1Zjk5MGMtYjg3OS00MTAxLWIwMzgtYmZhNjc4NDdkNTI2IjoxLCIwMTljYWYyMy05ODI4LTc3MmQtYmQzZi05YzgwZTQ5ZTM1NTQiOjEsIjJjNGU0OWIzLTJjMDUtNGQ5YS05ODllLWRkN2NjZjJiZDg3MSI6MSwiMDE5Y2FmMjMtODViZi03ZTI4LWI3MWEtMGYzN2VkNTUwYjY0IjoxLCIwMTljYWYyMy04ZGQ5LTdlYTItYjgxNy0wZDFiNDVlNTIyMTMiOjEsIjAxOWNhZjIzLTkyNjQtNzE0Yi04YzUyLWM1NTJhOTM4NzcwYSI6MSwiMDE5YWExZTYtZWU5MC03ZWU0LTliMDgtZTA5NGM3MDlmNDE0IjoxLCIwMTljYWYyMy03YWUwLTc4OGMtYTcyNS05YmE0Zjk1NjZiNjAiOjEsIjAxOWNhZjIzLThiMDYtN2VmMy1iZDkzLWEyNzQ2MDE5OWM4ZCI6MSwiMDE5ZWUxNTktMGRkOC03YWE2LWI4MTAtNmQ1NTgwMzk1ZjEzIjoxLCIwMTllZTE1OS0wZjViLTdiMWUtODU1Yy1iMDg4ZTUyODBkNzMiOjAsIjAxOWNhZjIzLWFmM2ItN2Q4NS04MTYyLTEwYmIwNTk2NWI3MCI6MCwiMDE5MDAyZGUtOWE4ZC03NjI2LTgyNGEtZmZiMzA4MzZjMDhkIjowLCIwMTllZTE1OS0wZmJjLTczMjYtYmRkYS0zNGJiNTVmMzU5MzQiOjAsIjAxOWNhZjIzLWFkZWYtNzc0Mi1iNjU5LWQzNGQ2OGZkNWMyZiI6MCwiMDE5Y2FmMjMtNzhmMC03YTliLTk4ZmMtOWRkODVkYjNkYTU2IjowLCIwMTljYWYyMy03Mzk2LTc3ZmMtYmEyNy0xOTA0ZDdiZDliMzQiOjAsIjAxOWFhMWU2LWI3NGUtN2E3Yy1hZTEyLTFmYzNhNWZlYzViMCI6MCwiMDE5Y2FmMjMtYzJjYS03YmE1LTlkYWYtZjM3Yzg5YmM0ZDZmIjowLCIwMTk2MjYxNC1hODdiLTc4NGYtOGY5YS0xYWI1MjZjM2UyN2EiOjAsIjAxOWNhZjIzLWIzZWUtNzdjYi1hMThiLTQ2NGQyNTkzNTI4MCI6MCwiMDE5Y2FmMjMtYjVlZi03MWUwLTg0Y2YtZjU5YjliNjAxYWQ1IjowLCIwMTljYWYyMy1kMDhkLTdkODctOTMzYi1kYzkzNDk5ZDUzZGYiOjAsIjAxOWNhZjIzLWRjYWUtN2YzMS1iM2ZlLTQ3ZjZkNTFkMmU0NSI6MCwiMDE5Y2FmMjMtY2E1Yi03OTI4LWIxNDgtZjE2Nzc3OWNiOTgxIjowLCIwMTljYWYyMy1jNWFkLTc4YmEtYTc5YS04YTZiNWYwZDUyYTQiOjAsIjAxOWNhZjIzLWNjNmUtNzA4OS05MTBkLThhMGVmZGZlMWY2OSI6MCwiMDE5Y2FmMjMtYTkwOS03Y2M1LWFjMTYtYWJlNjIwNmY3ZTZmIjowLCIwMTlhYTFlNy0wYjUxLTcwOWYtOWQ5Yi1mYjUzMjAwYzE2MTgiOjAsIjAxOWNhZjIzLWM0YWYtNzk2OC1hZWU4LTJkZmI3YTQwMmRmMSI6MCwiMDE5Y2FmMjMtYzFhMy03MDI2LTg4MTMtNmEwOWFjNTZhMWRiIjowLCIwMTljYWYyMy1iOGFiLTdkMzEtYmQ2OS03OGYwNzliYmJhYTEiOjAsIjAxOWNhZjIzLWMzYjItN2MyYi1hNWQwLWNhYjg2M2FlMTY1NiI6MCwiMDE5YWExZTctOWQ3OC03MzIxLTljM2UtYzkwMTE5YjQyN2NmIjowLCIwMTlhYTFlNy1hYTZlLTdhMTQtOGI3MC1hM2Q3NGI2MzIxZDkiOjAsIjAxOWNhZjIzLWRlZWItNzE4MC1hMjg3LTUyMjc4ZDA5ZWMwNyI6MCwiMDE5Y2FmMjMtYTg3YS03MGUwLWI1ODYtM2I3MjNlYTNiZWIzIjowLCIwMTljYWYyMy1iNjUwLTcyOGYtYThmYi05MWRmMzI5MzRjMjEiOjAsIjAxOWVlMTU5LTE4MDUtN2FlYi05NDQyLTc1ZTY5ZjMzMmE2YyI6MCwiMDE5Y2FmMjMtYmM0MC03ZDZmLTgwOTktNTViODk0MzllNzUxIjowLCIwMTljYWYyMy1jZjNjLTcwMWItOTZhMC01ODZkNDdiNDY5ZjIiOjAsIjAxOWFhMWU2LWViMzEtNzUzOS05MjE2LWM2Y2JmNzMxYzkwMCI6MCwiMDE5Y2FmMjMtY2VkYy03ZjYwLWJkOTktOTliZDc3MzBmNGNkIjowLCIwMTljYWYyMy1iOTc0LTdjMWEtOTYwNi04ZmE0MzdiODI5N2YiOjAsIjAxOWNhZjIzLWIzMjUtN2NkNS05YWU0LTE5MDg1OTI2YzMxMyI6MCwiMDE5Y2FmMjMtYjlkZC03YzY5LWI3NTQtYTE4MWNjYjUzNWIyIjowLCIwMTljYWYyMy1jMjcyLTdlYWQtOGZkMC0yMzg2YWY0MDkyZmMiOjAsIjAxOWNhZjIzLWI5MDgtNzNiOS04ZjEwLTlmY2Q2NDM5ZjA2NiI6MCwiMDE5Y2FmMjMtZDBmMS03NDE4LWIwMmMtYjk1MDE1ZDUwZWYxIjowLCIwMTljYWYyMy1jZDcxLTcwMDEtYjg0ZC00M2YwNjk1OWI2MjUiOjAsIjAxOWNhZjIzLWFkODQtN2I3Zi1hOGY3LTgzZTI2YzgxZmFlZiI6MCwiMDE5ZWUxNTktMGQ5NS03NjExLWFkY2ItNzA0YWQ1NTg4NjUyIjowLCIwMTljYWYyMy03N2RmLTc1NzgtOTAwYy02MmIxOGE3NjI2N2YiOjAsIjAxOWNhZjIzLWI3YzUtN2ZmOS1hNThiLTBlNmUwNWQxNjkwNyI6MCwiMDE5ZWUxNTktMGYxMi03MTIzLTljMTktYTliMmRhYWI0YTIwIjowLCIwMTljYWYyMy1kMjExLTcwYmEtODU4Yy1mYzdjNmViMmY1NDMiOjAsIjAxOWVlMTU5LTE4ZmEtNzAxOC05Y2QzLWVmMGNhMzg5ZTgxYyI6MCwiMDE5Y2FmMjMtY2NmZS03NDI1LWJlYjEtMWZjNzEzMDVlNDkwIjowLCIwMTlhYTFlNy1hMTAyLTc5OTYtYjkyYS0yYzU5MmFlZTk0MzgiOjAsIjAxOWNhZjIzLWI1ODEtN2MyMy1iM2ZkLTI0YzExMDc3ODBiZSI6MCwiMDE5Y2FmMjMtZDI2Mi03NTJhLWI3ZWMtNTUwNjliNjFmZDRlIjowLCIwMTljYWYyMy1iYjc5LTc3NWQtYjg1NS04ZGNkMjcxYmQ4ZDYiOjAsIjAxOWNhZjIzLWRmNWYtNzg5Yi1iYmYyLTlmMDBkYzYxOTNiYyI6MCwiMDE5YWExZTgtMTE5Ny03M2JkLWFiNWQtNjliNGRhM2RhNjk1IjowLCIwMTljYWYyMy1kMzQ1LTcxZDUtOTFmOS03YmExZGE2MDE2YjAiOjAsIjAxOWNhZjIzLWRjZjYtNzdjOS1iNTg1LTZkMDVjNWJmN2VmZSI6MCwiMDE5Y2FmMjMtNzZjMC03NTliLWIwYzUtMmQyZjE5MThjNDM4IjowLCIwMTlhYTFlNy00YTcwLTc1NzQtOWQxNy1jOGY3ODc1YjFhYmUiOjAsIjAxOWNhZjIzLWMxM2YtNzc5Ni1hN2VlLTdlNWE1ZmM5MGNiYyI6MCwiMDE5Y2FmMjMtYmE0NC03Njk4LTgzZTgtOWFiODM0YTQ4NWYyIjowLCIwMTljYWYyMy1jYzllLTc4ZDItOTZlNC03OTIzMGRhYzU3MTUiOjAsIjAxOWNhZjIzLWM3OTktN2JhZS05ODAxLTMwNjM1NzBjYjhhMyI6MCwiMDE5Y2FmMjMtY2ViOS03OGYwLThhNjQtMjdlMmY5MmZmOThjIjowLCIwMTljYWYyMy1iNzEwLTdkNTMtYmVkZS0zNTE4OWE0ZTY1MDAiOjAsIjAxOWNhZjIzLWM2MzctNzFiNC1hOGQ1LTIxMWE0MWJhNWUzMCI6MCwiMDE5ZWUxNTktMGQ1My03MTU0LTkzNWEtMzQ5ODdhNDgwYTI0IjowLCIwMTljYWYyMy1jNDJjLTc1ZDUtODUwYi0yMGExY2U3ZjBmZTQiOjAsIjAxOWFhMWU3LTQ1OGYtN2Q3Zi04MGEwLWViNjQ1NjFiOGNjZiI6MCwiMDE5ZWUxNTktMTEwNS03YmJhLWJhY2MtYjAyNTM3ZjU0YWExIjowLCIwMTljYWYyMy1iODY0LTdiMGEtYmE3ZS1jODdmYWI5ZDNjNTYiOjAsIjAxOWNhZjIzLWEyNzctNzk0Ny1hNWU1LWU1NWQ2MjZhYTdkYyI6MCwiMDE5YWExZTgtMzY4Yy03NjI5LWFkM2MtNzQ3ZTk4ZjRkYjJkIjowLCIwMTljYWYyMy1kMWMzLTc1NzAtYWI0NS00YjAzYWY3YjZmMDQiOjAsIjAxOWNhZjIzLWNjMjktNzY1NC1hYmE4LThhYWNhMGVkNjUyYyI6MCwiMDE5Y2FmMjMtYmIxMC03Y2I5LTlmODEtNDdjMzc2NjlkNTM4IjowLCIwMTljYWYyMy1jZGVmLTdmMjYtYmRhNC03ODhlODM1OTk2Y2MiOjAsIjAxOWNhZjIzLWExYTEtNzk5Yy05YzdjLTM1YWI3YmQ5YmMxZSI6MCwiMDE5Y2FmMjMtYjY5NS03Yzk4LWJmYzYtOWI5MTYzNDI5NDI2IjowLCIwMTlhYTFlNi1lY2VlLTc4NTktOGE1OC1jNmE2OTVlZmM0YjUiOjAsIjAxOWNhZjIzLWM5MjgtNzViNy1hZWYxLWY5YmJlMDJkMTVlNyI6MCwiYzEyN2UwOWItMWVlZC00ZTVhLWFlM2YtNjE3Y2RkM2I5ODY2IjowLCI3NjBiN2QyZC0wZWJhLTQ2YmQtOTc4My0wYjFmMTZkZmJhNzAiOjAsIjAxOWNhZjIzLWM5YTgtNzk1OS1hMWEzLWIwZDgzYjNlNTBlMyI6MCwiMDE5Y2FmMjMtYzIxNC03NzY5LTkzZjQtYzY1M2Y1NzU5ZjU3IjowLCIwMTljYWYyMy1iMTFhLTcyMGMtYWYwYi0xNWYxYjFlZjgyYTkiOjAsIjAxOWNhZjIzLWNhZTEtN2RlZC05ZmRiLWIxNjI0ODQ4MDdlYSI6MCwiMDE5Y2FmMjMtYWY4ZS03YzU4LTgyZTAtNmIxMjE3ZTg3MDBmIjowLCIwMTljYWYyMy05NmNhLTc1NjgtYTNjYi0wMTY5MmQ4MTAyMzEiOjAsIjAxOWNhZjIzLWM4YzAtNzkxOC05OGUxLWI0OTZjY2E5NjhiNSI6MCwiMDE5Y2FmMjMtY2JhYS03MWY2LTg0NjQtMzM4N2UwYWY0ZGMwIjowLCIwMTljYWYyMy1jYTE2LTdmNTktODZmMS03MTI4NjBlYjY4ZjYiOjAsIjAxOWNhZjIzLWNiM2YtN2M2MC1hYTllLTY0ZmZmM2ExMWJlYyI6MCwiMDE5Y2FmMjMtYTcyOC03MTRiLWE2YzYtY2EyYzk2OWE4NTRjIjowLCI1MzkzZjEzNy0zMThlLTQxODEtOWEzOS0yMjNjY2FlNWI1OTciOjAsIjAxOWNhZjIzLWM4NTMtN2NlZS1hMTJlLTk0OGU3YTg0ZmM5MCI6MCwiMDE5Y2FmMjMtYjBjMi03MjM3LTllMzgtYTBiNTIwNjFkZGYwIjowLCIwMTljYWYyMy1jNTJlLTcyNTMtYjU1My0xN2E0ZmNkNzJmZmQiOjAsIjAxOWFhMWU3LTM5ZjMtNzEwNy1hNWFjLWVlMWYxNzU1MWIzNSI6MCwiMDE5Y2FmMjMtZDE2Ni03Y2I2LWIwNDEtN2NlNzkzZTBjOWI0IjowLCIxMzJlNWU3NC1jYWY4LTQ1YjUtYmM1NS05NTZjMzJlNTBhZjEiOjAsIjAxOWFhMWU2LWQ1MzYtN2ZkMy1hODdkLTI3YjUzNTEzODZmMyI6MCwiMDE5Y2FmMjMtYTk4Mi03ZjIzLThjM2EtODQyYWFlNTViZjFlIjowLCIwMTljYWYyMy1kZGM1LTcxMTMtYmQ4ZC00NTIyNWNkMTg2ZjYiOjAsIjAxOWVlMTU5LTBlZjMtNzNlYS1iNDcyLWJjMmI2N2YzMjI5NCI6MCwiMDE5Y2FmMjMtYjgyZi03YjY3LTk5ZmMtYjY0ZjY5N2EwYjZlIjowLCIwMTljYWYyMy1kMDFmLTc1NzMtODUwNi1kYjVlMGYyOTBkNWUiOjAsIjAxOWNhZjIzLWNlNjQtNzNjNS1iYWQwLTFiN2IwNTcwZTdjNSI6MCwiMDE5Y2FmMjMtYzc0NS03MWUyLTljNmUtNzI5MTEyM2UyMTVhIjowLCIwMTljYWYyMy05MGU2LTc2MzUtYmYwMC0xOWRkODkwZjZiZGQiOjAsIjAxOWNhZjIzLTk5MmYtNzVhOS1hMDk5LTY0ODJmOTJlMTBmZSI6MCwiMDE5Y2FmMjMtYjUwYS03Y2M3LTliZDUtZjFhNGQyMDJkNWZiIjowLCIwMTljYWYyMy1jN2UzLTdlOTktOGQxZS1jZmU0OTJiOTc3YjIiOjAsIjAxOWNhZjIzLWNmYjItN2IyNS1hMTM4LTc4NTNiY2U4NDYwZCI6MCwiMDE5Y2FmMjMtYmFhNS03NzJmLWFjZDEtNGVjOGJkMDQ5NTA4IjowLCIwMTljYWYyMy1jODE0LTdlOTgtOWY2ZS0wODA2OGYwNjM3NzEiOjAsIjAxOWNhZjIzLWJiZTYtNzI5MS1hYjZjLWViZmY3Zjg5ZWUzNCI6MCwiMDE5Y2FmMjMtYjc2MC03OTM4LTkxNjEtNjhmZjI3ZjRjNGVkIjowLCIwMTljYWYyMy1jNmRjLTdiYmEtYTUzNC02MzhhOWE1MGZjMmUiOjAsIjAxOWNhZjIzLWI0NzUtN2I1NC04ZGUxLTVlMjZiMDJkN2IyYiI6MCwiMDE5ZWUxNTktMDNhZC03ZTgxLTlkNDQtZTU3NDg1MmNjN2M3IjowLCIwMTllZTE1OS0wMzg1LTdjMjMtYWFhOS0zNjdkODk3ZDA4YzciOjAsIjAxOWVlMTU5LTAzZDMtNzI3Ni05N2IyLTEwYWRkM2E1YWI2NCI6MCwiMDE5MDAyZGYtYjFlYy03MDQ0LWE5YzgtY2RiNGVlMzFjNmExIjowLCIwMTljYWYyMy03NTM1LTc4MDYtYmU1Ny05MTA2NWYyZjhmOTUiOjAsIjAxOWNhZjIzLTc2MTQtNzZmNS05MDA1LTg2MTY3ODVhZTgwZCI6MCwiMDE5ZWUxNTktMGQ4MC03NWRiLWFmMmUtNDI3YzBiZTQwNzRhIjowLCIwMTllZTE1OS0wMmVjLTdhYjktYWJhNi0yZjdjNWVmNTZlOWEiOjAsIjAxOWNhZjIzLWIyNTAtNzA4Yi05ZTJiLWU5YWQ4NDk4YTdjZCI6MH19"
+}

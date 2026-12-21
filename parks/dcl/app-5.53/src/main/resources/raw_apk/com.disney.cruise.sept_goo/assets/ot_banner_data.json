@@ -1,0 +1,39 @@
+{
+    "errors": [],
+    "appConfig": {
+        "showBanner": false,
+        "bannerReason": "Geo rule Banner is not enabled.",
+        "bannerReasonCode": 150,
+        "templateType": "CPRA",
+        "countryCode": "US",
+        "regionCode": "",
+        "shouldResetLocalState": false,
+        "lastReconsentDate": null,
+        "rejectAllButtonBehavior": "ObjectToLI"
+    },
+    "storageKeys": {
+        "OT_GroupConsents": {
+            "BG614": 1,
+            "C0002": 1
+        },
+        "OT_SdkConsents": {
+            "019aa1e6-c7ec-76bb-8069-10a9cbb0467e": 1
+        },
+        "OT_Identifier": "79bc240e-bd58-435a-80a6-3eff836fa0b8"
+    },
+    "groupsHierarchy": {
+        "BG614": {
+            "children": [
+                {
+                    "C0002": {
+                        "sdks": [
+                            "019aa1e6-c7ec-76bb-8069-10a9cbb0467e"
+                        ]
+                    }
+                }
+            ],
+            "canToggleSubgroups": false
+        }
+    },
+    "otConsentString": "eyJsYXN0TGF1bmNoRGF0ZSI6MTc4MzcyMDg0NjI2Miwic2hvdWxkU2hvd0Jhbm5lciI6MCwiZHNJZCI6Ijc5YmMyNDBlLWJkNTgtNDM1YS04MGE2LTNlZmY4MzZmYTBiOCIsImFwcElkIjoiNjQ4Njc2NGMtZjA0MC00ZDBmLWI4ZDQtMjA0ZjVhODRhZTgyIiwiY2RuIjoiY2RuLmNvb2tpZWxhdy5vcmciLCJpc0Fub255bW91cyI6MSwiZXhwaXJ5RGF0ZSI6bnVsbCwiY291bnRyeUNvZGUiOiJVUyIsInJlZ2lvbkNvZGUiOiIiLCJncm91cENvbnNlbnRzIjp7IkJHNjE0IjoxLCJDMDAwMiI6MX0sInNka0NvbnNlbnRzIjp7IjAxOWFhMWU2LWM3ZWMtNzZiYi04MDY5LTEwYTljYmIwNDY3ZSI6MX19"
+}

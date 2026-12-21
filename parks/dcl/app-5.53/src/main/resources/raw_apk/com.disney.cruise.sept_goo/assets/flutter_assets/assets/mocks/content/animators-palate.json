@@ -1,0 +1,35 @@
+{
+  "code": "00000042",
+  "header": {
+    "code": "00000210",
+    "media": {
+      "code": "00000030",
+      "mediaType": "image",
+      "mediaPath": "assets/images/DisneyDream_960.png",
+      "title": "Disney Dream in the water",
+      "accessibilityDescription": "FPO Media Accessibility Description Placeholder",
+      "alt": "Disney Dream in the water"
+    },
+    "title": "FPO Header Image Title",
+    "subtitle": "FPO Header Image Subtitle",
+    "accessibilityDescription": "FPO Header Image Accessibility Description"
+  },
+  "theme": "greyBackground",
+  "sections": [
+    {
+      "code": "00000423",
+      "categoryTag": "Dining",
+      "accessibilityCategoryTag": "Dining",
+      "title": "Animator's Palate",
+      "accessibilityTitle": "Animator's Palate"
+    }
+  ],
+  "dismissAnalytics": {
+    "code": "00000415",
+    "data": {
+      "link.category": "Article"
+    },
+    "type": "trackAction",
+    "value": "Dismiss"
+  }
+}

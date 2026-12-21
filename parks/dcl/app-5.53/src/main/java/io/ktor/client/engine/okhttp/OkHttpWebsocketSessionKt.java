@@ -1,0 +1,18 @@
+package io.ktor.client.engine.okhttp;
+
+import com.couchbase.lite.internal.core.C4Constants;
+import io.ktor.websocket.CloseReason;
+import kotlin.Metadata;
+
+/* JADX INFO: compiled from: OkHttpWebsocketSession.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes3.dex */
+@Metadata(d1 = {"\u0000\u000e\n\u0000\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\u000b\n\u0000\u001a\f\u0010\u0002\u001a\u00020\u0003*\u00020\u0001H\u0002\"\u000e\u0010\u0000\u001a\u00020\u0001X\u0082\u0004¢\u0006\u0002\n\u0000¨\u0006\u0004"}, d2 = {"DEFAULT_CLOSE_REASON_ERROR", "Lio/ktor/websocket/CloseReason;", "isReserved", "", "ktor-client-okhttp"}, k = 2, mv = {1, 8, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+public final class OkHttpWebsocketSessionKt {
+    private static final CloseReason DEFAULT_CLOSE_REASON_ERROR = new CloseReason(CloseReason.Codes.INTERNAL_ERROR, "Client failure");
+
+    /* JADX INFO: Access modifiers changed from: private */
+    public static final boolean isReserved(CloseReason closeReason) {
+        CloseReason.Codes codesByCode = CloseReason.Codes.INSTANCE.byCode(closeReason.getCode());
+        return codesByCode == null || codesByCode == CloseReason.Codes.CLOSED_ABNORMALLY;
+    }
+}

@@ -1,0 +1,11 @@
+package com.go.disney.disneycruise.articles.ui;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes5.dex */
+public final class R$string {
+    public static int accessibility_article_bullet = 2131951674;
+    public static int accessibility_article_topic = 2131951675;
+    public static int app_name = 2131951961;
+
+    private R$string() {
+    }
+}

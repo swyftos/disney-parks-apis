@@ -1,0 +1,20 @@
+{
+    "code": "000000464",
+    "messageCount": 0,
+    "action": {
+        "code": "00000414",
+        "type": "deeplink",
+        "value": "dcl://chat/inbox",
+        "analytics": {
+            "analytics": {
+                "code": "00000415",
+                "data": {
+                    "link.category": "Dashboard",
+                    "appstate": "In-Voyage"
+                },
+                "value": "Chat",
+                "type": "trackAction"
+            }
+        }
+    }
+}

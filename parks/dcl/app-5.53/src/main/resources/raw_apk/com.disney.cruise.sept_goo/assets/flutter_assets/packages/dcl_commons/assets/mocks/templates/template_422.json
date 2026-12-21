@@ -1,0 +1,32 @@
+{
+    "code": "00000422",
+    "media": {
+      "code": "00000030",
+      "mediaType": "image",
+      "mediaPath": "",
+      "previewPath": "",
+      "accesibilityDescription": "Watch Safety Video about muster drill"
+    },
+    "action": {
+      "code": "00000414",
+      "analytics": {
+        "code": "00000415",
+        "data": {
+          "link.category": "Article_YouthClubs",
+          "assetId": "Stories Come to Life"
+        },
+        "value": "StartVideo"
+      },
+      "type": "deeplink",
+      "value": ""
+    },
+    "exitVideoAnalytics": {
+      "code": "00000415",
+      "type": "trackAction",
+      "data": {
+        "link.category": "DMuster",
+        "assetId": "SafetyVideo"
+      },
+      "value": "ExitVideo"
+    }
+  }

@@ -1,0 +1,560 @@
+{
+  "code": "00000042",
+  "theme": "greyBackground",
+  "header": {
+    "code": "00000425",
+    "media": {
+      "code": "00000030",
+      "mediaType": "image",
+      "mediaPath": "https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/Dream-in-Water2-1x1.jpg",
+      "previewPath": "https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/Dream-in-Water2-1x1.jpg",
+      "accesibilityDescription": "Explore our venue"
+    },
+    "label": "Launch 360 Experience",
+    "accessibilityLabel": "Launch 360 Experience",
+    "action": {
+      "code": "00000414",
+      "analytics": {
+        "code": "00000415",
+        "type": "trackAction",
+        "value": "360View",
+        "data": {
+          "page.variant": "360"
+        }
+      },
+      "type": "deeplink",
+      "value": "dcl://athome/hybridflow?url=https://disneycruise.disney.go.com/why-cruise-disney/360-pano/family-dining/animators-palate-fantasy-panoramic/3765-animators-palate-fantasy/"
+    },
+    "exitAnalytics": {
+      "code": "00000415",
+      "type": "trackAction",
+      "data": {
+        "link.category": "Article",
+        "page.variant": "360"
+      },
+      "value": "Exit360View"
+    }
+  },
+  "sections": [
+    {
+      "code": "00000423",
+      "categoryTag": "Youth Clubs",
+      "accessibilityCategoryTag": "Youth Clubs",
+      "title": "Oceaneer Club",
+      "accessibilityTitle": "Oceaneer Club",
+      "subtitle": "Ages: 3-12",
+      "accessibilitySubtitle": "Children 3 to 12 years old",
+      "body": "Themed youth areas where a generous sprinkling of pixie dust and beloved Disney characters combine.",
+      "accessibilityBody": "Themed youth areas where a generous sprinkling of pixie dust and beloved Disney characters combine."
+    },
+    {
+      "code": "00000441",
+      "title": "Booking Now Available",
+      "accessibilityTitle": "Booking Now Available",
+      "body": "This venue contains exclusive bookables, please explore all of the Adult Dining Bookables.",
+      "accessibilityBody": "This venue contains exclusive bookables, please explore all of the Adult Dining Bookables.",
+      "cta": {
+        "code": "00000203",
+        "theme": "defaultRoundedButtonDarkTheme",
+        "label": "Check Availability",
+        "accessibilityLabel": "Check Availability",
+        "action": {
+          "code": "00000414",
+          "analytics": {
+            "code": "00000415",
+            "data": {
+              "link.category": "bookables"
+            },
+            "value": "track/hybrid/bookables"
+          },
+          "type": "deeplink",
+          "value": "dcl://athome/hybridflow/bookables/ONBOARDFUN"
+        }
+      }
+    },
+    {
+      "code": "00000426",
+      "primaryMedia": {
+        "code": "00000030",
+        "mediaType": "image",
+        "previewPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+        "mediaPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+        "accessibilityDescription": "Explore our venue"
+      },
+      "secondaryMedia": [
+        {
+          "code": "00000030",
+          "mediaType": "image",
+          "previewPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+          "mediaPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+          "accessibilityDescription": "Explore our venue"
+        },
+        {
+          "code": "00000030",
+          "mediaType": "image",
+          "previewPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+          "mediaPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+          "accessibilityDescription": "Explore our venue"
+        }
+      ],
+      "gallery": {
+        "code": "00000442",
+        "sections": [
+          {
+            "code": "00000030",
+            "mediaType": "image",
+            "mediaPath": "https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/Dream-in-Water2-1x1.jpg",
+            "previewPath": "https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/Dream-in-Water2-1x1.jpg",
+            "accessibilityDescription": "Explore our venue"
+          },
+          {
+            "code": "00000030",
+            "mediaType": "image",
+            "mediaPath": "https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/Dream-in-Water2-1x1.jpg",
+            "previewPath": "https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/Dream-in-Water2-1x1.jpg",
+            "accessibilityDescription": "Explore our venue"
+          },
+          {
+            "code": "00000030",
+            "mediaType": "image",
+            "mediaPath": "https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/Dream-in-Water2-1x1.jpg",
+            "previewPath": "https://latest.cdnvisiondam.parksmedia.wdprapps.disney.com/prod-latest/digital/parks-platform/parks-global-assets/disney-cruise-line/Dream-in-Water2-1x1.jpg",
+            "accessibilityDescription": "Explore our venue"
+          }
+        ],
+        "stateAnalytics": {
+          "code": "00000415",
+          "data": {
+            "entity.type": "Gallery"
+          },
+          "value": "athome/explore/gallery",
+          "type": "trackState"
+        },
+        "dismissAnalytics": {
+          "code": "00000415",
+          "data": {
+            "link.category": "Gallery",
+            "page.variant": "Complete"
+          },
+          "type": "trackAction",
+          "value": "Dismiss"
+        }
+      },
+      "label": "View Gallery",
+      "labelAccessibility": "View Gallery",
+      "action": {
+        "code": "00000414",
+        "analytics": {
+          "code": "00000415",
+          "data": {
+            "link.category": "gallery"
+          },
+          "value": "dcl://explore/gallery"
+        },
+        "type": "deeplink",
+        "value": "dcl://explore/gallery"
+      }
+    },
+    {
+      "code": "00000437",
+      "theme": "dark-grey",
+      "topPadding": 24,
+      "bottomPadding": 16
+    },
+    {
+      "code": "00000430",
+      "title": "Section Header",
+      "accessibilityTitle": "Section Header"
+    },
+    {
+      "code": "00000435",
+      "previewContent": {
+        "code": "00000431",
+        "text": "<b>Lorem Ipsum</b> is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book"
+      },
+      "fullContent": {
+        "code": "00000038",
+        "sections": [
+          {
+            "code": "00000431",
+            "text": "<b>Lorem Ipsum</b> is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book"
+          }
+        ],
+        "stateAnalytics": {
+          "code": "00000415",
+          "data": {
+            "link.category": "text"
+          },
+          "value": "athome/explore/article/learnmore"
+        },
+        "dismissAnalytics": {
+          "code": "00000415",
+          "data": {
+            "link.category": "text"
+          },
+          "value": "athome/explore/article/learnmore"
+        }
+      },
+      "expandLabel": "Read More",
+      "accessibilityExpandLabel": "Read More",
+      "action": {
+        "code": "00000414",
+        "analytics": {
+          "code": "00000415",
+          "data": {
+            "link.category": "text"
+          },
+          "value": "readMore"
+        },
+        "type": "deeplink",
+        "value": "dcl://explore/read-more"
+      }
+    },
+    {
+      "code": "00000438",
+      "media": {
+        "code": "00000030",
+        "mediaType": "image",
+        "previewPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+        "mediaPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+        "accessibilityDescription": "Explore our venue"
+      }
+    },
+    {
+      "code": "00000435",
+      "previewContent": {
+        "code": "00000431",
+        "text": "simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book"
+      },
+      "fullContent": {
+        "code": "00000038",
+        "sections": [
+          {
+            "code": "00000431",
+            "text": "simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book"
+          }
+        ],
+        "stateAnalytics": {
+          "code": "00000415",
+          "data": {
+            "link.category": "text"
+          },
+          "value": "athome/explore/article/learnmore"
+        },
+        "dismissAnalytics": {
+          "code": "00000415",
+          "data": {
+            "link.category": "text"
+          },
+          "value": "athome/explore/article/learnmore"
+        }
+      },
+      "expandLabel": null,
+      "accessibilityExpandLabel": "Read More",
+      "action": {
+        "code": "00000414",
+        "analytics": {
+          "code": "00000415",
+          "data": {
+            "link.category": "text"
+          },
+          "value": "readMore"
+        },
+        "type": "deeplink",
+        "value": "dcl://explore/read-more"
+      }
+    },
+    {
+      "code": "00000424",
+      "text": "...Disney-Pixar's Toy Story trilogy comes alive in this multi-level area, where kids can slip down the supersized Slinky Dog slide!",
+      "accessibilityText": "Disney-Pixar's Toy Story trilogy comes alive in this multi-level area, where kids can slip down the supersized Slinky Dog slide!",
+      "theme": "default"
+    },
+    {
+      "code": "00000435",
+      "previewContent": {
+        "code": "00000431",
+        "text": "Step inside the Oceaneer Club’s main gathering place—the central library—for an adventure to 4 fabulous lands! Amidst giant books, kids can watch movies on a 103ʺ plasma screen or enjoy story time and special visits from Disney Characters at the stage area."
+      },
+      "fullContent": {
+        "code": "00000038",
+        "sections": [
+          {
+            "code": "00000431",
+            "text": "simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book"
+          }
+        ],
+        "stateAnalytics": {
+          "code": "00000415",
+          "data": {
+            "link.category": "text"
+          },
+          "value": "athome/explore/article/learnmore"
+        },
+        "dismissAnalytics": {
+          "code": "00000415",
+          "data": {
+            "link.category": "text"
+          },
+          "value": "athome/explore/article/learnmore"
+        }
+      },
+      "expandLabel": null,
+      "accessibilityExpandLabel": "Read More",
+      "action": {
+        "code": "00000414",
+        "analytics": {
+          "code": "00000415",
+          "data": {
+            "link.category": "text"
+          },
+          "value": "readMore"
+        },
+        "type": "deeplink",
+        "value": "dcl://explore/read-more"
+      }
+    },
+    {
+      "code": "00000438",
+      "media": {
+        "code": "00000030",
+        "mediaType": "image",
+        "previewPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+        "mediaPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+        "accessibilityDescription": "Explore our venue"
+      }
+    },
+    {
+      "code": "00000432",
+      "tag": "Dining",
+      "title": "Disney Cruise Line Expands Collection of Premium Culinary Offerings at Remy",
+      "media": {
+        "code": "00000030",
+        "mediaType": "image",
+        "mediaPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+        "previewPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+        "accessibilityDescription": "Disney Cruise Line Expands Collection of Premium Culinary Offerings at Remy"
+      },
+      "action": {
+        "code": "00000414",
+        "type": "watcher-article",
+        "value": "mocks/content/expand-remy",
+        "analytics": {
+          "code": "00000415",
+          "data": {
+            "link.category": "gallery"
+          },
+          "value": "track/explore/gallery"
+        }
+      }
+    },
+    {
+      "code": "00000432",
+      "tag": "",
+      "title": "Imaginative Worlds, Real-Life Adventures: New Experiences for Kids Coming to the Disney Wish",
+      "media": {
+        "code": "00000030",
+        "mediaType": "image",
+        "mediaPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+        "previewPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+        "accessibilityDescription": "Imaginative Worlds, Real-Life Adventures: New Experiences for Kids Coming to the Disney Wish"
+      },
+      "action": {
+        "code": "00000414",
+        "type": "watcher-article",
+        "value": "mocks/content/expand-remy",
+        "analytics": {
+          "code": "00000415",
+          "data": {
+            "link.category": "gallery"
+          },
+          "value": "track/explore/gallery"
+        }
+      }
+    },
+    {
+      "code": "00000432",
+      "tag": "Dining",
+      "title": "Become Your Own Barista and Make this Disney Cruise Line Specialty Coffee at Home",
+      "media": {
+        "code": "00000030",
+        "mediaType": "image",
+        "mediaPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+        "previewPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+        "accessibilityDescription": "Become Your Own Barista and Make this Disney Cruise Line Specialty Coffee at Home"
+      },
+      "action": {
+        "code": "00000414",
+        "type": "watcher-article",
+        "value": "mocks/content/expand-remy",
+        "analytics": {
+          "code": "00000415",
+          "data": {
+            "link.category": "gallery"
+          },
+          "value": "track/explore/gallery"
+        }
+      }
+    },
+    {
+      "code": "00000430",
+      "title": "Related Venues",
+      "accessibilityTitle": "Related Venues"
+    },
+    {
+      "code": "00000427",
+      "carouselCards": [
+        {
+          "title": "Palo",
+          "media": {
+            "code": "00000030",
+            "mediaType": "image",
+            "previewPath": "https://i2.wp.com/digital-photography-school.com/wp-content/uploads/2013/07/ar-09.jpg?ssl=1",
+            "mediaPath": "https://i2.wp.com/digital-photography-school.com/wp-content/uploads/2013/07/ar-09.jpg?ssl=1",
+            "accesibilityDescription": "Explore our venue"
+          },
+          "action": {
+            "code": "00000414",
+            "type": "watcher-article",
+            "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/restaurant-article.json",
+            "analytics": {
+              "code": "00000415",
+              "data": {
+                "link.category": "Explore",
+                "assetid": "Palo"
+              },
+              "value": "Carousel_RelatedVenues",
+              "type": "trackAction"
+            }
+          },
+          "presentationAnalytics": {
+            "code": "00000415",
+            "data": {
+              "link.category": "OceaneerClub",
+              "assetid": "Palo"
+            },
+            "value": "CarouselCard_1",
+            "type": "trackAction"
+          }
+        },
+        {
+          "title": "Lumieres",
+          "media": {
+            "code": "00000030",
+            "mediaType": "image",
+            "previewPath": "https://lumiere-a.akamaihd.net/v1/images/p_rayaandthelastdragon_21294_83346778.jpeg",
+            "mediaPath": "https://lumiere-a.akamaihd.net/v1/images/p_rayaandthelastdragon_21294_83346778.jpeg",
+            "accesibilityDescription": "Explore our venue"
+          },
+          "action": {
+            "code": "00000414",
+            "type": "watcher-article",
+            "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/restaurant-article.json",
+            "analytics": {
+              "code": "00000415",
+              "data": {
+                "link.category": "Oceaneer Club",
+                "assetid": "Lumieres"
+              },
+              "value": "Carousel_RelatedVenues",
+              "type": "trackAction"
+            }
+          },
+          "presentationAnalytics": {
+            "code": "00000415",
+            "data": {
+              "link.category": "OceaneerClub",
+              "assetid": "Palo"
+            },
+            "value": "CarouselCard_2",
+            "type": "trackAction"
+          }
+        },
+        {
+          "title": "Animator's Palate Large Title",
+          "media": {
+            "code": "00000030",
+            "mediaType": "image",
+            "previewPath": "https://www.disneyfoodblog.com/wp-content/uploads/2021/02/Pixar-Disney-Luca-Poster-scaled.jpg",
+            "mediaPath": "https://www.disneyfoodblog.com/wp-content/uploads/2021/02/Pixar-Disney-Luca-Poster-scaled.jpg",
+            "accesibilityDescription": "Explore our venue"
+          },
+          "action": {
+            "code": "00000414",
+            "type": "watcher-article",
+            "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/restaurant-article.json",
+            "analytics": {
+              "code": "00000415",
+              "data": {
+                "link.category": "Oceaneer Club",
+                "assetid": "Animators Palate Large Title"
+              },
+              "value": "Carousel_RelatedVenues",
+              "type": "trackAction"
+            }
+          },
+          "presentationAnalytics": {
+            "code": "00000415",
+            "data": {
+              "link.category": "OceaneerClub",
+              "assetid": "Animators Palate Large Title"
+            },
+            "value": "CarouselCard_3",
+            "type": "trackAction"
+          }
+        },
+        {
+          "title": "Animator's Palate",
+          "media": {
+            "code": "00000030",
+            "mediaType": "image",
+            "previewPath": "https://lumiere-a.akamaihd.net/v1/images/p_mulan_20529_83d3893a.jpeg?region=0%2C0%2C513%2C810",
+            "mediaPath": "https://lumiere-a.akamaihd.net/v1/images/p_mulan_20529_83d3893a.jpeg?region=0%2C0%2C513%2C810",
+            "accesibilityDescription": "Explore our venue"
+          },
+          "action": {
+            "code": "00000414",
+            "type": "watcher-article",
+            "value": "shipboard-magic/DclShipboardPage/at-home-app/magic/articles/restaurant-article.json",
+            "analytics": {
+              "code": "00000415",
+              "data": {
+                "link.category": "OceaneerClub",
+                "assetid": "Animators Palate"
+              },
+              "value": "Carousel_RelatedVenues",
+              "type": "trackAction"
+            }
+          },
+          "presentationAnalytics": {
+            "code": "00000415",
+            "data": {
+              "link.category": "OceaneerClub",
+              "assetid": "Animators Palate"
+            },
+            "value": "CarouselCard_4",
+            "type": "trackAction"
+          }
+        }
+      ]
+    }
+  ],
+  "stateAnalytics": {
+    "code": "00000415",
+    "data": {
+      "assetid": "Oceaneers Club",
+      "entity.type": "OceaneerClub"
+    },
+    "value": "athome/explore/article",
+    "type": "trackState"
+  },
+  "dismissAnalytics": {
+    "code": "00000415",
+    "data": {
+      "link.category": "OceaneerClub",
+      "page.variant": "Complete"
+    },
+    "type": "trackAction",
+    "value": "Dismiss"
+  }
+}

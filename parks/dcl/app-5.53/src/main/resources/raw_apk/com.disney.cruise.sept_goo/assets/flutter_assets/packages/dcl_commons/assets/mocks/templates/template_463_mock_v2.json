@@ -1,0 +1,21 @@
+{
+    "code": "00000463",
+    "id": "shipTime",
+    "componentKey": "shipTimeKey",
+    "timeStamp": null,
+    "hasError": true,
+    "action": {
+        "code": "00000414",
+        "type": "deeplink",
+        "value": "TDB",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "link.category": "TBD",
+                "assetid": "TDB"
+            },
+            "value": "TBD",
+            "type": "TDB"
+        }
+    }
+}

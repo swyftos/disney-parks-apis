@@ -1,0 +1,24 @@
+package kotlin.reflect.jvm.internal.impl.utils;
+
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: compiled from: exceptionUtils.kt */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes7.dex */
+public final class ExceptionUtilsKt {
+    public static final RuntimeException rethrow(Throwable th) throws Throwable {
+        Intrinsics.checkNotNullParameter(th, "e");
+        throw th;
+    }
+
+    public static final boolean isProcessCanceledException(Throwable th) {
+        Intrinsics.checkNotNullParameter(th, "<this>");
+        Class<?> superclass = th.getClass();
+        while (!Intrinsics.areEqual(superclass.getCanonicalName(), "com.intellij.openapi.progress.ProcessCanceledException")) {
+            superclass = superclass.getSuperclass();
+            if (superclass == null) {
+                return false;
+            }
+        }
+        return true;
+    }
+}

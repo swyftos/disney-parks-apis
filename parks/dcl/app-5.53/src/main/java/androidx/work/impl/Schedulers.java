@@ -1,0 +1,102 @@
+package androidx.work.impl;
+
+import android.content.Context;
+import androidx.recyclerview.widget.ItemTouchHelper;
+import androidx.work.Clock;
+import androidx.work.Configuration;
+import androidx.work.Logger;
+import androidx.work.impl.background.systemjob.SystemJobScheduler;
+import androidx.work.impl.background.systemjob.SystemJobService;
+import androidx.work.impl.model.WorkGenerationalId;
+import androidx.work.impl.model.WorkSpec;
+import androidx.work.impl.model.WorkSpecDao;
+import androidx.work.impl.utils.PackageManagerHelper;
+import java.util.Iterator;
+import java.util.List;
+import java.util.concurrent.Executor;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes.dex */
+public class Schedulers {
+    private static final String TAG = Logger.tagWithPrefix("Schedulers");
+
+    public static void registerRescheduling(final List<Scheduler> schedulers, Processor processor, final Executor executor, final WorkDatabase workDatabase, final Configuration configuration) {
+        processor.addExecutionListener(new ExecutionListener() { // from class: androidx.work.impl.Schedulers$$ExternalSyntheticLambda0
+            @Override // androidx.work.impl.ExecutionListener
+            public final void onExecuted(WorkGenerationalId workGenerationalId, boolean z) {
+                executor.execute(new Runnable() { // from class: androidx.work.impl.Schedulers$$ExternalSyntheticLambda1
+                    @Override // java.lang.Runnable
+                    public final void run() {
+                        Schedulers.$r8$lambda$UldOQUXkk9IlUfICp9vyZBPK1cE(list, workGenerationalId, configuration, workDatabase);
+                    }
+                });
+            }
+        });
+    }
+
+    public static /* synthetic */ void $r8$lambda$UldOQUXkk9IlUfICp9vyZBPK1cE(List list, WorkGenerationalId workGenerationalId, Configuration configuration, WorkDatabase workDatabase) {
+        Iterator it = list.iterator();
+        while (it.hasNext()) {
+            ((Scheduler) it.next()).cancel(workGenerationalId.getWorkSpecId());
+        }
+        schedule(configuration, workDatabase, list);
+    }
+
+    public static void schedule(Configuration configuration, WorkDatabase workDatabase, List<Scheduler> schedulers) {
+        if (schedulers == null || schedulers.size() == 0) {
+            return;
+        }
+        WorkSpecDao workSpecDao = workDatabase.workSpecDao();
+        workDatabase.beginTransaction();
+        try {
+            List<WorkSpec> eligibleWorkForSchedulingWithContentUris = workSpecDao.getEligibleWorkForSchedulingWithContentUris();
+            markScheduled(workSpecDao, configuration.getClock(), eligibleWorkForSchedulingWithContentUris);
+            List<WorkSpec> eligibleWorkForScheduling = workSpecDao.getEligibleWorkForScheduling(configuration.getMaxSchedulerLimit());
+            markScheduled(workSpecDao, configuration.getClock(), eligibleWorkForScheduling);
+            if (eligibleWorkForSchedulingWithContentUris != null) {
+                eligibleWorkForScheduling.addAll(eligibleWorkForSchedulingWithContentUris);
+            }
+            List<WorkSpec> allEligibleWorkSpecsForScheduling = workSpecDao.getAllEligibleWorkSpecsForScheduling(ItemTouchHelper.Callback.DEFAULT_DRAG_ANIMATION_DURATION);
+            workDatabase.setTransactionSuccessful();
+            workDatabase.endTransaction();
+            if (eligibleWorkForScheduling.size() > 0) {
+                WorkSpec[] workSpecArr = (WorkSpec[]) eligibleWorkForScheduling.toArray(new WorkSpec[eligibleWorkForScheduling.size()]);
+                for (Scheduler scheduler : schedulers) {
+                    if (scheduler.hasLimitedSchedulingSlots()) {
+                        scheduler.schedule(workSpecArr);
+                    }
+                }
+            }
+            if (allEligibleWorkSpecsForScheduling.size() > 0) {
+                WorkSpec[] workSpecArr2 = (WorkSpec[]) allEligibleWorkSpecsForScheduling.toArray(new WorkSpec[allEligibleWorkSpecsForScheduling.size()]);
+                for (Scheduler scheduler2 : schedulers) {
+                    if (!scheduler2.hasLimitedSchedulingSlots()) {
+                        scheduler2.schedule(workSpecArr2);
+                    }
+                }
+            }
+        } catch (Throwable th) {
+            workDatabase.endTransaction();
+            throw th;
+        }
+    }
+
+    static Scheduler createBestAvailableBackgroundScheduler(Context context, WorkDatabase workDatabase, Configuration configuration) {
+        SystemJobScheduler systemJobScheduler = new SystemJobScheduler(context, workDatabase, configuration);
+        PackageManagerHelper.setComponentEnabled(context, SystemJobService.class, true);
+        Logger.get().debug(TAG, "Created SystemJobScheduler and enabled SystemJobService");
+        return systemJobScheduler;
+    }
+
+    private Schedulers() {
+    }
+
+    private static void markScheduled(WorkSpecDao dao, Clock clock, List<WorkSpec> workSpecs) {
+        if (workSpecs.size() > 0) {
+            long jCurrentTimeMillis = clock.currentTimeMillis();
+            Iterator<WorkSpec> it = workSpecs.iterator();
+            while (it.hasNext()) {
+                dao.markWorkSpecScheduled(it.next().id, jCurrentTimeMillis);
+            }
+        }
+    }
+}

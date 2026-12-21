@@ -1,0 +1,62 @@
+{
+    "code": "00000427",
+    "carouselCards": [
+        {
+            "title": "Palo",
+            "code": "00000450",
+            "presentationAnalytics": {
+                "noop": "noop"
+            },
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "previewPath": "https://static.wikia.nocookie.net/disney/images/e/eb/Encanto_teaser_poster.jpeg/revision/latest?cb=20210708044409",
+                "mediaPath": "https://static.wikia.nocookie.net/disney/images/e/eb/Encanto_teaser_poster.jpeg/revision/latest?cb=20210708044409",
+                "accessibilityDescription": "Explore our venue"
+            },
+            "action": {
+                "code": "00000414",
+                "type": "deeplink",
+                "value": "dcl://screens/content?content-id=mocks%2Fcontent%2Fpalo"
+            }
+        },
+        {
+            "title": "Animator's Palate",
+            "code": "00000450",
+            "presentationAnalytics": {
+                "noop": "noop"
+            },
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "previewPath": "https://www.disneyfoodblog.com/wp-content/uploads/2021/02/Pixar-Disney-Luca-Poster-scaled.jpg",
+                "mediaPath": "https://www.disneyfoodblog.com/wp-content/uploads/2021/02/Pixar-Disney-Luca-Poster-scaled.jpg",
+                "accessibilityDescription": "Explore our venue"
+            },
+            "action": {
+                "code": "00000414",
+                "type": "deeplink",
+                "value": "dcl://screens/content?content-id=mocks%2Fcontent%2Fanimators-palate"
+            }
+        },
+        {
+            "title": "Remy",
+            "code": "00000450",
+            "presentationAnalytics": {
+                "noop": "noop"
+            },
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "previewPath": "https://lumiere-a.akamaihd.net/v1/images/p_mulan_20529_83d3893a.jpeg?region=0%2C0%2C513%2C810",
+                "mediaPath": "https://lumiere-a.akamaihd.net/v1/images/p_mulan_20529_83d3893a.jpeg?region=0%2C0%2C513%2C810",
+                "accessibilityDescription": "Explore our venue"
+            },
+            "action": {
+                "code": "00000414",
+                "type": "deeplink",
+                "value": "dcl://screens/content?content-id=mocks%2Fcontent%2Fremy"
+            }
+        }
+    ]
+}

@@ -1,0 +1,29 @@
+{
+    "code": "00000044",
+    "header": {
+        "code": "00000210",
+        "media": {
+            "code": "00000030",
+            "mediaType": "image",
+            "mediaPath": "assets/images/DisneyDream_960.png",
+            "accessibilityDescription": "This is accessibility text for the header"
+        },
+        "title": "Title of the Page",
+        "subtitle": "Subtitle of the Page",
+        "accessibilityDescription": "This is accessibility text for the header"
+    },
+    "navigationButton": null,
+    "sections": [
+        {
+            "code":"00000423",
+            "categoryTag":"",
+            "accessibilityCategoryTag":"",
+            "title":"Coming Soon",
+            "accessibilityTitle":"Coming Soon",
+            "subtitle":"Content is coming soon!",
+            "accessibilitySubtitle":"Content is coming soon",
+            "body":"We are excited to tell you more about your cruise ship. Stay tuned.", 
+            "accessibilityBody":"We are excited to tell you more about your cruise ship. Stay tuned."
+         }
+    ]
+}

@@ -1,0 +1,67 @@
+{
+  "code": "00000460",
+  "componentKey": "0001",
+  "cards": [
+    {
+      "id": "0001",
+      "componentKey": "0001-01",
+      "headerText": "All Ages",
+      "timeText": "7:00",
+      "timeMarkerText": "PM",
+      "titleText": "All Aboard! Let the Magic Begin",
+      "liked": true,
+      "facets": [
+        {
+          "label": "Location:",
+          "text": "Walt Disney Theature\nDeck 4, FWD"
+        },
+        {
+          "label": "Date:",
+          "text": "Today - Wed, Jan 31"
+        },
+        {
+          "label": "Duration:",
+          "text": "45 Min"
+        }
+      ],
+      "ctas": [
+        {
+          "code": "00000203",
+          "theme": "white",
+          "label": "View Menu",
+          "accessibilityLabel": "View Menu",
+          "action": {
+            "code": "00000414",
+            "analytics": {
+              "code": "00000415",
+              "data": {
+                "link.category": "TBD"
+              },
+              "value": "TBD"
+            },
+            "type": "deeplink",
+            "value": "TBD"
+          }
+        },
+        {
+          "code": "00000203",
+          "theme": "defaultRoundedButtonDarkTheme",
+          "label": "View Menu",
+          "accessibilityLabel": "View Menu",
+          "action": {
+            "code": "00000414",
+            "analytics": {
+              "code": "00000415",
+              "data": {
+                "link.category": "TBD"
+              },
+              "value": "TBD"
+            },
+            "type": "deeplink",
+            "value": "TBD"
+          }
+        }
+      ]
+    }
+  ]
+}

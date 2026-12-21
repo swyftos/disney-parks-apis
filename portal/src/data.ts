@@ -1422,8 +1422,20 @@ export const parks: Park[] = [
     country: "En mer",
     lat: 28.4058,
     lng: -80.6111,
-    version: "5.52.0",
+    version: "5.53.0",
     diffs: [
+      {
+        from: "5.51.0",
+        to: "5.53.0",
+        report: "parks/dcl/diffs/5.51.0_to_5.53.0.md",
+        summary: "Téléchargements PhotoPass, nouvel hôte DPI à bord, hôtes de connexion OneID cités, données de consentement OneTrust. Surface Retrofit quasi identique.",
+        highlights: [
+          "PhotoPass : PhotoPassDownloadsHostActivity + hôte photos.disneycruise.com",
+          "Nouvel hôte à bord ship.dpi.dcl.wdpr.disney.com",
+          "Hôtes OneID login.disney.com / login-qa cités ; assets OneTrust ot_*.json",
+          "Routes 25 → 25 (+GET log, −POST token) ; 5.52.0 = montée Android 14 uniquement",
+        ],
+      },
       {
         from: "5.51.0",
         to: "5.52.0",
@@ -1443,12 +1455,12 @@ export const parks: Park[] = [
     description:
       "Navigator multi-runtime : résolution d'hôtes à l'exécution via Vendomatic, passerelle à bord Megalodon, chat XMPP/Openfire, 15 bases Room SQLCipher, court-circuit réseau navire (HTTP 499).",
     evidence: "Le « Couchbase » supposé était un artefact d'aliasing : le chat est Room + XMPP/Openfire. 37 endpoints Retrofit annotés réels.",
-    counts: { java: 27158, dex: 0, endpoints: 37 },
+    counts: { java: 28643, dex: 7, endpoints: 37 },
     arch: {
       nodes: [
         { id: "app", label: "DCL Navigator", kind: "client", detail: "com.disney.cruise.sept_goo — Kotlin + Flutter + Unity",
           purpose: "Conteneur natif Android (Kotlin + Jetpack) qui orchestre quatre runtimes — natif, Flutter (dcl_commons, UI pilotée par templates), Unity (AR Quest Engine) et le chat embarqué — et deux piles HTTP distinctes. Le code applicatif vit sous com.go.disney.disneycruise (sous-arbres athome / onboard / chat / vendomatic / network / unity).",
-          resources: ["versionName 5.51.0 · versionCode 141000 · minSdk 30 (Android 11+) · targetSdk 35", "27 158 classes reconstruites · 771 assets inspectés", "BuildConfig.LIBRARY_PACKAGE_NAME = com.go.disney.disneycruise.athome", "Environment.getSite() = « dlr » — réutilise l'infra WDPR/DLR"] },
+          resources: ["versionName 5.53.0 · versionCode 143000 · minSdk 34 (Android 14) · targetSdk 36", "28 643 classes reconstruites (5.53.0) · 5.51.0 = 27 158", "BuildConfig.LIBRARY_PACKAGE_NAME = com.go.disney.disneycruise.athome", "Environment.getSite() = « dlr » — réutilise l'infra WDPR/DLR"] },
         { id: "net", label: "RetrofitHelper + intercepteurs", kind: "platform", detail: "Pile OkHttp3/Retrofit — NewRelic + chaîne d'intercepteurs",
           purpose: "Pile réseau principale : Retrofit2/OkHttp3 (RetrofitHelper, instrumenté NewRelic) avec une chaîne d'intercepteurs qui injecte le BEARER WDPR (DclAuthenticationInterceptor, invalidation du jeton sur 401) et un en-tête applicatif par intercepteur. Une pile OkHttp2 legacy (MegalodonClient) subsiste dans le module croisière.",
           resources: ["DclAuthenticationInterceptor → Authorization: BEARER (AuthenticationManager WDPR)", "RequestIdentifiersInterceptor : X-Conversation-Id (UUID) + X-Correlation-Id", "DeviceTypeHeaderRequestInterceptor · AppVersionHeaderRequestInterceptor · VoyageNumberHeaderInterceptor", "ResponseErrorInterceptor · RetryInterceptor · UnauthorizedInterceptor · ShipValidationInterceptor"] },

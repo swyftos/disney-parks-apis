@@ -1,0 +1,182 @@
+{
+    "code": "00000042",
+    "header": {
+        "code": "00000210",
+        "media": {
+            "code": "00000030",
+            "mediaType": "image",
+            "mediaPath": "assets/images/DisneyDream_960.png",
+            "title": "Disney Dream in the water",
+            "accessibilityDescription": "FPO Media Accessibility Description Placeholder",
+            "alt": "Disney Dream in the water"
+        },
+        "accessibilityDescription": "Disney Dream in the water"
+    },
+    "theme": "greyBackground",
+    "sections": [
+        {
+            "code": "00000423",
+            "categoryTag": "Youth Clubs",
+            "accessibilityCategoryTag": "Youth Clubs",
+            "title": "Oceaneer Club",
+            "accessibilityTitle": "Oceaneer Club",
+            "subtitle": "Ages: 3-12",
+            "accessibilityAge": "Ages: 3-12",
+            "bodyText": "Immerse Yourself in Imagination",
+            "accessibilityBodyText": "Immerse Yourself in Imagination."
+        },
+        {
+            "code": "00000440",
+            "countdownValue": 555,
+            "countdownTitleAccessibility": "3 Days Until Booking Opens",
+            "title": "Days Until Booking Opens",
+            "body": "This Venue contains exclusive bookables, please come back and check availability once your booking window is open. ",
+            "accessibilityBody": "This Venue contains exclusive bookables, please come back and check availability once your booking window is open. "
+        },
+        {
+            "code": "00000437",
+            "theme": "dark-grey",
+            "topPadding": 24,
+            "bottomPadding": 16,
+            "rightPadding": 0,
+            "leftPadding": 0
+        },
+        {
+            "code": "00000441",
+            "title": "Booking Now Available",
+            "accessibilityTitle": "Booking Now Available",
+            "body": "This venue contains exclusive bookables, please explore all of the Adult Dining Bookables.",
+            "accessibilityBody": "This venue contains exclusive bookables, please explore all of the Adult Dining Bookables.",
+            "cta": {
+                "code": "00000203",
+                "theme": "defaultRoundedButtonDarkTheme",
+                "label": "Check Availability",
+                "accessibilityLabel": "Check Availability",
+                "action": {
+                    "code": "00000414",
+                    "analytics": {
+                        "code": "00000415",
+                        "data": {
+                            "link.category": "bookables"
+                        },
+                        "type": "trackAction",
+                        "value": "CheckAvailability"
+                    },
+                    "type": "deeplink",
+                    "value": "dcl://athome/hybridflow/bookables/ONBOARDFUN"
+                }
+            }
+        },
+        {
+            "code": "00000437",
+            "theme": "dark-grey",
+            "topPadding": 24,
+            "bottomPadding": 16,
+            "rightPadding": 0,
+            "leftPadding": 0
+        },
+        {
+            "code": "00000426",
+            "primaryMedia": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+                "previewPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+                "accessibilityDescription": "Explore our venue"
+            },
+            "secondaryMedia": [
+                {
+                    "code": "00000030",
+                    "mediaType": "image",
+                    "previewPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+                    "mediaPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+                    "accessibilityDescription": "Explore our venue"
+                },
+                {
+                    "code": "00000030",
+                    "mediaType": "image",
+                    "previewPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+                    "mediaPath": "https://i.pinimg.com/originals/c8/ed/96/c8ed966286d11280e399012aa3fed285.jpg",
+                    "accessibilityDescription": "Explore our venue"
+                }
+            ],
+            "gallery": {
+                "code": "00000442",
+                "sections": [
+                    {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "mediaPath": "",
+                        "previewPath": "",
+                        "accessibilityDescription": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse ut vulputate turpis. Fusce mi urna, tempor vitae mi sodales, vulputate dignissim est."
+                    },
+                    {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "previewPath": "",
+                        "mediaPath": "",
+                        "accessibilityDescription": "Integer et dapibus leo, eget placerat arcu. Donec non justo et nulla vulputate porttitor non sed felis."
+                    },
+                    {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "previewPath": "",
+                        "mediaPath": "",
+                        "accessibilityDescription": "Explore our venue"
+                    }
+                ],
+                "stateAnalytics": {
+                    "code": "00000415",
+                    "data": {
+                        "entity.type": "Gallery"
+                    },
+                    "value": "athome/explore/gallery",
+                    "type": "trackState"
+                },
+                "dismissAnalytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "Gallery"
+                    },
+                    "type": "trackAction",
+                    "value": "Dismiss"
+                }
+            },
+            "label": "View Gallery",
+            "labelAccessibility": "View Gallery",
+            "action": {
+                "code": "00000414",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "gallery",
+                        "assetid": "View Gallery"
+                    },
+                    "value": "track/explore/gallery"
+                },
+                "type": "localAction",
+                "value": ""
+            }
+        },
+        {
+            "code": "00000030",
+            "mediaType": "image",
+            "previewPath": "",
+            "mediaPath": "",
+            "accessibilityDescription": "Explore our venue"
+        },
+        {
+            "code": "00000424",
+            "text": "...Disney-Pixar's Toy Story trilogy comes alive in this multi-level area, where kids can slip down the supersized Slinky Dog slide!",
+            "accessibilityText": "...Disney-Pixar's Toy Story trilogy comes alive in this multi-level area, where kids can slip down the supersized Slinky Dog slide!"
+        }
+    ],
+    "dismissAnalytics": {
+        "code": "00000415",
+        "data": {
+            "link.category": "Article"
+        },
+        "type": "trackAction",
+        "value": "Dismiss"
+    }
+}

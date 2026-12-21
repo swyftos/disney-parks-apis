@@ -1,0 +1,36 @@
+{
+    "code": "00000460",
+    "componentKey": "0001",
+    "cards": [
+        {
+            "id": "0001-01",
+            "headerText": "All Ages",
+            "liked": true,
+            "timeText": "7:00",
+            "timeMarkerText": "PM",
+            "titleText": "All Aboard! Let the Magic Begin",
+            "facets": [
+                {
+                    "label": "Location:",
+                    "text": "Walt Disney Theature\nDeck 4, FWD"
+                },
+                {
+                    "label": "Date:",
+                    "text": "Today - Wed, Jan 31"
+                },
+                {
+                    "label": "Duration:",
+                    "text": "45 Min"
+                }
+            ]
+        },
+        {
+            "id": "0001-01",
+            "headerText": "All Ages",
+            "liked": false,
+            "timeText": "7:00",
+            "timeMarkerText": "PM",
+            "titleText": "All Aboard! Let the Magic Begin"
+        }
+    ]
+}

@@ -1,0 +1,19 @@
+{
+    "code": "00000432",
+    "tag": "Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit",
+    "accessibilityTag": "Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit",
+    "title": "Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit",
+    "accessibilityTitle": "Lorem Ipsum Dolor Sit Amet, Consectetur Adipiscing Elit",
+    "media": {
+        "code": "00000030",
+        "mediaType": "image",
+        "mediaPath": "assets/images/placeholder_1-1.png",
+        "previewPath": "assets/images/placeholder_1-1.png",
+        "accessibilityDescription": "Watch Safety Video about muster drill"
+    },
+    "action": {
+        "code": "00000414",
+        "type": "deeplink",
+        "value": "dcl://screens/content?content-id=article"
+    }
+}

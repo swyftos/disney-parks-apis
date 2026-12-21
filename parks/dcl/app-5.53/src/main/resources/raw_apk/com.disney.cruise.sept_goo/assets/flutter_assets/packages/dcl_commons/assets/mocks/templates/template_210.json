@@ -1,0 +1,15 @@
+{
+    "code": "00000210",
+    "media": {
+        "code": "00000030",
+        "mediaType": "image",
+        "mediaPath": "assets/images/placeholder_1-1.png",
+        "previewPath": "assets/images/placeholder_1-1.png",
+        "title": "Disney Dream in the water",
+        "accessibilityDescription": "FPO Media Accessibility Description Placeholder",
+        "alt": "Disney Dream in the water"
+    },
+    "title": "FPO Header Image Title",
+    "subtitle": "FPO Header Image Subtitle",
+    "accessibilityDescription": "FPO Header Image Accessibility Description"
+}

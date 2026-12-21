@@ -1,0 +1,22 @@
+package org.bouncycastle.crypto.params;
+
+import java.security.SecureRandom;
+import org.bouncycastle.crypto.KeyGenerationParameters;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes7.dex */
+public class DHKeyGenerationParameters extends KeyGenerationParameters {
+    private DHParameters params;
+
+    public DHKeyGenerationParameters(SecureRandom secureRandom, DHParameters dHParameters) {
+        super(secureRandom, getStrength(dHParameters));
+        this.params = dHParameters;
+    }
+
+    static int getStrength(DHParameters dHParameters) {
+        return dHParameters.getL() != 0 ? dHParameters.getL() : dHParameters.getP().bitLength();
+    }
+
+    public DHParameters getParameters() {
+        return this.params;
+    }
+}

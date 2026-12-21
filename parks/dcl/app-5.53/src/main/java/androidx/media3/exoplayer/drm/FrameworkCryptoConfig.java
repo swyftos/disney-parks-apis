@@ -1,0 +1,37 @@
+package androidx.media3.exoplayer.drm;
+
+import androidx.media3.common.util.Util;
+import androidx.media3.decoder.CryptoConfig;
+import java.util.UUID;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes.dex */
+public final class FrameworkCryptoConfig implements CryptoConfig {
+    public static final boolean WORKAROUND_DEVICE_NEEDS_KEYS_TO_CONFIGURE_CODEC;
+
+    @Deprecated
+    public final boolean forceAllowInsecureDecoderComponents;
+    public final byte[] sessionId;
+    public final UUID uuid;
+
+    /* JADX WARN: Code duplicated, block: B:9:0x001e  */
+    static {
+        boolean z;
+        if ("Amazon".equals(Util.MANUFACTURER)) {
+            String str = Util.MODEL;
+            if ("AFTM".equals(str) || "AFTB".equals(str)) {
+                z = true;
+            } else {
+                z = false;
+            }
+        } else {
+            z = false;
+        }
+        WORKAROUND_DEVICE_NEEDS_KEYS_TO_CONFIGURE_CODEC = z;
+    }
+
+    public FrameworkCryptoConfig(UUID uuid, byte[] bArr, boolean z) {
+        this.uuid = uuid;
+        this.sessionId = bArr;
+        this.forceAllowInsecureDecoderComponents = z;
+    }
+}

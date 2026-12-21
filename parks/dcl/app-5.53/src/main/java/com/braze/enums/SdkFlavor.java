@@ -1,0 +1,30 @@
+package com.braze.enums;
+
+import com.braze.models.IPutIntoJson;
+import com.couchbase.lite.internal.core.C4Constants;
+import kotlin.Metadata;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes3.dex */
+@Metadata(d1 = {"\u0000\u0014\n\u0002\u0018\u0002\n\u0002\u0010\u0010\n\u0002\u0018\u0002\n\u0002\u0010\u000e\n\u0002\b\f\b\u0087\u0001\u0018\u00002\b\u0012\u0004\u0012\u00020\u00000\u00012\b\u0012\u0004\u0012\u00020\u00030\u0002B\u000f\b\u0002\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0002\u0010\u0005J\b\u0010\u0006\u001a\u00020\u0003H\u0016R\u000e\u0010\u0004\u001a\u00020\u0003X\u0082\u0004¢\u0006\u0002\n\u0000j\u0002\b\u0007j\u0002\b\bj\u0002\b\tj\u0002\b\nj\u0002\b\u000bj\u0002\b\fj\u0002\b\rj\u0002\b\u000e¨\u0006\u000f"}, d2 = {"Lcom/braze/enums/SdkFlavor;", "", "Lcom/braze/models/IPutIntoJson;", "", "jsonKey", "(Ljava/lang/String;ILjava/lang/String;)V", "forJsonPut", "UNITY", "REACT", "CORDOVA", "XAMARIN", "FLUTTER", "SEGMENT", "TEALIUM", "MPARTICLE", "android-sdk-base_release"}, k = 1, mv = {1, 8, 0}, xi = C4Constants.EnumeratorFlags.DEFAULT)
+public enum SdkFlavor implements IPutIntoJson<String> {
+    UNITY("unity"),
+    REACT("react"),
+    CORDOVA("cordova"),
+    XAMARIN("xamarin"),
+    FLUTTER("flutter"),
+    SEGMENT("segment"),
+    TEALIUM("tealium"),
+    MPARTICLE("mparticle");
+
+    private final String jsonKey;
+
+    SdkFlavor(String str) {
+        this.jsonKey = str;
+    }
+
+    @Override // com.braze.models.IPutIntoJson
+    /* JADX INFO: renamed from: forJsonPut, reason: avoid collision after fix types in other method and from getter */
+    public String getJsonKey() {
+        return this.jsonKey;
+    }
+}

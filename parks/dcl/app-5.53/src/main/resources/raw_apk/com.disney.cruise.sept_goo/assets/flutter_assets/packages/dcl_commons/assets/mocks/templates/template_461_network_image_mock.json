@@ -1,0 +1,42 @@
+{
+    "id": "smallCard",
+    "componentKey": "bandPlusSmallCard",
+    "fontTheme": "light_text",
+    "title": "DisneyBand+",
+    "subTitle": "Make the most of your cruise with DisneyBand+.",
+    "accessibilityTitle": "DisneyBand+",
+    "accessibilitySubTitle": "Make the most of your cruise with DisneyBand+.",
+    "action": {
+        "analytics": {
+            "data": {
+                "link.details": "CardClick",
+                "link.category": "Dashboard",
+                "appstate": "In-Voyage",
+                "assetid": "Disneyband+",
+                "page.detailname": "Disneyband+"
+            },
+            "value": "ListCard",
+            "type": "trackAction",
+            "code": "00000415"
+        },
+        "type": "deeplink",
+        "value": "dcl://magic-bands/details",
+        "code": "00000414"
+    },
+    "media": {
+        "mediaType": "image",
+        "mediaPath": "https://disney-band/overview/small-card-dbplus.png",
+        "title": "An illustration of a DisneyBand Plus wristband with the Mickey Mouse logo",
+        "accessibilityDescription": "An illustration of a DisneyBand Plus wristband with the Mickey Mouse logo",
+        "previewPath": "https://disney-band/overview/small-card-dbplus.png",
+        "code": "00000030"
+    },
+    "backgroundMedia": {
+        "mediaType": "image",
+        "mediaPath": "https://disney-cruise-line/disney-band/overview/bg-dbplus.png",
+        "accessibilityDescription": "blue background",
+        "previewPath": "https://disney-cruise-line/disney-band/overview/bg-dbplus.png",
+        "code": "00000030"
+    },
+    "code": "00000461"
+}

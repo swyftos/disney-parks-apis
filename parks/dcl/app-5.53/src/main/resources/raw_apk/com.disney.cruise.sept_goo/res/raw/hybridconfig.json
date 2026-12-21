@@ -1,0 +1,158 @@
+{
+  "prod": {
+    "id": "disneycruise",
+    "entryPoints": [
+      {
+        "id": "dining",
+        "startUrl": "https://disneycruise.disney.go.com/my-reservations/{confirmation-number}/extras/seating-time/",
+        "readyMessageTimeoutInSec": 20,
+        "webViewFinishTimeoutInSec": 20,
+        "requiresSSO": true
+      },
+      {
+        "id": "dining_legacy",
+        "startUrl": "https://disneycruise.disney.go.com/my-disney-cruise/my-reservations/{confirmation-number}/seating-time/",
+        "readyMessageTimeoutInSec": 20,
+        "webViewFinishTimeoutInSec": 20,
+        "requiresSSO": true
+      },
+      {
+        "id": "special_request",
+        "readyMessageTimeoutInSec": 20,
+        "webViewFinishTimeoutInSec": 20,
+        "requiresSSO": true
+      },
+      {
+        "id": "make_payment",
+        "startUrl": "https://disneycruise.disney.go.com/checkout/make-payment/{confirmation-number}/",
+        "readyMessageTimeoutInSec": 20,
+        "webViewFinishTimeoutInSec": 20,
+        "requiresSSO": true
+      },
+      {
+        "id": "ground_transfer",
+        "startUrl": "https://disneycruise.disney.go.com/ground-transportation/{confirmation-number}/?newSession=true",
+        "readyMessageTimeoutInSec": 20,
+        "webViewFinishTimeoutInSec": 20,
+        "requiresSSO": true
+      },
+      {
+        "id": "modify_insurance",
+        "startUrl": "https://disneycruise.disney.go.com/checkout/insurance/{confirmation-number}/",
+        "readyMessageTimeoutInSec": 20,
+        "webViewFinishTimeoutInSec": 20,
+        "requiresSSO": true
+      },
+      {
+        "id": "dummy",
+        "startUrl": "file:///android_asset/hybrid/HybridExample.html",
+        "readyMessageTimeoutInSec": 20,
+        "webViewFinishTimeoutInSec": 20,
+        "requiresSSO": true
+      },
+      {
+        "id": "deck_plan",
+        "startUrl": "https://disneycruise.disney.go.com/ships/deck-plans/{ship-name}/{stateroom-number}",
+        "readyMessageTimeoutInSec": 20,
+        "webViewFinishTimeoutInSec": 20,
+        "requiresSSO": true
+      },
+      {
+        "id": "modify_stateroom",
+        "startUrl": "https://disneycruise.disney.go.com/modify/reservation/{confirmation-number}",
+        "readyMessageTimeoutInSec": 20,
+        "webViewFinishTimeoutInSec": 20,
+        "requiresSSO": true
+      },
+      {
+        "id": "add_activities",
+        "startUrl": "https://disneycruise.disney.go.com/my-disney-cruise/{confirmation-number}/{activity-type}/{date}/?ship={ship-code}&port={port-code}",
+        "readyMessageTimeoutInSec": 20,
+        "webViewFinishTimeoutInSec": 20,
+        "requiresSSO": true
+      },
+      {
+        "id": "explore_activities",
+        "startUrl": "https://disneycruise.disney.go.com/my-disney-cruise/my-reservations/{reservation-id}/add-plans/{activity-type}/",
+        "readyMessageTimeoutInSec": 20,
+        "webViewFinishTimeoutInSec": 20,
+        "requiresSSO": true
+      },
+      {
+        "id": "air_view_details",
+        "startUrl": "https://disneycruise.disney.go.com/my-disney-cruise/my-reservations/{confirmation-number}/air-details/",
+        "readyMessageTimeoutInSec": 20,
+        "webViewFinishTimeoutInSec": 20,
+        "requiresSSO": true
+      },
+      {
+        "id": "open_hybrid",
+        "startUrl": "{any}",
+        "readyMessageTimeoutInSec": 20,
+        "webViewFinishTimeoutInSec": 20,
+        "requiresSSO": false
+      },
+      {
+        "id": "build_a_band",
+        "startUrl": "https://disneycruise.disney.go.com/disney-band-customization/{xBandRequestId}/",
+        "readyMessageTimeoutInSec": 20,
+        "webViewFinishTimeoutInSec": 20,
+        "requiresSSO": true
+      },
+      {
+        "id": "prepaid_gratuity",
+        "startUrl": "https://disneycruise.disney.go.com/my-reservations/{confirmation-number}/extras/pre-paid-gratuities/",
+        "readyMessageTimeoutInSec": 20,
+        "webViewFinishTimeoutInSec": 20,
+        "requiresSSO": true
+      }
+    ],
+    "plugins": [
+      {
+        "id": "LoggerPlugin",
+        "config": {
+          "level": "info"
+        }
+      },
+      {
+        "id": "ReservationPlugin",
+        "config": {
+          "dateFormat": "y-MM-dd H:m:ss"
+        }
+      },
+      {
+        "id": "AnalyticsPlugin"
+      },
+      {
+        "id": "DCLAtHomeHybridPlugin"
+      },
+      {
+        "id": "CustomPluginBuildABand"
+      },
+      {
+        "id": "SSOPlugin",
+        "config": {
+          "loginUrlRegEx": "(^http.?://(.*)?disneycruise.disney.go.com/login/(.*))"
+        }
+      },
+      {
+        "id": "WebViewLoadPlugin",
+        "config": {
+          "access": [
+            "https://*.disney.com/*",
+            "https://*.disney.go.com/*",
+            "https://*.disneyinstitute.com/*",
+            "https://*.adventuresbydisney.com/*",
+            "file:///*.html"
+          ],
+          "intent": [
+            "geo:*",
+            "tel:*",
+            "https://*.shopdisney.com",
+            "https://*.disneystore.com"
+          ]
+        }
+      }
+    ]
+  }
+}

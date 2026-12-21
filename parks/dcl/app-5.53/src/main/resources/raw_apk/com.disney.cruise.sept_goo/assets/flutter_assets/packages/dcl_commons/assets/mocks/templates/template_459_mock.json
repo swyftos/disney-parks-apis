@@ -1,0 +1,92 @@
+{
+    "code": "00000427",
+    "carouselCards": [
+        {
+            "code": "00000459",
+            "id": "some-id1",
+            "componentKey": "some-key",
+            "title": "Some Tile 1",
+            "description": "Some type of description 1",
+            "accessibilityTitle": "Drink of the Day",
+            "accessibilityDescription": "Short description for featured content cards should not exceed 90 characters.",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "TBD",
+                "accessibilityDescription": "Explore our venue"
+            },
+            "action": {
+                "code": "00000414",
+                "type": "deeplink",
+                "value": "TBD",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "TBD",
+                        "assetid": "TBD"
+                    },
+                    "value": "TBD",
+                    "type": "TBD"
+                }
+            }
+        },
+        {
+            "code": "00000459",
+            "id": "some-id2",
+            "componentKey": "some-key2",
+            "title": "Some Tile 2",
+            "description": "Short description for featured content cards should not exceed 90 characters.",
+            "accessibilityTitle": "Drink of the Day",
+            "accessibilityDescription": "Short description for featured content cards should not exceed 90 characters.",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "TBD",
+                "accessibilityDescription": "Explore our venue"
+            },
+            "action": {
+                "code": "00000414",
+                "type": "deeplink",
+                "value": "TBD",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "TBD",
+                        "assetid": "TBD"
+                    },
+                    "value": "TBD",
+                    "type": "TBD"
+                }
+            }
+        },
+        {
+            "code": "00000459",
+            "id": "some-id3",
+            "componentKey": "some-key3",
+            "title": "Some Tile 3",
+            "description": "Short description for featured content cards should not exceed 90 characters.",
+            "accessibilityTitle": "Drink of the Day",
+            "accessibilityDescription": "Short description for featured content cards should not exceed 90 characters.",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "TBD",
+                "accessibilityDescription": "Explore our venue"
+            },
+            "action": {
+                "code": "00000414",
+                "type": "deeplink",
+                "value": "TBD",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "TBD",
+                        "assetid": "TBD"
+                    },
+                    "value": "TBD",
+                    "type": "TBD"
+                }
+            }
+        }
+    ]
+}

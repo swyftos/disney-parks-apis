@@ -1,0 +1,9 @@
+{
+    "code": "00000415",
+    "data": {
+        "link.category": "Dashboard",
+        "appstate": "In-Voyage"
+    },
+    "value": "ShipTime",
+    "type": "trackAction"
+}

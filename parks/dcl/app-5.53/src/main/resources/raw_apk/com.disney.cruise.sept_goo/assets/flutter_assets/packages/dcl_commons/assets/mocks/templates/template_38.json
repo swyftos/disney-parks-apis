@@ -1,0 +1,23 @@
+{
+    "code": "00000038",
+    "sections": [
+        {
+            "code": "00000431",
+            "text": "<b>Lorem Ipsum</b><p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa <strong>strong</strong>. Sum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem. Nulla consequat massa quis enim. Donec pede justo, fringilla vel, aliquet nec, vulputate eget, arcu. In enim justo, rhoncus ut, imperdiet a, venenatis vitae, justo. Nullam dictum felis eu pede mollis pretium. Integer tincidunt.</p><b>Lorem Ipsum</b><p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa. Sum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Donec quam felis, ultricies nec, pellentesque eu, pretium quis, sem.</p><b>Unordered List</b><ul><li>Lorem ipsum dolor sit amet consectetuer.</li><li>Aenean commodo ligula eget dolor.</li><li>Aenean massa Sum sociis natoque penatibus.</li></ul><b>Ordered List</b><ol><li>Lorem ipsum dolor sit amet consectetuer.</li><li>Aenean commodo ligula eget dolor.</li><li>Aenean massa Sum sociis natoque penatibus.</li></ol><p> This is a paragraph description with <b> bold </b> and <i> italicized </i> text. </p> <p>To <b>change payment</b> type, please <I>schedule a time</i> to meet with <a href=\"dcl://chat/guestservices\">Guest Services</a>. </p>"
+        }
+    ],
+    "stateAnalytics": {
+        "code": "00000415",
+        "data": {
+            "link.category": "text"
+        },
+        "value": "athome/explore/article/learnmore"
+    },
+    "dismissAnalytics": {
+        "code": "00000415",
+        "data": {
+            "link.category": "text"
+        },
+        "value": "Dismiss"
+    }
+}

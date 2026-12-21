@@ -1,0 +1,36 @@
+package com.google.zxing.aztec.encoder;
+
+import com.google.zxing.common.BitMatrix;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes6.dex */
+public final class AztecCode {
+    private int codeWords;
+    private boolean compact;
+    private int layers;
+    private BitMatrix matrix;
+    private int size;
+
+    public void setCompact(boolean z) {
+        this.compact = z;
+    }
+
+    public void setSize(int i) {
+        this.size = i;
+    }
+
+    public void setLayers(int i) {
+        this.layers = i;
+    }
+
+    public void setCodeWords(int i) {
+        this.codeWords = i;
+    }
+
+    public BitMatrix getMatrix() {
+        return this.matrix;
+    }
+
+    public void setMatrix(BitMatrix bitMatrix) {
+        this.matrix = bitMatrix;
+    }
+}

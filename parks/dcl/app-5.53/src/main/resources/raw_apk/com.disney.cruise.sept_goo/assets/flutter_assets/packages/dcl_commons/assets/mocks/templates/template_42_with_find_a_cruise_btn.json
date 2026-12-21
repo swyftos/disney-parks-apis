@@ -1,0 +1,48 @@
+{
+    "code": "00000042",
+    "header": {
+        "code": "00000210",
+        "media": {
+            "code": "00000030",
+            "mediaType": "image",
+            "mediaPath": "assets/images/DisneyDream_960.png",
+            "title": "Disney Dream in the water",
+            "accessibilityDescription": "FPO Media Accessibility Description Placeholder",
+            "alt": "Disney Dream in the water"
+        },
+        "accessibilityDescription": "Disney Dream in the water"
+    },
+    "theme": "greyBackground",
+    "sections": [
+		{
+			"id": "roundedButton",
+			"componentKey": "findACruiseButton",
+			"code": "00000203",
+			"theme": "defaultRoundedButtonDarkTheme",
+			"label": "Find a Cruise",
+			"accessibilityLabel": "Find a Cruise",
+			"action": {
+				"code": "00000414",
+				"analytics": {
+					"code": "00000415",
+					"data": {
+						"link.category": "Explore",
+						"assetid": "Find a Cruise"
+					},
+					"value": "findACruise",
+					"type": "trackAction"
+				},
+				"type": "url",
+				"value": "https://disneycruise.disney.go.com/cruises-destinations/list/?origin=app&CMP=ILC-DCLAppToWeb-NoRes-Expl-FindACruise"
+			}
+		}
+    ],
+    "dismissAnalytics": {
+        "code": "00000415",
+        "data": {
+            "link.category": "Article"
+        },
+        "type": "trackAction",
+        "value": "Dismiss"
+    }
+}

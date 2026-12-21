@@ -1,0 +1,20 @@
+{
+    "items": [
+        {
+            "title": "Item1",
+            "description": "Description1",
+            "accessibilityTitle": "Item1",
+            "accessibilityDescription": "Description1",
+            "media": "http: //image1.com",
+            "deeplink": "dcl://spotlight-at-sea/details?title=Item1Encoded&description=Description1Encoded&imageUrl=http://image1.com&presentation=stepToRight"
+        },
+        {
+            "title": "Item2",
+            "description": "Description2",
+            "accessibilityTitle": "Item2",
+            "accessibilityDescription": "Description2",
+            "media": "http://image2.com",
+            "deeplink": "dcl://spotlight-at-sea/details?title=Item2Encoded&description=Description2Encoded&imageUrl=http://image2.com&presentation=stepToRight"
+        }
+    ]
+}

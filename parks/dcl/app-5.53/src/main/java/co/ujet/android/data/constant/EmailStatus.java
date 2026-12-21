@@ -1,0 +1,14 @@
+package co.ujet.android.data.constant;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes2.dex */
+public enum EmailStatus {
+    DELIVERED("delivered"),
+    /* JADX INFO: Fake field, exist only in values array */
+    FAILED("failed");
+
+    public final String a;
+
+    EmailStatus(String str) {
+        this.a = str;
+    }
+}

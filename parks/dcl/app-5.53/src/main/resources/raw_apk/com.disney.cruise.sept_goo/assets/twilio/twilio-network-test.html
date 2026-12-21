@@ -1,0 +1,417 @@
+<html>
+<!-- extracted from https://networktest.twilio.com/js/suites.js and modified -->
+<script type="text/javascript">
+  (function() {
+    function r(e, n, t) {
+      function o(i, f) {
+        if (!n[i]) {
+          if (!e[i]) {
+            var c = "function" == typeof require && require;
+            if (!f && c) return c(i, !0);
+            if (u) return u(i, !0);
+            var a = new Error("Cannot find module '" + i + "'");
+            throw a.code = "MODULE_NOT_FOUND", a
+          }
+          var p = n[i] = {
+            exports: {}
+          };
+          e[i][0].call(p.exports, function(r) {
+            var n = e[i][1][r];
+            return o(n || r)
+          }, p, p.exports, r, e, n, t)
+        }
+        return n[i].exports
+      }
+      for (var u = "function" == typeof require && require, i = 0; i < t.length; i++) o(t[i]);
+      return o
+    }
+    return r
+  })()({
+    1: [function(require, module, exports) {
+      'use strict';
+
+      var _bandwidth = require('./tests/bandwidth');
+
+      var _bandwidth2 = _interopRequireDefault(_bandwidth);
+
+      var _udp = require('./tests/udp');
+
+      var _udp2 = _interopRequireDefault(_udp);
+
+      function _interopRequireDefault(obj) {
+        return obj && obj.__esModule ? obj : {
+          default: obj
+        };
+      }
+
+      window.test = {};
+      window.test.bandwidth = _bandwidth2.default;
+      window.test.udp = _udp2.default;
+
+      window.udpTimeout = 5000;
+
+      Object.assign = function( O, dictionary ) {
+          var target, src;
+
+          // Let target be ToObject(O).
+          target = Object( O );
+
+          // Let src be ToObject(dictionary).
+          src = Object( dictionary );
+
+          // For each own property of src, let key be the property key
+          // and desc be the property descriptor of the property.
+          Object.getOwnPropertyNames( src ).forEach(function( key ) {
+            target[ key ] = src[ key ];
+          });
+
+          return target;
+        };
+
+    }, {
+      "./tests/bandwidth": 9,
+      "./tests/udp": 16
+    }],
+    9: [function(require, module, exports) {
+      'use strict';
+
+      Object.defineProperty(exports, "__esModule", {
+        value: true
+      });
+      exports.description = exports.name = undefined;
+      exports.run = run;
+      exports.isSupported = isSupported;
+
+      var _call = require('../../lib/call.js');
+
+      var _call2 = _interopRequireDefault(_call);
+
+      function _interopRequireDefault(obj) {
+        return obj && obj.__esModule ? obj : {
+          default: obj
+        };
+      }
+
+      var name = exports.name = 'Bandwidth';
+      var description = exports.description = 'Determine how many simultaneous Twilio Client calls your network can support.';
+
+      function run(done) {
+        var iceServer = Object.assign({}, window.publicTurn);
+        var call = new _call2.default({
+          iceServers: [iceServer]
+        }, done);
+        call.setIceCandidateFilter(_call2.default.isRelay);
+        var testDurationSeconds = 3;
+        var startTime = null;
+        var sentPayloadBytes = 0;
+        var receivedPayloadBytes = 0;
+        var stopSending = false;
+        var samplePacket = '';
+        for (var i = 0; i !== 1024; ++i) {
+          samplePacket += 'h';
+        }
+        var maxNumberOfPacketsToSend = 100;
+        var bytesToKeepBuffered = 1024 * maxNumberOfPacketsToSend;
+        var lastBitrateMeasureTime;
+        var lastReceivedPayloadBytes = 0;
+        var receiveChannel = null;
+        var senderChannel = call.pc1.createDataChannel(null);
+
+        var bytesBySecond = [];
+
+        var connStartTime = Date.now();
+        var timeout = setTimeout(function() {
+          senderChannel.removeEventListener('open', sendingStep);
+          done({
+            'type': 'bandwidth',
+            'error': 'Could not establish a connection to Twilio within ' + (window.udpTimeout / 1000) + ' seconds'
+          });
+        }, window.udpTimeout);
+
+        senderChannel.addEventListener('open', sendingStep);
+        call.pc2.addEventListener('datachannel', onReceiverChannel);
+        call.establishConnection();
+
+        function onReceiverChannel(event) {
+          receiveChannel = event.channel;
+          receiveChannel.addEventListener('message', onMessageReceived);
+        }
+
+        function sendingStep() {
+          var now = new Date();
+          if (!startTime) {
+            var elapsed = Date.now() - connStartTime;
+            clearTimeout(timeout);
+            console.log('Successfully established a connection to Twilio in ' + elapsed + 'ms');
+
+            startTime = now;
+            lastBitrateMeasureTime = now;
+          }
+          for (var j = 0; j !== maxNumberOfPacketsToSend; ++j) {
+            if (senderChannel.bufferedAmount >= bytesToKeepBuffered) {
+              break;
+            }
+            sentPayloadBytes += samplePacket.length;
+            senderChannel.send(samplePacket);
+          }
+          if (now - startTime >= 1e3 * testDurationSeconds) {
+            stopSending = true;
+          } else {
+            setTimeout(sendingStep, 1);
+          }
+        }
+
+        function onMessageReceived(event) {
+          receivedPayloadBytes += event.data.length;
+          var now = new Date();
+          var sec = Math.floor((now - startTime) / 1000);
+          bytesBySecond[sec] = bytesBySecond[sec] || 0;
+          bytesBySecond[sec] += event.data.length;
+
+          if (now - lastBitrateMeasureTime >= 1e3) {
+            var bitrate = (receivedPayloadBytes - lastReceivedPayloadBytes) / (now - lastBitrateMeasureTime);
+            bitrate = Math.round(bitrate * 1e3 * 8) / 1e3;
+            lastReceivedPayloadBytes = receivedPayloadBytes;
+            lastBitrateMeasureTime = now;
+          }
+          if (stopSending && sentPayloadBytes === receivedPayloadBytes) {
+            call.close();
+            var elapsedTime = Math.round((now - startTime) * 10) / 1e4;
+
+            bytesBySecond.shift();
+            bytesBySecond.pop();
+            bytesBySecond.sort(function(a, b) {
+              return a - b;
+            });
+
+            var totalCounted = bytesBySecond.reduce(function(sum, val) {
+              return sum + val;
+            }, 0);
+
+            var bandwidth = totalCounted / elapsedTime / 1e3 * 8;
+            var highest = bandwidth;
+            var lowest = bandwidth;
+            if (bytesBySecond.length) {
+              highest = bytesBySecond[bytesBySecond.length - 1] / 1e3 * 8;
+              lowest = bytesBySecond[0] / 1e3 * 8;
+              console.log('Highest bandwidth: ' + highest.toFixed(2) + ' kBits/sec.');
+              console.log('Lowest bandwidth: ' + lowest.toFixed(2) + ' kBits/sec.');
+            }
+
+            console.log('Sent: ' + sentPayloadBytes / 1e6 + ' MB');
+            console.log('Received: ' + receivedPayloadBytes / 1e6 + ' MB');
+            console.log('Average bandwidth: ' + bandwidth.toFixed(2) + ' kBits/sec.');
+            console.log('During this test, the connection could have supported an average of roughly ' + Math.floor(bandwidth / 100) + ' simultaneous Twilio Client connections, ranging from ' + Math.floor(lowest / 100) + ' to ' + Math.floor(highest / 100) + ' throughout the test. Each connection consumes ' + 'roughly 100kBits/sec of bandwidth.');
+
+            done({
+              'type': 'bandwidth',
+              'value': (bandwidth / 8).toFixed(2)
+            });
+          }
+        }
+      }
+
+      function isSupported() {
+        return navigator && (navigator.webkitGetUserMedia || navigator.mozGetUserMedia);
+      };
+
+      exports.default = {
+        name: name,
+        description: description,
+        run: run,
+        isSupported: isSupported
+      };
+
+    }, {
+      "../../lib/call.js": 11
+    }],
+    11: [function(require, module, exports) {
+      "use strict";
+
+      Object.defineProperty(exports, "__esModule", {
+        value: true
+      });
+      /* Mostly copypasta */
+      /* TODO: Rewrite */
+      function Call(config, onFatalError) {
+        this.onFatalError = onFatalError;
+        console.log(config);
+        this.pc1 = new RTCPeerConnection(config);
+        this.pc2 = new RTCPeerConnection(config);
+        this.pc1.addEventListener("icecandidate", this.onIceCandidate_.bind(this, this.pc2));
+        this.pc2.addEventListener("icecandidate", this.onIceCandidate_.bind(this, this.pc1));
+        this.iceCandidateFilter = Call.noFilter;
+      }
+
+      Call.prototype = {
+        establishConnection: function establishConnection() {
+          var call = this;
+
+          call.pc1.createOffer().then(function(offer) {
+            call.gotOffer_(offer);
+          }).catch(function(err) {
+            call.onFatalError(err);
+          });
+        },
+        close: function close() {
+          this.pc1.close(), this.pc2.close();
+        },
+        setIceCandidateFilter: function setIceCandidateFilter(a) {
+          this.iceCandidateFilter = a;
+        },
+        constrainVideoBitrate: function constrainVideoBitrate(a) {
+          this.constrainVideoBitrateKbps_ = a;
+        },
+        disableVideoFec: function disableVideoFec() {
+          this.constrainOfferToRemoveVideoFec_ = !0;
+        },
+        gatherStats: function gatherStats(a, b, c) {
+          function d() {
+            return "closed" === a.signalingState ? void b(f, g) : void("undefined" != typeof mozRTCPeerConnection && a instanceof mozRTCPeerConnection ? setTimeout(d, c) : setTimeout(a.getStats.bind(a, e), c));
+          }
+
+          function e(a) {
+            for (var b in a.result()) {
+              f.push(a.result()[b]), g.push(Date.now());
+            }
+            d();
+          }
+          var f = [],
+          g = [];
+          d();
+        },
+        gotOffer_: function gotOffer_(a) {
+          this.constrainOfferToRemoveVideoFec_ &&
+          (a.sdp = a.sdp.replace(/(m=video 1 [^\r]+)(116 117)(\r\n)/g, "$1\r\n"),
+          a.sdp = a.sdp.replace(/a=rtpmap:116 red\/90000\r\n/g, ""),
+          a.sdp = a.sdp.replace(/a=rtpmap:117 ulpfec\/90000\r\n/g, "")),
+          this.pc1.setLocalDescription(a),
+          this.pc2.setRemoteDescription(a);
+
+          var call = this;
+          call.pc2.createAnswer().then(function(answer) {
+            call.gotAnswer_(answer);
+          }).catch(function (err) {
+            this.onFatalError(err);
+          });
+        },
+        gotAnswer_: function gotAnswer_(a) {
+          this.constrainVideoBitrateKbps_ && (a.sdp = a.sdp.replace(/a=mid:video\r\n/g, "a=mid:video\r\nb=AS:" + this.constrainVideoBitrateKbps_ + "\r\n")), this.pc2.setLocalDescription(a), this.pc1.setRemoteDescription(a);
+        },
+        onIceCandidate_: function onIceCandidate_(a, b) {
+          if (b.candidate) {
+            var c = Call.parseCandidate(b.candidate.candidate);
+            this.iceCandidateFilter(c) && a.addIceCandidate(b.candidate);
+          }
+        }
+      };
+
+      Call.noFilter = function() {
+        return !0;
+      };
+      Call.isRelay = function(a) {
+        return "relay" === a.type;
+      };
+      Call.isNotHostCandidate = function(a) {
+        return "host" !== a.type;
+      };
+      Call.isReflexive = function(a) {
+        return "srflx" === a.type;
+      };
+      Call.isHost = function(a) {
+        return "host" === a.type;
+      };
+      Call.isIpv6 = function(a) {
+        return -1 !== a.address.indexOf(":");
+      };
+      Call.parseCandidate = function(a) {
+        var b = "candidate:",
+        c = a.indexOf(b) + b.length,
+        d = a.substr(c).split(" ");
+        return {
+          type: d[7],
+          protocol: d[2],
+          address: d[4]
+        };
+      };
+
+      exports.default = Call;
+
+    }, {}],
+    16: [function(require, module, exports) {
+      'use strict';
+
+      Object.defineProperty(exports, "__esModule", {
+        value: true
+      });
+      exports.description = exports.name = undefined;
+      exports.run = run;
+      exports.isSupported = isSupported;
+
+      var _call = require('../../lib/call.js');
+
+      var _call2 = _interopRequireDefault(_call);
+
+      function _interopRequireDefault(obj) {
+        return obj && obj.__esModule ? obj : {
+          default: obj
+        };
+      }
+
+      var name = exports.name = 'TURN UDP Connectivity';
+      var description = exports.description = 'Verifies UDP connectivity from your browser to Twilio\'s TURN servers.';
+
+      function run(done) {
+        var iceServer = Object.assign({}, window.publicTurn);
+        iceServer.urls = iceServer.urls.filter(function(url) {
+          return (/udp$/.test(url));
+        });
+
+        var startTime = Date.now();
+        var call = new _call2.default({
+          iceServers: [iceServer]
+        }, done);
+        call.setIceCandidateFilter(_call2.default.isRelay);
+
+        var dataChannel = call.pc1.createDataChannel(null);
+        var timeout = void 0;
+
+        function success() {
+          var elapsed = Date.now() - startTime;
+          clearTimeout(timeout);
+          done({
+            'type': 'udp',
+            'value': elapsed
+          });
+        }
+
+        timeout = setTimeout(function() {
+          dataChannel.removeEventListener('open', success);
+          done({
+            'type': 'udp',
+            'error': 'Could not establish a UDP connection to Twilio within ' + (window.udpTimeout / 1000) + ' seconds'
+          });
+        }, window.udpTimeout);
+
+        dataChannel.addEventListener('open', success);
+
+        call.establishConnection();
+      }
+
+      function isSupported() {
+        return navigator && (navigator.webkitGetUserMedia || navigator.mozGetUserMedia);
+      };
+
+      exports.default = {
+        name: name,
+        description: description,
+        run: run,
+        isSupported: isSupported
+      };
+
+    }, {
+      "../../lib/call.js": 11
+    }]
+  }, {}, [1]);
+</script>
+</html>

@@ -1,0 +1,233 @@
+{
+  "park": "dcl",
+  "from": "5.51.0",
+  "to": "5.53.0",
+  "generated": "2026-12-20",
+  "report": "parks/dcl/diffs/5.51.0_to_5.53.0.md",
+  "note": "",
+  "java": {
+    "added": 793,
+    "removed": 1094,
+    "modified": 12836,
+    "unchanged": 15014,
+    "oldTotal": 28944,
+    "newTotal": 28643,
+    "obfuscated": {
+      "removed": 28,
+      "modified": 1076
+    }
+  },
+  "packages": [
+    {
+      "pkg": "com/go/disney",
+      "added": 54,
+      "removed": 10,
+      "modified": 2769
+    },
+    {
+      "pkg": "com/disney/wdpro",
+      "added": 173,
+      "removed": 0,
+      "modified": 1277
+    },
+    {
+      "pkg": "androidx/compose/ui",
+      "added": 0,
+      "removed": 46,
+      "modified": 695
+    },
+    {
+      "pkg": "com/disney/cruise",
+      "added": 102,
+      "removed": 2,
+      "modified": 513
+    },
+    {
+      "pkg": "com/onetrust/otpublishers",
+      "added": 273,
+      "removed": 166,
+      "modified": 69
+    },
+    {
+      "pkg": "androidx/compose/foundation",
+      "added": 0,
+      "removed": 48,
+      "modified": 403
+    },
+    {
+      "pkg": "kotlin/reflect",
+      "added": 0,
+      "removed": 2,
+      "modified": 415
+    },
+    {
+      "pkg": "com/adobe/marketing",
+      "added": 0,
+      "removed": 1,
+      "modified": 358
+    },
+    {
+      "pkg": "com/google/android",
+      "added": 1,
+      "removed": 5,
+      "modified": 346
+    },
+    {
+      "pkg": "kotlinx/coroutines",
+      "added": 0,
+      "removed": 329,
+      "modified": 0
+    },
+    {
+      "pkg": "apptentive/com",
+      "added": 0,
+      "removed": 0,
+      "modified": 306
+    },
+    {
+      "pkg": "rrdmyaixwdidvtq",
+      "added": 72,
+      "removed": 168,
+      "modified": 61
+    },
+    {
+      "pkg": "kotlinx/serialization",
+      "added": 0,
+      "removed": 1,
+      "modified": 258
+    },
+    {
+      "pkg": "com/disney/ix",
+      "added": 19,
+      "removed": 0,
+      "modified": 226
+    },
+    {
+      "pkg": "com/unity3d/player",
+      "added": 52,
+      "removed": 105,
+      "modified": 26
+    },
+    {
+      "pkg": "com/disney/id",
+      "added": 8,
+      "removed": 1,
+      "modified": 162
+    },
+    {
+      "pkg": "androidx/compose/runtime",
+      "added": 0,
+      "removed": 0,
+      "modified": 165
+    },
+    {
+      "pkg": "org/jivesoftware/smackx",
+      "added": 0,
+      "removed": 0,
+      "modified": 157
+    },
+    {
+      "pkg": "androidx/media3/exoplayer",
+      "added": 0,
+      "removed": 75,
+      "modified": 50
+    },
+    {
+      "pkg": "org/bouncycastle/crypto",
+      "added": 0,
+      "removed": 0,
+      "modified": 100
+    },
+    {
+      "pkg": "kotlin",
+      "added": 0,
+      "removed": 0,
+      "modified": 98
+    },
+    {
+      "pkg": "com/threatmetrix/TrustDefender",
+      "added": 0,
+      "removed": 0,
+      "modified": 94
+    },
+    {
+      "pkg": "com/newrelic/agent",
+      "added": 0,
+      "removed": 1,
+      "modified": 92
+    },
+    {
+      "pkg": "androidx/compose/material",
+      "added": 0,
+      "removed": 0,
+      "modified": 93
+    },
+    {
+      "pkg": "com/braze/ui",
+      "added": 0,
+      "removed": 5,
+      "modified": 84
+    }
+  ],
+  "routes": {
+    "added": [
+      {
+        "method": "GET",
+        "path": "log"
+      }
+    ],
+    "removed": [
+      {
+        "method": "POST",
+        "path": "token"
+      }
+    ],
+    "oldTotal": 25,
+    "newTotal": 25
+  },
+  "hosts": {
+    "added": [
+      "login-qa.disney.com",
+      "login.disney.com",
+      "photos.disneycruise.com",
+      "ship.dpi.dcl.wdpr.disney.com",
+      "www.example.com"
+    ],
+    "removed": [
+      "cookies2-ds.dev.otdev.org"
+    ]
+  },
+  "resources": {
+    "added": 68,
+    "removed": 34,
+    "modified": 1907,
+    "assets": {
+      "added": [
+        "com.disney.cruise.sept_goo/assets/ot_banner_data.json",
+        "com.disney.cruise.sept_goo/assets/ot_non_us_banner_data.json",
+        "com.disney.cruise.sept_goo/assets/ot_non_us_preferences_data.json",
+        "com.disney.cruise.sept_goo/assets/ot_non_us_vendors_data.json",
+        "com.disney.cruise.sept_goo/assets/ot_preferences_data.json",
+        "com.disney.cruise.sept_goo/assets/ot_vendors_data.json"
+      ],
+      "removed": [],
+      "modified": [
+        "com.disney.cruise.sept_goo/assets/dexopt/baseline.prof",
+        "com.disney.cruise.sept_goo/assets/dexopt/baseline.profm",
+        "com.disney.cruise.sept_goo/assets/ot_offline_domain_data.json"
+      ]
+    },
+    "permissions": {
+      "added": [],
+      "removed": []
+    },
+    "components": {
+      "added": [
+        "disney.cruise.disneycruise.activities.photopass.PhotoPassDownloadsHostActivity"
+      ],
+      "removed": [],
+      "addedTotal": 1,
+      "removedTotal": 0
+    }
+  }
+}

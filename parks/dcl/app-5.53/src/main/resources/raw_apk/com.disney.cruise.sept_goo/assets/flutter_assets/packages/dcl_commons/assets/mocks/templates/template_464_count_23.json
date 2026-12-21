@@ -1,0 +1,20 @@
+{
+    "code": "00000464",
+    "id": "someId",
+    "componentKey": "someIdKey",
+    "messageCount": 23,
+    "action": {
+        "code": "00000414",
+        "type": "deeplink",
+        "value": "TDB",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "link.category": "TBD",
+                "assetid": "TDB"
+            },
+            "value": "TBD",
+            "type": "TDB"
+        }
+    }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "onboardBookables",
+  "entryPoints": [
+    {
+      "id": "port-adventures",
+      "startUrl": "{baseUrl}{dayOfVoyage}",
+      "readyMessageTimeoutInSec": 20
+    }
+  ],
+  "plugins": [
+    {
+      "id": "NativeAlert",
+      "config": {
+        "title": "Title for Alert",
+        "subtitle": "Subitle for Alert",
+        "primaryButton": "Label for primary button",
+        "secondaryButton": "Label for secondary button"
+      }
+    },
+    {
+      "id": "AlertDataPlugin"
+    },
+    {
+      "id": "NativeNavigationPlugin"
+    },
+    {
+      "id": "NativeOfflineSDUIPlugin"
+    }
+  ]
+}

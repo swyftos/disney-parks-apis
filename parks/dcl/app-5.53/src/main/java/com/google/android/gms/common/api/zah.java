@@ -1,0 +1,17 @@
+package com.google.android.gms.common.api;
+
+import com.google.android.gms.common.api.Result;
+import com.google.android.gms.common.api.internal.BasePendingResult;
+
+/* JADX INFO: compiled from: com.google.android.gms:play-services-base@@18.2.0 */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes5.dex */
+final class zah<R extends Result> extends BasePendingResult<R> {
+    public zah(GoogleApiClient googleApiClient) {
+        super(googleApiClient);
+    }
+
+    @Override // com.google.android.gms.common.api.internal.BasePendingResult
+    protected final R createFailedResult(Status status) {
+        throw new UnsupportedOperationException("Creating failed results is not supported");
+    }
+}

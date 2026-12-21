@@ -1,0 +1,208 @@
+{
+    "code": "00000434",
+    "title": "Browse Ship",
+    "action": {
+        "code": "00000414",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "link.category": "Navigation Button"
+            },
+            "value": "navigationButton"
+        },
+        "type": "localAction",
+        "value": ""
+    },
+    "navItems": {
+        "title": "Browse Ship Venues",
+        "theme": "blueGradient",
+        "sections": [
+            {
+                "code": "00000300",
+                "columns": 1,
+                "items": [
+                    {
+                        "code": "00000302",
+                        "title": "Dining",
+                        "icon": "57597",
+                        "action": {
+                            "code": "00000414",
+                            "analytics": {
+                                "code": "00000415",
+                                "data": {
+                                    "link.category": "Dining"
+                                },
+                                "value": "dining"
+                            },
+                            "type": "deeplink",
+                            "value": "dcl://explore/content/dining"
+                        },
+                        "accessibilityLabel": "Dining",
+                        "theme": "white"
+                    },
+                    {
+                        "code": "00000437",
+                        "theme": "white",
+                        "topPadding": 0,
+                        "bottomPadding": 0,
+                        "rightPadding": 16,
+                        "leftPadding": 16
+                    },
+                    {
+                        "code": "00000302",
+                        "title": "Entertainment",
+                        "icon": "57597",
+                        "action": {
+                            "code": "00000414",
+                            "analytics": {
+                                "code": "00000415",
+                                "data": {
+                                    "link.category": "Entertainment"
+                                },
+                                "value": "Entertainment"
+                            },
+                            "type": "deeplink",
+                            "value": "dcl://explore/content/entertainment"
+                        },
+                        "accessibilityLabel": "Entertainment",
+                        "theme": "white"
+                    },
+                    {
+                        "code": "00000437",
+                        "theme": "white",
+                        "topPadding": 0,
+                        "bottomPadding": 0,
+                        "rightPadding": 16,
+                        "leftPadding": 16
+                    },
+                    {
+                        "code": "00000302",
+                        "title": "Pools & Recreation",
+                        "icon": "57597",
+                        "action": {
+                            "code": "00000414",
+                            "analytics": {
+                                "code": "00000415",
+                                "data": {
+                                    "link.category": "Pools & Recreation"
+                                },
+                                "value": "pools"
+                            },
+                            "type": "deeplink",
+                            "value": "dcl://explore/content/pools"
+                        },
+                        "accessibilityLabel": "Pools & Recreation",
+                        "theme": "white"
+                    },
+                    {
+                        "code": "00000437",
+                        "theme": "white",
+                        "topPadding": 0,
+                        "bottomPadding": 0,
+                        "rightPadding": 16,
+                        "leftPadding": 16
+                    },
+                    {
+                        "code": "00000302",
+                        "title": "Youth Clubs",
+                        "icon": "57597",
+                        "action": {
+                            "code": "00000414",
+                            "analytics": {
+                                "code": "00000415",
+                                "data": {
+                                    "link.category": "Youth Clubs"
+                                },
+                                "value": "dining"
+                            },
+                            "type": "deeplink",
+                            "value": "dcl://explore/content/youthclubs"
+                        },
+                        "accessibilityLabel": "Youth Clubs",
+                        "theme": "white"
+                    },
+                    {
+                        "code": "00000437",
+                        "theme": "white",
+                        "topPadding": 0,
+                        "bottomPadding": 0,
+                        "rightPadding": 16,
+                        "leftPadding": 16
+                    },
+                    {
+                        "code": "00000302",
+                        "title": "Spa & Fitness",
+                        "icon": "57597",
+                        "action": {
+                            "code": "00000414",
+                            "analytics": {
+                                "code": "00000415",
+                                "data": {
+                                    "link.category": "Spa & Fitness"
+                                },
+                                "value": "spa"
+                            },
+                            "type": "deeplink",
+                            "value": "dcl://explore/content/spa"
+                        },
+                        "accessibilityLabel": "Spa & Fitness",
+                        "theme": "white"
+                    },
+                    {
+                        "code": "00000437",
+                        "theme": "white",
+                        "topPadding": 0,
+                        "bottomPadding": 0,
+                        "rightPadding": 16,
+                        "leftPadding": 16
+                    },
+                    {
+                        "code": "00000302",
+                        "title": "Nightclubs & Lounges",
+                        "icon": "57597",
+                        "action": {
+                            "code": "00000414",
+                            "analytics": {
+                                "code": "00000415",
+                                "data": {
+                                    "link.category": "Nightclubs & Lounges"
+                                },
+                                "value": "nightclubs"
+                            },
+                            "type": "deeplink",
+                            "value": "dcl://explore/content/nightclubs"
+                        },
+                        "accessibilityLabel": "Nightclubs & Lounges",
+                        "theme": "white"
+                    },
+                    {
+                        "code": "00000437",
+                        "theme": "white",
+                        "topPadding": 0,
+                        "bottomPadding": 0,
+                        "rightPadding": 16,
+                        "leftPadding": 16
+                    }
+                ],
+                "horizontalPadding": 16
+            }
+        ],
+        "code": "00000045",
+        "stateAnalytics": {
+            "code": "00000415",
+            "data": {
+                "entity.type": "Explore"
+            },
+            "value": "athome/explore",
+            "type": "trackState"
+        },
+        "dismissAnalytics": {
+            "code": "00000415",
+            "data": {
+                "link.category": "Explore"
+            },
+            "type": "trackAction",
+            "value": "Dismiss"
+        }
+    }
+}

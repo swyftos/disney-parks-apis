@@ -1,0 +1,131 @@
+[
+    {
+        "name": "userAlert",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "appstate": "In-Voyage",
+                "entity.type": "Search",
+                "alert.title": "[alert.title]",
+                "alert.message": "[alert.message]"
+            },
+            "value": "User Alert",
+            "type": "trackAction"
+        }
+    },
+    {
+        "name": "searchTrackState",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "appstate": "In-Voyage",
+                "entity.type": "Search",
+                "selfservice.type": "Search",
+                "selfservice.initiated": "1"
+            },
+            "value": "tools/finder/search",
+            "type": "trackState"
+        }
+    },
+    {
+        "name": "recentSearchesClear",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "appstate": "In-Voyage",
+                "link.category": "Search"
+            },
+            "value": "RecentSearchesClear",
+            "type": "trackAction"
+        }
+    },
+    {
+        "name": "searchBack",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "appstate": "In-Voyage",
+                "link.category": "Search"
+            },
+            "value": "Search_Back",
+            "type": "trackAction"
+        }
+    },
+    {
+        "name": "popularSearchesTap",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "appstate": "In-Voyage",
+                "link.category": "Search",
+                "assetid": "[assetid]"
+            },
+            "value": "PopularSearchesTap",
+            "type": "trackAction"
+        }
+    },
+    {
+        "name": "quickLinkTap​",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "appstate": "In-Voyage",
+                "link.category": "Search",
+                "assetid": "[assetid]"
+            },
+            "value": "QuickLinkTap​",
+            "type": "trackAction"
+        }
+    },
+    {
+        "name": "searchClear",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "appstate": "In-Voyage",
+                "link.category": "Search",
+                "assetid": "[assetid]"
+            },
+            "value": "Search_Clear​",
+            "type": "trackAction"
+        }
+    },
+    {
+        "name": "searchResultsAllTrackState",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "appstate": "In-Voyage",
+                "entity.type": "Search",
+                "internalSearch": "1",
+                "internal.search.phrase": "[Pass the text that the Guest either typed in or clicked on in the Quick Links]",
+                "page.variant": "[Pass how Guest got to page, either through searching in the search bar or by clicking on one of the pre-filled responses i.e. Search Bar or Quick Link]",
+                "selfservice.type": "Search",
+                "selfservice.completed": "1",
+                "internalsearchnumresults": "[Pass the number of search results on page]"
+
+            },
+            "value": "tools/finder/searchresults/all",
+            "type": "trackState"
+        }
+    },
+    {
+        "name": "searchNoResultsTrackState",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "appstate": "In-Voyage",
+                "entity.type": "Search",
+                "internalSearch": "1",
+                "internal.search.phrase": "[Pass the text that the Guest either typed in or clicked on in the Quick Links]",
+                "page.variant": "[Pass how Guest got to page, either through searching in the search bar or by clicking on one of the pre-filled responses i.e. Search Bar or Quick Link]",
+                "selfservice.type": "Search",
+                "selfservice.completed": "1"
+
+            },
+            "value": "tools/finder/searchresults/noresults",
+            "type": "trackState"
+        }
+    }
+
+]

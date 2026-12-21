@@ -1,0 +1,29 @@
+{
+    "code": "00000459",
+    "id": "id1",
+    "componentKey": "some-key1",
+    "title": "DrinkoftheDay",
+    "description": "Shortdescriptionforfeaturedcontentcardsshouldnotexceed90characters.",
+    "accessibilityTitle": "DrinkoftheDay",
+    "accessibilityDescription": "Shortdescriptionforfharacters.",
+    "media": {
+        "code": "00000030",
+        "mediaType": "image",
+        "mediaPath": "TBD",
+        "accessibilityDescription": "Exploreourvenue"
+    },
+    "action": {
+        "code": "00000414",
+        "type": "deeplink",
+        "value": "TBD",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "link.category": "TBD",
+                "assetid": "TBD"
+            },
+            "value": "TBD",
+            "type": "TBD"
+        }
+    }
+}

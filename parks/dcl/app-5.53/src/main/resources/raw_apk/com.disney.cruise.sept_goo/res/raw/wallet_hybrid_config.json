@@ -1,0 +1,51 @@
+{
+  "id": "wallet",
+  "entryPoints": [
+    {
+      "id": "wallet-ui",
+      "startUrl": "https://wallet.wdprapps.disney.com/",
+      "requiresSSO": true,
+      "reloadStartUrlOnTokenUpdate": false
+    },
+    {
+      "id": "wallet-consent",
+      "startUrl": "https://wallet.wdprapps.disney.com/consentModal",
+      "requiresSSO": true,
+      "reloadStartUrlOnTokenUpdate": false
+    },
+    {
+      "id": "wallet-consent-ays",
+      "startUrl": "https://wallet.wdprapps.disney.com/consentModal?ays=1",
+      "requiresSSO": true,
+      "reloadStartUrlOnTokenUpdate": false
+    }
+  ],
+  "RECAP_SITE_KEY": "6LeGM2kiAAAAABo3nOZuye0CPbkSmsCU7SWEjfCj",
+  "WALLET_HYBRID_VERSION": "2.7.1",
+  "plugins": [
+    {
+      "id": "SSOTokenUpdateNotifyPlugin"
+    },
+    {
+      "id": "WalletTokenUpdateNotifyPlugin"
+    },
+    {
+      "id": "WalletModalSendMessagePlugin"
+    },
+    {
+      "id": "WalletModalTriggerPlugin"
+    },
+    {
+      "id": "WalletHybridTriggerPlugin"
+    },
+    {
+      "id": "WalletHybridSendMessagePlugin"
+    },
+    {
+      "id": "SSOPlugin",
+      "config": {
+        "jwtCookieName": "__d_wl_a"
+      }
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+    "code": "00000042",
+    "header": {
+        "code": "00000210",
+        "media": {
+            "code": "00000030",
+            "mediaType": "image",
+            "mediaPath": "assets/images/placeholder_1-1.png",
+            "accessibilityDescription": "FPO Media Accessibility Description Placeholder",
+            "alt": "Disney Dream in the water"
+        },
+        "subtitle": "FPO Header Image Subtitle",
+        "accessibilityDescription": "FPO Header Image Accessibility Description"
+    },
+    "theme": "greyBackground",
+    "sections": [
+        {
+            "code": "00000423",
+            "categoryTag": "Disney vacation club",
+            "accessibilityCategoryTag": "Disney vacation club",
+            "title": "Discover the Magic of Membership",
+            "accessibilityTitle": "Discover the Magic of Membership",
+            "body": "Stay magical with Disney Vacation Club! As a member, you can enjoy a more affordable way to take future Disney vacations for years to come. Plus, save an extra 1,000 when you become a Member just for sailing!*",
+            "accessibilityBody": "Immerse Yourself in Imagination."
+        },
+        {
+            "code": "00000429",
+            "title": "Connect With Us",
+            "accessibilityTitle": "Connect With Us"
+        },
+        {
+            "code": "00000437",
+            "theme": "white",
+            "topPadding": 8,
+            "bottomPadding": 8,
+            "rightPadding": 0,
+            "leftPadding": 0
+        },
+        {
+            "code": "00000203",
+            "theme": "white",
+            "label": "Learn More",
+            "accessibilityLabel": "Learn More"
+        },
+        {
+            "code": "00000437",
+            "theme": "dark-grey",
+            "topPadding": 24,
+            "bottomPadding": 16,
+            "rightPadding": 0,
+            "leftPadding": 0
+        },
+        {
+            "code": "00000429",
+            "title": "3 Great Reasons to Become a Member",
+            "accessibilityTitle": "3 Great Reasons to Become a Member"
+        },
+        {
+            "code": "00002000",
+            "label": "Plus, save an extra 1,000* on Membership in addition to the current special offer.",
+            "accessibility": "Plus, save an extra 1,000* on Membership in addition to the current special offer."
+        },
+        {
+            "code": "00000437",
+            "theme": "white",
+            "topPadding": 8,
+            "bottomPadding": 8,
+            "rightPadding": 0,
+            "leftPadding": 0
+        },
+        {
+            "code": "00000438",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "assets/images/save_icon.png",
+                "previewPath": "assets/images/save_icon.png",
+                "accessibilityDescription": "Watch Safety Video about muster drill"
+            }
+        },
+        {
+            "code": "00000430",
+            "title": "Save on Disney Vacations",
+            "accessibilityTitle": "Save on Disney Vacations"
+        },
+        {
+            "code": "00002000",
+            "label": "Save up to 50% on future accommodations at Disney Vacation Club Resorts over the life of the Membership.**",
+            "accessibility": "Save up to 50% on future accommodations at Disney Vacation Club Resorts over the life of the Membership.**"
+        },
+        {
+            "code": "00000438",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "assets/images/rest_icon.png",
+                "previewPath": "assets/images/rest_icon.png",
+                "accessibilityDescription": "Watch Safety Video about muster drill"
+            }
+        },
+        {
+            "code": "00000430",
+            "title": "Experien  ce Flexible Vacations",
+            "accessibilityTitle": "Experience Flexible Vacations"
+        },
+        {
+            "code": "00002000",
+            "label": "Disney Vacation Club uses a flexible Vacation Points system that allows Members to vacation differently each and every year.",
+            "accessibility": "Disney Vacation Club uses a flexible Vacation Points system that allows Members to vacation differently each and every year."
+        },
+        {
+            "code": "00000438",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "assets/images/magic_icon.png",
+                "previewPath": "assets/images/magic_icon.png",
+                "accessibilityDescription": "Watch Safety Video about muster drill"
+            }
+        },
+        {
+            "code": "00000430",
+            "title": "Enjoy Membership Extras",
+            "accessibilityTitle": "Enjoy Membership Extras"
+        },
+        {
+            "code": "00002000",
+            "label": "Eligible Members can enjoy access to ever-changing benefits, like Member events, exclusive trips, special savings and more.***.",
+            "accessibility": "Eligible Members can enjoy access to ever-changing benefits, like Member events, exclusive trips, special savings and more.***"
+        },
+        {
+            "code": "00000210",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "assets/images/magic_key_960.png",
+                "accessibilityDescription": "FPO Media Accessibility Description Placeholder",
+                "alt": "Disney Dream in the water"
+            },
+            "subtitle": "FPO Header Image Subtitle",
+            "accessibilityDescription": "FPO Header Image Accessibility Description"
+        },
+        {
+            "code": "00000437",
+            "theme": "white",
+            "topPadding": 8,
+            "bottomPadding": 8,
+            "rightPadding": 0,
+            "leftPadding": 0
+        },
+        {
+            "code": "00000429",
+            "title": "Request Your Free Key to the Magic",
+            "accessibilityTitle": "Request Your Free Key to the Magic"
+        },
+        {
+            "code": "00002000",
+            "label": "Request your free Key to the Magic to unlock the enchantment of Disney Vacation Club!",
+            "accessibility": "Request your free Key to the Magic to unlock the enchantment of Disney Vacation Club!"
+        },
+        {
+            "code": "00002000",
+            "label": "Your Key opens the door to special videos on your smartphone featuring several of our Resorts and the unique vacation experiences available to Members. (You must be 18 years of age or older to order your Key).",
+            "accessibility": "Your Key opens the door to special videos on your smartphone featuring several of our Resorts and the unique vacation experiences available to Members. (You must be 18 years of age or older to order your Key)."
+        },
+        {
+            "code": "00000437",
+            "theme": "white",
+            "topPadding": 8,
+            "bottomPadding": 8,
+            "rightPadding": 0,
+            "leftPadding": 0
+        },
+        {
+            "code": "00000203",
+            "theme": "defaultRoundedButtonDarkTheme",
+            "label": "Learn More",
+            "accessibilityLabel": "Learn More"
+        }
+    ]
+}

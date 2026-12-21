@@ -1,0 +1,371 @@
+{
+    "code": "00000501",
+    "id": "basePageWithTallHeader",
+    "componentKey": "basePageWithTallHeader",
+    "header": {
+        "id": "tallHeader",
+        "componentKey": "tallHeader",
+        "code": "00000467",
+        "accessibilityDescription": "String",
+        "media": {
+            "code": "00000030",
+            "mediaType": "image",
+            "mediaPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/dashboard/header-app.png",
+            "accessibilityDescription": "An illustration of an aerial view of a Disney Cruise Line ship sailing on water"
+        }
+    },
+    "sections": [
+        {
+            "id": "headingLarge",
+            "componentKey": "alreadyBookedHeader",
+            "code": "00000523",
+            "title": "Already Booked?",
+            "accessibilityTitle": "Already Booked?"
+        },
+        {
+            "id": "separator",
+            "componentKey": "horizontalRule1",
+            "code": "00000437",
+            "theme": "default"
+        },
+        {
+            "id": "secondaryTitle",
+            "componentKey": "forYouHeader",
+            "code": "00000430",
+            "title": "For You",
+            "accessibilityTitle": "For You",
+            "theme": "heavy"
+        },
+        {
+            "id": "smallCard",
+            "componentKey": "castawayClubCard",
+            "code": "00000461",
+            "fontTheme": "destinations_light_text",
+            "title": "Castaway Club",
+            "subTitle": "Unlock Castaway Benefits",
+            "accessibilityTitle": "Castaway Club",
+            "accessibilitySubTitle": "Unlock Castaway Benefits",
+            "backgroundMedia": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-bg1-1x.png?2024-04-19T16:58:54+00:00",
+                "accessibilityDescription": "TBD",
+                "previewPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-bg1-1x.png?2024-04-19T16:58:54+00:00"
+            },
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-dayatsea-3x.png?2024-04-19T17:39:54+00:00",
+                "accessibilityDescription": "TBD",
+                "previewPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-dayatsea-3x.png?2024-04-19T17:39:54+00:00"
+            },
+            "action": {
+                "code": "00000414",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "TBD"
+                    },
+                    "value": "TBD"
+                },
+                "type": "url",
+                "value": "https://disneycruise.disney.go.com/why-cruise-disney/castaway-club/"
+            }
+        },
+        {
+            "id": "largeCard",
+            "componentKey": "specialOffersCard",
+            "code": "00000451",
+            "title": "Disney Cruise Special Offers",
+            "accessibilityTitle": "Disney Cruise Special Offers",
+            "bodyText": "Explore and save with special offers to embark on an unforgettable Disney cruise vacation!",
+            "accessibilityBodyText": "Explore and save with special offers to embark on an unforgettable Disney cruise vacation!",
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-next-cruise-10percentoff-750x321.png?2024-04-26T20:22:43+00:00",
+                "accessibilityDescription": "Image Content Description",
+                "previewPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-next-cruise-10percentoff-750x321.png?2024-04-26T20:22:43+00:00"
+            },
+            "action": {
+                "code": "00000414",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "homeScreen"
+                    },
+                    "value": "",
+                    "type": "trackAction"
+                },
+                "type": "deeplink",
+                "value": "dcl://<>"
+            },
+            "primaryCta": {
+                "code": "00000203",
+                "theme": "defaultRoundedButtonDarkTheme",
+                "label": "Book Now",
+                "accessibilityLabel": "Book Now",
+                "action": {
+                    "code": "00000414",
+                    "type": "url",
+                    "value": "https://disneycruise.disney.go.com/special-offers/"
+                }
+            },
+            "secondaryCta": {
+                "code": "00000203",
+                "theme": "defaultRoundedButtonLightTheme",
+                "label": "Learn More",
+                "accessibilityLabel": "Learn More",
+                "action": {
+                    "code": "00000414",
+                    "type": "deeplink",
+                    "value": "dcl://more/future_cruise"
+                }
+            }
+        },
+        {
+            "id": "smallCard",
+            "componentKey": "planningAssistanceCard",
+            "code": "00000461",
+            "fontTheme": "destinations_light_text",
+            "title": "Planning Assistance",
+            "subTitle": "Let our specialists help you plan your next cruise!",
+            "accessibilityTitle": "Planning Assistance",
+            "accessibilitySubTitle": "Let our specialists help you plan your next cruise!",
+            "backgroundMedia": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-bg1-1x.png?2024-04-19T16:58:54+00:00",
+                "accessibilityDescription": "TBD",
+                "previewPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-bg1-1x.png?2024-04-19T16:58:54+00:00"
+            },
+            "media": {
+                "code": "00000030",
+                "mediaType": "image",
+                "mediaPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-dayatsea-3x.png?2024-04-19T17:39:54+00:00",
+                "accessibilityDescription": "TBD",
+                "previewPath": "https://stage.dcldrmdscribeweb.dcl.wdpr.disney.com/static/prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/dcl-dashboard-dayatsea-3x.png?2024-04-19T17:39:54+00:00"
+            },
+            "action": {
+                "code": "00000414",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "TBD"
+                    },
+                    "value": "TBD"
+                },
+                "type": "url",
+                "value": "https://plandisney.disney.go.com/destinations/disney-cruise-line/"
+            }
+        },
+        {
+            "id": "separator",
+            "componentKey": "horizontalRule2",
+            "code": "00000437",
+            "theme": "default"
+        },
+        {
+            "id": "secondary-title",
+            "componentKey": "magicalDestinationsHeader",
+            "code": "00000430",
+            "title": "Magical Destinations",
+            "accessibilityTitle": "Magical Destinations"
+        },
+        {
+            "code": "00000427",
+            "carouselCards": [
+                {
+                    "code": "00000450",
+                    "title": "Bahamas Cruises",
+                    "accessibilityTitle": "Bahamas Cruises",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "mediaPath": "https://latest.guestdclm.dcl.wdpr.disney.com/dclm-navigator-assembly-svc/media/image?mediaPath=prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/port-adventures-3x.png",
+                        "title": "Bahamas Cruises"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "analytics": {
+                            "code": "00000415",
+                            "data": {
+                                "assetid": "Bahamas Cruises",
+                                "link.category": "Explore"
+                            },
+                            "value": "Carousel",
+                            "type": "trackAction"
+                        },
+                        "type": "url",
+                        "value": "https://disneycruise.disney.go.com/cruises-destinations/itineraries/bahamas/"
+                    },
+                    "presentationAnalytics": {
+                        "code": "00000415",
+                        "data": {
+                            "assetid": "Bahamas Cruises",
+                            "link.category": "Explore"
+                        },
+                        "value": "Carousel_1",
+                        "type": "trackAction"
+                    }
+                },
+                {
+                    "code": "00000450",
+                    "title": "Caribbean Cruises",
+                    "accessibilityTitle": "Caribbean Cruises",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "mediaPath": "https://latest.guestdclm.dcl.wdpr.disney.com/dclm-navigator-assembly-svc/media/image?mediaPath=prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/port-adventures-3x.png",
+                        "title": "Caribbean Cruises"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "analytics": {
+                            "code": "00000415",
+                            "data": {
+                                "assetid": "Caribbean Cruises",
+                                "link.category": "Explore"
+                            },
+                            "value": "Carousel",
+                            "type": "trackAction"
+                        },
+                        "type": "url",
+                        "value": "https://disneycruise.disney.go.com/cruises-destinations/overview/caribbean/"
+                    },
+                    "presentationAnalytics": {
+                        "code": "00000415",
+                        "data": {
+                            "assetid": "Caribbean Cruises",
+                            "link.category": "Explore"
+                        },
+                        "value": "Carousel_2",
+                        "type": "trackAction"
+                    }
+                },
+                {
+                    "code": "00000450",
+                    "title": "Europe Cruises",
+                    "accessibilityTitle": "Europe Cruises",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "mediaPath": "https://latest.guestdclm.dcl.wdpr.disney.com/dclm-navigator-assembly-svc/media/image?mediaPath=prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/port-adventures-3x.png",
+                        "title": "Europe Cruises"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "analytics": {
+                            "code": "00000415",
+                            "data": {
+                                "assetid": "Europe Cruises",
+                                "link.category": "Explore"
+                            },
+                            "value": "Carousel",
+                            "type": "trackAction"
+                        },
+                        "type": "url",
+                        "value": "https://disneycruise.disney.go.com/cruises-destinations/overview/europe/"
+                    },
+                    "presentationAnalytics": {
+                        "code": "00000415",
+                        "data": {
+                            "assetid": "Europe Cruises",
+                            "link.category": "Explore"
+                        },
+                        "value": "Carousel_3",
+                        "type": "trackAction"
+                    }
+                },
+                {
+                    "code": "00000450",
+                    "title": "Alaska Cruises",
+                    "accessibilityTitle": "Alaska Cruises",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "mediaPath": "https://latest.guestdclm.dcl.wdpr.disney.com/dclm-navigator-assembly-svc/media/image?mediaPath=prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/port-adventures-3x.png",
+                        "title": "Alaska Cruises"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "analytics": {
+                            "code": "00000415",
+                            "data": {
+                                "assetid": "Alaska Cruises",
+                                "link.category": "Explore"
+                            },
+                            "value": "Carousel",
+                            "type": "trackAction"
+                        },
+                        "type": "url",
+                        "value": "https://disneycruise.disney.go.com/cruises-destinations/overview/alaska/"
+                    },
+                    "presentationAnalytics": {
+                        "code": "00000415",
+                        "data": {
+                            "assetid": "Alaska Cruises",
+                            "link.category": "Explore"
+                        },
+                        "value": "Carousel_4",
+                        "type": "trackAction"
+                    }
+                },
+                {
+                    "code": "00000450",
+                    "title": "New Zealand & Australia Cruises",
+                    "accessibilityTitle": "New Zealand & Australia Cruises",
+                    "media": {
+                        "code": "00000030",
+                        "mediaType": "image",
+                        "mediaPath": "https://latest.guestdclm.dcl.wdpr.disney.com/dclm-navigator-assembly-svc/media/image?mediaPath=prod-latest/digital/parks-platform/parks-standard-assets/disney-cruise-line/onboard/port-adventures-3x.png",
+                        "title": "New Zealand & Australia Cruises"
+                    },
+                    "action": {
+                        "code": "00000414",
+                        "analytics": {
+                            "code": "00000415",
+                            "data": {
+                                "assetid": "New Zealand & Australia Cruises",
+                                "link.category": "Explore"
+                            },
+                            "value": "Carousel",
+                            "type": "trackAction"
+                        },
+                        "type": "url",
+                        "value": "https://disneycruise.disney.go.com/cruises-destinations/overview/new-zealand-australia/"
+                    },
+                    "presentationAnalytics": {
+                        "code": "00000415",
+                        "data": {
+                            "assetid": "New Zealand & Australia Cruises",
+                            "link.category": "Explore"
+                        },
+                        "value": "Carousel_5",
+                        "type": "trackAction"
+                    }
+                }
+            ]
+        },
+        {
+            "id": "roundedButton",
+            "componentKey": "findACruiseButton",
+            "code": "00000203",
+            "theme": "twoThirdsWidthRoundedButtonDarkTheme",
+            "label": "Find a Cruise",
+            "accessibilityLabel": "Find a Cruise",
+            "action": {
+                "code": "00000414",
+                "analytics": {
+                    "code": "00000415",
+                    "data": {
+                        "link.category": "homeScreen"
+                    },
+                    "value": "track/musterDrill/getStarted"
+                },
+                "type": "url",
+                "value": "https://disneycruise.disney.go.com/cruises-destinations/list/"
+            }
+        }
+    ]
+}

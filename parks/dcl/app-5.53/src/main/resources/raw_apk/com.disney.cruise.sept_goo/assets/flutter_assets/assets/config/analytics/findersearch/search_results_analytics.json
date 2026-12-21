@@ -1,0 +1,67 @@
+[
+    {
+        "name": "allTrackState",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "appstate": "In-Voyage",
+                "entity.type": "Search",
+                "Internal Search": "1",
+                "internal.search.phrase": "[internal.search.phrase]",
+                "page.variant": "[page.variant]",
+                "selfservice.type": "Search",
+                "selfservice.completed": "1",
+                "internalsearchnumresults": "[internalsearchnumresults]"
+            },
+            "value": "tools/finder/searchresults/all",
+            "type": "trackState"
+        }
+    },
+    {
+        "name": "activitiesTrackState",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "appstate": "In-Voyage",
+                "entity.type": "Search",
+                "internal.search.phrase": "[internal.search.phrase]",
+                "page.variant": "[page.variant]",
+                "internalsearchnumresults": "[internalsearchnumresults]"
+            },
+            "value": "tools/finder/searchresults/activities",
+            "type": "trackState"
+        }
+    },
+    {
+        "name": "venuesTrackState",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "appstate": "In-Voyage",
+                "entity.type": "Search",
+                "internal.search.phrase": "[internal.search.phrase]",
+                "page.variant": "[page.variant]",
+                "internalsearchnumresults": "[internalsearchnumresults]"
+            },
+            "value": "tools/finder/searchresults/venues",
+            "type": "trackState"
+        }
+    },
+    {
+        "name": "noResultsTrackState",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "appstate": "In-Voyage",
+                "entity.type": "Search",
+                "Internal Search": "1",
+                "selfservice.type": "Search",
+                "selfservice.completed": "1",
+                "internal.search.phrase": "[internal.search.phrase]",
+                "page.variant": "[page.variant]"
+            },
+            "value": "tools/finder/searchresults/noresults",
+            "type": "trackState"
+        }
+    }
+]

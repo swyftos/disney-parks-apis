@@ -1,0 +1,44 @@
+package com.bumptech.glide.signature;
+
+import android.content.Context;
+import com.bumptech.glide.load.Key;
+import com.bumptech.glide.util.Util;
+import java.nio.ByteBuffer;
+import java.security.MessageDigest;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes3.dex */
+public final class AndroidResourceSignature implements Key {
+    private final Key applicationVersion;
+    private final int nightMode;
+
+    public static Key obtain(Context context) {
+        return new AndroidResourceSignature(context.getResources().getConfiguration().uiMode & 48, ApplicationVersionSignature.obtain(context));
+    }
+
+    private AndroidResourceSignature(int i, Key key) {
+        this.nightMode = i;
+        this.applicationVersion = key;
+    }
+
+    @Override // com.bumptech.glide.load.Key
+    public boolean equals(Object obj) {
+        if (obj instanceof AndroidResourceSignature) {
+            AndroidResourceSignature androidResourceSignature = (AndroidResourceSignature) obj;
+            if (this.nightMode == androidResourceSignature.nightMode && this.applicationVersion.equals(androidResourceSignature.applicationVersion)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override // com.bumptech.glide.load.Key
+    public int hashCode() {
+        return Util.hashCode(this.applicationVersion, this.nightMode);
+    }
+
+    @Override // com.bumptech.glide.load.Key
+    public void updateDiskCacheKey(MessageDigest messageDigest) {
+        this.applicationVersion.updateDiskCacheKey(messageDigest);
+        messageDigest.update(ByteBuffer.allocate(4).putInt(this.nightMode).array());
+    }
+}

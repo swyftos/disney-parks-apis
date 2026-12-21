@@ -1,0 +1,25 @@
+package io.card.payment.i18n;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\dcl-5.53\dex\classes3.dex */
+public enum StringKey {
+    CANCEL,
+    CARDTYPE_AMERICANEXPRESS,
+    CARDTYPE_DISCOVER,
+    CARDTYPE_JCB,
+    CARDTYPE_MASTERCARD,
+    CARDTYPE_MAESTRO,
+    CARDTYPE_VISA,
+    DONE,
+    ENTRY_CVV,
+    ENTRY_POSTAL_CODE,
+    ENTRY_CARDHOLDER_NAME,
+    ENTRY_EXPIRES,
+    EXPIRES_PLACEHOLDER,
+    SCAN_GUIDE,
+    KEYBOARD,
+    ENTRY_CARD_NUMBER,
+    MANUAL_ENTRY_TITLE,
+    ERROR_NO_DEVICE_SUPPORT,
+    ERROR_CAMERA_CONNECT_FAIL,
+    ERROR_CAMERA_UNEXPECTED_FAIL
+}

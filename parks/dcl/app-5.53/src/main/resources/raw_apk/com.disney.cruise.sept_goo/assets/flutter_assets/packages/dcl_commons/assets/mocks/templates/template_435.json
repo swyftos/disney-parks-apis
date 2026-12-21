@@ -1,0 +1,45 @@
+{
+    "code": "00000435",
+    "previewContent": {
+        "code": "00000431",
+        "text": "<b>Lorem Ipsum</b> is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book"
+    },
+    "fullContent": {
+        "code": "00000038",
+        "sections": [
+            {
+                "code": "00000431",
+                "text": "<b>Lorem Ipsum</b> is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book"
+            }
+        ],
+        "stateAnalytics": {
+            "code": "00000415",
+            "data": {
+                "link.category": "text"
+            },
+            "value": "athome/explore/article/learnmore"
+        },
+        "dismissAnalytics": {
+            "code": "00000415",
+            "data": {
+                "link.category": "text"
+            },
+            "value": "Dismiss"
+        }
+    },
+    "expandLabel": "Read More",
+    "accessibilityExpandLabel": "Read More",
+    "action": {
+        "code": "00000414",
+        "analytics": {
+            "code": "00000415",
+            "data": {
+                "link.category": "text",
+                "assetid": "Read More"
+            },
+            "value": "readMore"
+        },
+        "type": "deeplink",
+        "value": ""
+    }
+}

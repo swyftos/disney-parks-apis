@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools"
+           tools:keep="@layout/form_legal_marketing_*">
+
+    <!--We need to keep the form_legal_marketing_* layouts in the app build,
+    this is necessary because those layouts are only referenced dynamically in code by using the
+     Resources#getIdentifier(..) method -->
+
+</resources>

@@ -1,0 +1,26 @@
+{
+    "code": "00000441",
+    "title": "Booking Now Available",
+    "accessibilityTitle": "Booking Now Available",
+    "body": "This venue contains exclusive bookables, please explore all of the Adult Dining Bookables.",
+    "accessibilityBody": "This venue contains exclusive bookables, please explore all of the Adult Dining Bookables.",
+    "cta": {
+        "code": "00000203",
+        "theme": "defaultRoundedButtonDarkTheme",
+        "label": "Check Availability",
+        "accessibilityLabel": "Check Availability",
+        "action": {
+            "code": "00000414",
+            "analytics": {
+                "code": "00000415",
+                "data": {
+                    "link.category": "bookables"
+                },
+                "type": "trackAction",
+                "value": "CheckAvailability"
+            },
+            "type": "deeplink",
+            "value": ""
+        }
+    }
+}
