@@ -1,0 +1,8 @@
+package p030c2;
+
+/* JADX INFO: compiled from: OutOfQuotaPolicy.java */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\tdr-3.12.7\dex\classes.dex */
+public enum p {
+    RUN_AS_NON_EXPEDITED_WORK_REQUEST,
+    DROP_WORK_REQUEST
+}

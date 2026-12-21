@@ -1,0 +1,16 @@
+package androidx.concurrent.futures;
+
+import java.util.concurrent.atomic.AtomicReferenceFieldUpdater;
+
+/* JADX INFO: compiled from: R8$$SyntheticClass */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\tdr-3.12.7\dex\classes.dex */
+public final /* synthetic */ class b {
+    public static /* synthetic */ boolean a(AtomicReferenceFieldUpdater atomicReferenceFieldUpdater, Object obj, Object obj2, Object obj3) {
+        while (!atomicReferenceFieldUpdater.compareAndSet(obj, obj2, obj3)) {
+            if (atomicReferenceFieldUpdater.get(obj) != obj2) {
+                return false;
+            }
+        }
+        return true;
+    }
+}

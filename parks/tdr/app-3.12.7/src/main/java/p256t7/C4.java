@@ -1,0 +1,71 @@
+package p256t7;
+
+import android.util.SparseIntArray;
+import android.view.View;
+import android.widget.TextView;
+import androidx.camera.view.PreviewView;
+import androidx.constraintlayout.widget.ConstraintLayout;
+import androidx.databinding.ViewDataBinding;
+import androidx.databinding.e;
+import jp.tokyodisneyresort.portalapp.R$id;
+import jp.tokyodisneyresort.portalapp.ui.common.OlcToolbar;
+
+/* JADX INFO: compiled from: FragmentBarcodeScanBindingImpl.java */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\tdr-3.12.7\dex\classes2.dex */
+public class C4 extends B4 {
+
+    /* JADX INFO: renamed from: B, reason: collision with root package name */
+    private static final ViewDataBinding.i f51978B = null;
+
+    /* JADX INFO: renamed from: C, reason: collision with root package name */
+    private static final SparseIntArray f51979C;
+
+    /* JADX INFO: renamed from: A, reason: collision with root package name */
+    private long f51980A;
+
+    static {
+        SparseIntArray sparseIntArray = new SparseIntArray();
+        f51979C = sparseIntArray;
+        sparseIntArray.put(R$id.camera_preview, 1);
+        sparseIntArray.put(R$id.toolbar, 2);
+        sparseIntArray.put(R$id.text_message, 3);
+    }
+
+    public C4(e eVar, View view) {
+        this(eVar, view, ViewDataBinding.u(eVar, view, 4, f51978B, f51979C));
+    }
+
+    @Override // androidx.databinding.ViewDataBinding
+    protected void h() {
+        synchronized (this) {
+            this.f51980A = 0L;
+        }
+    }
+
+    @Override // androidx.databinding.ViewDataBinding
+    public boolean p() {
+        synchronized (this) {
+            try {
+                return this.f51980A != 0;
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+    }
+
+    @Override // androidx.databinding.ViewDataBinding
+    public void r() {
+        synchronized (this) {
+            this.f51980A = 1L;
+        }
+        y();
+    }
+
+    private C4(e eVar, View view, Object[] objArr) {
+        super(eVar, view, 0, (PreviewView) objArr[1], (ConstraintLayout) objArr[0], (TextView) objArr[3], (OlcToolbar) objArr[2]);
+        this.f51980A = -1L;
+        this.f51949x.setTag(null);
+        B(view);
+        r();
+    }
+}

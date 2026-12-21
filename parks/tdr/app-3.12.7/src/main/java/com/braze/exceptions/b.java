@@ -1,0 +1,13 @@
+package com.braze.exceptions;
+
+import p144kotlin.jvm.internal.C4448t;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\tdr-3.12.7\dex\classes.dex */
+public final class b extends Exception {
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public b(String message, Throwable innerException) {
+        super(message, innerException);
+        C4448t.f(message, "message");
+        C4448t.f(innerException, "innerException");
+    }
+}

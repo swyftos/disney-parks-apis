@@ -1,0 +1,17 @@
+package p183o;
+
+import android.hardware.camera2.params.StreamConfigurationMap;
+import android.util.Size;
+
+/* JADX INFO: compiled from: StreamConfigurationMapCompatApi23Impl.java */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\tdr-3.12.7\dex\classes.dex */
+class w extends x {
+    w(StreamConfigurationMap streamConfigurationMap) {
+        super(streamConfigurationMap);
+    }
+
+    @Override // o.v.a
+    public Size[] b(int i10) {
+        return this.f49214a.getOutputSizes(i10);
+    }
+}

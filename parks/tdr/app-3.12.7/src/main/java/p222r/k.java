@@ -1,0 +1,28 @@
+package p222r;
+
+import android.util.Size;
+import androidx.camera.camera2.internal.compat.quirk.ExtraCroppingQuirk;
+import androidx.camera.camera2.internal.compat.quirk.b;
+import p300x.u0;
+
+/* JADX INFO: compiled from: MaxPreviewSize.java */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\tdr-3.12.7\dex\classes.dex */
+public class k {
+
+    /* JADX INFO: renamed from: a, reason: collision with root package name */
+    private final ExtraCroppingQuirk f50916a;
+
+    public k() {
+        this((ExtraCroppingQuirk) b.b(ExtraCroppingQuirk.class));
+    }
+
+    public Size a(Size size) {
+        Size sizeC;
+        ExtraCroppingQuirk extraCroppingQuirk = this.f50916a;
+        return (extraCroppingQuirk == null || (sizeC = extraCroppingQuirk.c(u0.b.PRIV)) == null || sizeC.getWidth() * sizeC.getHeight() <= size.getWidth() * size.getHeight()) ? size : sizeC;
+    }
+
+    k(ExtraCroppingQuirk extraCroppingQuirk) {
+        this.f50916a = extraCroppingQuirk;
+    }
+}

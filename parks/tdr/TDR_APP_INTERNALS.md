@@ -1,7 +1,7 @@
 # 🗼 TDR — App Internals (architecture, screens, flows, storage, contracts)
 
 > **Companion to [`TDR_API_SPEC.md`](./TDR_API_SPEC.md) and [`openapi.yaml`](./openapi.yaml).** This document brings the
-> **Tokyo Disney Resort** app (`jp.tokyodisneyresort.portalapp` v3.12.3, `versionCode` 184) up to the level of the other parks:
+> **Tokyo Disney Resort** app (`jp.tokyodisneyresort.portalapp` v3.12.3, `versionCode` 184) up to the level of the other parks. Current store build **3.12.7** (`versionCode 189`) was diffed and brought **no route/host change** (internal churn only — Braze trimmed, AndroidX/Google bumps); see [`diffs/3.12.6_to_3.12.7.md`](./diffs/3.12.6_to_3.12.7.md):
 > internal architecture, screens and navigation, end-to-end flows, storage, background tasks, notifications,
 > authentication, headers and interceptors, errors, DTO schemas of the protected APIs, business rules and
 > a complete inventory of the routes.
