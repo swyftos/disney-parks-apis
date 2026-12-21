@@ -1,0 +1,44 @@
+package p262u0;
+
+import android.text.Spanned;
+import android.widget.TextView;
+
+/* JADX INFO: compiled from: TextViewBindingAdapter.java */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\tdr-3.12.7\dex\classes.dex */
+public class a {
+    private static boolean a(CharSequence charSequence, CharSequence charSequence2) {
+        if ((charSequence == null) != (charSequence2 == null)) {
+            return true;
+        }
+        if (charSequence == null) {
+            return false;
+        }
+        int length = charSequence.length();
+        if (length != charSequence2.length()) {
+            return true;
+        }
+        for (int i10 = 0; i10 < length; i10++) {
+            if (charSequence.charAt(i10) != charSequence2.charAt(i10)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void b(TextView textView, CharSequence charSequence) {
+        CharSequence text = textView.getText();
+        if (charSequence != text) {
+            if (charSequence == null && text.length() == 0) {
+                return;
+            }
+            if (charSequence instanceof Spanned) {
+                if (charSequence.equals(text)) {
+                    return;
+                }
+            } else if (!a(charSequence, text)) {
+                return;
+            }
+            textView.setText(charSequence);
+        }
+    }
+}

@@ -1,0 +1,16 @@
+package p306x5;
+
+import p254t5.m;
+
+/* JADX INFO: compiled from: UnsignedBytes.java */
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\tdr-3.12.7\dex\classes2.dex */
+public final class i {
+    public static byte a(long j10) {
+        m.g((j10 >> 8) == 0, "out of range: %s", j10);
+        return (byte) j10;
+    }
+
+    public static int b(byte b10) {
+        return b10 & 255;
+    }
+}

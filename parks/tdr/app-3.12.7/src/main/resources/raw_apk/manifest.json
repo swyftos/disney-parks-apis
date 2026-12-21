@@ -1,0 +1,12 @@
+{
+  "package_name": "jp.tokyodisneyresort.portalapp",
+  "version_name": "3.12.7",
+  "version_code": 189,
+  "splits": [
+    "jp.tokyodisneyresort.portalapp",
+    "config.fr",
+    "config.hdpi",
+    "config.x86_64"
+  ],
+  "source": "BlueStacks pull (x86_64, fr, hdpi) \u2014 partial split set"
+}

@@ -148,7 +148,7 @@ export const parksEs: Park[] = [
     country: "Japón",
     lat: 35.6329,
     lng: 139.8804,
-    version: "3.12.6",
+    version: "3.12.7",
     packageId: "jp.tokyodisneyresort.portalapp",
     accent: "#ff9ec2",
     stack: "Nativo (OLC)",
@@ -273,8 +273,19 @@ export const parksEs: Park[] = [
       { name: "AWS API Gateway + CloudFront", purpose: "Alojamiento de la API y distribución de medios.", usage: "api-portal (API) y contents-portal (medios); los contenidos se sirven mediante URLs de CloudFront firmadas.", keyless: true },
       { name: "Google Play Billing", purpose: "Compras in-app (pedidos de fotos).", usage: "Facturación de Play Store en la app; requiere tu propia configuración de Play Console.", keyless: true },
     ],
-    apks: [{ version: "3.12.6", indexed: true, note: "Verificado en directo · config v9 · 58 servicios catalogados" }],
+    apks: [{ version: "3.12.7", indexed: true, note: "Build de tienda (pull BlueStacks) · sin cambios de ruta/host vs 3.12.6" }, { version: "3.12.6", indexed: true, note: "Verificado en directo · config v9 · 58 servicios catalogados" }],
     diffs: [
+      {
+        from: "3.12.6",
+        to: "3.12.7",
+        report: "parks/tdr/diffs/3.12.6_to_3.12.7.md",
+        summary: "Ninguna ruta ni host modificado (167 rutas idénticas); solo churn interno.",
+        highlights: [
+        "Rutas Retrofit 167 → 167, ningún host modificado",
+        "SDK Braze muy reducido; kotlin/reflect aligerado",
+        "Subidas AndroidX/Google (media3, billing, camera, datastore)",
+        ],
+      },
       {
         from: "3.12.3",
         to: "3.12.6",

@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: Tokyo Disney Resort (TDR) Portal App API
-  version: 3.12.3
-  summary: Contrat OpenAPI reconstitué de l'application Android jp.tokyodisneyresort.portalapp v3.12.3
+  version: 3.12.7
+  summary: Contrat OpenAPI reconstitué de l'application Android jp.tokyodisneyresort.portalapp (observé en v3.12.3 ; routes inchangées jusqu'à la build magasin v3.12.7)
   description: 'Contrat reconstitué par analyse statique du Java décompilé (interfaces Retrofit `domain/apis/*`, DI Dagger `di/modules/NetworkModule` + composant
     `p077y7/c`, intercepteurs `E7/*`, DTO `D7/ G7/ O7/ jp/.../domain/apis/{form,responses}`). Aucun appel réseau n''a servi à produire ce fichier.
 

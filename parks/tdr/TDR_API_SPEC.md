@@ -1,7 +1,7 @@
 # 🇯🇵 Tokyo Disney Resort (TDR) — Reverse-Engineered API Specification
 
 > **Package ID:** `jp.tokyodisneyresort.portalapp` (replaces legacy `jp.co.olc.tokyodisneyresort.android_googleplay`)  
-> **App Version Analyzed:** `3.12.3` (`versionCode: 184`, `minSdk: 30`, `targetSdk: 36`)  
+> **App Version Analyzed:** `3.12.3` (`versionCode: 184`, `minSdk: 30`, `targetSdk: 36`). Current store build **`3.12.7`** (`versionCode 189`) decompiled and diffed — **no Retrofit route or host changed** (167 routes identical); see [`diffs/3.12.6_to_3.12.7.md`](./diffs/3.12.6_to_3.12.7.md). This contract therefore still holds for 3.12.7.  
 > **Live API Minimum Accepted Version:** `3.12.6` (verified `2026-11-27`)  
 > **Signing Certificate:** `APK Sig Block 42` — `CN=..., O=Oriental Land, L=Chiba, C=JP`  
 > **Architecture:** Native Android (Kotlin/Java, 3 DEX files, 9,100 decompiled classes)  

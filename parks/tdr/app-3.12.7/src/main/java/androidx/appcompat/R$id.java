@@ -1,0 +1,86 @@
+package androidx.appcompat;
+
+/* JADX INFO: loaded from: C:\Users\elia\AppData\Local\Temp\claude\c2c8861c58e93b0e\9997e9ad-2dbb-4d69-81c9-8de7c7cbeba9\scratchpad\tdr-3.12.7\dex\classes.dex */
+public final class R$id {
+    public static int action_bar = 2131361858;
+    public static int action_bar_activity_content = 2131361859;
+    public static int action_bar_container = 2131361860;
+    public static int action_bar_root = 2131361861;
+    public static int action_bar_spinner = 2131361862;
+    public static int action_bar_subtitle = 2131361863;
+    public static int action_bar_title = 2131361864;
+    public static int action_context_bar = 2131361867;
+    public static int action_menu_divider = 2131361889;
+    public static int action_menu_presenter = 2131361890;
+    public static int action_mode_bar = 2131361892;
+    public static int action_mode_bar_stub = 2131361893;
+    public static int action_mode_close_button = 2131361894;
+    public static int activity_chooser_view_content = 2131361980;
+    public static int add = 2131361981;
+    public static int alertTitle = 2131361994;
+    public static int buttonPanel = 2131362093;
+    public static int checkbox = 2131362208;
+    public static int checked = 2131362209;
+    public static int content = 2131362334;
+    public static int contentPanel = 2131362335;
+    public static int custom = 2131362366;
+    public static int customPanel = 2131362367;
+    public static int decor_content_parent = 2131362383;
+    public static int default_activity_button = 2131362384;
+    public static int edit_query = 2131362458;
+    public static int expand_activities_button = 2131362552;
+    public static int expanded_menu = 2131362553;
+    public static int group_divider = 2131362630;
+    public static int home = 2131362653;
+    public static int icon = 2131362662;
+    public static int image = 2131362672;
+    public static int listMode = 2131362772;
+    public static int list_item = 2131362774;
+    public static int message = 2131362831;
+    public static int multiply = 2131362878;
+    public static int none = 2131362925;
+    public static int normal = 2131362926;
+    public static int off = 2131362942;
+    public static int on = 2131362946;
+    public static int parentPanel = 2131363002;
+    public static int progress_circular = 2131363109;
+    public static int progress_horizontal = 2131363110;
+    public static int radio = 2131363123;
+    public static int screen = 2131363209;
+    public static int scrollIndicatorDown = 2131363211;
+    public static int scrollIndicatorUp = 2131363212;
+    public static int scrollView = 2131363213;
+    public static int search_badge = 2131363224;
+    public static int search_bar = 2131363225;
+    public static int search_button = 2131363226;
+    public static int search_close_btn = 2131363227;
+    public static int search_edit_frame = 2131363228;
+    public static int search_go_btn = 2131363229;
+    public static int search_mag_icon = 2131363230;
+    public static int search_plate = 2131363231;
+    public static int search_src_text = 2131363232;
+    public static int search_voice_btn = 2131363233;
+    public static int select_dialog_listview = 2131363242;
+    public static int shortcut = 2131363277;
+    public static int spacer = 2131363329;
+    public static int split_action_bar = 2131363336;
+    public static int src_atop = 2131363342;
+    public static int src_in = 2131363343;
+    public static int src_over = 2131363344;
+    public static int submenuarrow = 2131363376;
+    public static int submit_area = 2131363378;
+    public static int tabMode = 2131363387;
+    public static int textSpacerNoButtons = 2131363428;
+    public static int textSpacerNoTitle = 2131363429;
+    public static int title = 2131363598;
+    public static int titleDividerNoCustom = 2131363599;
+    public static int title_template = 2131363601;
+    public static int topPanel = 2131363609;
+    public static int unchecked = 2131363643;
+    public static int uniform = 2131363644;
+    public static int up = 2131363648;
+    public static int wrap_content = 2131363723;
+
+    private R$id() {
+    }
+}
